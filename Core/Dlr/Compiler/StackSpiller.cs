@@ -65,7 +65,7 @@ namespace System.Linq.Expressions.Compiler {
             internal readonly RewriteAction Action;
             internal readonly Expression Node;
 
-            internal Result(RewriteAction action, Expression node) {
+            internal Result (RewriteAction action, Expression node) {
                 Action = action;
                 Node = node;
             }
@@ -94,16 +94,16 @@ namespace System.Linq.Expressions.Compiler {
         /// places where it's invalid to have a non-empty stack (for example,
         /// entering a try statement).
         /// </summary>
-        internal static LambdaExpression AnalyzeLambda(LambdaExpression lambda) {
+        internal static LambdaExpression AnalyzeLambda (LambdaExpression lambda) {
             return lambda.Accept(new StackSpiller(Stack.Empty));
         }
 
-        private StackSpiller(Stack stack) {
+        private StackSpiller (Stack stack) {
             _startingStack = stack;
         }
 
         // called by Expression<T>.Accept
-        internal LambdaExpression Rewrite(LambdaExpression lambda) {
+        internal LambdaExpression Rewrite (LambdaExpression lambda) {
             VerifyTemps();
 
             // Lambda starts with an empty stack
@@ -130,7 +130,7 @@ namespace System.Linq.Expressions.Compiler {
         #region Expressions
 
         [Conditional("DEBUG")]
-        private static void VerifyRewrite(Result result, Expression node) {
+        private static void VerifyRewrite (Result result, Expression node) {
             Debug.Assert(result.Node != null);
 
             // (result.Action == RewriteAction.None) if and only if (node == result.Node)
@@ -154,7 +154,7 @@ namespace System.Linq.Expressions.Compiler {
             );
         }
 
-        private Result RewriteExpressionFreeTemps(Expression expression, Stack stack) {
+        private Result RewriteExpressionFreeTemps (Expression expression, Stack stack) {
             int mark = Mark();
             Result result = RewriteExpression(expression, stack);
             Free(mark);
@@ -163,7 +163,7 @@ namespace System.Linq.Expressions.Compiler {
 
         // DynamicExpression
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "stack")]
-        private Result RewriteDynamicExpression(Expression expr, Stack stack) {
+        private Result RewriteDynamicExpression (Expression expr, Stack stack) {
             var node = (DynamicExpression)expr;
 
             // CallSite is on the stack
@@ -176,7 +176,7 @@ namespace System.Linq.Expressions.Compiler {
             return cr.Finish(cr.Rewrite ? node.Rewrite(cr[0, -1]) : expr);
         }
 
-        private Result RewriteIndexAssignment(BinaryExpression node, Stack stack) {
+        private Result RewriteIndexAssignment (BinaryExpression node, Stack stack) {
             IndexExpression index = (IndexExpression)node.Left;
 
             ChildRewriter cr = new ChildRewriter(this, stack, 2 + index.Arguments.Count);
@@ -204,7 +204,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // BinaryExpression: AndAlso, OrElse
-        private Result RewriteLogicalBinaryExpression(Expression expr, Stack stack) {
+        private Result RewriteLogicalBinaryExpression (Expression expr, Stack stack) {
             BinaryExpression node = (BinaryExpression)expr;
 
             // Left expression runs on a stack as left by parent
@@ -233,14 +233,14 @@ namespace System.Linq.Expressions.Compiler {
             return new Result(action, expr);
         }
 
-        private Result RewriteReducibleExpression(Expression expr, Stack stack) {
+        private Result RewriteReducibleExpression (Expression expr, Stack stack) {
             Result result = RewriteExpression(expr.Reduce(), stack);
             // it's at least Copy because we reduced the node
             return new Result(result.Action | RewriteAction.Copy, result.Node);
         }
 
         // BinaryExpression
-        private Result RewriteBinaryExpression(Expression expr, Stack stack) {
+        private Result RewriteBinaryExpression (Expression expr, Stack stack) {
             BinaryExpression node = (BinaryExpression)expr;
 
             ChildRewriter cr = new ChildRewriter(this, stack, 3);
@@ -267,7 +267,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // variable assignment
-        private Result RewriteVariableAssignment(BinaryExpression node, Stack stack) {
+        private Result RewriteVariableAssignment (BinaryExpression node, Stack stack) {
             // Expression is evaluated on a stack in current state
             Result right = RewriteExpression(node.Right, stack);
             if (right.Action != RewriteAction.None) {
@@ -276,7 +276,7 @@ namespace System.Linq.Expressions.Compiler {
             return new Result(right.Action, node);
         }
 
-        private Result RewriteAssignBinaryExpression(Expression expr, Stack stack) {
+        private Result RewriteAssignBinaryExpression (Expression expr, Stack stack) {
             var node = (BinaryExpression)expr;
 
             switch (node.Left.NodeType) {
@@ -293,7 +293,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private Result RewriteExtensionAssignment(BinaryExpression node, Stack stack) {
+        private Result RewriteExtensionAssignment (BinaryExpression node, Stack stack) {
             node = Expression.Assign(node.Left.ReduceExtensions(), node.Right);
             Result result = RewriteAssignBinaryExpression(node, stack);
             // it's at least Copy because we reduced the node
@@ -302,7 +302,7 @@ namespace System.Linq.Expressions.Compiler {
 
         // LambdaExpression
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "stack")]
-        private static Result RewriteLambdaExpression(Expression expr, Stack stack) {
+        private static Result RewriteLambdaExpression (Expression expr, Stack stack) {
             LambdaExpression node = (LambdaExpression)expr;
 
             // Call back into the rewriter
@@ -316,7 +316,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // ConditionalExpression
-        private Result RewriteConditionalExpression(Expression expr, Stack stack) {
+        private Result RewriteConditionalExpression (Expression expr, Stack stack) {
             ConditionalExpression node = (ConditionalExpression)expr;
             // Test executes at the stack as left by parent
             Result test = RewriteExpression(node.Test, stack);
@@ -334,7 +334,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // member assignment
-        private Result RewriteMemberAssignment(BinaryExpression node, Stack stack) {
+        private Result RewriteMemberAssignment (BinaryExpression node, Stack stack) {
             MemberExpression lvalue = (MemberExpression)node.Left;
 
             ChildRewriter cr = new ChildRewriter(this, stack, 2);
@@ -362,7 +362,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // MemberExpression
-        private Result RewriteMemberExpression(Expression expr, Stack stack) {
+        private Result RewriteMemberExpression (Expression expr, Stack stack) {
             MemberExpression node = (MemberExpression)expr;
 
             // Expression is emitted on top of the stack in current state
@@ -380,7 +380,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         //RewriteIndexExpression
-        private Result RewriteIndexExpression(Expression expr, Stack stack) {
+        private Result RewriteIndexExpression (Expression expr, Stack stack) {
             IndexExpression node = (IndexExpression)expr;
 
             ChildRewriter cr = new ChildRewriter(this, stack, node.Arguments.Count + 1);
@@ -406,7 +406,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // MethodCallExpression
-        private Result RewriteMethodCallExpression(Expression expr, Stack stack) {
+        private Result RewriteMethodCallExpression (Expression expr, Stack stack) {
             MethodCallExpression node = (MethodCallExpression)expr;
 
             ChildRewriter cr = new ChildRewriter(this, stack, node.Arguments.Count + 1);
@@ -426,7 +426,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // NewArrayExpression
-        private Result RewriteNewArrayExpression(Expression expr, Stack stack) {
+        private Result RewriteNewArrayExpression (Expression expr, Stack stack) {
             NewArrayExpression node = (NewArrayExpression)expr;
 
             if (node.NodeType == ExpressionType.NewArrayInit) {
@@ -455,7 +455,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // InvocationExpression
-        private Result RewriteInvocationExpression(Expression expr, Stack stack) {
+        private Result RewriteInvocationExpression (Expression expr, Stack stack) {
             InvocationExpression node = (InvocationExpression)expr;
 
             ChildRewriter cr;
@@ -499,7 +499,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // NewExpression
-        private Result RewriteNewExpression(Expression expr, Stack stack) {
+        private Result RewriteNewExpression (Expression expr, Stack stack) {
             NewExpression node = (NewExpression)expr;
 
             // The first expression starts on a stack as provided by parent,
@@ -515,7 +515,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // TypeBinaryExpression
-        private Result RewriteTypeBinaryExpression(Expression expr, Stack stack) {
+        private Result RewriteTypeBinaryExpression (Expression expr, Stack stack) {
             TypeBinaryExpression node = (TypeBinaryExpression)expr;
             // The expression is emitted on top of current stack
             Result expression = RewriteExpression(node.Expression, stack);
@@ -530,7 +530,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // Throw
-        private Result RewriteThrowUnaryExpression(Expression expr, Stack stack) {
+        private Result RewriteThrowUnaryExpression (Expression expr, Stack stack) {
             UnaryExpression node = (UnaryExpression)expr;
 
             // Throw statement itself does not care about the stack
@@ -553,7 +553,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // UnaryExpression
-        private Result RewriteUnaryExpression(Expression expr, Stack stack) {
+        private Result RewriteUnaryExpression (Expression expr, Stack stack) {
             UnaryExpression node = (UnaryExpression)expr;
 
             Debug.Assert(node.NodeType != ExpressionType.Quote, "unexpected Quote");
@@ -573,7 +573,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // RewriteListInitExpression
-        private Result RewriteListInitExpression(Expression expr, Stack stack) {
+        private Result RewriteListInitExpression (Expression expr, Stack stack) {
             ListInitExpression node = (ListInitExpression)expr;
 
             //ctor runs on initial stack
@@ -634,7 +634,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // RewriteMemberInitExpression
-        private Result RewriteMemberInitExpression(Expression expr, Stack stack) {
+        private Result RewriteMemberInitExpression (Expression expr, Stack stack) {
             MemberInitExpression node = (MemberInitExpression)expr;
 
             //ctor runs on original stack
@@ -687,7 +687,7 @@ namespace System.Linq.Expressions.Compiler {
         #region Statements
 
         // Block
-        private Result RewriteBlockExpression(Expression expr, Stack stack) {
+        private Result RewriteBlockExpression (Expression expr, Stack stack) {
             BlockExpression node = (BlockExpression)expr;
 
             int count = node.ExpressionCount;
@@ -717,7 +717,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // LabelExpression
-        private Result RewriteLabelExpression(Expression expr, Stack stack) {
+        private Result RewriteLabelExpression (Expression expr, Stack stack) {
             LabelExpression node = (LabelExpression)expr;
 
             Result expression = RewriteExpression(node.DefaultValue, stack);
@@ -728,7 +728,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // LoopStatement
-        private Result RewriteLoopExpression(Expression expr, Stack stack) {
+        private Result RewriteLoopExpression (Expression expr, Stack stack) {
             LoopExpression node = (LoopExpression)expr;
 
             // The loop statement requires empty stack for itself, so it
@@ -754,7 +754,7 @@ namespace System.Linq.Expressions.Compiler {
         // emit it as a "leave" which would clear the stack for us. That would
         // prevent us from doing certain optimizations we might want to do,
         // however, like the switch-case-goto pattern. For now, be conservative
-        private Result RewriteGotoExpression(Expression expr, Stack stack) {
+        private Result RewriteGotoExpression (Expression expr, Stack stack) {
             GotoExpression node = (GotoExpression)expr;
 
             // Goto requires empty stack to execute so the expression is
@@ -775,7 +775,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // SwitchStatement
-        private Result RewriteSwitchExpression(Expression expr, Stack stack) {
+        private Result RewriteSwitchExpression (Expression expr, Stack stack) {
             SwitchExpression node = (SwitchExpression)expr;
 
             // The switch statement test is emitted on the stack in current state
@@ -841,7 +841,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // TryStatement
-        private Result RewriteTryExpression(Expression expr, Stack stack) {
+        private Result RewriteTryExpression (Expression expr, Stack stack) {
             TryExpression node = (TryExpression)expr;
 
             // Try statement definitely needs an empty stack so its
@@ -907,7 +907,7 @@ namespace System.Linq.Expressions.Compiler {
             return new Result(action, expr);
         }
 
-        private Result RewriteExtensionExpression(Expression expr, Stack stack) {
+        private Result RewriteExtensionExpression (Expression expr, Stack stack) {
             Result result = RewriteExpression(expr.ReduceExtensions(), stack);
             // it's at least Copy because we reduced the node
             return new Result(result.Action | RewriteAction.Copy, result.Node);
@@ -922,7 +922,7 @@ namespace System.Linq.Expressions.Compiler {
         /// all vaues up to (and NOT including) the max index
         /// </summary>
         /// <returns>The cloned array.</returns>
-        private static T[] Clone<T>(ReadOnlyCollection<T> original, int max) {
+        private static T[] Clone<T> (ReadOnlyCollection<T> original, int max) {
             Debug.Assert(original != null);
             Debug.Assert(max < original.Count);
 
@@ -952,7 +952,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Other expressions that can emit calls with arguments (such as
         /// ListInitExpression and IndexExpression) don't allow byref arguments.
         /// </remarks>
-        private static void RequireNoRefArgs(MethodBase method) {
+        private static void RequireNoRefArgs (MethodBase method) {
             if (method != null && method.GetParametersCached().Any(p => p.ParameterType.IsByRef)) {
                 throw Error.TryNotSupportedForMethodsWithRefArgs(method);
             }
@@ -974,7 +974,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <remarks>
         /// We could support this if spilling happened later in the compiler.
         /// </remarks>
-        private static void RequireNotRefInstance(Expression instance) {
+        private static void RequireNotRefInstance (Expression instance) {
             // Primitive value types are okay because they are all readonly,
             // but we can't rely on this for non-primitive types. So we throw
             // NotSupported.

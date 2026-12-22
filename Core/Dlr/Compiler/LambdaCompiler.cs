@@ -41,7 +41,7 @@ namespace System.Linq.Expressions.Compiler {
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling")]
     internal sealed partial class LambdaCompiler {
 
-        private delegate void WriteBack();
+        private delegate void WriteBack ();
 
         // Information on the entire lambda tree currently being compiled
         private readonly AnalyzedTree _tree;
@@ -85,7 +85,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Creates a lambda compiler that will compile to a dynamic method
         /// </summary>
-        private LambdaCompiler(AnalyzedTree tree, LambdaExpression lambda) {
+        private LambdaCompiler (AnalyzedTree tree, LambdaExpression lambda) {
             Type[] parameterTypes = GetParameterTypes(lambda).AddFirst(typeof(Closure));
 
 #if SILVERLIGHT && TypePipe
@@ -116,7 +116,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Creates a lambda compiler that will compile into the provided Methodbuilder
         /// </summary>
-        private LambdaCompiler(AnalyzedTree tree, LambdaExpression lambda, IMethodBuilderForLambdaCompiler method) {
+        private LambdaCompiler (AnalyzedTree tree, LambdaExpression lambda, IMethodBuilderForLambdaCompiler method) {
             _hasClosureArgument = tree.Scopes[lambda].NeedsClosure;
             Type[] paramTypes = GetParameterTypes(lambda);
             if (_hasClosureArgument) {
@@ -149,7 +149,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Creates a lambda compiler for an inlined lambda
         /// </summary>
-        private LambdaCompiler(LambdaCompiler parent, LambdaExpression lambda) {
+        private LambdaCompiler (LambdaCompiler parent, LambdaExpression lambda) {
             _tree = parent._tree;
             _lambda = lambda;
             _method = parent._method;
@@ -160,13 +160,13 @@ namespace System.Linq.Expressions.Compiler {
             _boundConstants = parent._boundConstants;
         }
 
-        private void InitializeMethod() {
+        private void InitializeMethod () {
             // See if we can find a return label, so we can emit better IL
             AddReturnLabel(_lambda);
             _boundConstants.EmitCacheConstants(this);
         }
 
-        public override string ToString() {
+        public override string ToString () {
             return _method.ToString();
         }
 
@@ -190,7 +190,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <param name="lambda">LambdaExpression to compile.</param>
         /// <param name="debugInfoGenerator">Debug info generator.</param>
         /// <returns>The compiled delegate.</returns>
-        internal static Delegate Compile(LambdaExpression lambda, DebugInfoGenerator debugInfoGenerator) {
+        internal static Delegate Compile (LambdaExpression lambda, DebugInfoGenerator debugInfoGenerator) {
             // 1. Bind lambda
             AnalyzedTree tree = AnalyzeLambda(ref lambda);
 
@@ -212,7 +212,7 @@ namespace System.Linq.Expressions.Compiler {
         /// 
         /// (probably shouldn't be modifying parameters/return type...)
         /// </summary>
-        internal static void Compile(LambdaExpression lambda, IMethodBuilderForLambdaCompiler method, DebugInfoGenerator debugInfoGenerator) {
+        internal static void Compile (LambdaExpression lambda, IMethodBuilderForLambdaCompiler method, DebugInfoGenerator debugInfoGenerator) {
             // 1. Bind lambda
             AnalyzedTree tree = AnalyzeLambda(ref lambda);
 
@@ -227,7 +227,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #endregion
 
-        private static AnalyzedTree AnalyzeLambda(ref LambdaExpression lambda) {
+        private static AnalyzedTree AnalyzeLambda (ref LambdaExpression lambda) {
             // Spill the stack for any exception handling blocks or other
             // constructs which require entering with an empty stack
             lambda = StackSpiller.AnalyzeLambda(lambda);
@@ -236,7 +236,7 @@ namespace System.Linq.Expressions.Compiler {
             return VariableBinder.Bind(lambda);
         }
 
-        internal LocalBuilder GetLocal(Type type) {
+        internal LocalBuilder GetLocal (Type type) {
             Debug.Assert(type != null);
 
             LocalBuilder local;
@@ -248,13 +248,13 @@ namespace System.Linq.Expressions.Compiler {
             return _ilg.DeclareLocal(type);
         }
 
-        internal void FreeLocal(LocalBuilder local) {
+        internal void FreeLocal (LocalBuilder local) {
             if (local != null) {
                 _freeLocals.Enqueue(local.LocalType, local);
             }
         }
 
-        internal LocalBuilder GetNamedLocal(Type type, ParameterExpression variable) {
+        internal LocalBuilder GetNamedLocal (Type type, ParameterExpression variable) {
             Debug.Assert(type != null && variable != null);
 
             LocalBuilder lb = _ilg.DeclareLocal(type);
@@ -269,7 +269,7 @@ namespace System.Linq.Expressions.Compiler {
         /// index. Assumes that the method takes a certain number of prefix
         /// arguments, followed by the real parameters stored in Parameters
         /// </summary>
-        internal int GetLambdaArgument(int index) {
+        internal int GetLambdaArgument (int index) {
             return index + (_hasClosureArgument ? 1 : 0) + (_method.IsStatic ? 0 : 1);
         }
 
@@ -277,23 +277,23 @@ namespace System.Linq.Expressions.Compiler {
         /// Returns the index-th argument. This method provides access to the actual arguments
         /// defined on the lambda itself, and excludes the possible 0-th closure argument.
         /// </summary>
-        internal void EmitLambdaArgument(int index) {
+        internal void EmitLambdaArgument (int index) {
             _ilg.EmitLoadArg(GetLambdaArgument(index));
         }
 
-        internal void EmitClosureArgument() {
+        internal void EmitClosureArgument () {
             Debug.Assert(_hasClosureArgument, "must have a Closure argument");
             Debug.Assert(_method.IsStatic, "must be a static method");
             _ilg.EmitLoadArg(0);
         }
 
-        private Delegate CreateDelegate() {
+        private Delegate CreateDelegate () {
             Debug.Assert(_method is DynamicMethod);
 
             return ((MethodInfo) _method).CreateDelegate(_lambda.Type, new Closure(_boundConstants.ToArray(), null));
         }
 
-        private FieldBuilder CreateStaticField(string name, Type type) {
+        private FieldBuilder CreateStaticField (string name, Type type) {
             // We are emitting into someone else's type. We don't want name
             // conflicts, so choose a long name that is unlikely to confict.
             // Naming scheme chosen here is similar to what the C# compiler
@@ -305,7 +305,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Creates an unitialized field suitible for private implementation details
         /// Works with DynamicMethods or TypeBuilders.
         /// </summary>
-        private MemberExpression CreateLazyInitializedField<T>(string name) {
+        private MemberExpression CreateLazyInitializedField<T> (string name) {
             if (_method is DynamicMethod) {
                 return Expression.Field(Expression.Constant(new System.Runtime.CompilerServices.StrongBox<T>(default(T))), "Value");
             } else {

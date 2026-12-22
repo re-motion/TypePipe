@@ -31,11 +31,11 @@ namespace System.Linq.Expressions.Compiler {
 #endif
     partial class LambdaCompiler {
 
-        private void EmitBinaryExpression(Expression expr) {
+        private void EmitBinaryExpression (Expression expr) {
             EmitBinaryExpression(expr, CompilationFlags.EmitAsNoTail);
         }
 
-        private void EmitBinaryExpression(Expression expr, CompilationFlags flags) {
+        private void EmitBinaryExpression (Expression expr, CompilationFlags flags) {
             BinaryExpression b = (BinaryExpression)expr;
 
             Debug.Assert(b.NodeType != ExpressionType.AndAlso && b.NodeType != ExpressionType.OrElse && b.NodeType != ExpressionType.Coalesce);
@@ -78,7 +78,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitNullEquality(ExpressionType op, Expression e, bool isLiftedToNull) {
+        private void EmitNullEquality (ExpressionType op, Expression e, bool isLiftedToNull) {
             Debug.Assert(TypeUtils.IsNullableType(e.Type));
             Debug.Assert(op == ExpressionType.Equal || op == ExpressionType.NotEqual);
             // If we are lifted to null then just evaluate the expression for its side effects, discard,
@@ -97,7 +97,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitBinaryMethod(BinaryExpression b, CompilationFlags flags) {
+        private void EmitBinaryMethod (BinaryExpression b, CompilationFlags flags) {
             if (b.IsLifted) {
                 ParameterExpression p1 = Expression.Variable(TypeUtils.GetNonNullableType(b.Left.Type), null);
                 ParameterExpression p2 = Expression.Variable(TypeUtils.GetNonNullableType(b.Right.Type), null);
@@ -133,7 +133,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitBinaryOperator(ExpressionType op, Type leftType, Type rightType, Type resultType, bool liftedToNull) {
+        private void EmitBinaryOperator (ExpressionType op, Type leftType, Type rightType, Type resultType, bool liftedToNull) {
             bool leftIsNullable = TypeUtils.IsNullableType(leftType);
             bool rightIsNullable = TypeUtils.IsNullableType(rightType);
 
@@ -158,7 +158,7 @@ namespace System.Linq.Expressions.Compiler {
 
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        private void EmitUnliftedBinaryOp(ExpressionType op, Type leftType, Type rightType) {
+        private void EmitUnliftedBinaryOp (ExpressionType op, Type leftType, Type rightType) {
             Debug.Assert(!TypeUtils.IsNullableType(leftType));
             Debug.Assert(!TypeUtils.IsNullableType(rightType));
 
@@ -300,7 +300,7 @@ namespace System.Linq.Expressions.Compiler {
         // 32-bit value on the stack, because that's how IL works. For these
         // cases, we need to cast it back to the resultType, possibly using a
         // checked conversion if the original operator was convert
-        private void EmitConvertArithmeticResult(ExpressionType op, Type resultType) {
+        private void EmitConvertArithmeticResult (ExpressionType op, Type resultType) {
             Debug.Assert(!resultType.IsNullableType());
 
             switch (resultType.GetTypePipeTypeCode()) {
@@ -319,7 +319,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitUnliftedEquality(ExpressionType op, Type type) {
+        private void EmitUnliftedEquality (ExpressionType op, Type type) {
             Debug.Assert(op == ExpressionType.Equal || op == ExpressionType.NotEqual);
             if (!type.IsPrimitive && type.IsValueType && !type.IsEnum) {
                 throw Error.OperatorNotImplementedForType(op, type);
@@ -333,7 +333,7 @@ namespace System.Linq.Expressions.Compiler {
 
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        private void EmitLiftedBinaryOp(ExpressionType op, Type leftType, Type rightType, Type resultType, bool liftedToNull) {
+        private void EmitLiftedBinaryOp (ExpressionType op, Type leftType, Type rightType, Type resultType, bool liftedToNull) {
             Debug.Assert(TypeUtils.IsNullableType(leftType) || TypeUtils.IsNullableType(rightType));
             switch (op) {
                 case ExpressionType.And:
@@ -379,7 +379,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitLiftedRelational(ExpressionType op, Type leftType, Type rightType, Type resultType, bool liftedToNull) {
+        private void EmitLiftedRelational (ExpressionType op, Type leftType, Type rightType, Type resultType, bool liftedToNull) {
             Debug.Assert(TypeUtils.IsNullableType(leftType));
 
             Label shortCircuit = _ilg.DefineLabel();
@@ -489,7 +489,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitLiftedBinaryArithmetic(ExpressionType op, Type leftType, Type rightType, Type resultType) {
+        private void EmitLiftedBinaryArithmetic (ExpressionType op, Type leftType, Type rightType, Type resultType) {
             bool leftIsNullable = TypeUtils.IsNullableType(leftType);
             bool rightIsNullable = TypeUtils.IsNullableType(rightType);
 
@@ -559,7 +559,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitLiftedBooleanAnd() {
+        private void EmitLiftedBooleanAnd () {
             Type type = typeof(bool?);
             Label labComputeRight = _ilg.DefineLabel();
             Label labReturnFalse = _ilg.DefineLabel();
@@ -631,7 +631,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitLiftedBooleanOr() {
+        private void EmitLiftedBooleanOr () {
             Type type = typeof(bool?);
             Label labComputeRight = _ilg.DefineLabel();
             Label labReturnTrue = _ilg.DefineLabel();

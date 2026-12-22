@@ -45,7 +45,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private AssemblyGen() {
+        private AssemblyGen () {
             var name = new AssemblyName("Snippets");
 
 #if SILVERLIGHT  // AssemblyBuilderAccess.RunAndSave, Environment.CurrentDirectory
@@ -73,7 +73,7 @@ namespace System.Linq.Expressions.Compiler {
 #endif
         }
 
-        private TypeBuilder DefineType(string name, Type parent, TypeAttributes attr) {
+        private TypeBuilder DefineType (string name, Type parent, TypeAttributes attr) {
             ContractUtils.RequiresNotNull(name, "name");
             ContractUtils.RequiresNotNull(parent, "parent");
 
@@ -93,7 +93,7 @@ namespace System.Linq.Expressions.Compiler {
             return _myModule.DefineType(name, attr, parent);
         }
 
-        internal static TypeBuilder DefineDelegateType(string name) {
+        internal static TypeBuilder DefineDelegateType (string name) {
             return Assembly.DefineType(
                 name,
                 typeof(MulticastDelegate),

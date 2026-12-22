@@ -52,7 +52,7 @@ namespace System.Linq.Expressions {
         private readonly Type _delegateType;
         private readonly bool _tailCall;
 
-        internal LambdaExpression(
+        internal LambdaExpression (
             Type delegateType,
             string name,
             Expression body,
@@ -126,7 +126,7 @@ namespace System.Linq.Expressions {
         /// Produces a delegate that represents the lambda expression.
         /// </summary>
         /// <returns>A delegate containing the compiled version of the lambda.</returns>
-        public Delegate Compile() {
+        public Delegate Compile () {
             return LambdaCompiler.Compile(this, null);
         }
 
@@ -135,7 +135,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="debugInfoGenerator">Debugging information generator used by the compiler to mark sequence points and annotate local variables.</param>
         /// <returns>A delegate containing the compiled version of the lambda.</returns>
-        public Delegate Compile(DebugInfoGenerator debugInfoGenerator) {
+        public Delegate Compile (DebugInfoGenerator debugInfoGenerator) {
             ContractUtils.RequiresNotNull(debugInfoGenerator, "debugInfoGenerator");
             return LambdaCompiler.Compile(this, debugInfoGenerator);
         }
@@ -144,7 +144,7 @@ namespace System.Linq.Expressions {
         /// Compiles the lambda into a method definition.
         /// </summary>
         /// <param name="method">A <see cref="MethodBuilder"/> which will be used to hold the lambda's IL.</param>
-        public void CompileToMethod(MethodBuilder method) {
+        public void CompileToMethod (MethodBuilder method) {
             CompileToMethodInternal(method, null);
         }
 
@@ -153,12 +153,12 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="method">A <see cref="MethodBuilder"/> which will be used to hold the lambda's IL.</param>
         /// <param name="debugInfoGenerator">Debugging information generator used by the compiler to mark sequence points and annotate local variables.</param>
-        public void CompileToMethod(MethodBuilder method, DebugInfoGenerator debugInfoGenerator) {
+        public void CompileToMethod (MethodBuilder method, DebugInfoGenerator debugInfoGenerator) {
             ContractUtils.RequiresNotNull(debugInfoGenerator, "debugInfoGenerator");
             CompileToMethodInternal(method, debugInfoGenerator);
         }
 
-        private void CompileToMethodInternal(MethodBuilder method, DebugInfoGenerator debugInfoGenerator) {
+        private void CompileToMethodInternal (MethodBuilder method, DebugInfoGenerator debugInfoGenerator) {
             ContractUtils.RequiresNotNull(method, "method");
             ContractUtils.Requires(method.IsStatic, "method");
             var type = method.DeclaringType as TypeBuilder;
@@ -177,7 +177,7 @@ namespace System.Linq.Expressions {
     /// Lambda expressions take input through parameters and are expected to be fully bound. 
     /// </remarks>
     public sealed class Expression<TDelegate> : LambdaExpression {
-        internal Expression(Expression body, string name, bool tailCall, ReadOnlyCollection<ParameterExpression> parameters)
+        internal Expression (Expression body, string name, bool tailCall, ReadOnlyCollection<ParameterExpression> parameters)
             : base(typeof(TDelegate), name, body, tailCall, parameters) {
         }
 
@@ -185,7 +185,7 @@ namespace System.Linq.Expressions {
         /// Produces a delegate that represents the lambda expression.
         /// </summary>
         /// <returns>A delegate containing the compiled version of the lambda.</returns>
-        public new TDelegate Compile() {
+        public new TDelegate Compile () {
             return (TDelegate)(object)LambdaCompiler.Compile(this, null);
         }
 
@@ -194,7 +194,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="debugInfoGenerator">Debugging information generator used by the compiler to mark sequence points and annotate local variables.</param>
         /// <returns>A delegate containing the compiled version of the lambda.</returns>
-        public new TDelegate Compile(DebugInfoGenerator debugInfoGenerator) {
+        public new TDelegate Compile (DebugInfoGenerator debugInfoGenerator) {
             ContractUtils.RequiresNotNull(debugInfoGenerator, "debugInfoGenerator");
             return (TDelegate)(object)LambdaCompiler.Compile(this, debugInfoGenerator);
         }
@@ -207,7 +207,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">The <see cref="LambdaExpression.Body">Body</see> property of the result.</param>
         /// <param name="parameters">The <see cref="LambdaExpression.Parameters">Parameters</see> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public override LambdaExpression Update(Expression body, IEnumerable<ParameterExpression> parameters) {
+        public override LambdaExpression Update (Expression body, IEnumerable<ParameterExpression> parameters) {
             if (body == Body && parameters == Parameters) {
                 return this;
             }
@@ -218,7 +218,7 @@ namespace System.Linq.Expressions {
 
     public partial class Expression {
 
-        internal static LambdaExpression CreateLambda(Type delegateType, Expression body, string name, bool tailCall, ReadOnlyCollection<ParameterExpression> parameters) {
+        internal static LambdaExpression CreateLambda (Type delegateType, Expression body, string name, bool tailCall, ReadOnlyCollection<ParameterExpression> parameters) {
             return new LambdaExpression (delegateType, name, body, tailCall, parameters);
         }
 
@@ -229,7 +229,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">An <see cref="Expression"/> to set the <see cref="P:Body"/> property equal to. </param>
         /// <param name="parameters">An array that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>An <see cref="Expression{TDelegate}"/> that has the <see cref="P:NodeType"/> property equal to <see cref="P:Lambda"/> and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static Expression<TDelegate> Lambda<TDelegate>(Expression body, params ParameterExpression[] parameters) {
+        public static Expression<TDelegate> Lambda<TDelegate> (Expression body, params ParameterExpression[] parameters) {
             return Lambda<TDelegate>(body, false, (IEnumerable<ParameterExpression>)parameters);
         }
 
@@ -241,7 +241,7 @@ namespace System.Linq.Expressions {
         /// <param name="tailCall">A <see cref="Boolean"/> that indicates if tail call optimization will be applied when compiling the created expression. </param>
         /// <param name="parameters">An array that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>An <see cref="Expression{TDelegate}"/> that has the <see cref="P:NodeType"/> property equal to <see cref="P:Lambda"/> and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static Expression<TDelegate> Lambda<TDelegate>(Expression body, bool tailCall, params ParameterExpression[] parameters) {
+        public static Expression<TDelegate> Lambda<TDelegate> (Expression body, bool tailCall, params ParameterExpression[] parameters) {
             return Lambda<TDelegate>(body, tailCall, (IEnumerable<ParameterExpression>)parameters);
         }
 
@@ -252,7 +252,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">An <see cref="Expression"/> to set the <see cref="P:Body"/> property equal to. </param>
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>An <see cref="Expression{TDelegate}"/> that has the <see cref="P:NodeType"/> property equal to <see cref="P:Lambda"/> and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static Expression<TDelegate> Lambda<TDelegate>(Expression body, IEnumerable<ParameterExpression> parameters) {
+        public static Expression<TDelegate> Lambda<TDelegate> (Expression body, IEnumerable<ParameterExpression> parameters) {
             return Lambda<TDelegate>(body, null, false, parameters);
         }
 
@@ -264,7 +264,7 @@ namespace System.Linq.Expressions {
         /// <param name="tailCall">A <see cref="Boolean"/> that indicates if tail call optimization will be applied when compiling the created expression. </param>
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>An <see cref="Expression{TDelegate}"/> that has the <see cref="P:NodeType"/> property equal to <see cref="P:Lambda"/> and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static Expression<TDelegate> Lambda<TDelegate>(Expression body, bool tailCall, IEnumerable<ParameterExpression> parameters) {
+        public static Expression<TDelegate> Lambda<TDelegate> (Expression body, bool tailCall, IEnumerable<ParameterExpression> parameters) {
             return Lambda<TDelegate>(body, null, tailCall, parameters);
         }
 
@@ -276,7 +276,7 @@ namespace System.Linq.Expressions {
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <param name="name">The name of the lambda. Used for generating debugging info.</param>
         /// <returns>An <see cref="Expression{TDelegate}"/> that has the <see cref="P:NodeType"/> property equal to <see cref="P:Lambda"/> and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static Expression<TDelegate> Lambda<TDelegate>(Expression body, String name, IEnumerable<ParameterExpression> parameters) {
+        public static Expression<TDelegate> Lambda<TDelegate> (Expression body, String name, IEnumerable<ParameterExpression> parameters) {
             return Lambda<TDelegate>(body, name, false, parameters);
         }
 
@@ -289,7 +289,7 @@ namespace System.Linq.Expressions {
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <param name="tailCall">A <see cref="Boolean"/> that indicates if tail call optimization will be applied when compiling the created expression. </param>
         /// <returns>An <see cref="Expression{TDelegate}"/> that has the <see cref="P:NodeType"/> property equal to <see cref="P:Lambda"/> and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static Expression<TDelegate> Lambda<TDelegate>(Expression body, String name, bool tailCall, IEnumerable<ParameterExpression> parameters) {
+        public static Expression<TDelegate> Lambda<TDelegate> (Expression body, String name, bool tailCall, IEnumerable<ParameterExpression> parameters) {
             var parameterList = parameters.ToReadOnly();
             ValidateLambdaArgs(typeof(TDelegate), ref body, parameterList);
             return new Expression<TDelegate>(body, name, tailCall, parameterList);
@@ -302,7 +302,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">An <see cref="Expression"/> to set the <see cref="P:Body"/> property equal to. </param>
         /// <param name="parameters">An array that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Expression body, params ParameterExpression[] parameters) {
+        public static LambdaExpression Lambda (Expression body, params ParameterExpression[] parameters) {
             return Lambda(body, false, (IEnumerable<ParameterExpression>)parameters);
         }
 
@@ -313,7 +313,7 @@ namespace System.Linq.Expressions {
         /// <param name="tailCall">A <see cref="Boolean"/> that indicates if tail call optimization will be applied when compiling the created expression. </param>
         /// <param name="parameters">An array that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Expression body, bool tailCall, params ParameterExpression[] parameters) {
+        public static LambdaExpression Lambda (Expression body, bool tailCall, params ParameterExpression[] parameters) {
             return Lambda(body, tailCall, (IEnumerable<ParameterExpression>)parameters);
         }
 
@@ -323,7 +323,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">An <see cref="Expression"/> to set the <see cref="P:Body"/> property equal to. </param>
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Expression body, IEnumerable<ParameterExpression> parameters) {
+        public static LambdaExpression Lambda (Expression body, IEnumerable<ParameterExpression> parameters) {
             return Lambda(body, null, false, parameters);
         }
 
@@ -334,7 +334,7 @@ namespace System.Linq.Expressions {
         /// <param name="tailCall">A <see cref="Boolean"/> that indicates if tail call optimization will be applied when compiling the created expression. </param>
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Expression body, bool tailCall, IEnumerable<ParameterExpression> parameters) {
+        public static LambdaExpression Lambda (Expression body, bool tailCall, IEnumerable<ParameterExpression> parameters) {
             return Lambda(body, null, tailCall, parameters);
         }
 
@@ -345,7 +345,7 @@ namespace System.Linq.Expressions {
         /// <param name="parameters">An array that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <param name="delegateType">A <see cref="Type"/> representing the delegate signature for the lambda.</param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Type delegateType, Expression body, params ParameterExpression[] parameters) {
+        public static LambdaExpression Lambda (Type delegateType, Expression body, params ParameterExpression[] parameters) {
             return Lambda(delegateType, body, null, false, parameters);
         }
 
@@ -357,7 +357,7 @@ namespace System.Linq.Expressions {
         /// <param name="parameters">An array that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <param name="delegateType">A <see cref="Type"/> representing the delegate signature for the lambda.</param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Type delegateType, Expression body, bool tailCall, params ParameterExpression[] parameters) {
+        public static LambdaExpression Lambda (Type delegateType, Expression body, bool tailCall, params ParameterExpression[] parameters) {
             return Lambda(delegateType, body, null, tailCall, parameters);
         }
 
@@ -368,7 +368,7 @@ namespace System.Linq.Expressions {
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <param name="delegateType">A <see cref="Type"/> representing the delegate signature for the lambda.</param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Type delegateType, Expression body, IEnumerable<ParameterExpression> parameters) {
+        public static LambdaExpression Lambda (Type delegateType, Expression body, IEnumerable<ParameterExpression> parameters) {
             return Lambda(delegateType, body, null, false, parameters);
         }
 
@@ -380,7 +380,7 @@ namespace System.Linq.Expressions {
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <param name="delegateType">A <see cref="Type"/> representing the delegate signature for the lambda.</param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Type delegateType, Expression body, bool tailCall, IEnumerable<ParameterExpression> parameters) {
+        public static LambdaExpression Lambda (Type delegateType, Expression body, bool tailCall, IEnumerable<ParameterExpression> parameters) {
             return Lambda(delegateType, body, null, tailCall, parameters);
         }
 
@@ -391,7 +391,7 @@ namespace System.Linq.Expressions {
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <param name="name">The name for the lambda. Used for emitting debug information.</param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Expression body, string name, IEnumerable<ParameterExpression> parameters) {
+        public static LambdaExpression Lambda (Expression body, string name, IEnumerable<ParameterExpression> parameters) {
             return Lambda(body, name, false, parameters);
         }
 
@@ -403,7 +403,7 @@ namespace System.Linq.Expressions {
         /// <param name="tailCall">A <see cref="Boolean"/> that indicates if tail call optimization will be applied when compiling the created expression. </param>
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Expression body, string name, bool tailCall, IEnumerable<ParameterExpression> parameters) {
+        public static LambdaExpression Lambda (Expression body, string name, bool tailCall, IEnumerable<ParameterExpression> parameters) {
             ContractUtils.RequiresNotNull(body, "body");
 
             var parameterList = parameters.ToReadOnly();
@@ -437,7 +437,7 @@ namespace System.Linq.Expressions {
         /// <param name="name">The name for the lambda. Used for emitting debug information.</param>
         /// <param name="delegateType">A <see cref="Type"/> representing the delegate signature for the lambda.</param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Type delegateType, Expression body, string name, IEnumerable<ParameterExpression> parameters) {
+        public static LambdaExpression Lambda (Type delegateType, Expression body, string name, IEnumerable<ParameterExpression> parameters) {
             var paramList = parameters.ToReadOnly();
             ValidateLambdaArgs(delegateType, ref body, paramList);
 
@@ -453,14 +453,14 @@ namespace System.Linq.Expressions {
         /// <param name="tailCall">A <see cref="Boolean"/> that indicates if tail call optimization will be applied when compiling the created expression. </param>
         /// <param name="parameters">An <see cref="IEnumerable{T}"/> that contains <see cref="ParameterExpression"/> objects to use to populate the <see cref="P:Parameters"/> collection. </param>
         /// <returns>A <see cref="LambdaExpression"/> that has the <see cref="P:NodeType"/> property equal to Lambda and the <see cref="P:Body"/> and <see cref="P:Parameters"/> properties set to the specified values.</returns>
-        public static LambdaExpression Lambda(Type delegateType, Expression body, string name, bool tailCall, IEnumerable<ParameterExpression> parameters) {
+        public static LambdaExpression Lambda (Type delegateType, Expression body, string name, bool tailCall, IEnumerable<ParameterExpression> parameters) {
             var paramList = parameters.ToReadOnly();
             ValidateLambdaArgs(delegateType, ref body, paramList);
 
             return CreateLambda(delegateType, body, name, tailCall, paramList);
         }
 
-        public static void ValidateLambdaArgs(Type delegateType, ref Expression body, ReadOnlyCollection<ParameterExpression> parameters) {
+        public static void ValidateLambdaArgs (Type delegateType, ref Expression body, ReadOnlyCollection<ParameterExpression> parameters) {
             ContractUtils.RequiresNotNull(delegateType, "delegateType");
             RequiresCanRead(body, "body");
 
@@ -515,7 +515,7 @@ namespace System.Linq.Expressions {
             //}
         }
 
-        private static bool ValidateTryGetFuncActionArgs(Type[] typeArgs) {
+        private static bool ValidateTryGetFuncActionArgs (Type[] typeArgs) {
             if (typeArgs == null) {
                 throw new ArgumentNullException(nameof(typeArgs));
             }
@@ -537,7 +537,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="typeArgs">An array of Type objects that specify the type arguments for the System.Func delegate type.</param>
         /// <returns>The type of a System.Func delegate that has the specified type arguments.</returns>
-        public static Type GetFuncType(params Type[] typeArgs) {
+        public static Type GetFuncType (params Type[] typeArgs) {
             if (!ValidateTryGetFuncActionArgs(typeArgs)) throw Error.TypeMustNotBeByRef();
 
             Type result = DelegateHelpers.GetFuncType(typeArgs);
@@ -554,7 +554,7 @@ namespace System.Linq.Expressions {
         /// <param name="typeArgs">An array of Type objects that specify the type arguments for the System.Func delegate type.</param>
         /// <param name="funcType">When this method returns, contains the generic System.Func delegate type that has specific type arguments. Contains null if there is no generic System.Func delegate that matches the <paramref name="typeArgs"/>.This parameter is passed uninitialized.</param>
         /// <returns>true if generic System.Func delegate type was created for specific <paramref name="typeArgs"/>; false otherwise.</returns>
-        public static bool TryGetFuncType(Type[] typeArgs, out Type funcType) {
+        public static bool TryGetFuncType (Type[] typeArgs, out Type funcType) {
             if (ValidateTryGetFuncActionArgs(typeArgs)) {
                 return (funcType = DelegateHelpers.GetFuncType(typeArgs)) != null;
             }
@@ -567,7 +567,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="typeArgs">An array of Type objects that specify the type arguments for the System.Action delegate type.</param>
         /// <returns>The type of a System.Action delegate that has the specified type arguments.</returns>
-        public static Type GetActionType(params Type[] typeArgs) {
+        public static Type GetActionType (params Type[] typeArgs) {
             if (!ValidateTryGetFuncActionArgs(typeArgs)) throw Error.TypeMustNotBeByRef();
 
             Type result = DelegateHelpers.GetActionType(typeArgs);
@@ -583,7 +583,7 @@ namespace System.Linq.Expressions {
         /// <param name="typeArgs">An array of Type objects that specify the type arguments for the System.Action delegate type.</param>
         /// <param name="actionType">When this method returns, contains the generic System.Action delegate type that has specific type arguments. Contains null if there is no generic System.Action delegate that matches the <paramref name="typeArgs"/>.This parameter is passed uninitialized.</param>
         /// <returns>true if generic System.Action delegate type was created for specific <paramref name="typeArgs"/>; false otherwise.</returns>
-        public static bool TryGetActionType(Type[] typeArgs, out Type actionType) {
+        public static bool TryGetActionType (Type[] typeArgs, out Type actionType) {
             if (ValidateTryGetFuncActionArgs(typeArgs)) {
                 return (actionType = DelegateHelpers.GetActionType(typeArgs)) != null;
             }
@@ -601,7 +601,7 @@ namespace System.Linq.Expressions {
         /// <remarks>
         /// As with Func, the last argument is the return type. It can be set
         /// to System.Void to produce an Action.</remarks>
-        public static Type GetDelegateType(params Type[] typeArgs) {
+        public static Type GetDelegateType (params Type[] typeArgs) {
             ContractUtils.RequiresNotEmpty(typeArgs, "typeArgs");
             ContractUtils.RequiresNotNullItems(typeArgs, "typeArgs");
             return DelegateHelpers.MakeDelegateType(typeArgs);

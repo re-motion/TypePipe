@@ -37,14 +37,14 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       _bindingFlagsEvaluator = bindingFlagsEvaluator;
     }
 
-    public IEnumerable<Type> SelectTypes(IEnumerable<Type> types, BindingFlags bindingAttr)
+    public IEnumerable<Type> SelectTypes (IEnumerable<Type> types, BindingFlags bindingAttr)
     {
       ArgumentUtility.CheckNotNull (nameof(types), types);
 
       return SelectTypes (types, bindingAttr, null);
     }
 
-    private IEnumerable<Type> SelectTypes(IEnumerable<Type> types, BindingFlags bindingAttr, Type declaringType)
+    private IEnumerable<Type> SelectTypes (IEnumerable<Type> types, BindingFlags bindingAttr, Type declaringType)
     {
       return FilterByFlags(types, bindingAttr, null, t => _bindingFlagsEvaluator.HasRightAttributes(t.Attributes, bindingAttr));
     }

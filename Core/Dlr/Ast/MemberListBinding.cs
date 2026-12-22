@@ -36,7 +36,7 @@ namespace System.Linq.Expressions {
     /// </summary>
     public sealed class MemberListBinding : MemberBinding {
         ReadOnlyCollection<ElementInit> _initializers;
-        internal MemberListBinding(MemberInfo member, ReadOnlyCollection<ElementInit> initializers)
+        internal MemberListBinding (MemberInfo member, ReadOnlyCollection<ElementInit> initializers)
 #pragma warning disable 618
             : base(MemberBindingType.ListBinding, member) {
 #pragma warning restore 618
@@ -57,7 +57,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="initializers">The <see cref="Initializers" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public MemberListBinding Update(IEnumerable<ElementInit> initializers) {
+        public MemberListBinding Update (IEnumerable<ElementInit> initializers) {
             if (initializers == Initializers) {
                 return this;
             }
@@ -76,7 +76,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="member" /> is null. -or-One or more elements of <paramref name="initializers" /> is null.</exception>
         ///<exception cref="T:System.ArgumentException">
         ///<paramref name="member" /> does not represent a field or property.-or-The <see cref="P:System.Reflection.FieldInfo.FieldType" /> or <see cref="P:System.Reflection.PropertyInfo.PropertyType" /> of the field or property that <paramref name="member" /> represents does not implement <see cref="T:System.Collections.IEnumerable" />.</exception>
-        public static MemberListBinding ListBind(MemberInfo member, params ElementInit[] initializers) {
+        public static MemberListBinding ListBind (MemberInfo member, params ElementInit[] initializers) {
             ContractUtils.RequiresNotNull(member, "member");
             ContractUtils.RequiresNotNull(initializers, "initializers");
             return ListBind(member, (IEnumerable<ElementInit>)initializers);
@@ -90,7 +90,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="member" /> is null. -or-One or more elements of <paramref name="initializers" /> is null.</exception>
         ///<exception cref="T:System.ArgumentException">
         ///<paramref name="member" /> does not represent a field or property.-or-The <see cref="P:System.Reflection.FieldInfo.FieldType" /> or <see cref="P:System.Reflection.PropertyInfo.PropertyType" /> of the field or property that <paramref name="member" /> represents does not implement <see cref="T:System.Collections.IEnumerable" />.</exception>
-        public static MemberListBinding ListBind(MemberInfo member, IEnumerable<ElementInit> initializers) {
+        public static MemberListBinding ListBind (MemberInfo member, IEnumerable<ElementInit> initializers) {
             ContractUtils.RequiresNotNull(member, "member");
             ContractUtils.RequiresNotNull(initializers, "initializers");
             Type memberType;
@@ -108,7 +108,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="propertyAccessor" /> is null. -or-One or more elements of <paramref name="initializers" /> is null.</exception>
         ///<exception cref="T:System.ArgumentException">
         ///<paramref name="propertyAccessor" /> does not represent a property accessor method.-or-The <see cref="P:System.Reflection.PropertyInfo.PropertyType" /> of the property that the method represented by <paramref name="propertyAccessor" /> accesses does not implement <see cref="T:System.Collections.IEnumerable" />.</exception>  
-        public static MemberListBinding ListBind(MethodInfo propertyAccessor, params ElementInit[] initializers) {
+        public static MemberListBinding ListBind (MethodInfo propertyAccessor, params ElementInit[] initializers) {
             ContractUtils.RequiresNotNull(propertyAccessor, "propertyAccessor");
             ContractUtils.RequiresNotNull(initializers, "initializers");
             return ListBind(propertyAccessor, (IEnumerable<ElementInit>)initializers);
@@ -122,13 +122,13 @@ namespace System.Linq.Expressions {
         ///<paramref name="propertyAccessor" /> is null. -or-One or more elements of <paramref name="initializers" /> are null.</exception>
         ///<exception cref="T:System.ArgumentException">
         ///<paramref name="propertyAccessor" /> does not represent a property accessor method.-or-The <see cref="P:System.Reflection.PropertyInfo.PropertyType" /> of the property that the method represented by <paramref name="propertyAccessor" /> accesses does not implement <see cref="T:System.Collections.IEnumerable" />.</exception>        
-        public static MemberListBinding ListBind(MethodInfo propertyAccessor, IEnumerable<ElementInit> initializers) {
+        public static MemberListBinding ListBind (MethodInfo propertyAccessor, IEnumerable<ElementInit> initializers) {
             ContractUtils.RequiresNotNull(propertyAccessor, "propertyAccessor");
             ContractUtils.RequiresNotNull(initializers, "initializers");
             return ListBind(GetProperty(propertyAccessor), initializers);
         }
 
-        private static void ValidateListInitArgs(Type listType, ReadOnlyCollection<ElementInit> initializers) {
+        private static void ValidateListInitArgs (Type listType, ReadOnlyCollection<ElementInit> initializers) {
             if (!typeof(IEnumerable).IsTypePipeAssignableFrom(listType)) {
                 throw Error.TypeNotIEnumerable(listType);
             }

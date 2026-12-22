@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         /// Creates a dictionary-like object used for caches.
         /// </summary>
         /// <param name="maxSize">The maximum number of elements to store.</param>
-        internal CacheDict(int maxSize) {
+        internal CacheDict (int maxSize) {
             _maxSize = maxSize;
         }
 
@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         /// Tries to get the value associated with 'key', returning true if it's found and
         /// false if it's not present.
         /// </summary>
-        internal bool TryGetValue(TKey key, out TValue value) {
+        internal bool TryGetValue (TKey key, out TValue value) {
             KeyInfo storedValue;
             if (_dict.TryGetValue(key, out storedValue)) {
                 LinkedListNode<TKey> node = storedValue.List;
@@ -63,7 +63,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         /// Adds a new element to the cache, replacing and moving it to the front if the
         /// element is already present.
         /// </summary>
-        internal void Add(TKey key, TValue value) {
+        internal void Add (TKey key, TValue value) {
             KeyInfo keyInfo;
             if (_dict.TryGetValue(key, out keyInfo)) {
                 // remove original entry from the linked list
@@ -103,7 +103,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             internal readonly TValue Value;
             internal readonly LinkedListNode<TKey> List;
 
-            internal KeyInfo(TValue value, LinkedListNode<TKey> list) {
+            internal KeyInfo (TValue value, LinkedListNode<TKey> list) {
                 Value = value;
                 List = list;
             }

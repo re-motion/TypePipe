@@ -97,7 +97,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly
     private class GeneratedType
     {
       public class NestedType {}
-      static GeneratedType() {}
+      static GeneratedType () {}
       private int _field;
       public static void Method () {}
       internal int Property { get; set; }

@@ -111,7 +111,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       return true;
     }
 
-    public override IEnumerable<Type> GetAllNestedTypes()
+    public override IEnumerable<Type> GetAllNestedTypes ()
     {
       return EmptyTypes;
     }

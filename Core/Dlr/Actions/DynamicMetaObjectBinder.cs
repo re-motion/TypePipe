@@ -48,7 +48,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <summary>
         /// Initializes a new instance of the <see cref="DynamicMetaObjectBinder"/> class.
         /// </summary>
-        protected DynamicMetaObjectBinder() {
+        protected DynamicMetaObjectBinder () {
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// subsequent occurrences of the dynamic operation, Bind will be called again
         /// to produce a new <see cref="Expression"/> for the new argument types.
         /// </returns>
-        public sealed override Expression Bind(object[] args, ReadOnlyCollection<ParameterExpression> parameters, LabelTarget returnLabel) {
+        public sealed override Expression Bind (object[] args, ReadOnlyCollection<ParameterExpression> parameters, LabelTarget returnLabel) {
             ContractUtils.RequiresNotNull(args, "args");
             ContractUtils.RequiresNotNull(parameters, "parameters");
             ContractUtils.RequiresNotNull(returnLabel, "returnLabel");
@@ -152,7 +152,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             return body;
         }
 
-        private static DynamicMetaObject[] CreateArgumentMetaObjects(object[] args, ReadOnlyCollection<ParameterExpression> parameters) {
+        private static DynamicMetaObject[] CreateArgumentMetaObjects (object[] args, ReadOnlyCollection<ParameterExpression> parameters) {
             DynamicMetaObject[] mos;
             if (args.Length != 1) {
                 mos = new DynamicMetaObject[args.Length - 1];
@@ -165,7 +165,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             return mos;
         }
 
-        private static BindingRestrictions AddRemoteObjectRestrictions(BindingRestrictions restrictions, object[] args, ReadOnlyCollection<ParameterExpression> parameters) {
+        private static BindingRestrictions AddRemoteObjectRestrictions (BindingRestrictions restrictions, object[] args, ReadOnlyCollection<ParameterExpression> parameters) {
 #if !SILVERLIGHT && FEATURE_REMOTING
 
             for (int i = 0; i < parameters.Count; i++) {
@@ -214,7 +214,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic operation.</param>
         /// <param name="args">An array of arguments of the dynamic operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public abstract DynamicMetaObject Bind(DynamicMetaObject target, DynamicMetaObject[] args);
+        public abstract DynamicMetaObject Bind (DynamicMetaObject target, DynamicMetaObject[] args);
 
         /// <summary>
         /// Gets an expression that will cause the binding to be updated. It
@@ -225,7 +225,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="type">The <see cref="Expression.Type">Type</see> property of the resulting expression; any type is allowed.</param>
         /// <returns>The update expression.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1822:MarkMembersAsStatic")]
-        public Expression GetUpdateExpression(Type type) {
+        public Expression GetUpdateExpression (Type type) {
             return Expression.Goto(CallSiteBinder.UpdateLabel, type);
         }
 
@@ -235,7 +235,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic operation.</param>
         /// <param name="args">An array of arguments of the dynamic operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public DynamicMetaObject Defer(DynamicMetaObject target, params DynamicMetaObject[] args) {
+        public DynamicMetaObject Defer (DynamicMetaObject target, params DynamicMetaObject[] args) {
             ContractUtils.RequiresNotNull(target, "target");
 
             if (args == null) {
@@ -253,11 +253,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="args">An array of arguments of the dynamic operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public DynamicMetaObject Defer(params DynamicMetaObject[] args) {
+        public DynamicMetaObject Defer (params DynamicMetaObject[] args) {
             return MakeDeferred(BindingRestrictions.Combine(args), args);
         }
 
-        private DynamicMetaObject MakeDeferred(BindingRestrictions rs, params DynamicMetaObject[] args) {
+        private DynamicMetaObject MakeDeferred (BindingRestrictions rs, params DynamicMetaObject[] args) {
             var exprs = DynamicMetaObject.GetExpressions(args);
 
             Type delegateType = DelegateHelpers.MakeDeferredSiteDelegate(args, ReturnType);
@@ -281,7 +281,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
 #if !SILVERLIGHT
         private static readonly Type ComObjectType = typeof(object).Assembly.GetType("System.__ComObject");
-        private static bool IsComObject(object obj) {
+        private static bool IsComObject (object obj) {
             // we can't use System.Runtime.InteropServices.Marshal.IsComObject(obj) since it doesn't work in partial trust
             return obj != null && ComObjectType.IsTypePipeAssignableFrom(obj.GetType());
         }

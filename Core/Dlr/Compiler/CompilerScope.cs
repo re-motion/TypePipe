@@ -108,7 +108,7 @@ namespace System.Linq.Expressions.Compiler {
         /// </summary>
         private readonly Dictionary<ParameterExpression, Storage> _locals = new Dictionary<ParameterExpression, Storage>();
 
-        internal CompilerScope(object node, bool isMethod) {
+        internal CompilerScope (object node, bool isMethod) {
             Node = node;
             IsMethod = isMethod;
             var variables = GetVariables(node);
@@ -132,7 +132,7 @@ namespace System.Linq.Expressions.Compiler {
         /// needed, including creating hoisted locals and IL locals for accessing
         /// parent locals
         /// </summary>
-        internal CompilerScope Enter(LambdaCompiler lc, CompilerScope parent) {
+        internal CompilerScope Enter (LambdaCompiler lc, CompilerScope parent) {
             SetParent(lc, parent);
 
             AllocateLocals(lc);
@@ -153,7 +153,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Frees unnamed locals, clears state associated with this compiler
         /// </summary>
-        internal CompilerScope Exit() {
+        internal CompilerScope Exit () {
             // free scope's variables
             if (!IsMethod) {
                 foreach (Storage storage in _locals.Values) {
@@ -174,7 +174,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region LocalScopeExpression support
 
-        internal void EmitVariableAccess(LambdaCompiler lc, ReadOnlyCollection<ParameterExpression> vars) {
+        internal void EmitVariableAccess (LambdaCompiler lc, ReadOnlyCollection<ParameterExpression> vars) {
             if (NearestHoistedLocals != null) {
                 // Find what array each variable is on & its index
                 var indexes = new List<long>(vars.Count);
@@ -216,23 +216,23 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Adds a new virtual variable corresponding to an IL local
         /// </summary>
-        internal void AddLocal(LambdaCompiler gen, ParameterExpression variable) {
+        internal void AddLocal (LambdaCompiler gen, ParameterExpression variable) {
             _locals.Add(variable, new LocalStorage(gen, variable));
         }
 
-        internal void EmitGet(ParameterExpression variable) {
+        internal void EmitGet (ParameterExpression variable) {
             ResolveVariable(variable).EmitLoad();
         }
 
-        internal void EmitSet(ParameterExpression variable) {
+        internal void EmitSet (ParameterExpression variable) {
             ResolveVariable(variable).EmitStore();
         }
 
-        internal void EmitAddressOf(ParameterExpression variable) {
+        internal void EmitAddressOf (ParameterExpression variable) {
             ResolveVariable(variable).EmitAddress();
         }
 
-        private Storage ResolveVariable(ParameterExpression variable) {
+        private Storage ResolveVariable (ParameterExpression variable) {
             return ResolveVariable(variable, NearestHoistedLocals);
         }
 
@@ -240,7 +240,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Resolve a local variable in this scope or a closed over scope
         /// Throws if the variable is defined
         /// </summary>
-        private Storage ResolveVariable(ParameterExpression variable, HoistedLocals hoistedLocals) {
+        private Storage ResolveVariable (ParameterExpression variable, HoistedLocals hoistedLocals) {
             // Search IL locals and arguments, but only in this lambda
             for (CompilerScope s = this; s != null; s = s._parent) {
                 Storage storage;
@@ -277,7 +277,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #endregion
         
-        private void SetParent(LambdaCompiler lc, CompilerScope parent) {
+        private void SetParent (LambdaCompiler lc, CompilerScope parent) {
             Debug.Assert(_parent == null && parent != this);
             _parent = parent;
 
@@ -294,7 +294,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // Emits creation of the hoisted local storage
-        private void EmitNewHoistedLocals(LambdaCompiler lc) {
+        private void EmitNewHoistedLocals (LambdaCompiler lc) {
             if (_hoistedLocals == null) {
                 return;
             }
@@ -347,7 +347,7 @@ namespace System.Linq.Expressions.Compiler {
         // If hoisted variables are referenced "enough", we cache the
         // StrongBox<T> in an IL local, which saves an array index and a cast
         // when we go to look it up later
-        private void EmitCachedVariables() {
+        private void EmitCachedVariables () {
             if (ReferenceCount == null) {
                 return;
             }
@@ -363,14 +363,14 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private bool ShouldCache(ParameterExpression v, int refCount) {
+        private bool ShouldCache (ParameterExpression v, int refCount) {
             // This caching is too aggressive in the face of conditionals and
             // switch. Also, it is too conservative for variables used inside
             // of loops.
             return refCount > 2 && !_locals.ContainsKey(v);
         }
 
-        private bool ShouldCache(ParameterExpression v) {
+        private bool ShouldCache (ParameterExpression v) {
             if (ReferenceCount == null) {
                 return false;
             }
@@ -379,7 +379,7 @@ namespace System.Linq.Expressions.Compiler {
             return ReferenceCount.TryGetValue(v, out refCount) && ShouldCache(v, refCount);
         }
 
-        private void CacheBoxToLocal(LambdaCompiler lc, ParameterExpression v) {
+        private void CacheBoxToLocal (LambdaCompiler lc, ParameterExpression v) {
             Debug.Assert(ShouldCache(v) && !_locals.ContainsKey(v));
             var local = new LocalBoxStorage(lc, v);
             local.EmitStoreBox();
@@ -387,7 +387,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // Creates IL locals for accessing closures
-        private void EmitClosureAccess(LambdaCompiler lc, HoistedLocals locals) {
+        private void EmitClosureAccess (LambdaCompiler lc, HoistedLocals locals) {
             if (locals == null) {
                 return;
             }
@@ -402,7 +402,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitClosureToVariable(LambdaCompiler lc, HoistedLocals locals) {
+        private void EmitClosureToVariable (LambdaCompiler lc, HoistedLocals locals) {
             lc.EmitClosureArgument();
             lc.IL.Emit(OpCodes.Ldfld, typeof(Closure).GetField("Locals"));
             AddLocal(lc, locals.SelfVariable);
@@ -410,7 +410,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // Allocates slots for IL locals or IL arguments
-        private void AllocateLocals(LambdaCompiler lc) {
+        private void AllocateLocals (LambdaCompiler lc) {
             foreach (ParameterExpression v in GetVariables()) {
                 if (Definitions[v] == VariableStorageKind.Local) {
                     //
@@ -431,7 +431,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private IList<ParameterExpression> GetVariables() {
+        private IList<ParameterExpression> GetVariables () {
             var vars = GetVariables(Node);
             if (MergedScopes == null) {
                 return vars;
@@ -443,7 +443,7 @@ namespace System.Linq.Expressions.Compiler {
             return list;
         }
 
-        private static IList<ParameterExpression> GetVariables(object scope) {
+        private static IList<ParameterExpression> GetVariables (object scope) {
             var lambda = scope as LambdaExpression;
             if (lambda != null) {
                 return lambda.Parameters;

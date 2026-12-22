@@ -34,7 +34,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region Conditional
 
-        private void EmitConditionalExpression(Expression expr, CompilationFlags flags) {
+        private void EmitConditionalExpression (Expression expr, CompilationFlags flags) {
             ConditionalExpression node = (ConditionalExpression)expr;
             Debug.Assert(node.Test.Type == typeof(bool));
             Label labFalse = _ilg.DefineLabel();
@@ -61,7 +61,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// returns true if the expression is not empty, otherwise false.
         /// </summary>
-        private static bool NotEmpty(Expression node) {
+        private static bool NotEmpty (Expression node) {
             var empty = node as DefaultExpression;
             if (empty == null || empty.Type != typeof(void)) {
                 return true;
@@ -74,7 +74,7 @@ namespace System.Linq.Expressions.Compiler {
         /// returns true if the expression is NOT empty and is not debug info,
         /// or a block that contains only insignificant expressions.
         /// </summary>
-        private static bool Significant(Expression node) {
+        private static bool Significant (Expression node) {
             var block = node as BlockExpression;
             if (block != null) {
                 for (int i = 0; i < block.ExpressionCount; i++) {
@@ -92,7 +92,7 @@ namespace System.Linq.Expressions.Compiler {
         #region Coalesce
 
 
-        private void EmitCoalesceBinaryExpression(Expression expr) {
+        private void EmitCoalesceBinaryExpression (Expression expr) {
             BinaryExpression b = (BinaryExpression)expr;
             Debug.Assert(b.Method == null);
 
@@ -108,7 +108,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitNullableCoalesce(BinaryExpression b) {
+        private void EmitNullableCoalesce (BinaryExpression b) {
             Debug.Assert(b.Method == null);
 
             LocalBuilder loc = GetLocal(b.Left.Type);
@@ -160,7 +160,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitLambdaReferenceCoalesce(BinaryExpression b) {
+        private void EmitLambdaReferenceCoalesce (BinaryExpression b) {
             LocalBuilder loc = GetLocal(b.Left.Type);
             Label labEnd = _ilg.DefineLabel();
             Label labNotNull = _ilg.DefineLabel();
@@ -191,7 +191,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitReferenceCoalesceWithoutConversion(BinaryExpression b) {
+        private void EmitReferenceCoalesceWithoutConversion (BinaryExpression b) {
             Label labEnd = _ilg.DefineLabel();
             Label labCast = _ilg.DefineLabel();
             EmitExpression(b.Left);
@@ -220,7 +220,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region AndAlso
 
-        private void EmitLiftedAndAlso(BinaryExpression b) {
+        private void EmitLiftedAndAlso (BinaryExpression b) {
             Type type = typeof(bool?);
             Label labComputeRight = _ilg.DefineLabel();
             Label labReturnFalse = _ilg.DefineLabel();
@@ -277,7 +277,7 @@ namespace System.Linq.Expressions.Compiler {
             FreeLocal(locRight);
         }
 
-        private void EmitMethodAndAlso(BinaryExpression b, CompilationFlags flags) {
+        private void EmitMethodAndAlso (BinaryExpression b, CompilationFlags flags) {
             Label labEnd = _ilg.DefineLabel();
             EmitExpression(b.Left);
             _ilg.Emit(OpCodes.Dup);
@@ -307,7 +307,7 @@ namespace System.Linq.Expressions.Compiler {
             _ilg.MarkLabel(labEnd);
         }
 
-        private void EmitUnliftedAndAlso(BinaryExpression b) {
+        private void EmitUnliftedAndAlso (BinaryExpression b) {
             Label @else = _ilg.DefineLabel();
             Label end = _ilg.DefineLabel();
             EmitExpressionAndBranch(false, b.Left, @else);
@@ -318,7 +318,7 @@ namespace System.Linq.Expressions.Compiler {
             _ilg.MarkLabel(end);
         }
 
-        private void EmitAndAlsoBinaryExpression(Expression expr, CompilationFlags flags) {
+        private void EmitAndAlsoBinaryExpression (Expression expr, CompilationFlags flags) {
             BinaryExpression b = (BinaryExpression)expr;
 
             if (b.Method != null && !b.IsLiftedLogical) {
@@ -336,7 +336,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region OrElse
 
-        private void EmitLiftedOrElse(BinaryExpression b) {
+        private void EmitLiftedOrElse (BinaryExpression b) {
             Type type = typeof(bool?);
             Label labComputeRight = _ilg.DefineLabel();
             Label labReturnTrue = _ilg.DefineLabel();
@@ -393,7 +393,7 @@ namespace System.Linq.Expressions.Compiler {
             FreeLocal(locRight);
         }
 
-        private void EmitUnliftedOrElse(BinaryExpression b) {
+        private void EmitUnliftedOrElse (BinaryExpression b) {
             Label @else = _ilg.DefineLabel();
             Label end = _ilg.DefineLabel();
             EmitExpressionAndBranch(false, b.Left, @else);
@@ -404,7 +404,7 @@ namespace System.Linq.Expressions.Compiler {
             _ilg.MarkLabel(end);
         }
 
-        private void EmitMethodOrElse(BinaryExpression b, CompilationFlags flags) {
+        private void EmitMethodOrElse (BinaryExpression b, CompilationFlags flags) {
             Label labEnd = _ilg.DefineLabel();
             EmitExpression(b.Left);
             _ilg.Emit(OpCodes.Dup);
@@ -434,7 +434,7 @@ namespace System.Linq.Expressions.Compiler {
             _ilg.MarkLabel(labEnd);
         }
 
-        private void EmitOrElseBinaryExpression(Expression expr, CompilationFlags flags) {
+        private void EmitOrElseBinaryExpression (Expression expr, CompilationFlags flags) {
             BinaryExpression b = (BinaryExpression)expr;
 
             if (b.Method != null && !b.IsLiftedLogical) {
@@ -476,7 +476,7 @@ namespace System.Linq.Expressions.Compiler {
         /// tree level.
         /// </remarks>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1800:DoNotCastUnnecessarily")]
-        private void EmitExpressionAndBranch(bool branchValue, Expression node, Label label) {
+        private void EmitExpressionAndBranch (bool branchValue, Expression node, Label label) {
             CompilationFlags startEmitted = EmitExpressionStart(node);
             try {
                 if (node.Type == typeof(bool)) {
@@ -504,11 +504,11 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitBranchOp(bool branch, Label label) {
+        private void EmitBranchOp (bool branch, Label label) {
             _ilg.Emit(branch ? OpCodes.Brtrue : OpCodes.Brfalse, label);
         }
 
-        private void EmitBranchNot(bool branch, UnaryExpression node, Label label) {
+        private void EmitBranchNot (bool branch, UnaryExpression node, Label label) {
             if (node.Method != null) {
                 EmitExpression(node, CompilationFlags.EmitAsNoTail | CompilationFlags.EmitNoExpressionStart);
                 EmitBranchOp(branch, label);
@@ -517,7 +517,7 @@ namespace System.Linq.Expressions.Compiler {
             EmitExpressionAndBranch(!branch, node.Operand, label);
         }
 
-        private void EmitBranchComparison(bool branch, BinaryExpression node, Label label) {
+        private void EmitBranchComparison (bool branch, BinaryExpression node, Label label) {
             Debug.Assert(node.NodeType == ExpressionType.Equal || node.NodeType == ExpressionType.NotEqual);
             Debug.Assert(!node.IsLiftedToNull);
 
@@ -568,7 +568,7 @@ namespace System.Linq.Expressions.Compiler {
         // conversions. IL allows comparing managed pointers regardless of
         // type. See ECMA-335 "Binary Comparison or Branch Operations", in
         // Partition III, Section 1.5 Table 4.
-        private static Expression GetEqualityOperand(Expression expression) {
+        private static Expression GetEqualityOperand (Expression expression) {
             if (expression.NodeType == ExpressionType.Convert) {
                 var convert = (UnaryExpression)expression;
                 if (TypeUtils.AreReferenceAssignable(convert.Type, convert.Operand.Type)) {
@@ -578,7 +578,7 @@ namespace System.Linq.Expressions.Compiler {
             return expression;
         }
 
-        private void EmitBranchLogical(bool branch, BinaryExpression node, Label label) {
+        private void EmitBranchLogical (bool branch, BinaryExpression node, Label label) {
             Debug.Assert(node.NodeType == ExpressionType.AndAlso || node.NodeType == ExpressionType.OrElse);
             Debug.Assert(!node.IsLiftedToNull);
 
@@ -613,7 +613,7 @@ namespace System.Linq.Expressions.Compiler {
 
         // Generates optimized AndAlso with branch == true
         // or optimized OrElse with branch == false
-        private void EmitBranchAnd(bool branch, BinaryExpression node, Label label) {
+        private void EmitBranchAnd (bool branch, BinaryExpression node, Label label) {
             // if (left) then 
             //   if (right) branch label
             // endif
@@ -626,14 +626,14 @@ namespace System.Linq.Expressions.Compiler {
 
         // Generates optimized OrElse with branch == true
         // or optimized AndAlso with branch == false
-        private void EmitBranchOr(bool branch, BinaryExpression node, Label label) {
+        private void EmitBranchOr (bool branch, BinaryExpression node, Label label) {
             // if (left OR right) branch label
 
             EmitExpressionAndBranch(branch, node.Left, label);
             EmitExpressionAndBranch(branch, node.Right, label);
         }
 
-        private void EmitBranchBlock(bool branch, BlockExpression node, Label label) {
+        private void EmitBranchBlock (bool branch, BlockExpression node, Label label) {
             EnterScope(node);
 
             int count = node.ExpressionCount;

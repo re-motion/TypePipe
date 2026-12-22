@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// </summary>
         /// <param name="constants">The constant values used by the method.</param>
         /// <param name="locals">The hoisted local variables from the parent context.</param>
-        public Closure(object[] constants, object[] locals) {
+        public Closure (object[] constants, object[] locals) {
             Constants = constants;
             Locals = locals;
         }

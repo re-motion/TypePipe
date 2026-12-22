@@ -32,7 +32,7 @@ namespace System.Linq.Expressions {
     /// </summary>
     public sealed class MemberAssignment : MemberBinding {
         Expression _expression;
-        internal MemberAssignment(MemberInfo member, Expression expression)
+        internal MemberAssignment (MemberInfo member, Expression expression)
 #pragma warning disable 618
             : base(MemberBindingType.Assignment, member) {
 #pragma warning restore 618
@@ -52,7 +52,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">The <see cref="Expression" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public MemberAssignment Update(Expression expression) {
+        public MemberAssignment Update (Expression expression) {
             if (expression == Expression) {
                 return this;
             }
@@ -68,7 +68,7 @@ namespace System.Linq.Expressions {
         /// <param name="member">The <see cref="MemberInfo"/> for the member which is being assigned to.</param>
         /// <param name="expression">The value to be assigned to <paramref name="member"/>.</param>
         /// <returns>The created <see cref="MemberAssignment"/>.</returns>
-        public static MemberAssignment Bind(MemberInfo member, Expression expression) {
+        public static MemberAssignment Bind (MemberInfo member, Expression expression) {
             ContractUtils.RequiresNotNull(member, "member");
             RequiresCanRead(expression, "expression");
             Type memberType;
@@ -85,7 +85,7 @@ namespace System.Linq.Expressions {
         /// <param name="propertyAccessor">The <see cref="PropertyInfo"/> for the property which is being assigned to.</param>
         /// <param name="expression">The value to be assigned to <paramref name="propertyAccessor"/>.</param>
         /// <returns>The created <see cref="MemberAssignment"/>.</returns>
-        public static MemberAssignment Bind(MethodInfo propertyAccessor, Expression expression) {
+        public static MemberAssignment Bind (MethodInfo propertyAccessor, Expression expression) {
             ContractUtils.RequiresNotNull(propertyAccessor, "propertyAccessor");
             ContractUtils.RequiresNotNull(expression, "expression");
             ValidateMethodInfo(propertyAccessor);
@@ -93,7 +93,7 @@ namespace System.Linq.Expressions {
         }
         
 
-        private static void ValidateSettableFieldOrPropertyMember(MemberInfo member, out Type memberType) {
+        private static void ValidateSettableFieldOrPropertyMember (MemberInfo member, out Type memberType) {
             FieldInfo fi = member as FieldInfo;
             if (fi == null) {
                 PropertyInfo pi = member as PropertyInfo;

@@ -39,11 +39,11 @@ namespace System.Linq.Expressions {
         // stores the unboxed value.
         private readonly object _value;
 
-        internal ConstantExpression(object value) {
+        internal ConstantExpression (object value) {
             _value = value;
         }
 
-        internal static ConstantExpression Make(object value, Type type) {
+        internal static ConstantExpression Make (object value, Type type) {
             if ((value == null && type == typeof(object)) || (value != null && value.GetType() == type)) {
                 return new ConstantExpression(value);
             } else {
@@ -82,7 +82,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitConstant(this);
         }
     }
@@ -90,7 +90,7 @@ namespace System.Linq.Expressions {
     internal class TypedConstantExpression : ConstantExpression {
         private readonly Type _type;
 
-        internal TypedConstantExpression(object value, Type type)
+        internal TypedConstantExpression (object value, Type type)
             : base(value) {
             _type = type;
         }
@@ -109,7 +109,7 @@ namespace System.Linq.Expressions {
         /// A <see cref="ConstantExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to 
         /// <see cref="F:ExpressionType.Constant"/> and the <see cref="P:Expression.Value"/> property set to the specified value.
         /// </returns>
-        public static ConstantExpression Constant(object value) {
+        public static ConstantExpression Constant (object value) {
             return ConstantExpression.Make(value, value == null ? typeof(object) : value.GetType());
         }
 
@@ -125,7 +125,7 @@ namespace System.Linq.Expressions {
         /// <see cref="F:ExpressionType.Constant"/> and the <see cref="P:ConstantExpression.Value"/> and 
         /// <see cref="P:Expression.Type"/> properties set to the specified values.
         /// </returns>
-        public static ConstantExpression Constant(object value, Type type) {
+        public static ConstantExpression Constant (object value, Type type) {
             ContractUtils.RequiresNotNull(type, "type");
             if (value == null && type.IsValueType && !TypeUtils.IsNullableType(type)) {
                 throw Error.ArgumentTypesMustMatch();

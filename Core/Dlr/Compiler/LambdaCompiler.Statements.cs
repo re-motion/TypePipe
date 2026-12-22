@@ -32,12 +32,12 @@ namespace Remotion.TypePipe.Dlr.Ast.Compiler {
 namespace System.Linq.Expressions.Compiler {
 #endif
     partial class LambdaCompiler {
-        private void EmitBlockExpression(Expression expr, CompilationFlags flags) {
+        private void EmitBlockExpression (Expression expr, CompilationFlags flags) {
             // emit body
             Emit((BlockExpression)expr, UpdateEmitAsTypeFlag(flags, CompilationFlags.EmitAsDefaultType));
         }
 
-        private void Emit(BlockExpression node, CompilationFlags flags) {
+        private void Emit (BlockExpression node, CompilationFlags flags) {
             EnterScope(node);
 
             CompilationFlags emitAs = flags & CompilationFlags.EmitAsTypeMask;
@@ -90,7 +90,7 @@ namespace System.Linq.Expressions.Compiler {
             ExitScope(node);
         }
 
-        private void EnterScope(object node) {
+        private void EnterScope (object node) {
             if (HasVariables(node) &&
                 (_scope.MergedScopes == null || !_scope.MergedScopes.Contains(node))) {
 
@@ -115,7 +115,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private static bool HasVariables(object node) {
+        private static bool HasVariables (object node) {
             var block = node as BlockExpression;
             if (block != null) {
                 return block.Variables.Count > 0;
@@ -123,13 +123,13 @@ namespace System.Linq.Expressions.Compiler {
             return ((CatchBlock)node).Variable != null;
         }
 
-        private void ExitScope(object node) {
+        private void ExitScope (object node) {
             if (_scope.Node == node) {
                 _scope = _scope.Exit();
             }
         }
 
-        private void EmitDefaultExpression(Expression expr) {
+        private void EmitDefaultExpression (Expression expr) {
             var node = (DefaultExpression)expr;
             if (node.Type != typeof(void)) {
                 // emit default(T)
@@ -137,7 +137,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitLoopExpression(Expression expr) {
+        private void EmitLoopExpression (Expression expr) {
             LoopExpression node = (LoopExpression)expr;
 
             PushLabelBlock(LabelScopeKind.Statement);
@@ -157,7 +157,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region SwitchExpression
 
-        private void EmitSwitchExpression(Expression expr, CompilationFlags flags) {
+        private void EmitSwitchExpression (Expression expr, CompilationFlags flags) {
             SwitchExpression node = (SwitchExpression)expr;
 
             // Try to emit it as an IL switch. Works for integer types.
@@ -209,7 +209,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Gets the common test test value type of the SwitchExpression.
         /// </summary>
-        private static Type GetTestValueType(SwitchExpression node) {
+        private static Type GetTestValueType (SwitchExpression node) {
             if (node.Comparison == null) {
                 // If we have no comparison, all right side types must be the
                 // same.
@@ -231,7 +231,7 @@ namespace System.Linq.Expressions.Compiler {
             // Boxed version of Key, preseving the original type.
             internal readonly object Constant;
 
-            internal SwitchLabel(decimal key, object @constant, Label label) {
+            internal SwitchLabel (decimal key, object @constant, Label label) {
                 Key = key;
                 Constant = @constant;
                 Label = label;
@@ -246,7 +246,7 @@ namespace System.Linq.Expressions.Compiler {
             internal readonly bool IsUnsigned;
             internal readonly bool Is64BitSwitch;
 
-            internal SwitchInfo(SwitchExpression node, LocalBuilder value, Label @default) {
+            internal SwitchInfo (SwitchExpression node, LocalBuilder value, Label @default) {
                 Node = node;
                 Value = value;
                 Default = @default;
@@ -257,7 +257,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private static bool FitsInBucket(List<SwitchLabel> buckets, decimal key, int count) {
+        private static bool FitsInBucket (List<SwitchLabel> buckets, decimal key, int count) {
             Debug.Assert(key > buckets[buckets.Count - 1].Key);
             decimal jumpTableSlots = key - buckets[0].Key + 1;
             if (jumpTableSlots > int.MaxValue) {
@@ -267,7 +267,7 @@ namespace System.Linq.Expressions.Compiler {
             return (buckets.Count + count) * 2 > jumpTableSlots;
         }
 
-        private static void MergeBuckets(List<List<SwitchLabel>> buckets) {
+        private static void MergeBuckets (List<List<SwitchLabel>> buckets) {
             while (buckets.Count > 1) {
                 List<SwitchLabel> first = buckets[buckets.Count - 2];
                 List<SwitchLabel> second = buckets[buckets.Count - 1];
@@ -283,7 +283,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // Add key to a new or existing bucket
-        private static void AddToBuckets(List<List<SwitchLabel>> buckets, SwitchLabel key) {
+        private static void AddToBuckets (List<List<SwitchLabel>> buckets, SwitchLabel key) {
             if (buckets.Count > 0) {
                 List<SwitchLabel> last = buckets[buckets.Count - 1];
                 if (FitsInBucket(last, key.Key, 1)) {
@@ -298,7 +298,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // Determines if the type is an integer we can switch on.
-        private static bool CanOptimizeSwitchType(Type valueType) {
+        private static bool CanOptimizeSwitchType (Type valueType) {
             // enums & char are allowed
             switch (valueType.GetTypePipeTypeCode()) {
                 case TypeCode.Byte:
@@ -317,7 +317,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // Tries to emit switch as a jmp table
-        private bool TryEmitSwitchInstruction(SwitchExpression node, CompilationFlags flags) {
+        private bool TryEmitSwitchInstruction (SwitchExpression node, CompilationFlags flags) {
             // If we have a comparison, bail
             if (node.Comparison != null) {
                 return false;
@@ -394,7 +394,7 @@ namespace System.Linq.Expressions.Compiler {
             return true;
         }
 
-        private static decimal ConvertSwitchValue(object value) {
+        private static decimal ConvertSwitchValue (object value) {
             if (value is char) {
                 return (int)(char)value;
             }
@@ -406,7 +406,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Optimization: if the body is just a goto, and we can branch
         /// to it, put the goto target directly in the jump table.
         /// </summary>
-        private void DefineSwitchCaseLabel(SwitchCase @case, out Label label, out bool isGoto) {
+        private void DefineSwitchCaseLabel (SwitchCase @case, out Label label, out bool isGoto) {
             var jump = @case.Body as GotoExpression;
             // if it's a goto with no value
             if (jump != null && jump.Value == null) {
@@ -428,7 +428,7 @@ namespace System.Linq.Expressions.Compiler {
             isGoto = false;
         }
 
-        private void EmitSwitchCases(SwitchExpression node, Label[] labels, bool[] isGoto, Label @default, Label end, CompilationFlags flags) {
+        private void EmitSwitchCases (SwitchExpression node, Label[] labels, bool[] isGoto, Label @default, Label end, CompilationFlags flags) {
             // Jump to default (to handle the fallthrough case)
             _ilg.Emit(OpCodes.Br, @default);
 
@@ -464,7 +464,7 @@ namespace System.Linq.Expressions.Compiler {
             _ilg.MarkLabel(end);
         }
 
-        private void EmitSwitchBuckets(SwitchInfo info, List<List<SwitchLabel>> buckets, int first, int last) {
+        private void EmitSwitchBuckets (SwitchInfo info, List<List<SwitchLabel>> buckets, int first, int last) {
             if (first == last) {
                 EmitSwitchBucket(info, buckets[first]);
                 return;
@@ -491,7 +491,7 @@ namespace System.Linq.Expressions.Compiler {
             EmitSwitchBuckets(info, buckets, mid, last);
         }
 
-        private void EmitSwitchBucket(SwitchInfo info, List<SwitchLabel> bucket) {
+        private void EmitSwitchBucket (SwitchInfo info, List<SwitchLabel> bucket) {
             // No need for switch if we only have one value
             if (bucket.Count == 1) {
                 _ilg.Emit(OpCodes.Ldloc, info.Value);
@@ -554,7 +554,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private bool TryEmitHashtableSwitch(SwitchExpression node, CompilationFlags flags) {
+        private bool TryEmitHashtableSwitch (SwitchExpression node, CompilationFlags flags) {
             // If we have a comparison other than string equality, bail
             if (node.Comparison != typeof(string).GetMethod("op_Equality", BindingFlags.Public | BindingFlags.Static | BindingFlags.ExactBinding, null, new[] { typeof(string), typeof(string) }, null)) {
                 return false;
@@ -660,7 +660,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #endregion
 
-        private void CheckRethrow() {
+        private void CheckRethrow () {
             // Rethrow is only valid inside a catch.
             for (LabelScopeInfo j = _labelBlock; j != null; j = j.Parent) {
                 if (j.Kind == LabelScopeKind.Catch) {
@@ -675,7 +675,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region TryStatement
 
-        private void CheckTry() {
+        private void CheckTry () {
             // Try inside a filter is not verifiable
             for (LabelScopeInfo j = _labelBlock; j != null; j = j.Parent) {
                 if (j.Kind == LabelScopeKind.Filter) {
@@ -684,7 +684,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitSaveExceptionOrPop(CatchBlock cb) {
+        private void EmitSaveExceptionOrPop (CatchBlock cb) {
             if (cb.Variable != null) {
                 // If the variable is present, store the exception
                 // in the variable.
@@ -695,7 +695,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitTryExpression(Expression expr) {
+        private void EmitTryExpression (Expression expr) {
             var node = (TryExpression)expr;
 
             CheckTry();
@@ -786,7 +786,7 @@ namespace System.Linq.Expressions.Compiler {
         /// CLR is stored in the variable specified by the catch block or popped if no
         /// variable is provided.
         /// </summary>
-        private void EmitCatchStart(CatchBlock cb) {
+        private void EmitCatchStart (CatchBlock cb) {
             if (cb.Filter == null) {
                 EmitSaveExceptionOrPop(cb);
                 return;

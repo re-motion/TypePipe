@@ -33,11 +33,11 @@ namespace System.Linq.Expressions.Compiler {
     internal sealed class KeyedQueue<K, V> {
         private readonly Dictionary<K, Queue<V>> _data;
 
-        internal KeyedQueue() {
+        internal KeyedQueue () {
             _data = new Dictionary<K, Queue<V>>();
         }
 
-        internal void Enqueue(K key, V value) {
+        internal void Enqueue (K key, V value) {
             Queue<V> queue;
             if (!_data.TryGetValue(key, out queue)) {
                 _data.Add(key, queue = new Queue<V>());
@@ -45,7 +45,7 @@ namespace System.Linq.Expressions.Compiler {
             queue.Enqueue(value);
         }
 
-        internal V Dequeue(K key) {
+        internal V Dequeue (K key) {
             Queue<V> queue;
             if (!_data.TryGetValue(key, out queue)) {
                 throw Error.QueueEmpty();
@@ -57,7 +57,7 @@ namespace System.Linq.Expressions.Compiler {
             return result;
         }
 
-        internal bool TryDequeue(K key, out V value) {
+        internal bool TryDequeue (K key, out V value) {
             Queue<V> queue;
             if (_data.TryGetValue(key, out queue) && queue.Count > 0) {
                 value = queue.Dequeue();
@@ -70,7 +70,7 @@ namespace System.Linq.Expressions.Compiler {
             return false;
         }
 
-        internal V Peek(K key) {
+        internal V Peek (K key) {
             Queue<V> queue;
             if (!_data.TryGetValue(key, out queue)) {
                 throw Error.QueueEmpty();
@@ -78,7 +78,7 @@ namespace System.Linq.Expressions.Compiler {
             return queue.Peek();
         }
 
-        internal int GetCount(K key) {
+        internal int GetCount (K key) {
             Queue<V> queue;
             if (!_data.TryGetValue(key, out queue)) {
                 return 0;
@@ -86,7 +86,7 @@ namespace System.Linq.Expressions.Compiler {
             return queue.Count;
         }
 
-        internal void Clear() {
+        internal void Clear () {
             _data.Clear();
         }
     }

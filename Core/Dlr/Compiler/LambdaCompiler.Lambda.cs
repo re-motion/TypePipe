@@ -35,7 +35,7 @@ namespace System.Linq.Expressions.Compiler {
     partial class LambdaCompiler {
         private static int _Counter;
 
-        internal void EmitConstantArray<T>(T[] array) {
+        internal void EmitConstantArray<T> (T[] array) {
             // Emit as runtime constant if possible
             // if not, emit into IL
             if (_method is DynamicMethod) {
@@ -57,7 +57,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitClosureCreation(LambdaCompiler inner) {
+        private void EmitClosureCreation (LambdaCompiler inner) {
             bool closure = inner._scope.NeedsClosure;
             bool boundConstants = inner._boundConstants.Count > 0;
 
@@ -86,7 +86,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Since the delegate is getting closed over the "Closure" argument, this
         /// cannot be used with virtual/instance methods (inner must be static method)
         /// </summary>
-        private void EmitDelegateConstruction(LambdaCompiler inner) {
+        private void EmitDelegateConstruction (LambdaCompiler inner) {
             Type delegateType = inner._lambda.Type;
             DynamicMethod dynamicMethod = inner._method as DynamicMethod;
             if (dynamicMethod != null) {
@@ -110,7 +110,7 @@ namespace System.Linq.Expressions.Compiler {
         /// </summary>
         /// <param name="lambda">Lambda for which to generate a delegate</param>
         /// 
-        private void EmitDelegateConstruction(LambdaExpression lambda) {
+        private void EmitDelegateConstruction (LambdaExpression lambda) {
             // 1. Create the new compiler
             LambdaCompiler impl;
             if (_method is DynamicMethod) {
@@ -130,15 +130,15 @@ namespace System.Linq.Expressions.Compiler {
             EmitDelegateConstruction(impl);
         }
 
-        private static Type[] GetParameterTypes(LambdaExpression lambda) {
+        private static Type[] GetParameterTypes (LambdaExpression lambda) {
             return lambda.Parameters.Map(p => p.IsByRef ? p.Type.MakeByRefType() : p.Type);
         }
 
-        private static string GetUniqueMethodName() {
+        private static string GetUniqueMethodName () {
             return "<ExpressionCompilerImplementationDetails>{" + Interlocked.Increment(ref _Counter) + "}lambda_method";
         }
 
-        private void EmitLambdaBody() {
+        private void EmitLambdaBody () {
             // The lambda body is the "last" expression of the lambda
             CompilationFlags tailCallFlag = _lambda.TailCall ? CompilationFlags.EmitAsTail : CompilationFlags.EmitAsNoTail;
             EmitLambdaBody(null, false, tailCallFlag);
@@ -153,7 +153,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <param name="flags">
         /// The emum to specify if the lambda is compiled with the tail call optimization. 
         /// </param>
-        private void EmitLambdaBody(CompilerScope parent, bool inlined, CompilationFlags flags) {
+        private void EmitLambdaBody (CompilerScope parent, bool inlined, CompilationFlags flags) {
             _scope.Enter(this, parent);
 
             if (inlined) {

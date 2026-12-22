@@ -40,12 +40,12 @@ namespace System.Linq.Expressions {
         private readonly ReadOnlyCollection<Expression> _expressions;
         private readonly Type _type;
 
-        internal NewArrayExpression(Type type, ReadOnlyCollection<Expression> expressions) {
+        internal NewArrayExpression (Type type, ReadOnlyCollection<Expression> expressions) {
             _expressions = expressions;
             _type = type;
         }
 
-        internal static NewArrayExpression Make(ExpressionType nodeType, Type type, ReadOnlyCollection<Expression> expressions) {
+        internal static NewArrayExpression Make (ExpressionType nodeType, Type type, ReadOnlyCollection<Expression> expressions) {
             if (nodeType == ExpressionType.NewArrayInit) {
                 return new NewArrayInitExpression(type, expressions);
             } else {
@@ -71,7 +71,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitNewArray(this);
         }
 
@@ -82,7 +82,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expressions">The <see cref="Expressions" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public NewArrayExpression Update(IEnumerable<Expression> expressions) {
+        public NewArrayExpression Update (IEnumerable<Expression> expressions) {
             if (expressions == Expressions) {
                 return this;
             }
@@ -94,7 +94,7 @@ namespace System.Linq.Expressions {
     }
 
     internal sealed class NewArrayInitExpression : NewArrayExpression {
-        internal NewArrayInitExpression(Type type, ReadOnlyCollection<Expression> expressions)
+        internal NewArrayInitExpression (Type type, ReadOnlyCollection<Expression> expressions)
             : base(type, expressions) {
         }
 
@@ -109,7 +109,7 @@ namespace System.Linq.Expressions {
     }
 
     internal sealed class NewArrayBoundsExpression : NewArrayExpression {
-        internal NewArrayBoundsExpression(Type type, ReadOnlyCollection<Expression> expressions)
+        internal NewArrayBoundsExpression (Type type, ReadOnlyCollection<Expression> expressions)
             : base(type, expressions) {
         }
 
@@ -133,7 +133,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">A Type that represents the element type of the array.</param>
         /// <param name="initializers">The expressions used to create the array elements.</param>
         /// <returns>An instance of the <see cref="NewArrayExpression"/>.</returns>
-        public static NewArrayExpression NewArrayInit(Type type, params Expression[] initializers) {
+        public static NewArrayExpression NewArrayInit (Type type, params Expression[] initializers) {
             return NewArrayInit(type, (IEnumerable<Expression>)initializers);
         }
 
@@ -143,7 +143,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">A Type that represents the element type of the array.</param>
         /// <param name="initializers">The expressions used to create the array elements.</param>
         /// <returns>An instance of the <see cref="NewArrayExpression"/>.</returns>
-        public static NewArrayExpression NewArrayInit(Type type, IEnumerable<Expression> initializers) {
+        public static NewArrayExpression NewArrayInit (Type type, IEnumerable<Expression> initializers) {
             ContractUtils.RequiresNotNull(type, "type");
             ContractUtils.RequiresNotNull(initializers, "initializers");
             if (type == typeof(void)) {
@@ -190,7 +190,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">A <see cref="Type"/> that represents the element type of the array.</param>
         /// <param name="bounds">An array that contains Expression objects to use to populate the Expressions collection.</param>
         /// <returns>A <see cref="NewArrayExpression"/> that has the <see cref="P:NodeType"/> property equal to type and the <see cref="P:Expressions"/> property set to the specified value.</returns>
-        public static NewArrayExpression NewArrayBounds(Type type, params Expression[] bounds) {
+        public static NewArrayExpression NewArrayBounds (Type type, params Expression[] bounds) {
             return NewArrayBounds(type, (IEnumerable<Expression>)bounds);
         }
 
@@ -201,7 +201,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">A <see cref="Type"/> that represents the element type of the array.</param>
         /// <param name="bounds">An IEnumerable{T} that contains Expression objects to use to populate the Expressions collection.</param>
         /// <returns>A <see cref="NewArrayExpression"/> that has the <see cref="P:NodeType"/> property equal to type and the <see cref="P:Expressions"/> property set to the specified value.</returns>
-        public static NewArrayExpression NewArrayBounds(Type type, IEnumerable<Expression> bounds) {
+        public static NewArrayExpression NewArrayBounds (Type type, IEnumerable<Expression> bounds) {
             ContractUtils.RequiresNotNull(type, "type");
             ContractUtils.RequiresNotNull(bounds, "bounds");
 

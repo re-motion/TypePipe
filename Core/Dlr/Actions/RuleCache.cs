@@ -31,15 +31,15 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
 
         private const int MaxRules = 128;
 
-        internal RuleCache() { }
+        internal RuleCache () { }
 
-        internal T[] GetRules() {
+        internal T[] GetRules () {
             return _rules;
         }
 
         // move the rule +2 up.
         // this is called on every successful rule.
-        internal void MoveRule(T rule, int i) {
+        internal void MoveRule (T rule, int i) {
             // limit search to MaxSearch elements. 
             // Rule should not get too far unless it has been already moved up.
             // need a lock to make sure we are moving the right rule and not loosing any.
@@ -68,14 +68,14 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             }
         }
 
-        internal void AddRule(T newRule) {
+        internal void AddRule (T newRule) {
             // need a lock to make sure we are not loosing rules.
             lock (cacheLock) {
                 _rules = AddOrInsert(_rules, newRule);
             }
         }
 
-        internal void ReplaceRule(T oldRule, T newRule) {
+        internal void ReplaceRule (T oldRule, T newRule) {
             // need a lock to make sure we are replacing the right rule
             lock (cacheLock) {
                 int i = Array.IndexOf(_rules, oldRule);
@@ -93,7 +93,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         // Adds to end or or inserts items at InsertPosition
         private const int InsertPosition = MaxRules / 2;
 
-        private static T[] AddOrInsert(T[] rules, T item) {
+        private static T[] AddOrInsert (T[] rules, T item) {
             if (rules.Length < InsertPosition) {
                 return rules.AddLast(item);
             }

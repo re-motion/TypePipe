@@ -88,7 +88,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     }
 
     /// <inheritdoc />
-    public bool IsShadowed(MethodInfo baseDefinition, IEnumerable<MethodInfo> shadowingCandidates)
+    public bool IsShadowed (MethodInfo baseDefinition, IEnumerable<MethodInfo> shadowingCandidates)
     {
       ArgumentUtility.CheckNotNull (nameof(baseDefinition), baseDefinition);
       ArgumentUtility.CheckNotNull (nameof(shadowingCandidates), shadowingCandidates);

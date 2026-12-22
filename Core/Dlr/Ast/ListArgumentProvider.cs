@@ -36,14 +36,14 @@ namespace System.Linq.Expressions {
         private readonly IArgumentProvider _provider;
         private readonly Expression _arg0;
 
-        internal ListArgumentProvider(IArgumentProvider provider, Expression arg0) {
+        internal ListArgumentProvider (IArgumentProvider provider, Expression arg0) {
             _provider = provider;
             _arg0 = arg0;
         }
 
         #region IList<Expression> Members
 
-        public int IndexOf(Expression item) {
+        public int IndexOf (Expression item) {
             if (_arg0 == item) {
                 return 0;
             }
@@ -57,11 +57,11 @@ namespace System.Linq.Expressions {
             return -1;
         }
 
-        public void Insert(int index, Expression item) {
+        public void Insert (int index, Expression item) {
             throw ContractUtils.Unreachable;
         }
 
-        public void RemoveAt(int index) {
+        public void RemoveAt (int index) {
             throw ContractUtils.Unreachable;
         }
 
@@ -82,19 +82,19 @@ namespace System.Linq.Expressions {
 
         #region ICollection<Expression> Members
 
-        public void Add(Expression item) {
+        public void Add (Expression item) {
             throw ContractUtils.Unreachable;
         }
 
-        public void Clear() {
+        public void Clear () {
             throw ContractUtils.Unreachable;
         }
 
-        public bool Contains(Expression item) {
+        public bool Contains (Expression item) {
             return IndexOf(item) != -1;
         }
 
-        public void CopyTo(Expression[] array, int arrayIndex) {
+        public void CopyTo (Expression[] array, int arrayIndex) {
             array[arrayIndex++] = _arg0;
             for (int i = 1; i < _provider.ArgumentCount; i++) {
                 array[arrayIndex++] = _provider.GetArgument(i);
@@ -109,7 +109,7 @@ namespace System.Linq.Expressions {
             get { return true; }
         }
 
-        public bool Remove(Expression item) {
+        public bool Remove (Expression item) {
             throw ContractUtils.Unreachable;
         }
 
@@ -117,7 +117,7 @@ namespace System.Linq.Expressions {
 
         #region IEnumerable<Expression> Members
 
-        public IEnumerator<Expression> GetEnumerator() {
+        public IEnumerator<Expression> GetEnumerator () {
             yield return _arg0;
 
             for (int i = 1; i < _provider.ArgumentCount; i++) {
@@ -129,7 +129,7 @@ namespace System.Linq.Expressions {
 
         #region IEnumerable Members
 
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator () {
             yield return _arg0;
 
             for (int i = 1; i < _provider.ArgumentCount; i++) {

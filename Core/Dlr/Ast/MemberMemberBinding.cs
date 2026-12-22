@@ -38,7 +38,7 @@ namespace System.Linq.Expressions {
     /// </remarks>
     public sealed class MemberMemberBinding : MemberBinding {
         ReadOnlyCollection<MemberBinding> _bindings;
-        internal MemberMemberBinding(MemberInfo member, ReadOnlyCollection<MemberBinding> bindings)
+        internal MemberMemberBinding (MemberInfo member, ReadOnlyCollection<MemberBinding> bindings)
 #pragma warning disable 618
             : base(MemberBindingType.MemberBinding, member) {
 #pragma warning restore 618
@@ -59,7 +59,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="bindings">The <see cref="Bindings" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public MemberMemberBinding Update(IEnumerable<MemberBinding> bindings) {
+        public MemberMemberBinding Update (IEnumerable<MemberBinding> bindings) {
             if (bindings == Bindings) {
                 return this;
             }
@@ -75,7 +75,7 @@ namespace System.Linq.Expressions {
         /// <param name="member">The <see cref="MemberInfo"/> to set the <see cref="P:MemberBinding.Member"/> property equal to.</param>
         /// <param name="bindings">An array of <see cref="MemberBinding"/> objects to use to populate the <see cref="P:MemberMemberBindings.Bindings"/> collection.</param>
         /// <returns>A <see cref="MemberMemberBinding"/> that has the <see cref="P:MemberBinding.BindingType"/> property equal to <see cref="MemberBinding"/> and the <see cref="P:MemberBinding.Member"/> and <see cref="P:MemberMemberBindings.Bindings"/> properties set to the specified values.</returns>
-        public static MemberMemberBinding MemberBind(MemberInfo member, params MemberBinding[] bindings) {
+        public static MemberMemberBinding MemberBind (MemberInfo member, params MemberBinding[] bindings) {
             ContractUtils.RequiresNotNull(member, "member");
             ContractUtils.RequiresNotNull(bindings, "bindings");
             return MemberBind(member, (IEnumerable<MemberBinding>)bindings);
@@ -87,7 +87,7 @@ namespace System.Linq.Expressions {
         /// <param name="member">The <see cref="MemberInfo"/> to set the <see cref="P:MemberBinding.Member"/> property equal to.</param>
         /// <param name="bindings">An <see cref="IEnumerable{T}"/> that contains <see cref="MemberBinding"/> objects to use to populate the <see cref="P:MemberMemberBindings.Bindings"/> collection.</param>
         /// <returns>A <see cref="MemberMemberBinding"/> that has the <see cref="P:MemberBinding.BindingType"/> property equal to <see cref="MemberBinding"/> and the <see cref="P:MemberBinding.Member"/> and <see cref="P:MemberMemberBindings.Bindings"/> properties set to the specified values.</returns>
-        public static MemberMemberBinding MemberBind(MemberInfo member, IEnumerable<MemberBinding> bindings) {
+        public static MemberMemberBinding MemberBind (MemberInfo member, IEnumerable<MemberBinding> bindings) {
             ContractUtils.RequiresNotNull(member, "member");
             ContractUtils.RequiresNotNull(bindings, "bindings");
             ReadOnlyCollection<MemberBinding> roBindings = bindings.ToReadOnly();
@@ -107,7 +107,7 @@ namespace System.Linq.Expressions {
         /// the Member property set to the <see cref="PropertyInfo"/> that represents the property accessed in <paramref name="propertyAccessor"/>, 
         /// and <see cref="P:MemberMemberBindings.Bindings"/> properties set to the specified values.
         /// </returns>
-        public static MemberMemberBinding MemberBind(MethodInfo propertyAccessor, params MemberBinding[] bindings) {
+        public static MemberMemberBinding MemberBind (MethodInfo propertyAccessor, params MemberBinding[] bindings) {
             ContractUtils.RequiresNotNull(propertyAccessor, "propertyAccessor");
             return MemberBind(GetProperty(propertyAccessor), bindings);
         }
@@ -122,12 +122,12 @@ namespace System.Linq.Expressions {
         /// the Member property set to the <see cref="PropertyInfo"/> that represents the property accessed in <paramref name="propertyAccessor"/>, 
         /// and <see cref="P:MemberMemberBindings.Bindings"/> properties set to the specified values.
         /// </returns>
-        public static MemberMemberBinding MemberBind(MethodInfo propertyAccessor, IEnumerable<MemberBinding> bindings) {
+        public static MemberMemberBinding MemberBind (MethodInfo propertyAccessor, IEnumerable<MemberBinding> bindings) {
             ContractUtils.RequiresNotNull(propertyAccessor, "propertyAccessor");
             return MemberBind(GetProperty(propertyAccessor), bindings);
         }
 
-        private static void ValidateGettableFieldOrPropertyMember(MemberInfo member, out Type memberType) {
+        private static void ValidateGettableFieldOrPropertyMember (MemberInfo member, out Type memberType) {
             FieldInfo fi = member as FieldInfo;
             if (fi == null) {
                 PropertyInfo pi = member as PropertyInfo;
@@ -143,7 +143,7 @@ namespace System.Linq.Expressions {
             }
         }
         
-        private static void ValidateMemberInitArgs(Type type, ReadOnlyCollection<MemberBinding> bindings) {
+        private static void ValidateMemberInitArgs (Type type, ReadOnlyCollection<MemberBinding> bindings) {
             for (int i = 0, n = bindings.Count; i < n; i++) {
                 MemberBinding b = bindings[i];
                 ContractUtils.RequiresNotNull(b, "bindings");

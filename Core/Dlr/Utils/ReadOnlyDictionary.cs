@@ -36,25 +36,25 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1823:AvoidUnusedPrivateFields")]
             private readonly ICollection<T> _collection;
             
-            internal ReadOnlyWrapper(ICollection<T> collection) {
+            internal ReadOnlyWrapper (ICollection<T> collection) {
                 _collection = collection;
             }
 
             #region ICollection<T> Members
 
-            public void Add(T item) {
+            public void Add (T item) {
                 throw Error.CollectionReadOnly();
             }
 
-            public void Clear() {
+            public void Clear () {
                 throw Error.CollectionReadOnly();
             }
 
-            public bool Contains(T item) {
+            public bool Contains (T item) {
                 return _collection.Contains(item);
             }
 
-            public void CopyTo(T[] array, int arrayIndex) {
+            public void CopyTo (T[] array, int arrayIndex) {
                 _collection.CopyTo(array, arrayIndex);
             }
 
@@ -66,7 +66,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
                 get { return true; }
             }
 
-            public bool Remove(T item) {
+            public bool Remove (T item) {
                 throw Error.CollectionReadOnly();
             }
 
@@ -74,7 +74,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
 
             #region IEnumerable<T> Members
 
-            public IEnumerator<T> GetEnumerator() {
+            public IEnumerator<T> GetEnumerator () {
                 return _collection.GetEnumerator();
             }
 
@@ -82,7 +82,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
 
             #region IEnumerable Members
 
-            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator () {
                 return _collection.GetEnumerator();
             }
 
@@ -91,14 +91,14 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
 
         private readonly IDictionary<K, V> _dict;
 
-        internal ReadOnlyDictionary(IDictionary<K, V> dict) {
+        internal ReadOnlyDictionary (IDictionary<K, V> dict) {
             ReadOnlyDictionary<K, V> rodict = dict as ReadOnlyDictionary<K, V>;
             _dict = (rodict != null) ? rodict._dict : dict;
         }
 
         #region IDictionary<K,V> Members
 
-        public bool ContainsKey(K key) {
+        public bool ContainsKey (K key) {
             return _dict.ContainsKey(key);
         }
 
@@ -112,7 +112,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             }
         }
 
-        public bool TryGetValue(K key, out V value) {
+        public bool TryGetValue (K key, out V value) {
             return _dict.TryGetValue(key, out value);
         }
 
@@ -133,11 +133,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         }
 
 
-        void IDictionary<K, V>.Add(K key, V value) {
+        void IDictionary<K, V>.Add (K key, V value) {
             throw Error.CollectionReadOnly();
         }
 
-        bool IDictionary<K, V>.Remove(K key) {
+        bool IDictionary<K, V>.Remove (K key) {
             throw Error.CollectionReadOnly();
         }
 
@@ -154,11 +154,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
 
         #region ICollection<KeyValuePair<K,V>> Members
 
-        public bool Contains(KeyValuePair<K, V> item) {
+        public bool Contains (KeyValuePair<K, V> item) {
             return _dict.Contains(item);
         }
 
-        public void CopyTo(KeyValuePair<K, V>[] array, int arrayIndex) {
+        public void CopyTo (KeyValuePair<K, V>[] array, int arrayIndex) {
             _dict.CopyTo(array, arrayIndex);
         }
 
@@ -170,15 +170,15 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             get { return true; }
         }
 
-        void ICollection<KeyValuePair<K, V>>.Add(KeyValuePair<K, V> item) {
+        void ICollection<KeyValuePair<K, V>>.Add (KeyValuePair<K, V> item) {
             throw Error.CollectionReadOnly();
         }
 
-        void ICollection<KeyValuePair<K, V>>.Clear() {
+        void ICollection<KeyValuePair<K, V>>.Clear () {
             throw Error.CollectionReadOnly();
         }
 
-        bool ICollection<KeyValuePair<K,V>>.Remove(KeyValuePair<K, V> item) {
+        bool ICollection<KeyValuePair<K,V>>.Remove (KeyValuePair<K, V> item) {
             throw Error.CollectionReadOnly();
         }
 
@@ -186,7 +186,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
 
         #region IEnumerable<KeyValuePair<K,V>> Members
 
-        public IEnumerator<KeyValuePair<K, V>> GetEnumerator() {
+        public IEnumerator<KeyValuePair<K, V>> GetEnumerator () {
             return _dict.GetEnumerator();
         }
 
@@ -194,7 +194,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
 
         #region IEnumerable Members
 
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator () {
             return _dict.GetEnumerator();
         }
 

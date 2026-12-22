@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="name">The name of the member to delete.</param>
         /// <param name="ignoreCase">true if the name should be matched ignoring case; false otherwise.</param>
-        protected DeleteMemberBinder(string name, bool ignoreCase) {
+        protected DeleteMemberBinder (string name, bool ignoreCase) {
             ContractUtils.RequiresNotNull(name, "name");
 
             _name = name;
@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="target">The target of the dynamic delete member operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public DynamicMetaObject FallbackDeleteMember(DynamicMetaObject target) {
+        public DynamicMetaObject FallbackDeleteMember (DynamicMetaObject target) {
             return FallbackDeleteMember(target, null);
         }
 
@@ -77,7 +77,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic delete member operation.</param>
         /// <param name="errorSuggestion">The binding result to use if binding fails, or null.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public abstract DynamicMetaObject FallbackDeleteMember(DynamicMetaObject target, DynamicMetaObject errorSuggestion);
+        public abstract DynamicMetaObject FallbackDeleteMember (DynamicMetaObject target, DynamicMetaObject errorSuggestion);
 
         /// <summary>
         /// Performs the binding of the dynamic delete member operation.
@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic delete member operation.</param>
         /// <param name="args">An array of arguments of the dynamic delete member operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public sealed override DynamicMetaObject Bind(DynamicMetaObject target, DynamicMetaObject[] args) {
+        public sealed override DynamicMetaObject Bind (DynamicMetaObject target, DynamicMetaObject[] args) {
             ContractUtils.RequiresNotNull(target, "target");
             ContractUtils.Requires(args == null || args.Length == 0);
 

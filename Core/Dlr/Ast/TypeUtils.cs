@@ -32,14 +32,14 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         private const BindingFlags AnyStatic = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
         internal const MethodAttributes PublicStatic = MethodAttributes.Public | MethodAttributes.Static;
 
-        internal static Type GetNonNullableType(this Type type) {
+        internal static Type GetNonNullableType (this Type type) {
             if (IsNullableType(type)) {
                 return type.GetGenericArguments()[0];
             }
             return type;
         }
 
-        internal static Type GetNullableType(Type type) {
+        internal static Type GetNullableType (Type type) {
             Debug.Assert(type != null, "type cannot be null");
             if (type.IsValueType && !IsNullableType(type)) {
                 return typeof(Nullable<>).MakeTypePipeGenericType(type);
@@ -47,15 +47,15 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return type;
         }
 
-        internal static bool IsNullableType(this Type type) {
+        internal static bool IsNullableType (this Type type) {
             return type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>);
         }
 
-        internal static bool IsBool(Type type) {
+        internal static bool IsBool (Type type) {
             return GetNonNullableType(type) == typeof(bool);
         }
 
-        internal static bool IsNumeric(Type type) {
+        internal static bool IsNumeric (Type type) {
             type = GetNonNullableType(type);
             if (!type.IsEnum) {
                 switch (type.GetTypePipeTypeCode()) {
@@ -76,7 +76,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        internal static bool IsInteger(Type type) {
+        internal static bool IsInteger (Type type) {
             type = GetNonNullableType(type);
             if (type.IsEnum) {
                 return false;
@@ -97,7 +97,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         }
 
 
-        internal static bool IsArithmetic(Type type) {
+        internal static bool IsArithmetic (Type type) {
             type = GetNonNullableType(type);
             if (!type.IsEnum) {
                 switch (type.GetTypePipeTypeCode()) {
@@ -115,7 +115,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        internal static bool IsUnsignedInt(Type type) {
+        internal static bool IsUnsignedInt (Type type) {
             type = GetNonNullableType(type);
             if (!type.IsEnum) {
                 switch (type.GetTypePipeTypeCode()) {
@@ -128,7 +128,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        internal static bool IsIntegerOrBool(Type type) {
+        internal static bool IsIntegerOrBool (Type type) {
             type = GetNonNullableType(type);
             if (!type.IsEnum) {
                 switch (type.GetTypePipeTypeCode()) {
@@ -147,7 +147,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        public static bool AreEquivalent(Type t1, Type t2)
+        public static bool AreEquivalent (Type t1, Type t2)
         {
 #if TypePipe || SILVERLIGHT
             return t1 == t2;
@@ -156,7 +156,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
 #endif
         }
 
-        public static bool AreReferenceAssignable(Type dest, Type src) {
+        public static bool AreReferenceAssignable (Type dest, Type src) {
             // WARNING: This actually implements "Is this identity assignable and/or reference assignable?"
             if (AreEquivalent(dest, src)) {
                 return true;
@@ -168,7 +168,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         }
 
         // Checks if the type is a valid target for an instance call
-        internal static bool IsValidInstanceType(MemberInfo member, Type instanceType) {
+        internal static bool IsValidInstanceType (MemberInfo member, Type instanceType) {
             Type targetType = member.DeclaringType;
             if (AreReferenceAssignable(targetType, instanceType)) {
                 return true;
@@ -196,7 +196,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        internal static bool HasIdentityPrimitiveOrNullableConversion(Type source, Type dest) {
+        internal static bool HasIdentityPrimitiveOrNullableConversion (Type source, Type dest) {
             Debug.Assert(source != null && dest != null);
 
             // Identity conversion
@@ -223,7 +223,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        internal static bool HasReferenceConversion(Type source, Type dest) {
+        internal static bool HasReferenceConversion (Type source, Type dest) {
             Debug.Assert(source != null && dest != null);
 
             // void -> void conversion is handled elsewhere
@@ -259,31 +259,31 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        private static bool IsCovariant(Type t)
+        private static bool IsCovariant (Type t)
         {
             Debug.Assert(t != null);
             return 0 != (t.GenericParameterAttributes & GenericParameterAttributes.Covariant);
         }
 
-        private static bool IsContravariant(Type t)
+        private static bool IsContravariant (Type t)
         {
             Debug.Assert(t != null);
             return 0 != (t.GenericParameterAttributes & GenericParameterAttributes.Contravariant);
         }
 
-        private static bool IsInvariant(Type t)
+        private static bool IsInvariant (Type t)
         {
             Debug.Assert(t != null);
             return 0 == (t.GenericParameterAttributes & GenericParameterAttributes.VarianceMask);
         }
 
-        private static bool IsDelegate(Type t)
+        private static bool IsDelegate (Type t)
         {
             Debug.Assert(t != null);
             return t.IsSubclassOf(typeof(System.MulticastDelegate));
         }
 
-        internal static bool IsLegalExplicitVariantDelegateConversion(Type source, Type dest)
+        internal static bool IsLegalExplicitVariantDelegateConversion (Type source, Type dest)
         {
             Debug.Assert(source != null && dest != null);
 
@@ -355,7 +355,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return true;
         }
 
-        internal static bool IsConvertible(Type type) {
+        internal static bool IsConvertible (Type type) {
             type = GetNonNullableType(type);
             if (type.IsEnum) {
                 return true;
@@ -379,7 +379,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             }
         }
 
-        internal static bool HasReferenceEquality(Type left, Type right) {
+        internal static bool HasReferenceEquality (Type left, Type right) {
             if (left.IsValueType || right.IsValueType) {
                 return false;
             }
@@ -395,7 +395,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
                 AreReferenceAssignable(right, left);
         }
 
-        internal static bool HasBuiltInEqualityOperator(Type left, Type right) {
+        internal static bool HasBuiltInEqualityOperator (Type left, Type right) {
             // If we have an interface and a reference type then we can do 
             // reference equality.
             if (left.IsInterface && !right.IsValueType) {
@@ -428,7 +428,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        internal static bool IsImplicitlyConvertible(Type source, Type destination) {
+        internal static bool IsImplicitlyConvertible (Type source, Type destination) {
             return AreEquivalent(source, destination) ||                // identity conversion
                 IsImplicitNumericConversion(source, destination) ||
                 IsImplicitReferenceConversion(source, destination) ||
@@ -437,7 +437,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         }
 
 
-        internal static MethodInfo GetUserDefinedCoercionMethod(Type convertFrom, Type convertToType, bool implicitOnly) {
+        internal static MethodInfo GetUserDefinedCoercionMethod (Type convertFrom, Type convertToType, bool implicitOnly) {
             // check for implicit coercions first
             Type nnExprType = TypeUtils.GetNonNullableType(convertFrom);
             Type nnConvType = TypeUtils.GetNonNullableType(convertToType);
@@ -466,7 +466,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return null;
         }
 
-        internal static MethodInfo FindConversionOperator(MethodInfo[] methods, Type typeFrom, Type typeTo, bool implicitOnly) {
+        internal static MethodInfo FindConversionOperator (MethodInfo[] methods, Type typeFrom, Type typeTo, bool implicitOnly) {
             foreach (MethodInfo mi in methods) {
                 if (mi.Name != "op_Implicit" && (implicitOnly || mi.Name != "op_Explicit")) {
                     continue;
@@ -484,7 +484,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        private static bool IsImplicitNumericConversion(Type source, Type destination) {
+        private static bool IsImplicitNumericConversion (Type source, Type destination) {
             TypeCode tcSource = source.GetTypePipeTypeCode();
             TypeCode tcDest = destination.GetTypePipeTypeCode();
 
@@ -583,11 +583,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        private static bool IsImplicitReferenceConversion(Type source, Type destination) {
+        private static bool IsImplicitReferenceConversion (Type source, Type destination) {
             return destination.IsTypePipeAssignableFrom(source);
         }
 
-        private static bool IsImplicitBoxingConversion(Type source, Type destination) {
+        private static bool IsImplicitBoxingConversion (Type source, Type destination) {
             if (source.IsValueType && (destination == typeof(object) || destination == typeof(System.ValueType)))
                 return true;
             if (source.IsEnum && destination == typeof(System.Enum))
@@ -595,17 +595,17 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        private static bool IsImplicitNullableConversion(Type source, Type destination) {
+        private static bool IsImplicitNullableConversion (Type source, Type destination) {
             if (IsNullableType(destination))
                 return IsImplicitlyConvertible(GetNonNullableType(source), GetNonNullableType(destination));
             return false;
         }
 
-        internal static bool IsSameOrSubclass(Type type, Type subType) {
+        internal static bool IsSameOrSubclass (Type type, Type subType) {
             return AreEquivalent(type, subType) || subType.IsSubclassOf(type);
         }
 
-        internal static void ValidateType(Type type) {
+        internal static void ValidateType (Type type) {
             if (type.IsGenericTypeDefinition) {
                 throw Error.TypeIsGeneric(type);
             }
@@ -616,7 +616,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         }
 
         //from TypeHelper
-        internal static Type FindGenericType(Type definition, Type type) {
+        internal static Type FindGenericType (Type definition, Type type) {
             while (type != null && type != typeof(object)) {
                 if (type.IsGenericType && AreEquivalent(type.GetGenericTypeDefinition(), definition)) {
                     return type;
@@ -633,7 +633,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return null;
         }
 
-        internal static bool IsUnsigned(Type type) {
+        internal static bool IsUnsigned (Type type) {
             type = GetNonNullableType(type);
             switch (type.GetTypePipeTypeCode()) {
                 case TypeCode.Byte:
@@ -647,7 +647,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             }
         }
 
-        internal static bool IsFloatingPoint(Type type) {
+        internal static bool IsFloatingPoint (Type type) {
             type = GetNonNullableType(type);
             switch (type.GetTypePipeTypeCode()) {
                 case TypeCode.Single:
@@ -667,7 +667,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         /// op_False, because we have to do runtime lookup for those. It may
         /// not work right for unary operators in general.
         /// </summary>
-        internal static MethodInfo GetBooleanOperator(Type type, string name) {
+        internal static MethodInfo GetBooleanOperator (Type type, string name) {
             do {
                 MethodInfo result = type.GetMethodValidated(name, AnyStatic, null, new Type[] { type }, null);
                 if (result != null && result.IsSpecialName && !result.ContainsGenericParameters) {
@@ -678,7 +678,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return null;
         }
 
-        internal static Type GetNonRefType(this Type type) {
+        internal static Type GetNonRefType (this Type type) {
             return type.IsByRef ? type.GetElementType() : type;
         }
 
@@ -692,7 +692,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         /// create a whitelist for types in mscorlib (so we get the primitives)
         /// and System.Core (so we find Func/Action overloads, etc).
         /// </summary>
-        internal static bool CanCache(this Type t) {
+        internal static bool CanCache (this Type t) {
             // Note: we don't have to scan base or declaring types here.
             // There's no way for a type in mscorlib to derive from or be
             // contained in a type from another assembly. The only thing we

@@ -384,7 +384,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
     public class DomainTypeBaseBase
     {
-      public virtual void OverridingOverriddenMethod() { }
+      public virtual void OverridingOverriddenMethod () { }
       public virtual void ShadowingOverridenMethod () { }
       public virtual void OverridingShadowingMethod () { }
     }

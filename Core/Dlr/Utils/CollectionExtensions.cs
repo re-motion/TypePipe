@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
 #if !TypePipe
         [Pure]
 #endif
-        internal static ReadOnlyCollection<T> ToReadOnly<T>(this IEnumerable<T> enumerable) {
+        internal static ReadOnlyCollection<T> ToReadOnly<T> (this IEnumerable<T> enumerable) {
             if (enumerable == null) {
                 return EmptyReadOnlyCollection<T>.Instance;
             }
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         }
 
         // We could probably improve the hashing here
-        internal static int ListHashCode<T>(this IEnumerable<T> list) {
+        internal static int ListHashCode<T> (this IEnumerable<T> list) {
             var cmp = EqualityComparer<T>.Default;
             int h = 6551;
             foreach (T t in list) {
@@ -91,7 +91,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
 #if !TypePipe
         [Pure]
 #endif
-        internal static bool ListEquals<T>(this ICollection<T> first, ICollection<T> second) {
+        internal static bool ListEquals<T> (this ICollection<T> first, ICollection<T> second) {
             if (first.Count != second.Count) {
                 return false;
             }
@@ -108,14 +108,14 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return true;
         }
 
-        internal static IEnumerable<U> Select<T, U>(this IEnumerable<T> enumerable, Func<T, U> select) {
+        internal static IEnumerable<U> Select<T, U> (this IEnumerable<T> enumerable, Func<T, U> select) {
             foreach (T t in enumerable) {
                 yield return select(t);
             }
         }
 
         // Name needs to be different so it doesn't conflict with Enumerable.Select
-        internal static U[] Map<T, U>(this ICollection<T> collection, Func<T, U> select) {
+        internal static U[] Map<T, U> (this ICollection<T> collection, Func<T, U> select) {
             int count = collection.Count;
             U[] result = new U[count];
             count = 0;
@@ -125,7 +125,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return result;
         }
 
-        internal static IEnumerable<T> Where<T>(this IEnumerable<T> enumerable, Func<T, bool> where) {
+        internal static IEnumerable<T> Where<T> (this IEnumerable<T> enumerable, Func<T, bool> where) {
             foreach (T t in enumerable) {
                 if (where(t)) {
                     yield return t;
@@ -133,7 +133,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             }
         }
 
-        internal static bool Any<T>(this IEnumerable<T> source, Func<T, bool> predicate) {
+        internal static bool Any<T> (this IEnumerable<T> source, Func<T, bool> predicate) {
             foreach (T element in source) {
                 if (predicate(element)) {
                     return true;
@@ -142,7 +142,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return false;
         }
 
-        internal static bool All<T>(this IEnumerable<T> source, Func<T, bool> predicate) {
+        internal static bool All<T> (this IEnumerable<T> source, Func<T, bool> predicate) {
             foreach (T element in source) {
                 if (!predicate(element)) {
                     return false;
@@ -151,33 +151,33 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return true;
         }
 
-        internal static T[] RemoveFirst<T>(this T[] array) {
+        internal static T[] RemoveFirst<T> (this T[] array) {
             T[] result = new T[array.Length - 1];
             Array.Copy(array, 1, result, 0, result.Length);
             return result;
         }
 
-        internal static T[] RemoveLast<T>(this T[] array) {
+        internal static T[] RemoveLast<T> (this T[] array) {
             T[] result = new T[array.Length - 1];
             Array.Copy(array, 0, result, 0, result.Length);
             return result;
         }
 
-        internal static T[] AddFirst<T>(this IList<T> list, T item) {
+        internal static T[] AddFirst<T> (this IList<T> list, T item) {
             T[] res = new T[list.Count + 1];
             res[0] = item;
             list.CopyTo(res, 1);
             return res;
         }
 
-        internal static T[] AddLast<T>(this IList<T> list, T item) {
+        internal static T[] AddLast<T> (this IList<T> list, T item) {
             T[] res = new T[list.Count + 1];
             list.CopyTo(res, 0);
             res[list.Count] = item;
             return res;
         }
 
-        internal static T First<T>(this IEnumerable<T> source) {
+        internal static T First<T> (this IEnumerable<T> source) {
             var list = source as IList<T>;
             if (list != null) {
                 return list[0];
@@ -188,11 +188,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             throw new InvalidOperationException();
         }
 
-        internal static T Last<T>(this IList<T> list) {
+        internal static T Last<T> (this IList<T> list) {
             return list[list.Count - 1];
         }
 
-        internal static T[] Copy<T>(this T[] array) {
+        internal static T[] Copy<T> (this T[] array) {
             T[] copy = new T[array.Length];
             Array.Copy(array, copy, array.Length);
             return copy;

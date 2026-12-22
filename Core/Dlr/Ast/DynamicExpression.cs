@@ -42,13 +42,13 @@ namespace System.Linq.Expressions {
         private readonly CallSiteBinder _binder;
         private readonly Type _delegateType;
 
-        internal DynamicExpression(Type delegateType, CallSiteBinder binder) {
+        internal DynamicExpression (Type delegateType, CallSiteBinder binder) {
             Debug.Assert(delegateType.GetMethod("Invoke").GetReturnType() == typeof(object) || GetType() != typeof(DynamicExpression));
             _delegateType = delegateType;
             _binder = binder;
         }
 
-        internal static DynamicExpression Make(Type returnType, Type delegateType, CallSiteBinder binder, ReadOnlyCollection<Expression> arguments) {
+        internal static DynamicExpression Make (Type returnType, Type delegateType, CallSiteBinder binder, ReadOnlyCollection<Expression> arguments) {
             if (returnType == typeof(object)) {
                 return new DynamicExpressionN(delegateType, binder, arguments);
             } else {
@@ -56,7 +56,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal static DynamicExpression Make(Type returnType, Type delegateType, CallSiteBinder binder, Expression arg0) {
+        internal static DynamicExpression Make (Type returnType, Type delegateType, CallSiteBinder binder, Expression arg0) {
             if (returnType == typeof(object)) {
                 return new DynamicExpression1(delegateType, binder, arg0);
             } else {
@@ -64,7 +64,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal static DynamicExpression Make(Type returnType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1) {
+        internal static DynamicExpression Make (Type returnType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1) {
             if (returnType == typeof(object)) {
                 return new DynamicExpression2(delegateType, binder, arg0, arg1);
             } else {
@@ -72,7 +72,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal static DynamicExpression Make(Type returnType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2) {
+        internal static DynamicExpression Make (Type returnType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2) {
             if (returnType == typeof(object)) {
                 return new DynamicExpression3(delegateType, binder, arg0, arg1, arg2);
             } else {
@@ -80,7 +80,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal static DynamicExpression Make(Type returnType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2, Expression arg3) {
+        internal static DynamicExpression Make (Type returnType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2, Expression arg3) {
             if (returnType == typeof(object)) {
                 return new DynamicExpression4(delegateType, binder, arg0, arg1, arg2, arg3);
             } else {
@@ -127,14 +127,14 @@ namespace System.Linq.Expressions {
             get { return GetOrMakeArguments(); }
         }
 
-        internal virtual ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal virtual ReadOnlyCollection<Expression> GetOrMakeArguments () {
             throw ContractUtils.Unreachable;
         }
 
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitDynamic(this);
         }
 
@@ -145,7 +145,7 @@ namespace System.Linq.Expressions {
         /// This helper is provided to allow re-writing of nodes to not depend on the specific optimized
         /// subclass of DynamicExpression which is being used. 
         /// </summary>
-        internal virtual DynamicExpression Rewrite(Expression[] args) {
+        internal virtual DynamicExpression Rewrite (Expression[] args) {
             throw ContractUtils.Unreachable;
         }
 
@@ -156,7 +156,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="arguments">The <see cref="Arguments" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public DynamicExpression Update(IEnumerable<Expression> arguments) {
+        public DynamicExpression Update (IEnumerable<Expression> arguments) {
             if (arguments == Arguments) {
                 return this;
             }
@@ -166,7 +166,7 @@ namespace System.Linq.Expressions {
 
         #region IArgumentProvider Members
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             throw ContractUtils.Unreachable;
         }
 
@@ -182,12 +182,12 @@ namespace System.Linq.Expressions {
     internal class DynamicExpressionN : DynamicExpression, IArgumentProvider {
         private IList<Expression> _arguments;       // storage for the original IList or readonly collection.  See IArgumentProvider for more info.
 
-        internal DynamicExpressionN(Type delegateType, CallSiteBinder binder, IList<Expression> arguments)
+        internal DynamicExpressionN (Type delegateType, CallSiteBinder binder, IList<Expression> arguments)
             : base(delegateType, binder) {
             _arguments = arguments;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             return _arguments[index];
         }
 
@@ -197,11 +197,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(ref _arguments);
         }
 
-        internal override DynamicExpression Rewrite(Expression[] args) {
+        internal override DynamicExpression Rewrite (Expression[] args) {
             Debug.Assert(args.Length == ((IArgumentProvider)this).ArgumentCount);
 
             return Expression.MakeDynamic(DelegateType, Binder, args);
@@ -211,7 +211,7 @@ namespace System.Linq.Expressions {
     internal class TypedDynamicExpressionN : DynamicExpressionN {
         private readonly Type _returnType;
 
-        internal TypedDynamicExpressionN(Type returnType, Type delegateType, CallSiteBinder binder, IList<Expression> arguments)
+        internal TypedDynamicExpressionN (Type returnType, Type delegateType, CallSiteBinder binder, IList<Expression> arguments)
             : base(delegateType, binder, arguments) {
             Debug.Assert(delegateType.GetMethod("Invoke").GetReturnType() == returnType);
             _returnType = returnType;
@@ -225,12 +225,12 @@ namespace System.Linq.Expressions {
     internal class DynamicExpression1 : DynamicExpression, IArgumentProvider {
         private object _arg0;               // storage for the 1st argument or a readonly collection.  See IArgumentProvider for more info.
 
-        internal DynamicExpression1(Type delegateType, CallSiteBinder binder, Expression arg0)
+        internal DynamicExpression1 (Type delegateType, CallSiteBinder binder, Expression arg0)
             : base(delegateType, binder) {
             _arg0 = arg0;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 default: throw new InvalidOperationException();
@@ -243,11 +243,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override DynamicExpression Rewrite(Expression[] args) {
+        internal override DynamicExpression Rewrite (Expression[] args) {
             Debug.Assert(args.Length == 1);
 
             return Expression.MakeDynamic(DelegateType, Binder, args[0]);
@@ -257,7 +257,7 @@ namespace System.Linq.Expressions {
     internal sealed class TypedDynamicExpression1 : DynamicExpression1 {
         private readonly Type _retType;
 
-        internal TypedDynamicExpression1(Type retType, Type delegateType, CallSiteBinder binder, Expression arg0)
+        internal TypedDynamicExpression1 (Type retType, Type delegateType, CallSiteBinder binder, Expression arg0)
             : base(delegateType, binder, arg0) {
             _retType = retType;
         }
@@ -271,13 +271,13 @@ namespace System.Linq.Expressions {
         private object _arg0;                   // storage for the 1st argument or a readonly collection.  See IArgumentProvider for more info.
         private readonly Expression _arg1;      // storage for the 2nd argument
 
-        internal DynamicExpression2(Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1)
+        internal DynamicExpression2 (Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1)
             : base(delegateType, binder) {
             _arg0 = arg0;
             _arg1 = arg1;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 case 1: return _arg1;
@@ -291,11 +291,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override DynamicExpression Rewrite(Expression[] args) {
+        internal override DynamicExpression Rewrite (Expression[] args) {
             Debug.Assert(args.Length == 2);
 
             return Expression.MakeDynamic(DelegateType, Binder, args[0], args[1]);
@@ -305,7 +305,7 @@ namespace System.Linq.Expressions {
     internal sealed class TypedDynamicExpression2 : DynamicExpression2 {
         private readonly Type _retType;
 
-        internal TypedDynamicExpression2(Type retType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1)
+        internal TypedDynamicExpression2 (Type retType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1)
             : base(delegateType, binder, arg0, arg1) {
             _retType = retType;
         }
@@ -319,14 +319,14 @@ namespace System.Linq.Expressions {
         private object _arg0;                       // storage for the 1st argument or a readonly collection.  See IArgumentProvider for more info.
         private readonly Expression _arg1, _arg2;   // storage for the 2nd & 3rd arguments
 
-        internal DynamicExpression3(Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2)
+        internal DynamicExpression3 (Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2)
             : base(delegateType, binder) {
             _arg0 = arg0;
             _arg1 = arg1;
             _arg2 = arg2;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 case 1: return _arg1;
@@ -341,11 +341,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override DynamicExpression Rewrite(Expression[] args) {
+        internal override DynamicExpression Rewrite (Expression[] args) {
             Debug.Assert(args.Length == 3);
 
             return Expression.MakeDynamic(DelegateType, Binder, args[0], args[1], args[2]);
@@ -355,7 +355,7 @@ namespace System.Linq.Expressions {
     internal sealed class TypedDynamicExpression3 : DynamicExpression3 {
         private readonly Type _retType;
 
-        internal TypedDynamicExpression3(Type retType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2)
+        internal TypedDynamicExpression3 (Type retType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2)
             : base(delegateType, binder, arg0, arg1, arg2) {
             _retType = retType;
         }
@@ -369,7 +369,7 @@ namespace System.Linq.Expressions {
         private object _arg0;                               // storage for the 1st argument or a readonly collection.  See IArgumentProvider for more info.
         private readonly Expression _arg1, _arg2, _arg3;    // storage for the 2nd - 4th arguments
 
-        internal DynamicExpression4(Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2, Expression arg3)
+        internal DynamicExpression4 (Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2, Expression arg3)
             : base(delegateType, binder) {
             _arg0 = arg0;
             _arg1 = arg1;
@@ -377,7 +377,7 @@ namespace System.Linq.Expressions {
             _arg3 = arg3;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 case 1: return _arg1;
@@ -393,11 +393,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override DynamicExpression Rewrite(Expression[] args) {
+        internal override DynamicExpression Rewrite (Expression[] args) {
             Debug.Assert(args.Length == 4);
 
             return Expression.MakeDynamic(DelegateType, Binder, args[0], args[1], args[2], args[3]);
@@ -407,7 +407,7 @@ namespace System.Linq.Expressions {
     internal sealed class TypedDynamicExpression4 : DynamicExpression4 {
         private readonly Type _retType;
 
-        internal TypedDynamicExpression4(Type retType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2, Expression arg3)
+        internal TypedDynamicExpression4 (Type retType, Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2, Expression arg3)
             : base(delegateType, binder, arg0, arg1, arg2, arg3) {
             _retType = retType;
         }
@@ -434,7 +434,7 @@ namespace System.Linq.Expressions {
         /// <see cref="DynamicExpression.Binder">Binder</see>, and
         /// <see cref="DynamicExpression.Arguments">Arguments</see> set to the specified values.
         /// </returns>
-        public static DynamicExpression MakeDynamic(Type delegateType, CallSiteBinder binder, params Expression[] arguments) {
+        public static DynamicExpression MakeDynamic (Type delegateType, CallSiteBinder binder, params Expression[] arguments) {
             return MakeDynamic(delegateType, binder, (IEnumerable<Expression>)arguments);
         }
 
@@ -451,7 +451,7 @@ namespace System.Linq.Expressions {
         /// <see cref="DynamicExpression.Binder">Binder</see>, and
         /// <see cref="DynamicExpression.Arguments">Arguments</see> set to the specified values.
         /// </returns>
-        public static DynamicExpression MakeDynamic(Type delegateType, CallSiteBinder binder, IEnumerable<Expression> arguments) {
+        public static DynamicExpression MakeDynamic (Type delegateType, CallSiteBinder binder, IEnumerable<Expression> arguments) {
             ContractUtils.RequiresNotNull(delegateType, "delegateType");
             ContractUtils.RequiresNotNull(binder, "binder");
             if (!delegateType.IsSubclassOf(typeof(MulticastDelegate))) throw Error.TypeMustBeDerivedFromSystemDelegate();
@@ -477,7 +477,7 @@ namespace System.Linq.Expressions {
         /// <see cref="DynamicExpression.Binder">Binder</see>, and
         /// <see cref="DynamicExpression.Arguments">Arguments</see> set to the specified values.
         /// </returns>
-        public static DynamicExpression MakeDynamic(Type delegateType, CallSiteBinder binder, Expression arg0) {
+        public static DynamicExpression MakeDynamic (Type delegateType, CallSiteBinder binder, Expression arg0) {
             ContractUtils.RequiresNotNull(delegateType, "delegateType");
             ContractUtils.RequiresNotNull(binder, "binder");
             if (!delegateType.IsSubclassOf(typeof(MulticastDelegate))) throw Error.TypeMustBeDerivedFromSystemDelegate();
@@ -506,7 +506,7 @@ namespace System.Linq.Expressions {
         /// <see cref="DynamicExpression.Binder">Binder</see>, and
         /// <see cref="DynamicExpression.Arguments">Arguments</see> set to the specified values.
         /// </returns>
-        public static DynamicExpression MakeDynamic(Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1) {
+        public static DynamicExpression MakeDynamic (Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1) {
             ContractUtils.RequiresNotNull(delegateType, "delegateType");
             ContractUtils.RequiresNotNull(binder, "binder");
             if (!delegateType.IsSubclassOf(typeof(MulticastDelegate))) throw Error.TypeMustBeDerivedFromSystemDelegate();
@@ -538,7 +538,7 @@ namespace System.Linq.Expressions {
         /// <see cref="DynamicExpression.Binder">Binder</see>, and
         /// <see cref="DynamicExpression.Arguments">Arguments</see> set to the specified values.
         /// </returns>
-        public static DynamicExpression MakeDynamic(Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2) {
+        public static DynamicExpression MakeDynamic (Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2) {
             ContractUtils.RequiresNotNull(delegateType, "delegateType");
             ContractUtils.RequiresNotNull(binder, "binder");
             if (!delegateType.IsSubclassOf(typeof(MulticastDelegate))) throw Error.TypeMustBeDerivedFromSystemDelegate();
@@ -573,7 +573,7 @@ namespace System.Linq.Expressions {
         /// <see cref="DynamicExpression.Binder">Binder</see>, and
         /// <see cref="DynamicExpression.Arguments">Arguments</see> set to the specified values.
         /// </returns>
-        public static DynamicExpression MakeDynamic(Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2, Expression arg3) {
+        public static DynamicExpression MakeDynamic (Type delegateType, CallSiteBinder binder, Expression arg0, Expression arg1, Expression arg2, Expression arg3) {
             ContractUtils.RequiresNotNull(delegateType, "delegateType");
             ContractUtils.RequiresNotNull(binder, "binder");
             if (!delegateType.IsSubclassOf(typeof(MulticastDelegate))) throw Error.TypeMustBeDerivedFromSystemDelegate();
@@ -594,7 +594,7 @@ namespace System.Linq.Expressions {
             return DynamicExpression.Make(method.GetReturnType(), delegateType, binder, arg0, arg1, arg2, arg3);
         }
 
-        private static MethodInfo GetValidMethodForDynamic(Type delegateType) {
+        private static MethodInfo GetValidMethodForDynamic (Type delegateType) {
             var method = delegateType.GetMethod("Invoke");
             var pi = method.GetParametersCached();
             if (pi.Length == 0 || pi[0].ParameterType != typeof(CallSite)) throw Error.FirstArgumentMustBeCallSite();
@@ -617,7 +617,7 @@ namespace System.Linq.Expressions {
         /// The <see cref="DynamicExpression.DelegateType">DelegateType</see> property of the
         /// result will be inferred from the types of the arguments and the specified return type.
         /// </remarks>
-        public static DynamicExpression Dynamic(CallSiteBinder binder, Type returnType, params Expression[] arguments) {
+        public static DynamicExpression Dynamic (CallSiteBinder binder, Type returnType, params Expression[] arguments) {
             return Dynamic(binder, returnType, (IEnumerable<Expression>)arguments);
         }
 
@@ -637,7 +637,7 @@ namespace System.Linq.Expressions {
         /// The <see cref="DynamicExpression.DelegateType">DelegateType</see> property of the
         /// result will be inferred from the types of the arguments and the specified return type.
         /// </remarks>
-        public static DynamicExpression Dynamic(CallSiteBinder binder, Type returnType, Expression arg0) {
+        public static DynamicExpression Dynamic (CallSiteBinder binder, Type returnType, Expression arg0) {
             ContractUtils.RequiresNotNull(binder, "binder");
             ValidateDynamicArgument(arg0);
 
@@ -674,7 +674,7 @@ namespace System.Linq.Expressions {
         /// The <see cref="DynamicExpression.DelegateType">DelegateType</see> property of the
         /// result will be inferred from the types of the arguments and the specified return type.
         /// </remarks>
-        public static DynamicExpression Dynamic(CallSiteBinder binder, Type returnType, Expression arg0, Expression arg1) {
+        public static DynamicExpression Dynamic (CallSiteBinder binder, Type returnType, Expression arg0, Expression arg1) {
             ContractUtils.RequiresNotNull(binder, "binder");
             ValidateDynamicArgument(arg0);
             ValidateDynamicArgument(arg1);
@@ -716,7 +716,7 @@ namespace System.Linq.Expressions {
         /// The <see cref="DynamicExpression.DelegateType">DelegateType</see> property of the
         /// result will be inferred from the types of the arguments and the specified return type.
         /// </remarks>
-        public static DynamicExpression Dynamic(CallSiteBinder binder, Type returnType, Expression arg0, Expression arg1, Expression arg2) {
+        public static DynamicExpression Dynamic (CallSiteBinder binder, Type returnType, Expression arg0, Expression arg1, Expression arg2) {
             ContractUtils.RequiresNotNull(binder, "binder");
             ValidateDynamicArgument(arg0);
             ValidateDynamicArgument(arg1);
@@ -763,7 +763,7 @@ namespace System.Linq.Expressions {
         /// The <see cref="DynamicExpression.DelegateType">DelegateType</see> property of the
         /// result will be inferred from the types of the arguments and the specified return type.
         /// </remarks>
-        public static DynamicExpression Dynamic(CallSiteBinder binder, Type returnType, Expression arg0, Expression arg1, Expression arg2, Expression arg3) {
+        public static DynamicExpression Dynamic (CallSiteBinder binder, Type returnType, Expression arg0, Expression arg1, Expression arg2, Expression arg3) {
             ContractUtils.RequiresNotNull(binder, "binder");
             ValidateDynamicArgument(arg0);
             ValidateDynamicArgument(arg1);
@@ -811,7 +811,7 @@ namespace System.Linq.Expressions {
         /// The <see cref="DynamicExpression.DelegateType">DelegateType</see> property of the
         /// result will be inferred from the types of the arguments and the specified return type.
         /// </remarks>
-        public static DynamicExpression Dynamic(CallSiteBinder binder, Type returnType, IEnumerable<Expression> arguments) {
+        public static DynamicExpression Dynamic (CallSiteBinder binder, Type returnType, IEnumerable<Expression> arguments) {
             ContractUtils.RequiresNotNull(arguments, "arguments");
             ContractUtils.RequiresNotNull(returnType, "returnType");
 
@@ -820,7 +820,7 @@ namespace System.Linq.Expressions {
             return MakeDynamic(binder, returnType, args);
         }
 
-        private static DynamicExpression MakeDynamic(CallSiteBinder binder, Type returnType, ReadOnlyCollection<Expression> args) {
+        private static DynamicExpression MakeDynamic (CallSiteBinder binder, Type returnType, ReadOnlyCollection<Expression> args) {
             ContractUtils.RequiresNotNull(binder, "binder");
 
             for (int i = 0; i < args.Count; i++) {
@@ -843,7 +843,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static void ValidateDynamicArgument(Expression arg) {
+        private static void ValidateDynamicArgument (Expression arg) {
             RequiresCanRead(arg, "arguments");
             var type = arg.Type;
             ContractUtils.RequiresNotNull(type, "type");

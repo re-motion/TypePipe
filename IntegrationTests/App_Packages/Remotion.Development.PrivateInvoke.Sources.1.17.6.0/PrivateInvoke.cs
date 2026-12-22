@@ -341,7 +341,7 @@ namespace Remotion.Development.UnitTesting
       return GetNonPublicField(target, declaringType, fieldName);
     }
 
-    public static object GetNonPublicField(object target, Type declaringType, string fieldName)
+    public static object GetNonPublicField (object target, Type declaringType, string fieldName)
     {
       ArgumentUtility.CheckNotNull (nameof(target), target);
       ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);

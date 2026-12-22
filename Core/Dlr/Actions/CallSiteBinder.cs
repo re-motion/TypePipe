@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <summary>
         /// Initializes a new instance of the <see cref="CallSiteBinder"/> class.
         /// </summary>
-        protected CallSiteBinder() {
+        protected CallSiteBinder () {
         }
 
         /// <summary>
@@ -64,7 +64,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             internal readonly ReadOnlyCollection<ParameterExpression> Parameters;
             internal readonly LabelTarget ReturnLabel;
 
-            private LambdaSignature() {
+            private LambdaSignature () {
                 Type target = typeof(T);
                 if (!target.IsSubclassOf(typeof(MulticastDelegate))) {
                     throw Error.TypeParameterIsNotDelegate(target);
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// subsequent occurrences of the dynamic operation, Bind will be called again
         /// to produce a new <see cref="Expression"/> for the new argument types.
         /// </returns>
-        public abstract Expression Bind(object[] args, ReadOnlyCollection<ParameterExpression> parameters, LabelTarget returnLabel);
+        public abstract Expression Bind (object[] args, ReadOnlyCollection<ParameterExpression> parameters, LabelTarget returnLabel);
 
         /// <summary>
         /// Provides low-level runtime binding support.  Classes can override this and provide a direct
@@ -109,12 +109,12 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="site">The CallSite the bind is being performed for.</param>
         /// <param name="args">The arguments for the binder.</param>
         /// <returns>A new delegate which replaces the CallSite Target.</returns>
-        public virtual T BindDelegate<T>(CallSite<T> site, object[] args) where T : class {
+        public virtual T BindDelegate<T> (CallSite<T> site, object[] args) where T : class {
             return null;
         }
 
         
-        internal T BindCore<T>(CallSite<T> site, object[] args) where T : class {
+        internal T BindCore<T> (CallSite<T> site, object[] args) where T : class {
             //
             // Try to find a precompiled delegate, and return it if found.
             //
@@ -161,11 +161,11 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// </summary>
         /// <typeparam name="T">The type of target being added.</typeparam>
         /// <param name="target">The target delegate to be added to the cache.</param>
-        protected void CacheTarget<T>(T target) where T : class {
+        protected void CacheTarget<T> (T target) where T : class {
             GetRuleCache<T>().AddRule(target);
         }
 
-        private static Expression<T> Stitch<T>(Expression binding, LambdaSignature<T> signature) where T : class {
+        private static Expression<T> Stitch<T> (Expression binding, LambdaSignature<T> signature) where T : class {
             Type siteType = typeof(CallSite<T>);
 
             var body = new ReadOnlyCollectionBuilder<Expression>(3);
@@ -213,7 +213,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             );
         }
 
-        internal RuleCache<T> GetRuleCache<T>() where T : class {
+        internal RuleCache<T> GetRuleCache<T> () where T : class {
             // make sure we have cache.
             if (Cache == null) {
                 Interlocked.CompareExchange(ref Cache, new Dictionary<Type, object>(), null);

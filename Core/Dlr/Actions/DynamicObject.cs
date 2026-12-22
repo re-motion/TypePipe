@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Enables derived types to create a new instance of DynamicObject.  DynamicObject instances cannot be
         /// directly instantiated because they have no implementation of dynamic behavior.
         /// </summary>
-        protected DynamicObject() {
+        protected DynamicObject () {
         }
 
         #region Public Virtual APIs
@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="result">The result of the get operation.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-        public virtual bool TryGetMember(GetMemberBinder binder, out object result) {
+        public virtual bool TryGetMember (GetMemberBinder binder, out object result) {
             result = null;
             return false;
         }
@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="binder">The binder provided by the call site.</param>
         /// <param name="value">The value to set.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
-        public virtual bool TrySetMember(SetMemberBinder binder, object value) {
+        public virtual bool TrySetMember (SetMemberBinder binder, object value) {
             return false;
         }
 
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="binder">The binder provided by the call site.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
-        public virtual bool TryDeleteMember(DeleteMemberBinder binder) {
+        public virtual bool TryDeleteMember (DeleteMemberBinder binder) {
             return false;
         }
 
@@ -93,7 +93,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="result">The result of the invocation.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-        public virtual bool TryInvokeMember(InvokeMemberBinder binder, object[] args, out object result) {
+        public virtual bool TryInvokeMember (InvokeMemberBinder binder, object[] args, out object result) {
             result = null;
             return false;
         }
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="result">The result of the conversion.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-        public virtual bool TryConvert(ConvertBinder binder, out object result) {
+        public virtual bool TryConvert (ConvertBinder binder, out object result) {
             result = null;
             return false;
         }
@@ -122,7 +122,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="result">The created instance.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-        public virtual bool TryCreateInstance(CreateInstanceBinder binder, object[] args, out object result) {
+        public virtual bool TryCreateInstance (CreateInstanceBinder binder, object[] args, out object result) {
             result = null;
             return false;
         }
@@ -137,7 +137,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="result">The result of the invocation.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-        public virtual bool TryInvoke(InvokeBinder binder, object[] args, out object result) {
+        public virtual bool TryInvoke (InvokeBinder binder, object[] args, out object result) {
             result = null;
             return false;
         }
@@ -152,7 +152,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="result">The result of the operation.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-        public virtual bool TryBinaryOperation(BinaryOperationBinder binder, object arg, out object result) {
+        public virtual bool TryBinaryOperation (BinaryOperationBinder binder, object arg, out object result) {
             result = null;
             return false;
         }
@@ -166,7 +166,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="result">The result of the operation.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-        public virtual bool TryUnaryOperation(UnaryOperationBinder binder, out object result) {
+        public virtual bool TryUnaryOperation (UnaryOperationBinder binder, out object result) {
             result = null;
             return false;
         }
@@ -181,7 +181,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="result">The result of the operation.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-        public virtual bool TryGetIndex(GetIndexBinder binder, object[] indexes, out object result) {
+        public virtual bool TryGetIndex (GetIndexBinder binder, object[] indexes, out object result) {
             result = null;
             return false;
         }
@@ -196,7 +196,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="value">The value to set.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-        public virtual bool TrySetIndex(SetIndexBinder binder, object[] indexes, object value) {
+        public virtual bool TrySetIndex (SetIndexBinder binder, object[] indexes, object value) {
             return false;
         }
 
@@ -208,7 +208,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="binder">The binder provided by the call site.</param>
         /// <param name="indexes">The indexes to be deleted.</param>
         /// <returns>true if the operation is complete, false if the call site should determine behavior.</returns>
-        public virtual bool TryDeleteIndex(DeleteIndexBinder binder, object[] indexes) {
+        public virtual bool TryDeleteIndex (DeleteIndexBinder binder, object[] indexes) {
             return false;
         }
 
@@ -217,7 +217,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <returns>The list of dynamic member names.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1024:UsePropertiesWhereAppropriate")]
-        public virtual System.Collections.Generic.IEnumerable<string> GetDynamicMemberNames() {
+        public virtual System.Collections.Generic.IEnumerable<string> GetDynamicMemberNames () {
             return new string[0];
         }
         #endregion
@@ -226,16 +226,16 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
         private sealed class MetaDynamic : DynamicMetaObject {
 
-            internal MetaDynamic(Expression expression, DynamicObject value)
+            internal MetaDynamic (Expression expression, DynamicObject value)
                 : base(expression, BindingRestrictions.Empty, value) {
             }
 
-            public override System.Collections.Generic.IEnumerable<string> GetDynamicMemberNames()
+            public override System.Collections.Generic.IEnumerable<string> GetDynamicMemberNames ()
             {
                 return Value.GetDynamicMemberNames();
             }
 
-            public override DynamicMetaObject BindGetMember(GetMemberBinder binder) {
+            public override DynamicMetaObject BindGetMember (GetMemberBinder binder) {
                 if (IsOverridden("TryGetMember")) {
                     return CallMethodWithResult("TryGetMember", binder, NoArgs, (e) => binder.FallbackGetMember(this, e));
                 }
@@ -243,7 +243,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindGetMember(binder);
             }
 
-            public override DynamicMetaObject BindSetMember(SetMemberBinder binder, DynamicMetaObject value) {
+            public override DynamicMetaObject BindSetMember (SetMemberBinder binder, DynamicMetaObject value) {
                 if (IsOverridden("TrySetMember")) {
                     return CallMethodReturnLast("TrySetMember", binder, NoArgs, value.Expression, (e) => binder.FallbackSetMember(this, value, e));
                 }
@@ -251,7 +251,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindSetMember(binder, value);
             }
 
-            public override DynamicMetaObject BindDeleteMember(DeleteMemberBinder binder) {
+            public override DynamicMetaObject BindDeleteMember (DeleteMemberBinder binder) {
                 if (IsOverridden("TryDeleteMember")) {
                     return CallMethodNoResult("TryDeleteMember", binder, NoArgs, (e) => binder.FallbackDeleteMember(this, e));
                 }
@@ -259,7 +259,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindDeleteMember(binder);
             }
 
-            public override DynamicMetaObject BindConvert(ConvertBinder binder) {
+            public override DynamicMetaObject BindConvert (ConvertBinder binder) {
                 if (IsOverridden("TryConvert")) {
                     return CallMethodWithResult("TryConvert", binder, NoArgs, (e) => binder.FallbackConvert(this, e));
                 }
@@ -267,7 +267,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindConvert(binder);
             }
 
-            public override DynamicMetaObject BindInvokeMember(InvokeMemberBinder binder, DynamicMetaObject[] args) {
+            public override DynamicMetaObject BindInvokeMember (InvokeMemberBinder binder, DynamicMetaObject[] args) {
                 // Generate a tree like:
                 //
                 // {
@@ -303,7 +303,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             }
 
 
-            public override DynamicMetaObject BindCreateInstance(CreateInstanceBinder binder, DynamicMetaObject[] args) {
+            public override DynamicMetaObject BindCreateInstance (CreateInstanceBinder binder, DynamicMetaObject[] args) {
                 if (IsOverridden("TryCreateInstance")) {
                     return CallMethodWithResult("TryCreateInstance", binder, DynamicMetaObject.GetExpressions(args), (e) => binder.FallbackCreateInstance(this, args, e));
                 }
@@ -311,7 +311,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindCreateInstance(binder, args);
             }
 
-            public override DynamicMetaObject BindInvoke(InvokeBinder binder, DynamicMetaObject[] args) {
+            public override DynamicMetaObject BindInvoke (InvokeBinder binder, DynamicMetaObject[] args) {
                 if (IsOverridden("TryInvoke")) {
                     return CallMethodWithResult("TryInvoke", binder, DynamicMetaObject.GetExpressions(args), (e) => binder.FallbackInvoke(this, args, e));
                 }
@@ -319,7 +319,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindInvoke(binder, args);
             }
 
-            public override DynamicMetaObject BindBinaryOperation(BinaryOperationBinder binder, DynamicMetaObject arg) {
+            public override DynamicMetaObject BindBinaryOperation (BinaryOperationBinder binder, DynamicMetaObject arg) {
                 if (IsOverridden("TryBinaryOperation")) {
                     return CallMethodWithResult("TryBinaryOperation", binder, DynamicMetaObject.GetExpressions(new DynamicMetaObject[] {arg}), (e) => binder.FallbackBinaryOperation(this, arg, e));
                 }
@@ -327,7 +327,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindBinaryOperation(binder, arg);
             }
 
-            public override DynamicMetaObject BindUnaryOperation(UnaryOperationBinder binder) {
+            public override DynamicMetaObject BindUnaryOperation (UnaryOperationBinder binder) {
                 if (IsOverridden("TryUnaryOperation")) {
                     return CallMethodWithResult("TryUnaryOperation", binder, NoArgs, (e) => binder.FallbackUnaryOperation(this, e));
                 }
@@ -335,7 +335,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindUnaryOperation(binder);
             }
 
-            public override DynamicMetaObject BindGetIndex(GetIndexBinder binder, DynamicMetaObject[] indexes) {
+            public override DynamicMetaObject BindGetIndex (GetIndexBinder binder, DynamicMetaObject[] indexes) {
                 if (IsOverridden("TryGetIndex")) {
                     return CallMethodWithResult("TryGetIndex", binder, DynamicMetaObject.GetExpressions(indexes), (e) => binder.FallbackGetIndex(this, indexes, e));
                 }
@@ -343,7 +343,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindGetIndex(binder, indexes);
             }
 
-            public override DynamicMetaObject BindSetIndex(SetIndexBinder binder, DynamicMetaObject[] indexes, DynamicMetaObject value) {
+            public override DynamicMetaObject BindSetIndex (SetIndexBinder binder, DynamicMetaObject[] indexes, DynamicMetaObject value) {
                 if (IsOverridden("TrySetIndex")) {
                     return CallMethodReturnLast("TrySetIndex", binder, DynamicMetaObject.GetExpressions(indexes), value.Expression, (e) => binder.FallbackSetIndex(this, indexes, value, e));
                 }
@@ -351,7 +351,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindSetIndex(binder, indexes, value);
             }
 
-            public override DynamicMetaObject BindDeleteIndex(DeleteIndexBinder binder, DynamicMetaObject[] indexes) {
+            public override DynamicMetaObject BindDeleteIndex (DeleteIndexBinder binder, DynamicMetaObject[] indexes) {
                 if (IsOverridden("TryDeleteIndex")) {
                     return CallMethodNoResult("TryDeleteIndex", binder, DynamicMetaObject.GetExpressions(indexes), (e) => binder.FallbackDeleteIndex(this, indexes, e));
                 }
@@ -359,11 +359,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return base.BindDeleteIndex(binder, indexes);
             }
 
-            private delegate DynamicMetaObject Fallback(DynamicMetaObject errorSuggestion);
+            private delegate DynamicMetaObject Fallback (DynamicMetaObject errorSuggestion);
 
             private readonly static Expression[] NoArgs = new Expression[0];
 
-            private static Expression[] GetConvertedArgs(params Expression[] args) {
+            private static Expression[] GetConvertedArgs (params Expression[] args) {
                 ReadOnlyCollectionBuilder<Expression> paramArgs = new ReadOnlyCollectionBuilder<Expression>(args.Length);
 
                 for (int i = 0; i < args.Length; i++) {
@@ -377,7 +377,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// Helper method for generating expressions that assign byRef call
             /// parameters back to their original variables
             /// </summary>
-            private static Expression ReferenceArgAssign(Expression callArgs, Expression[] args) {
+            private static Expression ReferenceArgAssign (Expression callArgs, Expression[] args) {
                 ReadOnlyCollectionBuilder<Expression> block = null;
 
                 for (int i = 0; i < args.Length; i++) {
@@ -413,14 +413,14 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// to be passed to the method as an object[], or NoArgs to signify that
             /// the target method takes no object[] parameter.
             /// </summary>
-            private static Expression[] BuildCallArgs(DynamicMetaObjectBinder binder, Expression[] parameters, Expression arg0, Expression arg1) {
+            private static Expression[] BuildCallArgs (DynamicMetaObjectBinder binder, Expression[] parameters, Expression arg0, Expression arg1) {
                 if (!object.ReferenceEquals(parameters, NoArgs))
                     return arg1 != null ? new Expression[] { Constant(binder), arg0, arg1 } : new Expression[] { Constant(binder), arg0 };
                 else
                     return arg1 != null ? new Expression[] { Constant(binder), arg1 } : new Expression[] { Constant(binder) };
             }
 
-            private static ConstantExpression Constant(DynamicMetaObjectBinder binder) {
+            private static ConstantExpression Constant (DynamicMetaObjectBinder binder) {
                 Type t = binder.GetType();
                 while (!t.IsVisible) {
                     t = t.BaseType;
@@ -432,7 +432,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// Helper method for generating a MetaObject which calls a
             /// specific method on Dynamic that returns a result
             /// </summary>
-            private DynamicMetaObject CallMethodWithResult(string methodName, DynamicMetaObjectBinder binder, Expression[] args, Fallback fallback) {
+            private DynamicMetaObject CallMethodWithResult (string methodName, DynamicMetaObjectBinder binder, Expression[] args, Fallback fallback) {
                 return CallMethodWithResult(methodName, binder, args, fallback, null);
             }
 
@@ -440,7 +440,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// Helper method for generating a MetaObject which calls a
             /// specific method on Dynamic that returns a result
             /// </summary>
-            private DynamicMetaObject CallMethodWithResult(string methodName, DynamicMetaObjectBinder binder, Expression[] args, Fallback fallback, Fallback fallbackInvoke) {
+            private DynamicMetaObject CallMethodWithResult (string methodName, DynamicMetaObjectBinder binder, Expression[] args, Fallback fallback, Fallback fallbackInvoke) {
                 //
                 // First, call fallback to do default binding
                 // This produces either an error or a call to a .NET member
@@ -468,7 +468,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// to the method as an object[] or NoArgs to signify that
             /// the target method takes no parameters.
             /// </summary>
-            private DynamicMetaObject BuildCallMethodWithResult(string methodName, DynamicMetaObjectBinder binder, Expression[] args, DynamicMetaObject fallbackResult, Fallback fallbackInvoke) {
+            private DynamicMetaObject BuildCallMethodWithResult (string methodName, DynamicMetaObjectBinder binder, Expression[] args, DynamicMetaObject fallbackResult, Fallback fallbackInvoke) {
                 if (!IsOverridden(methodName)) {
                     return fallbackResult;
                 }
@@ -571,7 +571,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// to the method as an object[] or NoArgs to signify that
             /// the target method takes no parameters.
             /// </summary>
-            private DynamicMetaObject CallMethodReturnLast(string methodName, DynamicMetaObjectBinder binder, Expression[] args, Expression value, Fallback fallback) {
+            private DynamicMetaObject CallMethodReturnLast (string methodName, DynamicMetaObjectBinder binder, Expression[] args, Expression value, Fallback fallback) {
                 //
                 // First, call fallback to do default binding
                 // This produces either an error or a call to a .NET member
@@ -637,7 +637,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// to the method as an object[] or NoArgs to signify that
             /// the target method takes no parameters.
             /// </summary>
-            private DynamicMetaObject CallMethodNoResult(string methodName, DynamicMetaObjectBinder binder, Expression[] args, Fallback fallback) {
+            private DynamicMetaObject CallMethodNoResult (string methodName, DynamicMetaObjectBinder binder, Expression[] args, Fallback fallback) {
                 //
                 // First, call fallback to do default binding
                 // This produces either an error or a call to a .NET member
@@ -692,7 +692,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// implementation for the method provided then Dynamic falls back to the base class
             /// behavior which lets the call site determine how the binder is performed.
             /// </summary>
-            private bool IsOverridden(string method) {
+            private bool IsOverridden (string method) {
                 var methods = Value.GetType().GetMember(method, MemberTypes.Method, BindingFlags.Public | BindingFlags.Instance);
 
                 foreach (MethodInfo mi in methods) {
@@ -708,7 +708,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// Returns a Restrictions object which includes our current restrictions merged
             /// with a restriction limiting our type
             /// </summary>
-            private BindingRestrictions GetRestrictions() {
+            private BindingRestrictions GetRestrictions () {
                 Debug.Assert(Restrictions == BindingRestrictions.Empty, "We don't merge, restrictions are always empty");
 
                 return BindingRestrictions.GetTypeRestriction(this);
@@ -717,7 +717,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// <summary>
             /// Returns our Expression converted to DynamicObject
             /// </summary>
-            private Expression GetLimitedSelf() {
+            private Expression GetLimitedSelf () {
                 // Convert to DynamicObject rather than LimitType, because
                 // the limit type might be non-public.
                 if (TypeUtils.AreEquivalent(Expression.Type, typeof(DynamicObject))) {
@@ -737,11 +737,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             // (and cannot) implement binding semantics. It is just so the DO
             // can use the Name and IgnoreCase properties.
             private sealed class GetBinderAdapter : GetMemberBinder {
-                internal GetBinderAdapter(InvokeMemberBinder binder)
+                internal GetBinderAdapter (InvokeMemberBinder binder)
                     : base(binder.Name, binder.IgnoreCase) {
                 }
 
-                public override DynamicMetaObject FallbackGetMember(DynamicMetaObject target, DynamicMetaObject errorSuggestion) {
+                public override DynamicMetaObject FallbackGetMember (DynamicMetaObject target, DynamicMetaObject errorSuggestion) {
                     throw new NotSupportedException();
                 }
             }
@@ -756,7 +756,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// The object can be encapsulated inside of another MetaObject to
         /// provide custom behavior for individual actions.
         /// </summary>
-        public virtual DynamicMetaObject GetMetaObject(Expression parameter) {
+        public virtual DynamicMetaObject GetMetaObject (Expression parameter) {
             return new MetaDynamic(parameter, this);
         }
 

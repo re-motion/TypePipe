@@ -40,7 +40,7 @@ namespace System.Linq.Expressions {
         private readonly Expression _lambda;
         private readonly Type _returnType;
 
-        internal InvocationExpression(Expression lambda, IList<Expression> arguments, Type returnType) {
+        internal InvocationExpression (Expression lambda, IList<Expression> arguments, Type returnType) {
             _lambda = lambda;
             _arguments = arguments;
             _returnType = returnType;
@@ -85,7 +85,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">The <see cref="Expression" /> property of the result.</param>
         /// <param name="arguments">The <see cref="Arguments" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public InvocationExpression Update(Expression expression, IEnumerable<Expression> arguments) {
+        public InvocationExpression Update (Expression expression, IEnumerable<Expression> arguments) {
             if (expression == Expression && arguments == Arguments) {
                 return this;
             }
@@ -93,7 +93,7 @@ namespace System.Linq.Expressions {
             return Expression.Invoke(expression, arguments);
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             return _arguments[index];
         }
 
@@ -106,11 +106,11 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitInvocation(this);
         }
 
-        internal InvocationExpression Rewrite(Expression lambda, Expression[] arguments) {
+        internal InvocationExpression Rewrite (Expression lambda, Expression[] arguments) {
             Debug.Assert(lambda != null);
             Debug.Assert(arguments == null || arguments.Length == _arguments.Count);
 
@@ -150,7 +150,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="expression" />.Type does not represent a delegate type or an <see cref="T:System.Linq.Expressions.Expression`1" />.-or-The <see cref="P:System.Linq.Expressions.Expression.Type" /> property of an element of <paramref name="arguments" /> is not assignable to the type of the corresponding parameter of the delegate represented by <paramref name="expression" />.</exception>
         ///<exception cref="T:System.InvalidOperationException">
         ///<paramref name="arguments" /> does not contain the same number of elements as the list of parameters for the delegate represented by <paramref name="expression" />.</exception>
-        public static InvocationExpression Invoke(Expression expression, params Expression[] arguments) {
+        public static InvocationExpression Invoke (Expression expression, params Expression[] arguments) {
             return Invoke(expression, (IEnumerable<Expression>)arguments);
         }
 
@@ -176,7 +176,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="expression" />.Type does not represent a delegate type or an <see cref="T:System.Linq.Expressions.Expression`1" />.-or-The <see cref="P:System.Linq.Expressions.Expression.Type" /> property of an element of <paramref name="arguments" /> is not assignable to the type of the corresponding parameter of the delegate represented by <paramref name="expression" />.</exception>
         ///<exception cref="T:System.InvalidOperationException">
         ///<paramref name="arguments" /> does not contain the same number of elements as the list of parameters for the delegate represented by <paramref name="expression" />.</exception>
-        public static InvocationExpression Invoke(Expression expression, IEnumerable<Expression> arguments) {
+        public static InvocationExpression Invoke (Expression expression, IEnumerable<Expression> arguments) {
             RequiresCanRead(expression, "expression");
 
             var args = arguments.ToReadOnly();
@@ -189,7 +189,7 @@ namespace System.Linq.Expressions {
         /// Gets the delegate's Invoke method; used by InvocationExpression.
         /// </summary>
         /// <param name="expression">The expression to be invoked.</param>
-        internal static MethodInfo GetInvokeMethod(Expression expression) {
+        internal static MethodInfo GetInvokeMethod (Expression expression) {
             Type delegateType = expression.Type;
             if (!expression.Type.IsSubclassOf(typeof(MulticastDelegate))) {
                 Type exprType = TypeUtils.FindGenericType(typeof(Expression<>), expression.Type);

@@ -34,7 +34,7 @@ namespace System.Linq.Expressions {
         private readonly ReadOnlyCollection<Expression> _testValues;
         private readonly Expression _body;
 
-        internal SwitchCase(Expression body, ReadOnlyCollection<Expression> testValues) {
+        internal SwitchCase (Expression body, ReadOnlyCollection<Expression> testValues) {
             _body = body;
             _testValues = testValues;
         }
@@ -57,7 +57,7 @@ namespace System.Linq.Expressions {
         /// Returns a <see cref="String"/> that represents the current <see cref="Object"/>. 
         /// </summary>
         /// <returns>A <see cref="String"/> that represents the current <see cref="Object"/>. </returns>
-        public override string ToString() {
+        public override string ToString () {
             return ExpressionStringBuilder.SwitchCaseToString(this);
         }
 
@@ -69,7 +69,7 @@ namespace System.Linq.Expressions {
         /// <param name="testValues">The <see cref="TestValues" /> property of the result.</param>
         /// <param name="body">The <see cref="Body" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public SwitchCase Update(IEnumerable<Expression> testValues, Expression body) {
+        public SwitchCase Update (IEnumerable<Expression> testValues, Expression body) {
             if (testValues == TestValues && body == Body) {
                 return this;
             }
@@ -84,7 +84,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">The body of the case.</param>
         /// <param name="testValues">The test values of the case.</param>
         /// <returns>The created <see cref="T:SwitchCase">SwitchCase</see>.</returns>
-        public static SwitchCase SwitchCase(Expression body, params Expression[] testValues) {
+        public static SwitchCase SwitchCase (Expression body, params Expression[] testValues) {
             return SwitchCase(body, (IEnumerable<Expression>)testValues);
         }
 
@@ -94,7 +94,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">The body of the case.</param>
         /// <param name="testValues">The test values of the case.</param>
         /// <returns>The created <see cref="T:SwitchCase">SwitchCase</see>.</returns>
-        public static SwitchCase SwitchCase(Expression body, IEnumerable<Expression> testValues) {
+        public static SwitchCase SwitchCase (Expression body, IEnumerable<Expression> testValues) {
             RequiresCanRead(body, "body");
             
             var values = testValues.ToReadOnly();

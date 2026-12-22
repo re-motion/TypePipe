@@ -197,7 +197,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
     public class DomainType
     {
-      static DomainType() { }
+      static DomainType () { }
 
       protected internal DomainType (out int i) { i = 7; }
       internal DomainType (string inaccessible) { Dev.Null = inaccessible; }

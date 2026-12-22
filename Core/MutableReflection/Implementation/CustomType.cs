@@ -265,12 +265,12 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       return CustomAttributeFinder.IsDefined (this, attributeType, inherit);
     }
 
-    public override Type[] GetNestedTypes(BindingFlags bindingAttr)
+    public override Type[] GetNestedTypes (BindingFlags bindingAttr)
     {
       return _memberSelector.SelectTypes (GetAllNestedTypes(), bindingAttr).ToArray();
     }
 
-    public override Type GetNestedType(string name, BindingFlags bindingAttr)
+    public override Type GetNestedType (string name, BindingFlags bindingAttr)
     {
       // TODO 4744
       // When we implement this we need to use a "NestedTypeOnTypeInstantiation" similiar to othe other MemberXXXOnTypeInstantiation.

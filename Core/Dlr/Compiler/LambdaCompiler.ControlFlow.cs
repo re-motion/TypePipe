@@ -27,7 +27,7 @@ namespace System.Linq.Expressions.Compiler {
     // break, contiue, return, exceptions, etc
     partial class LambdaCompiler {
 
-        private LabelInfo EnsureLabel(LabelTarget node) {
+        private LabelInfo EnsureLabel (LabelTarget node) {
             LabelInfo result;
             if (!_labelInfo.TryGetValue(node, out result)) {
                 _labelInfo.Add(node, result = new LabelInfo(_ilg, node, false));
@@ -35,13 +35,13 @@ namespace System.Linq.Expressions.Compiler {
             return result;
         }
 
-        private LabelInfo ReferenceLabel(LabelTarget node) {
+        private LabelInfo ReferenceLabel (LabelTarget node) {
             LabelInfo result = EnsureLabel(node);
             result.Reference(_labelBlock);
             return result;
         }
 
-        private LabelInfo DefineLabel(LabelTarget node) {
+        private LabelInfo DefineLabel (LabelTarget node) {
             if (node == null) {
                 return new LabelInfo(_ilg, null, false);
             }
@@ -50,17 +50,17 @@ namespace System.Linq.Expressions.Compiler {
             return result;
         }
 
-        private void PushLabelBlock(LabelScopeKind type) {
+        private void PushLabelBlock (LabelScopeKind type) {
             _labelBlock = new LabelScopeInfo(_labelBlock, type);
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "kind")]
-        private void PopLabelBlock(LabelScopeKind kind) {
+        private void PopLabelBlock (LabelScopeKind kind) {
             Debug.Assert(_labelBlock != null && _labelBlock.Kind == kind);
             _labelBlock = _labelBlock.Parent;
         }
 
-        private void EmitLabelExpression(Expression expr, CompilationFlags flags) {
+        private void EmitLabelExpression (Expression expr, CompilationFlags flags) {
             var node = (LabelExpression)expr;
             Debug.Assert(node.Target != null);
 
@@ -97,7 +97,7 @@ namespace System.Linq.Expressions.Compiler {
             label.Mark();
         }
 
-        private void EmitGotoExpression(Expression expr, CompilationFlags flags) {
+        private void EmitGotoExpression (Expression expr, CompilationFlags flags) {
             var node = (GotoExpression)expr;
             var labelInfo = ReferenceLabel(node.Target);
 
@@ -129,13 +129,13 @@ namespace System.Linq.Expressions.Compiler {
         // void. Even though the code is unreachable, we still have to
         // generate correct IL. We can get rid of this once we have better
         // reachability analysis.
-        private void EmitUnreachable(Expression node, CompilationFlags flags) {
+        private void EmitUnreachable (Expression node, CompilationFlags flags) {
             if (node.Type != typeof(void) && (flags & CompilationFlags.EmitAsVoidType) == 0) {
                 _ilg.EmitDefault(node.Type);
             }
         }
 
-        private bool TryPushLabelBlock(Expression node) {
+        private bool TryPushLabelBlock (Expression node) {
             // Anything that is "statement-like" -- e.g. has no associated
             // stack state can be jumped into, with the exception of try-blocks
             // We indicate this by a "Block"
@@ -207,7 +207,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void DefineBlockLabels(Expression node) {
+        private void DefineBlockLabels (Expression node) {
             var block = node as BlockExpression;
             if (block == null || block is SpilledExpressionBlock) {
                 return;
@@ -225,7 +225,7 @@ namespace System.Linq.Expressions.Compiler {
         // See if this lambda has a return label
         // If so, we'll create it now and mark it as allowing the "ret" opcode
         // This allows us to generate better IL
-        private void AddReturnLabel(LambdaExpression lambda) {
+        private void AddReturnLabel (LambdaExpression lambda) {
             var expression = lambda.Body;
 
             while (true) {

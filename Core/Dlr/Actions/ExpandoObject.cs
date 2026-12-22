@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <summary>
         /// Creates a new ExpandoObject with no members.
         /// </summary>
-        public ExpandoObject() {
+        public ExpandoObject () {
             _data = ExpandoData.Empty;
             LockObject = new object();
         }
@@ -62,7 +62,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// class has changed a full lookup for the slot will be performed and the correct
         /// value will be retrieved.
         /// </summary>
-        internal bool TryGetValue(object indexClass, int index, string name, bool ignoreCase, out object value) {
+        internal bool TryGetValue (object indexClass, int index, string name, bool ignoreCase, out object value) {
             // read the data now.  The data is immutable so we get a consistent view.
             // If there's a concurrent writer they will replace data and it just appears
             // that we won the race
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// not have the provided slot then the Expando's class will change. Only case sensitive
         /// setter is supported in ExpandoObject.
         /// </summary>
-        internal void TrySetValue(object indexClass, int index, object value, string name, bool ignoreCase, bool add) {
+        internal void TrySetValue (object indexClass, int index, object value, string name, bool ignoreCase, bool add) {
             ExpandoData data;
             object oldValue;
 
@@ -166,7 +166,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <summary>
         /// Deletes the data stored for the specified class at the specified index.
         /// </summary>
-        internal bool TryDeleteValue(object indexClass, int index, string name, bool ignoreCase, object deleteValue) {
+        internal bool TryDeleteValue (object indexClass, int index, string name, bool ignoreCase, object deleteValue) {
             ExpandoData data;
             lock (LockObject) {
                 data = _data;
@@ -218,7 +218,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Returns true if the member at the specified index has been deleted,
         /// otherwise false. Call this function holding the lock.
         /// </summary>
-        internal bool IsDeletedMember(int index) {
+        internal bool IsDeletedMember (int index) {
             Debug.Assert(index >= 0 && index <= _data.Length);
 
             if (index == _data.Length) {
@@ -243,7 +243,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Promotes the class from the old type to the new type and returns the new
         /// ExpandoData object.
         /// </summary>
-        private ExpandoData PromoteClassCore(ExpandoClass oldClass, ExpandoClass newClass) {
+        private ExpandoData PromoteClassCore (ExpandoClass oldClass, ExpandoClass newClass) {
             Debug.Assert(oldClass != newClass);
 
             lock (LockObject) {
@@ -259,7 +259,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// version simply doesn't expose the ExpandoData object which is a private
         /// data structure.
         /// </summary>
-        internal void PromoteClass(object oldClass, object newClass) {
+        internal void PromoteClass (object oldClass, object newClass) {
             PromoteClassCore((ExpandoClass)oldClass, (ExpandoClass)newClass);
         }
 
@@ -267,24 +267,24 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
         #region IDynamicMetaObjectProvider Members
 
-        DynamicMetaObject IDynamicMetaObjectProvider.GetMetaObject(Expression parameter) {
+        DynamicMetaObject IDynamicMetaObjectProvider.GetMetaObject (Expression parameter) {
             return new MetaExpando(parameter, this);
         }
         #endregion
 
         #region Helper methods
-        private void TryAddMember(string key, object value) {
+        private void TryAddMember (string key, object value) {
             ContractUtils.RequiresNotNull(key, "key");
             // Pass null to the class, which forces lookup.
             TrySetValue(null, -1, value, key, false, true);
         }
 
-        private bool TryGetValueForKey(string key, out object value) {
+        private bool TryGetValueForKey (string key, out object value) {
             // Pass null to the class, which forces lookup.
             return TryGetValue(null, -1, key, false, out value);
         }
 
-        private bool ExpandoContainsKey(string key) {
+        private bool ExpandoContainsKey (string key) {
             return _data.Class.GetValueIndexCaseSensitive(key) >= 0;
         }
 
@@ -295,7 +295,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         // open types (from MSDN http://msdn.microsoft.com/en-us/library/d8eyd8zc.aspx).
         private sealed class KeyCollectionDebugView {
             private ICollection<string> collection;
-            public KeyCollectionDebugView(ICollection<string> collection) {
+            public KeyCollectionDebugView (ICollection<string> collection) {
                 Debug.Assert(collection != null);
                 this.collection = collection;
             }
@@ -318,7 +318,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             private readonly int _expandoCount;
             private readonly ExpandoData _expandoData;
 
-            internal KeyCollection(ExpandoObject expando) {
+            internal KeyCollection (ExpandoObject expando) {
                 lock (expando.LockObject) {
                     _expando = expando;
                     _expandoVersion = expando._data.Version;
@@ -327,7 +327,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 }
             }
 
-            private void CheckVersion() {
+            private void CheckVersion () {
                 if (_expando._data.Version != _expandoVersion || _expandoData != _expando._data) {
                     //the underlying expando object has changed
                     throw Error.CollectionModifiedWhileEnumerating();
@@ -336,22 +336,22 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
             #region ICollection<string> Members
 
-            public void Add(string item) {
+            public void Add (string item) {
                 throw Error.CollectionReadOnly();
             }
 
-            public void Clear() {
+            public void Clear () {
                 throw Error.CollectionReadOnly();
             }
 
-            public bool Contains(string item) {
+            public bool Contains (string item) {
                 lock (_expando.LockObject) {
                     CheckVersion();
                     return _expando.ExpandoContainsKey(item);
                 }
             }
 
-            public void CopyTo(string[] array, int arrayIndex) {
+            public void CopyTo (string[] array, int arrayIndex) {
                 ContractUtils.RequiresNotNull(array, "array");
                 ContractUtils.RequiresArrayRange(array, arrayIndex, _expandoCount, "arrayIndex", "Count");
                 lock (_expando.LockObject) {
@@ -376,7 +376,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 get { return true; }
             }
 
-            public bool Remove(string item) {
+            public bool Remove (string item) {
                 throw Error.CollectionReadOnly();
             }
 
@@ -384,7 +384,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
             #region IEnumerable<string> Members
 
-            public IEnumerator<string> GetEnumerator() {
+            public IEnumerator<string> GetEnumerator () {
                 for (int i = 0, n = _expandoData.Class.Keys.Length; i < n; i++) {
                     CheckVersion();
                     if (_expandoData[i] != Uninitialized) {
@@ -397,7 +397,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
             #region IEnumerable Members
 
-            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator () {
                 return GetEnumerator();
             }
 
@@ -411,7 +411,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         // open types (from MSDN http://msdn.microsoft.com/en-us/library/d8eyd8zc.aspx).
         private sealed class ValueCollectionDebugView {
             private ICollection<object> collection;
-            public ValueCollectionDebugView(ICollection<object> collection) {
+            public ValueCollectionDebugView (ICollection<object> collection) {
                 Debug.Assert(collection != null);
                 this.collection = collection;
             }
@@ -434,7 +434,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             private readonly int _expandoCount;
             private readonly ExpandoData _expandoData;
 
-            internal ValueCollection(ExpandoObject expando) {
+            internal ValueCollection (ExpandoObject expando) {
                 lock (expando.LockObject) {
                     _expando = expando;
                     _expandoVersion = expando._data.Version;
@@ -443,7 +443,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 }
             }
 
-            private void CheckVersion() {
+            private void CheckVersion () {
                 if (_expando._data.Version != _expandoVersion || _expandoData != _expando._data) {
                     //the underlying expando object has changed
                     throw Error.CollectionModifiedWhileEnumerating();
@@ -452,15 +452,15 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
             #region ICollection<string> Members
 
-            public void Add(object item) {
+            public void Add (object item) {
                 throw Error.CollectionReadOnly();
             }
 
-            public void Clear() {
+            public void Clear () {
                 throw Error.CollectionReadOnly();
             }
 
-            public bool Contains(object item) {
+            public bool Contains (object item) {
                 lock (_expando.LockObject) {
                     CheckVersion();
 
@@ -477,7 +477,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 }
             }
 
-            public void CopyTo(object[] array, int arrayIndex) {
+            public void CopyTo (object[] array, int arrayIndex) {
                 ContractUtils.RequiresNotNull(array, "array");
                 ContractUtils.RequiresArrayRange(array, arrayIndex, _expandoCount, "arrayIndex", "Count");
                 lock (_expando.LockObject) {
@@ -502,7 +502,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 get { return true; }
             }
 
-            public bool Remove(object item) {
+            public bool Remove (object item) {
                 throw Error.CollectionReadOnly();
             }
 
@@ -510,7 +510,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
             #region IEnumerable<string> Members
 
-            public IEnumerator<object> GetEnumerator() {
+            public IEnumerator<object> GetEnumerator () {
                 ExpandoData data = _expando._data;
                 for (int i = 0; i < data.Class.Keys.Length; i++) {
                     CheckVersion();
@@ -527,7 +527,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
             #region IEnumerable Members
 
-            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator () {
                 return GetEnumerator();
             }
 
@@ -564,11 +564,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             }
         }
 
-        void IDictionary<string, object>.Add(string key, object value) {
+        void IDictionary<string, object>.Add (string key, object value) {
             this.TryAddMember(key, value);
         }
 
-        bool IDictionary<string, object>.ContainsKey(string key) {
+        bool IDictionary<string, object>.ContainsKey (string key) {
             ContractUtils.RequiresNotNull(key, "key");
 
             ExpandoData data = _data;
@@ -576,13 +576,13 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             return index >= 0 && data[index] != Uninitialized;
         }
 
-        bool IDictionary<string, object>.Remove(string key) {
+        bool IDictionary<string, object>.Remove (string key) {
             ContractUtils.RequiresNotNull(key, "key");
             // Pass null to the class, which forces lookup.
             return TryDeleteValue(null, -1, key, false, Uninitialized);
         }
 
-        bool IDictionary<string, object>.TryGetValue(string key, out object value) {
+        bool IDictionary<string, object>.TryGetValue (string key, out object value) {
             return TryGetValueForKey(key, out value);
         }
 
@@ -599,11 +599,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             get { return false; }
         }
 
-        void ICollection<KeyValuePair<string, object>>.Add(KeyValuePair<string, object> item) {
+        void ICollection<KeyValuePair<string, object>>.Add (KeyValuePair<string, object> item) {
             TryAddMember(item.Key, item.Value);
         }
 
-        void ICollection<KeyValuePair<string, object>>.Clear() {
+        void ICollection<KeyValuePair<string, object>>.Clear () {
             // We remove both class and data!
             ExpandoData data;
             lock (LockObject) {
@@ -623,7 +623,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             }
         }
 
-        bool ICollection<KeyValuePair<string, object>>.Contains(KeyValuePair<string, object> item) {
+        bool ICollection<KeyValuePair<string, object>>.Contains (KeyValuePair<string, object> item) {
             object value;
             if (!TryGetValueForKey(item.Key, out value)) {
                 return false;
@@ -632,7 +632,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             return object.Equals(value, item.Value);
         }
 
-        void ICollection<KeyValuePair<string, object>>.CopyTo(KeyValuePair<string, object>[] array, int arrayIndex) {
+        void ICollection<KeyValuePair<string, object>>.CopyTo (KeyValuePair<string, object>[] array, int arrayIndex) {
             ContractUtils.RequiresNotNull(array, "array");
             ContractUtils.RequiresArrayRange(array, arrayIndex, _count, "arrayIndex", "Count");
 
@@ -644,26 +644,26 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             }
         }
 
-        bool ICollection<KeyValuePair<string, object>>.Remove(KeyValuePair<string, object> item) {
+        bool ICollection<KeyValuePair<string, object>>.Remove (KeyValuePair<string, object> item) {
             return TryDeleteValue(null, -1, item.Key, false, item.Value);
         }
         #endregion
 
         #region IEnumerable<KeyValuePair<string, object>> Member
 
-        IEnumerator<KeyValuePair<string, object>> IEnumerable<KeyValuePair<string, object>>.GetEnumerator() {
+        IEnumerator<KeyValuePair<string, object>> IEnumerable<KeyValuePair<string, object>>.GetEnumerator () {
             ExpandoData data = _data;
             return GetExpandoEnumerator(data, data.Version);
         }
 
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator () {
             ExpandoData data = _data;
             return GetExpandoEnumerator(data, data.Version);
         }
 
         // Note: takes the data and version as parameters so they will be
         // captured before the first call to MoveNext().
-        private IEnumerator<KeyValuePair<string, object>> GetExpandoEnumerator(ExpandoData data, int version) {
+        private IEnumerator<KeyValuePair<string, object>> GetExpandoEnumerator (ExpandoData data, int version) {
             for (int i = 0; i < data.Class.Keys.Length; i++) {
                 if (_data.Version != version || data != _data) {
                     // The underlying expando object has changed:
@@ -684,11 +684,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         #region MetaExpando
 
         private class MetaExpando : DynamicMetaObject {
-            public MetaExpando(Expression expression, ExpandoObject value)
+            public MetaExpando (Expression expression, ExpandoObject value)
                 : base(expression, BindingRestrictions.Empty, value) {
             }
 
-            private DynamicMetaObject BindGetOrInvokeMember(DynamicMetaObjectBinder binder, string name, bool ignoreCase, DynamicMetaObject fallback, Func<DynamicMetaObject, DynamicMetaObject> fallbackInvoke) {
+            private DynamicMetaObject BindGetOrInvokeMember (DynamicMetaObjectBinder binder, string name, bool ignoreCase, DynamicMetaObject fallback, Func<DynamicMetaObject, DynamicMetaObject> fallbackInvoke) {
                 ExpandoClass klass = Value.Class;
 
                 //try to find the member, including the deleted members
@@ -727,7 +727,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return AddDynamicTestAndDefer(binder, Value.Class, null, result);
             }
 
-            public override DynamicMetaObject BindGetMember(GetMemberBinder binder) {
+            public override DynamicMetaObject BindGetMember (GetMemberBinder binder) {
                 ContractUtils.RequiresNotNull(binder, "binder");
                 return BindGetOrInvokeMember(
                     binder,
@@ -738,7 +738,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 );
             }
 
-            public override DynamicMetaObject BindInvokeMember(InvokeMemberBinder binder, DynamicMetaObject[] args) {
+            public override DynamicMetaObject BindInvokeMember (InvokeMemberBinder binder, DynamicMetaObject[] args) {
                 ContractUtils.RequiresNotNull(binder, "binder");
                 return BindGetOrInvokeMember(
                     binder,
@@ -749,7 +749,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 );
             }
 
-            public override DynamicMetaObject BindSetMember(SetMemberBinder binder, DynamicMetaObject value) {
+            public override DynamicMetaObject BindSetMember (SetMemberBinder binder, DynamicMetaObject value) {
                 ContractUtils.RequiresNotNull(binder, "binder");
                 ContractUtils.RequiresNotNull(value, "value");
 
@@ -777,7 +777,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 );
             }
 
-            public override DynamicMetaObject BindDeleteMember(DeleteMemberBinder binder) {
+            public override DynamicMetaObject BindDeleteMember (DeleteMemberBinder binder) {
                 ContractUtils.RequiresNotNull(binder, "binder");
 
                 int index = Value.Class.GetValueIndex(binder.Name, binder.IgnoreCase, Value);
@@ -800,7 +800,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return AddDynamicTestAndDefer(binder, Value.Class, null, target);
             }
 
-            public override IEnumerable<string> GetDynamicMemberNames() {
+            public override IEnumerable<string> GetDynamicMemberNames () {
                 var expandoData = Value._data;
                 var klass = expandoData.Class;
                 for (int i = 0; i < klass.Keys.Length; i++) {
@@ -815,7 +815,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// Adds a dynamic test which checks if the version has changed.  The test is only necessary for
             /// performance as the methods will do the correct thing if called with an incorrect version.
             /// </summary>
-            private DynamicMetaObject AddDynamicTestAndDefer(DynamicMetaObjectBinder binder, ExpandoClass klass, ExpandoClass originalClass, DynamicMetaObject succeeds) {
+            private DynamicMetaObject AddDynamicTestAndDefer (DynamicMetaObjectBinder binder, ExpandoClass klass, ExpandoClass originalClass, DynamicMetaObject succeeds) {
 
                 Expression ifTestSucceeds = succeeds.Expression;
                 if (originalClass != null) {
@@ -857,7 +857,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// this returns both the original and desired new class.  A rule is created which includes the test for the
             /// original class, the promotion to the new class, and the set/delete based on the class post-promotion.
             /// </summary>
-            private ExpandoClass GetClassEnsureIndex(string name, bool caseInsensitive, ExpandoObject obj, out ExpandoClass klass, out int index) {
+            private ExpandoClass GetClassEnsureIndex (string name, bool caseInsensitive, ExpandoObject obj, out ExpandoClass klass, out int index) {
                 ExpandoClass originalClass = Value.Class;
 
                 index = originalClass.GetValueIndex(name, caseInsensitive, obj) ;
@@ -883,7 +883,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// <summary>
             /// Returns our Expression converted to our known LimitType
             /// </summary>
-            private Expression GetLimitedSelf() {
+            private Expression GetLimitedSelf () {
                 if (TypeUtils.AreEquivalent(Expression.Type, LimitType)) {
                     return Expression;
                 }
@@ -894,7 +894,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// Returns a Restrictions object which includes our current restrictions merged
             /// with a restriction limiting our type
             /// </summary>
-            private BindingRestrictions GetRestrictions() {
+            private BindingRestrictions GetRestrictions () {
                 Debug.Assert(Restrictions == BindingRestrictions.Empty, "We don't merge, restrictions are always empty");
 
                 return BindingRestrictions.GetTypeRestriction(this);
@@ -958,7 +958,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// <summary>
             /// Constructs an empty ExpandoData object with the empty class and no data.
             /// </summary>
-            private ExpandoData() {
+            private ExpandoData () {
                 Class = ExpandoClass.Empty;
                 _dataArray = new object[0];
             }
@@ -971,7 +971,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// <summary>
             /// Constructs a new ExpandoData object with the specified class and data.
             /// </summary>
-            internal ExpandoData(ExpandoClass klass, object[] data, int version) {
+            internal ExpandoData (ExpandoClass klass, object[] data, int version) {
                 Class = klass;
                 _dataArray = data;
                 _version = version;
@@ -981,7 +981,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             /// Update the associated class and increases the storage for the data array if needed.
             /// </summary>
             /// <returns></returns>
-            internal ExpandoData UpdateClass(ExpandoClass newClass) {
+            internal ExpandoData UpdateClass (ExpandoClass newClass) {
                 if (_dataArray.Length >= newClass.Keys.Length) {
                     // we have extra space in our buffer, just initialize it to Uninitialized.
                     this[newClass.Keys.Length - 1] = ExpandoObject.Uninitialized;
@@ -997,7 +997,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 }
             }
 
-            private static int GetAlignedSize(int len) {
+            private static int GetAlignedSize (int len) {
                 // the alignment of the array for storage of values (must be a power of two)
                 const int DataArrayAlignment = 8;
 
@@ -1038,7 +1038,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="value">The out parameter containing the value of the member.</param>
         /// <returns>True if the member exists in the expando object, otherwise false.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static bool ExpandoTryGetValue(ExpandoObject expando, object indexClass, int index, string name, bool ignoreCase, out object value) {
+        public static bool ExpandoTryGetValue (ExpandoObject expando, object indexClass, int index, string name, bool ignoreCase, out object value) {
             return expando.TryGetValue(indexClass, index, name, ignoreCase, out value);
         }
 
@@ -1055,7 +1055,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// Returns the index for the set member.
         /// </returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static object ExpandoTrySetValue(ExpandoObject expando, object indexClass, int index, object value, string name, bool ignoreCase) {
+        public static object ExpandoTrySetValue (ExpandoObject expando, object indexClass, int index, object value, string name, bool ignoreCase) {
             expando.TrySetValue(indexClass, index, value, name, ignoreCase, false);
             return value;
         }
@@ -1070,7 +1070,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="ignoreCase">true if the name should be matched ignoring case; false otherwise.</param>
         /// <returns>true if the item was successfully removed; otherwise, false.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static bool ExpandoTryDeleteValue(ExpandoObject expando, object indexClass, int index, string name, bool ignoreCase) {
+        public static bool ExpandoTryDeleteValue (ExpandoObject expando, object indexClass, int index, string name, bool ignoreCase) {
             return expando.TryDeleteValue(indexClass, index, name, ignoreCase, ExpandoObject.Uninitialized);
         }
 
@@ -1081,7 +1081,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="version">The version to check.</param>
         /// <returns>true if the version is equal; otherwise, false.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static bool ExpandoCheckVersion(ExpandoObject expando, object version) {
+        public static bool ExpandoCheckVersion (ExpandoObject expando, object version) {
             return expando.Class == version;
         }
 
@@ -1092,7 +1092,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="oldClass">The old class of the expando object.</param>
         /// <param name="newClass">The new class of the expando object.</param>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static void ExpandoPromoteClass(ExpandoObject expando, object oldClass, object newClass) {
+        public static void ExpandoPromoteClass (ExpandoObject expando, object oldClass, object newClass) {
             expando.PromoteClass(oldClass, newClass);
         }
     }

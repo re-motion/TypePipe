@@ -42,7 +42,7 @@ namespace System.Linq.Expressions {
         private readonly PropertyInfo _indexer;
         private IList<Expression> _arguments;
 
-        internal IndexExpression(
+        internal IndexExpression (
             Expression instance,
             PropertyInfo indexer,
             IList<Expression> arguments) {
@@ -107,14 +107,14 @@ namespace System.Linq.Expressions {
         /// <param name="object">The <see cref="Object" /> property of the result.</param>
         /// <param name="arguments">The <see cref="Arguments" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public IndexExpression Update(Expression @object, IEnumerable<Expression> arguments) {
+        public IndexExpression Update (Expression @object, IEnumerable<Expression> arguments) {
             if (@object == Object && arguments == Arguments) {
                 return this;
             }
             return Expression.MakeIndex(@object, Indexer, arguments);
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             return _arguments[index];
         }
 
@@ -127,11 +127,11 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitIndex(this);
         }
 
-        internal Expression Rewrite(Expression instance, Expression[] arguments) {
+        internal Expression Rewrite (Expression instance, Expression[] arguments) {
             Debug.Assert(instance != null);
             Debug.Assert(arguments == null || arguments.Length == _arguments.Count);
 
@@ -148,7 +148,7 @@ namespace System.Linq.Expressions {
         /// <param name="indexer">An <see cref="Expression"/> representing the property to index.</param>
         /// <param name="arguments">An IEnumerable{Expression} contaning the arguments to be used to index the property.</param>
         /// <returns>The created <see cref="IndexExpression"/>.</returns>
-        public static IndexExpression MakeIndex(Expression instance, PropertyInfo indexer, IEnumerable<Expression> arguments) {
+        public static IndexExpression MakeIndex (Expression instance, PropertyInfo indexer, IEnumerable<Expression> arguments) {
             if (indexer != null) {
                 return Property(instance, indexer, arguments);
             } else {
@@ -166,7 +166,7 @@ namespace System.Linq.Expressions {
         /// <remarks>The expression representing the array can be obtained by using the MakeMemberAccess method, 
         /// or through NewArrayBounds or NewArrayInit.</remarks>
         /// <returns>The created <see cref="IndexExpression"/>.</returns>
-        public static IndexExpression ArrayAccess(Expression array, params Expression[] indexes) {
+        public static IndexExpression ArrayAccess (Expression array, params Expression[] indexes) {
             return ArrayAccess(array, (IEnumerable<Expression>)indexes);
         }
 
@@ -178,7 +178,7 @@ namespace System.Linq.Expressions {
         /// <remarks>The expression representing the array can be obtained by using the MakeMemberAccess method, 
         /// or through NewArrayBounds or NewArrayInit.</remarks>
         /// <returns>The created <see cref="IndexExpression"/>.</returns>
-        public static IndexExpression ArrayAccess(Expression array, IEnumerable<Expression> indexes) {
+        public static IndexExpression ArrayAccess (Expression array, IEnumerable<Expression> indexes) {
             RequiresCanRead(array, "array");
 
             Type arrayType = array.Type;
@@ -211,7 +211,7 @@ namespace System.Linq.Expressions {
         /// <param name="propertyName">The name of the indexer.</param>
         /// <param name="arguments">An array of <see cref="Expression"/> objects that are used to index the property.</param>
         /// <returns>The created <see cref="IndexExpression"/>.</returns>
-        public static IndexExpression Property(Expression instance, string propertyName, params Expression[] arguments) {
+        public static IndexExpression Property (Expression instance, string propertyName, params Expression[] arguments) {
             RequiresCanRead(instance, "instance");
             ContractUtils.RequiresNotNull(propertyName, "indexerName");
             PropertyInfo pi = FindInstanceProperty(instance.Type, propertyName, arguments);
@@ -223,7 +223,7 @@ namespace System.Linq.Expressions {
         /// The method finds the instance property with the specified name in a type. The property's type signature needs to be compatible with
         /// the arguments if it is a indexer. If the arguments is null or empty, we get a normal property.
         /// </summary>
-        private static PropertyInfo FindInstanceProperty(Type type, string propertyName, Expression[] arguments) {
+        private static PropertyInfo FindInstanceProperty (Type type, string propertyName, Expression[] arguments) {
             // bind to public names first
             BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.IgnoreCase | BindingFlags.FlattenHierarchy;
             PropertyInfo pi = FindProperty(type, propertyName, arguments, flags);
@@ -241,7 +241,7 @@ namespace System.Linq.Expressions {
             return pi;
         }
 
-        private static string GetArgTypesString(Expression[] arguments) {
+        private static string GetArgTypesString (Expression[] arguments) {
             StringBuilder argTypesStr = new StringBuilder();
             var isFirst = true;
             argTypesStr.Append("(");
@@ -256,7 +256,7 @@ namespace System.Linq.Expressions {
             return argTypesStr.ToString();
         }
 
-        private static PropertyInfo FindProperty(Type type, string propertyName, Expression[] arguments, BindingFlags flags) {
+        private static PropertyInfo FindProperty (Type type, string propertyName, Expression[] arguments, BindingFlags flags) {
             MemberInfo[] members = type.FindMembers(MemberTypes.Property, flags, Type.FilterNameIgnoreCase, propertyName);
             if (members == null || members.Length == 0)
                 return null;
@@ -272,7 +272,7 @@ namespace System.Linq.Expressions {
             return pi;
         }
 
-        private static int FindBestProperty(IEnumerable<PropertyInfo> properties, Expression[] args, out PropertyInfo property) {
+        private static int FindBestProperty (IEnumerable<PropertyInfo> properties, Expression[] args, out PropertyInfo property) {
             int count = 0;
             property = null;
             foreach (PropertyInfo pi in properties) {
@@ -289,7 +289,7 @@ namespace System.Linq.Expressions {
             return count;
         }
 
-        private static bool IsCompatible(PropertyInfo pi, Expression[] args) {
+        private static bool IsCompatible (PropertyInfo pi, Expression[] args) {
             MethodInfo mi;
 
             mi = pi.GetGetMethod(true);
@@ -329,7 +329,7 @@ namespace System.Linq.Expressions {
         /// <param name="indexer">The <see cref="PropertyInfo"/> that represents the property to index.</param>
         /// <param name="arguments">An array of <see cref="Expression"/> objects that are used to index the property.</param>
         /// <returns>The created <see cref="IndexExpression"/>.</returns>
-        public static IndexExpression Property(Expression instance, PropertyInfo indexer, params Expression[] arguments) {
+        public static IndexExpression Property (Expression instance, PropertyInfo indexer, params Expression[] arguments) {
             return Property(instance, indexer, (IEnumerable<Expression>)arguments);
         }
 
@@ -340,7 +340,7 @@ namespace System.Linq.Expressions {
         /// <param name="indexer">The <see cref="PropertyInfo"/> that represents the property to index.</param>
         /// <param name="arguments">An <see cref="IEnumerable{T}"/> of <see cref="Expression"/> objects that are used to index the property.</param>
         /// <returns>The created <see cref="IndexExpression"/>.</returns>
-        public static IndexExpression Property(Expression instance, PropertyInfo indexer, IEnumerable<Expression> arguments) {
+        public static IndexExpression Property (Expression instance, PropertyInfo indexer, IEnumerable<Expression> arguments) {
             var argList = arguments.ToReadOnly();
             ValidateIndexedProperty(instance, indexer, ref argList);
             return new IndexExpression(instance, indexer, argList);
@@ -351,7 +351,7 @@ namespace System.Linq.Expressions {
         //
         // Does reflection help us out at all? Expression.Property skips all of
         // these checks, so either it needs more checks or we need less here.
-        private static void ValidateIndexedProperty(Expression instance, PropertyInfo property, ref ReadOnlyCollection<Expression> argList) {
+        private static void ValidateIndexedProperty (Expression instance, PropertyInfo property, ref ReadOnlyCollection<Expression> argList) {
 
             // If both getter and setter specified, all their parameter types
             // should match, with exception of the last setter parameter which
@@ -397,7 +397,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static void ValidateAccessor(Expression instance, MethodInfo method, ParameterInfo[] indexes, ref ReadOnlyCollection<Expression> arguments) {
+        private static void ValidateAccessor (Expression instance, MethodInfo method, ParameterInfo[] indexes, ref ReadOnlyCollection<Expression> arguments) {
             ContractUtils.RequiresNotNull(arguments, "arguments");
 
             ValidateMethodInfo(method);
@@ -413,7 +413,7 @@ namespace System.Linq.Expressions {
             ValidateAccessorArgumentTypes(method, indexes, ref arguments);
         }
 
-        private static void ValidateAccessorArgumentTypes(MethodInfo method, ParameterInfo[] indexes, ref ReadOnlyCollection<Expression> arguments) {
+        private static void ValidateAccessorArgumentTypes (MethodInfo method, ParameterInfo[] indexes, ref ReadOnlyCollection<Expression> arguments) {
             if (indexes.Length > 0) {
                 if (indexes.Length != arguments.Count) {
                     throw Error.IncorrectNumberOfMethodCallArguments(method);

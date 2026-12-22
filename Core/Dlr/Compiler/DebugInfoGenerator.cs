@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// Creates PDB symbol generator.
         /// </summary>
         /// <returns>PDB symbol generator.</returns>
-        public static DebugInfoGenerator CreatePdbGenerator() {
+        public static DebugInfoGenerator CreatePdbGenerator () {
             return new SymbolDocumentGenerator();
         }
 #endif
@@ -50,13 +50,13 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="method">The lambda being generated.</param>
         /// <param name="ilOffset">IL offset where to mark the sequence point.</param>
         /// <param name="sequencePoint">Debug informaton corresponding to the sequence point.</param>
-        public abstract void MarkSequencePoint(LambdaExpression method, int ilOffset, DebugInfoExpression sequencePoint);
+        public abstract void MarkSequencePoint (LambdaExpression method, int ilOffset, DebugInfoExpression sequencePoint);
 
-        internal virtual void MarkSequencePoint(LambdaExpression method, MethodBase methodBase, ILGenerator ilg, DebugInfoExpression sequencePoint) {
+        internal virtual void MarkSequencePoint (LambdaExpression method, MethodBase methodBase, ILGenerator ilg, DebugInfoExpression sequencePoint) {
             MarkSequencePoint(method, ilg.ILOffset, sequencePoint);
         }
 
-        internal virtual void SetLocalName(LocalBuilder localBuilder, string name) {
+        internal virtual void SetLocalName (LocalBuilder localBuilder, string name) {
             // nop
         }
     }
