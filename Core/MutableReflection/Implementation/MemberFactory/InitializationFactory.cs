@@ -28,11 +28,11 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
   {
     public Expression CreateInitialization (MutableType declaringType, Func<InitializationBodyContext, Expression> initializationProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNull (nameof(initializationProvider), initializationProvider);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNull(nameof(initializationProvider), initializationProvider);
 
-      var context = new InitializationBodyContext (declaringType, isStatic: false, initializationSemantics: declaringType.Initialization.Semantics);
-      return ProviderUtility.GetNonNullValue (initializationProvider, context, "initializationProvider");
+      var context = new InitializationBodyContext(declaringType, isStatic: false, initializationSemantics: declaringType.Initialization.Semantics);
+      return ProviderUtility.GetNonNullValue(initializationProvider, context, "initializationProvider");
     }
   }
 }

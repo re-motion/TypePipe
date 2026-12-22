@@ -32,17 +32,17 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [Test]
     public void SetCustomAttribute ()
     {
-      var attributeCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new AbcAttribute (null));
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((AbcAttribute obj) => obj.StringProperty);
-      var field = NormalizingMemberInfoFromExpressionUtility.GetField ((AbcAttribute obj) => obj.IntField);
+      var attributeCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new AbcAttribute(null));
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((AbcAttribute obj) => obj.StringProperty);
+      var field = NormalizingMemberInfoFromExpressionUtility.GetField((AbcAttribute obj) => obj.IntField);
 
       var wasCalled = false;
       Action<CustomAttributeBuilder> setCustomAttributeMethod = customAttributeBuilder =>
       {
         wasCalled = true;
-        Assert.That (customAttributeBuilder, Is.Not.Null);
+        Assert.That(customAttributeBuilder, Is.Not.Null);
 
-        CheckCustomAttributeBuilder (
+        CheckCustomAttributeBuilder(
             customAttributeBuilder,
             attributeCtor,
             new object[] { typeof (int) },
@@ -51,13 +51,13 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
             new[] { field },
             new object[] { 8 });
       };
-      var adapterBasePartialMock = new Mock<BuilderAdapterBase> (setCustomAttributeMethod) { CallBase = true };
-      var declaration = new CustomAttributeDeclaration (
-          attributeCtor, new object[] { typeof (int) }, new NamedArgumentDeclaration (property, "def"), new NamedArgumentDeclaration (field, 8));
+      var adapterBasePartialMock = new Mock<BuilderAdapterBase>(setCustomAttributeMethod) { CallBase = true };
+      var declaration = new CustomAttributeDeclaration(
+          attributeCtor, new object[] { typeof (int) }, new NamedArgumentDeclaration(property, "def"), new NamedArgumentDeclaration(field, 8));
 
-      adapterBasePartialMock.Object.SetCustomAttribute (declaration);
+      adapterBasePartialMock.Object.SetCustomAttribute(declaration);
 
-      Assert.That (wasCalled, Is.True);
+      Assert.That(wasCalled, Is.True);
     }
 
     private void CheckCustomAttributeBuilder (
@@ -69,17 +69,17 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
         FieldInfo[] expectedFieldInfos,
         object[] expectedFieldValues)
     {
-      var actualConstructor = (ConstructorInfo) PrivateInvoke.GetNonPublicField (builder, "m_con");
-      var actualConstructorArgs = (object[]) PrivateInvoke.GetNonPublicField (builder, "m_constructorArgs");
-      var actualBlob = (byte[]) PrivateInvoke.GetNonPublicField (builder, "m_blob");
+      var actualConstructor = (ConstructorInfo) PrivateInvoke.GetNonPublicField(builder, "m_con");
+      var actualConstructorArgs = (object[]) PrivateInvoke.GetNonPublicField(builder, "m_constructorArgs");
+      var actualBlob = (byte[]) PrivateInvoke.GetNonPublicField(builder, "m_blob");
 
-      Assert.That (actualConstructor, Is.SameAs (expectedCtor));
-      Assert.That (actualConstructorArgs, Is.EqualTo (expectedCtorArgs));
+      Assert.That(actualConstructor, Is.SameAs(expectedCtor));
+      Assert.That(actualConstructorArgs, Is.EqualTo(expectedCtorArgs));
 
-      var testBuilder = new CustomAttributeBuilder (
+      var testBuilder = new CustomAttributeBuilder(
           expectedCtor, expectedCtorArgs, expectedPropertyInfos, expectedPropertyValues, expectedFieldInfos, expectedFieldValues);
-      var expectedBlob = (byte[]) PrivateInvoke.GetNonPublicField (testBuilder, "m_blob");
-      Assert.That (actualBlob, Is.EqualTo (expectedBlob));
+      var expectedBlob = (byte[]) PrivateInvoke.GetNonPublicField(testBuilder, "m_blob");
+      Assert.That(actualBlob, Is.EqualTo(expectedBlob));
     }
 
     public class AbcAttribute : Attribute

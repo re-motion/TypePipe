@@ -44,15 +44,15 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly
       _mutableType = MutableTypeObjectMother.Create();
       _generatedType = typeof (GeneratedType);
 
-      _context = new GeneratedTypesContext (new[] { new KeyValuePair<MutableType, Type> (_mutableType, _generatedType) });
+      _context = new GeneratedTypesContext(new[] { new KeyValuePair<MutableType, Type>(_mutableType, _generatedType) });
     }
 
     [Test]
     public void GetGeneratedType ()
     {
-      var result = _context.GetGeneratedType (_mutableType);
+      var result = _context.GetGeneratedType(_mutableType);
 
-      Assert.That (result, Is.SameAs (_generatedType));
+      Assert.That(result, Is.SameAs(_generatedType));
     }
 
     [Test]
@@ -60,38 +60,38 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly
     {
       // TODO 5461: MutableGenericParameters on MutableType.
 
-      var addedTypeInitializer = _mutableType.AddTypeInitializer (ctx => Expression.Empty());
-      var addedNestedType = _mutableType.AddNestedType ("NestedType");
-      var addedField = _mutableType.AddField ("_field");
+      var addedTypeInitializer = _mutableType.AddTypeInitializer(ctx => Expression.Empty());
+      var addedNestedType = _mutableType.AddNestedType("NestedType");
+      var addedField = _mutableType.AddField("_field");
       var addedConstructor = _mutableType.AddConstructor();
-      var addedMethod = MutableTypeTestExtensions.AddMethod (_mutableType, "Method");
-      var addedProperty = _mutableType.AddProperty ("Property");
-      var addedEvent = _mutableType.AddEvent ("Event");
+      var addedMethod = MutableTypeTestExtensions.AddMethod(_mutableType, "Method");
+      var addedProperty = _mutableType.AddProperty("Property");
+      var addedEvent = _mutableType.AddEvent("Event");
 
-      var nestedType = _generatedType.GetNestedTypes().Single (n => n.Name == "NestedType");
+      var nestedType = _generatedType.GetNestedTypes().Single(n => n.Name == "NestedType");
       var typeInitializer = _generatedType.TypeInitializer;
-      var field = _generatedType.GetFields (c_all).Single (f => f.Name == "_field");
+      var field = _generatedType.GetFields(c_all).Single(f => f.Name == "_field");
       var constructor = _generatedType.GetConstructors().Single();
-      var method = _generatedType.GetMethods (c_all).Single (m => m.Name == "Method");
-      var property = _generatedType.GetProperties (c_all).Single (p => p.Name == "Property");
-      var event_ = _generatedType.GetEvents (c_all).Single (e => e.Name == "Event");
+      var method = _generatedType.GetMethods(c_all).Single(m => m.Name == "Method");
+      var property = _generatedType.GetProperties(c_all).Single(p => p.Name == "Property");
+      var event_ = _generatedType.GetEvents(c_all).Single(e => e.Name == "Event");
 
-      Assert.That (_context.GetGeneratedNestedType (addedNestedType), Is.SameAs (nestedType));
-      Assert.That (_context.GetGeneratedConstructor (addedTypeInitializer), Is.SameAs (typeInitializer));
-      Assert.That (_context.GetGeneratedField (addedField), Is.SameAs (field));
-      Assert.That (_context.GetGeneratedConstructor (addedConstructor), Is.SameAs (constructor));
-      Assert.That (_context.GetGeneratedMethod (addedMethod), Is.SameAs (method));
-      Assert.That (_context.GetGeneratedProperty (addedProperty), Is.SameAs (property));
-      Assert.That (_context.GetGeneratedEvent (addedEvent), Is.SameAs (event_));
+      Assert.That(_context.GetGeneratedNestedType(addedNestedType), Is.SameAs(nestedType));
+      Assert.That(_context.GetGeneratedConstructor(addedTypeInitializer), Is.SameAs(typeInitializer));
+      Assert.That(_context.GetGeneratedField(addedField), Is.SameAs(field));
+      Assert.That(_context.GetGeneratedConstructor(addedConstructor), Is.SameAs(constructor));
+      Assert.That(_context.GetGeneratedMethod(addedMethod), Is.SameAs(method));
+      Assert.That(_context.GetGeneratedProperty(addedProperty), Is.SameAs(property));
+      Assert.That(_context.GetGeneratedEvent(addedEvent), Is.SameAs(event_));
     }
 
     [Test]
     public void GetGeneratedXXX_Members_NoTypeInitializer ()
     {
-      var addedField = _mutableType.AddField ("_field");
-      var field = _generatedType.GetField ("_field", c_all);
+      var addedField = _mutableType.AddField("_field");
+      var field = _generatedType.GetField("_field", c_all);
 
-      Assert.That (_context.GetGeneratedMember (addedField), Is.SameAs (field));
+      Assert.That(_context.GetGeneratedMember(addedField), Is.SameAs(field));
     }
 
     private class GeneratedType

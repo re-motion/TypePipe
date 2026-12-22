@@ -29,30 +29,30 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void Constant_ProxyType ()
     {
-      var type = AssembleType<DomainType> (
-          proxyType => proxyType.AddMethod (
+      var type = AssembleType<DomainType>(
+          proxyType => proxyType.AddMethod(
               "NewMethod",
               MethodAttributes.Public | MethodAttributes.Static,
               typeof (Type),
               ParameterDeclaration.None,
-              ctx => Expression.Constant (proxyType, typeof (Type))));
+              ctx => Expression.Constant(proxyType, typeof (Type))));
 
-      var result = type.InvokeMember ("NewMethod", BindingFlags.InvokeMethod | BindingFlags.Public | BindingFlags.Static, null, null, null);
+      var result = type.InvokeMember("NewMethod", BindingFlags.InvokeMethod | BindingFlags.Public | BindingFlags.Static, null, null, null);
 
-      Assert.That (result, Is.SameAs (type));
+      Assert.That(result, Is.SameAs(type));
     }
 
     [Test]
     public void Constant_MutableFieldAndMutableMethod ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var addedField = proxyType.AddField ("_newField", FieldAttributes.Private, typeof (string));
-            var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.Method());
-            var addedMethod = proxyType.GetOrAddOverride (baseMethod);
+            var addedField = proxyType.AddField("_newField", FieldAttributes.Private, typeof (string));
+            var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
+            var addedMethod = proxyType.GetOrAddOverride(baseMethod);
 
-            proxyType.AddMethod (
+            proxyType.AddMethod(
                 "NewMethod",
                 MethodAttributes.Public,
                 typeof (void),
@@ -60,37 +60,37 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 // Without reflection method calls it would like this.
                 // ctx => Expression.Assign (Expression.Field (ctx.This, newMutableField), Expression.Call (ctx.This, existingMutableMethod))
                 ctx =>
-                Expression.Call (
+                Expression.Call(
                     // TODO 4907
                     // TODO: ctx.GetMutableFieldReference (newMutableField),
-                    Expression.Call (
-                        Expression.Constant (addedField.DeclaringType, typeof (Type)),
-                        typeof (Type).GetMethod ("GetField", new[] { typeof (string), typeof (BindingFlags) }),
-                        Expression.Constant (addedField.Name),
-                        Expression.Constant (BindingFlags.Instance | BindingFlags.NonPublic)),
+                    Expression.Call(
+                        Expression.Constant(addedField.DeclaringType, typeof (Type)),
+                        typeof (Type).GetMethod("GetField", new[] { typeof (string), typeof (BindingFlags) }),
+                        Expression.Constant(addedField.Name),
+                        Expression.Constant(BindingFlags.Instance | BindingFlags.NonPublic)),
                     //Expression.Constant (newMutableField),
                     "SetValue",
                     Type.EmptyTypes,
                     ctx.This,
-                    Expression.Call (
+                    Expression.Call(
                         // 4907
                         // TODO: ctx.GetMutableMethodReference (existingMutableMethod),
-                        Expression.Constant (addedMethod, typeof (MethodInfo)),
+                        Expression.Constant(addedMethod, typeof (MethodInfo)),
                         "Invoke",
                         Type.EmptyTypes,
                         ctx.This,
-                        Expression.Constant (null, typeof (object[])))
+                        Expression.Constant(null, typeof (object[])))
                     )
                 );
           });
 
-      var instance = Activator.CreateInstance (type);
-      var field = type.GetField ("_newField", BindingFlags.NonPublic | BindingFlags.Instance);
-      var method = type.GetMethod ("NewMethod");
+      var instance = Activator.CreateInstance(type);
+      var field = type.GetField("_newField", BindingFlags.NonPublic | BindingFlags.Instance);
+      var method = type.GetMethod("NewMethod");
 
-      Assert.That (field.GetValue (instance), Is.Null);
-      method.Invoke (instance, null);
-      Assert.That (field.GetValue (instance), Is.EqualTo ("base method"));
+      Assert.That(field.GetValue(instance), Is.Null);
+      method.Invoke(instance, null);
+      Assert.That(field.GetValue(instance), Is.EqualTo("base method"));
     }
 
     public class DomainType

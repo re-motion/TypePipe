@@ -29,78 +29,78 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void MarkerInterface ()
     {
-      Assert.That (typeof (DomainType).GetInterfaces(), Is.EqualTo (new[] { typeof (IOriginalInterface) }));
+      Assert.That(typeof (DomainType).GetInterfaces(), Is.EqualTo(new[] { typeof (IOriginalInterface) }));
 
-      var type = AssembleType<DomainType> (proxyType => proxyType.AddInterface (typeof (IMarkerInterface)));
+      var type = AssembleType<DomainType>(proxyType => proxyType.AddInterface(typeof (IMarkerInterface)));
 
-      Assert.That (type.GetInterfaces(), Is.EquivalentTo (new[] { typeof (IOriginalInterface), typeof (IMarkerInterface) }));
+      Assert.That(type.GetInterfaces(), Is.EquivalentTo(new[] { typeof (IOriginalInterface), typeof (IMarkerInterface) }));
     }
 
     [Test]
     public void AddMethodAsExplicitInterfaceImplementation ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IInterfaceWithMethod o) => o.Method());
-      var type = AssembleType<DomainType> (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IInterfaceWithMethod o) => o.Method());
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            proxyType.AddInterface (typeof (IInterfaceWithMethod));
-            var mutableMethod = proxyType.AddMethod (
+            proxyType.AddInterface(typeof (IInterfaceWithMethod));
+            var mutableMethod = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
                 typeof (string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  return Expression.Constant ("explicitly implemented");
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  return Expression.Constant("explicitly implemented");
                 });
-            mutableMethod.AddExplicitBaseDefinition (interfaceMethod);
+            mutableMethod.AddExplicitBaseDefinition(interfaceMethod);
 
-            Assert.That (mutableMethod.AddedExplicitBaseDefinitions, Is.EqualTo (new[] { interfaceMethod }));
-            Assert.That (mutableMethod.BaseMethod, Is.Null);
-            Assert.That (mutableMethod.GetBaseDefinition(), Is.EqualTo (mutableMethod));
+            Assert.That(mutableMethod.AddedExplicitBaseDefinitions, Is.EqualTo(new[] { interfaceMethod }));
+            Assert.That(mutableMethod.BaseMethod, Is.Null);
+            Assert.That(mutableMethod.GetBaseDefinition(), Is.EqualTo(mutableMethod));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      Assert.That (instance, Is.AssignableTo<IInterfaceWithMethod>());
+      var instance = (DomainType) Activator.CreateInstance(type);
+      Assert.That(instance, Is.AssignableTo<IInterfaceWithMethod>());
 
-      var method = GetDeclaredMethod (type, "DifferentName");
+      var method = GetDeclaredMethod(type, "DifferentName");
 
       // Reflection doesn't handle explicit overrides in GetBaseDefinition.
       // If this changes, MutableMethodInfo.GetBaseDefinition() must be changed as well.
-      Assert.That (method.GetBaseDefinition (), Is.EqualTo (method));
+      Assert.That(method.GetBaseDefinition(), Is.EqualTo(method));
 
-      var result = method.Invoke (instance, null);
-      Assert.That (result, Is.EqualTo ("explicitly implemented"));
-      Assert.That (((IInterfaceWithMethod) instance).Method (), Is.EqualTo ("explicitly implemented"));
+      var result = method.Invoke(instance, null);
+      Assert.That(result, Is.EqualTo("explicitly implemented"));
+      Assert.That(((IInterfaceWithMethod) instance).Method(), Is.EqualTo("explicitly implemented"));
     }
 
     [Test]
     public void ReImplement ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IInterfaceWithMethod o) => o.Method());
-      var type = AssembleType<DomainTypeWithMethod> (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IInterfaceWithMethod o) => o.Method());
+      var type = AssembleType<DomainTypeWithMethod>(
           proxyType =>
           {
-            proxyType.AddInterface (typeof (IInterfaceWithMethod));
-            var mutableMethod = AddEquivalentMethod (
+            proxyType.AddInterface(typeof (IInterfaceWithMethod));
+            var mutableMethod = AddEquivalentMethod(
                 proxyType,
                 interfaceMethod,
                 MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.NewSlot,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  return Expression.Constant ("new implementation");
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  return Expression.Constant("new implementation");
                 });
 
-            Assert.That (mutableMethod.BaseMethod, Is.Null);
-            Assert.That (mutableMethod.GetBaseDefinition(), Is.EqualTo (mutableMethod));
+            Assert.That(mutableMethod.BaseMethod, Is.Null);
+            Assert.That(mutableMethod.GetBaseDefinition(), Is.EqualTo(mutableMethod));
           });
 
-      var instance = (DomainTypeWithMethod) Activator.CreateInstance (type);
+      var instance = (DomainTypeWithMethod) Activator.CreateInstance(type);
 
-      Assert.That (instance.Method(), Is.EqualTo ("original implementation"));
-      Assert.That (((IInterfaceWithMethod) instance).Method(), Is.EqualTo ("new implementation"));
+      Assert.That(instance.Method(), Is.EqualTo("original implementation"));
+      Assert.That(((IInterfaceWithMethod) instance).Method(), Is.EqualTo("new implementation"));
     }
 
     public class DomainType : IOriginalInterface { }

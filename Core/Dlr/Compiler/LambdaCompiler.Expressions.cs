@@ -729,16 +729,16 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         private void EmitGenericParameterInstance (Expression instance, Type type, MemberInfo member) {
-            Debug.Assert (member != null, "A generic parameter instance is only emitted to access a field or method on the generic parameter.");
+            Debug.Assert(member != null, "A generic parameter instance is only emitted to access a field or method on the generic parameter.");
           
             if (member is FieldInfo) {
                 // We need the instance otherwise ldfld/stfld is not verifiable.
-                EmitExpression (instance);
-                _ilg.Emit (OpCodes.Box, type);
+                EmitExpression(instance);
+                _ilg.Emit(OpCodes.Box, type);
             } else {
                 // If the member isn't a field the instance will be used for a method call (e.g. accessors of properties).
                 // For method calls we need to emit the address because of: .constrained callvirt.
-                EmitAddress (instance, type);
+                EmitAddress(instance, type);
             }
         }
 
@@ -789,10 +789,10 @@ namespace System.Linq.Expressions.Compiler {
         private void EmitPrimitiveTypePipeExpression (Expression expr, CompilationFlags flags)
         {
           var typePipeExpression = (Remotion.TypePipe.Expressions.IPrimitiveTypePipeExpression) expr;
-          var visitor = new CodeGenerationExpressionEmitter (
-              _ilg, childExpression => EmitExpression (childExpression, flags));
+          var visitor = new CodeGenerationExpressionEmitter(
+              _ilg, childExpression => EmitExpression(childExpression, flags));
 
-          typePipeExpression.Accept (visitor);
+          typePipeExpression.Accept(visitor);
         }
 
       #region ListInit, MemberInit

@@ -40,14 +40,14 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     {
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
       if (baseMethod != null)
-        attributes = attributes.Set (MethodAttributes.Virtual);
+        attributes = attributes.Set(MethodAttributes.Virtual);
       returnType = returnType ?? typeof (void);
       parameters = parameters ?? ParameterDeclaration.None;
       // baseMethod stays null.
-      body = body == null && !attributes.IsSet (MethodAttributes.Abstract) ? ExpressionTreeObjectMother.GetSomeExpression (returnType) : body;
+      body = body == null && !attributes.IsSet(MethodAttributes.Abstract) ? ExpressionTreeObjectMother.GetSomeExpression(returnType) : body;
       var genericParas = (genericParameters ?? new MutableGenericParameter[0]).ToList();
 
-      return new MutableMethodInfo (declaringType, name, attributes, genericParas, returnType, parameters, baseMethod, body);
+      return new MutableMethodInfo(declaringType, name, attributes, genericParas, returnType, parameters, baseMethod, body);
     }
   }
 }

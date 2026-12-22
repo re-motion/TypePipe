@@ -39,35 +39,35 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     public void SetUp ()
     {
       _declaringType = TypeInstantiationObjectMother.Create();
-      _originalEvent = GetType().GetEvent ("Event");
-      _addMethod = MethodOnTypeInstantiationObjectMother.Create (_declaringType, GetType().GetMethod ("add_Event"));
-      _removeMethod = MethodOnTypeInstantiationObjectMother.Create (_declaringType, GetType().GetMethod ("remove_Event"));
-      _raiseMethod = MethodOnTypeInstantiationObjectMother.Create (_declaringType, GetType().GetMethod ("RaiseMethod"));
+      _originalEvent = GetType().GetEvent("Event");
+      _addMethod = MethodOnTypeInstantiationObjectMother.Create(_declaringType, GetType().GetMethod("add_Event"));
+      _removeMethod = MethodOnTypeInstantiationObjectMother.Create(_declaringType, GetType().GetMethod("remove_Event"));
+      _raiseMethod = MethodOnTypeInstantiationObjectMother.Create(_declaringType, GetType().GetMethod("RaiseMethod"));
 
-      _event = new EventOnTypeInstantiation (_declaringType, _originalEvent, _addMethod, _removeMethod, _raiseMethod);
+      _event = new EventOnTypeInstantiation(_declaringType, _originalEvent, _addMethod, _removeMethod, _raiseMethod);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_event.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_event.EventOnGenericType, Is.SameAs (_originalEvent));
-      Assert.That (_event.EventHandlerType, Is.SameAs (_originalEvent.EventHandlerType));
-      Assert.That (_event.Name, Is.EqualTo (_originalEvent.Name));
-      Assert.That (_event.Attributes, Is.EqualTo (_originalEvent.Attributes));
-      Assert.That (_event.GetAddMethod(), Is.SameAs (_addMethod));
-      Assert.That (_event.GetRemoveMethod(), Is.SameAs (_removeMethod));
-      Assert.That (_event.GetRaiseMethod(), Is.SameAs (_raiseMethod));
+      Assert.That(_event.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_event.EventOnGenericType, Is.SameAs(_originalEvent));
+      Assert.That(_event.EventHandlerType, Is.SameAs(_originalEvent.EventHandlerType));
+      Assert.That(_event.Name, Is.EqualTo(_originalEvent.Name));
+      Assert.That(_event.Attributes, Is.EqualTo(_originalEvent.Attributes));
+      Assert.That(_event.GetAddMethod(), Is.SameAs(_addMethod));
+      Assert.That(_event.GetRemoveMethod(), Is.SameAs(_removeMethod));
+      Assert.That(_event.GetRaiseMethod(), Is.SameAs(_raiseMethod));
     }
 
     [Test]
     public void GetCustomAttributeData ()
     {
       var customAttributes = new[] { CustomAttributeDeclarationObjectMother.Create() };
-      var evt = CustomEventInfoObjectMother.Create (customAttributes: customAttributes);
-      var evtInstantiation = new EventOnTypeInstantiation (_declaringType, evt, _addMethod, _removeMethod, _raiseMethod);
+      var evt = CustomEventInfoObjectMother.Create(customAttributes: customAttributes);
+      var evtInstantiation = new EventOnTypeInstantiation(_declaringType, evt, _addMethod, _removeMethod, _raiseMethod);
 
-      Assert.That (evtInstantiation.GetCustomAttributeData (), Is.EqualTo (customAttributes));
+      Assert.That(evtInstantiation.GetCustomAttributeData(), Is.EqualTo(customAttributes));
     }
 
     public event EventHandler Event;

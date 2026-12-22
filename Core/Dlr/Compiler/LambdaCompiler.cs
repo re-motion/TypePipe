@@ -99,7 +99,7 @@ namespace System.Linq.Expressions.Compiler {
             _method = method;
 
 #if TypePipe || SILVERLIGHT
-            _ilg = new OffsetTrackingILGeneratorFactory().CreateAdaptedILGenerator (method.GetILGenerator());
+            _ilg = new OffsetTrackingILGeneratorFactory().CreateAdaptedILGenerator(method.GetILGenerator());
 #else
             _ilg = method.GetILGenerator();
 #endif

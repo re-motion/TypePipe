@@ -28,15 +28,15 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly
     [Test]
     public void Initialization ()
     {
-      var proxyType = new LoadedProxy (typeof (int), typeof (string));
+      var proxyType = new LoadedProxy(typeof (int), typeof (string));
       var additionalType = ReflectionObjectMother.GetSomeOtherType();
       var state = new ParticipantState();
 
-      var context = new LoadedTypesContext (new[] { proxyType }.AsOneTime(), new[] { additionalType }.AsOneTime(), state);
+      var context = new LoadedTypesContext(new[] { proxyType }.AsOneTime(), new[] { additionalType }.AsOneTime(), state);
 
-      Assert.That (context.ProxyTypes, Is.EqualTo (new[] { proxyType }));
-      Assert.That (context.AdditionalTypes, Is.EqualTo (new[] { additionalType }));
-      Assert.That (context.ParticipantState, Is.SameAs (state));
+      Assert.That(context.ProxyTypes, Is.EqualTo(new[] { proxyType }));
+      Assert.That(context.AdditionalTypes, Is.EqualTo(new[] { additionalType }));
+      Assert.That(context.ParticipantState, Is.SameAs(state));
     }
   }
 }

@@ -38,24 +38,24 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     {
       _comparer = new MemberNameAndSignatureEqualityComparer();
 
-      _member = NormalizingMemberInfoFromExpressionUtility.GetMember (() => Member (""));
-      _memberDifferentSignature = NormalizingMemberInfoFromExpressionUtility.GetMember (() => Member (7));
-      _memberDifferentName = NormalizingMemberInfoFromExpressionUtility.GetMember (() => OtherMember (""));
-      _memberSameNameAndSignature = NormalizingMemberInfoFromExpressionUtility.GetMember ((ISomeInterface obj) => obj.Member (""));
+      _member = NormalizingMemberInfoFromExpressionUtility.GetMember(() => Member(""));
+      _memberDifferentSignature = NormalizingMemberInfoFromExpressionUtility.GetMember(() => Member(7));
+      _memberDifferentName = NormalizingMemberInfoFromExpressionUtility.GetMember(() => OtherMember(""));
+      _memberSameNameAndSignature = NormalizingMemberInfoFromExpressionUtility.GetMember((ISomeInterface obj) => obj.Member(""));
     }
 
     [Test]
     public void Equals ()
     {
-      Assert.That (_comparer.Equals (_member, _memberDifferentSignature), Is.False);
-      Assert.That (_comparer.Equals (_member, _memberDifferentName), Is.False);
-      Assert.That (_comparer.Equals (_member, _memberSameNameAndSignature), Is.True);
+      Assert.That(_comparer.Equals(_member, _memberDifferentSignature), Is.False);
+      Assert.That(_comparer.Equals(_member, _memberDifferentName), Is.False);
+      Assert.That(_comparer.Equals(_member, _memberSameNameAndSignature), Is.True);
     }
 
     [Test]
     public new void GetHashCode ()
     {
-      Assert.That (_comparer.GetHashCode (_member), Is.EqualTo (_comparer.GetHashCode (_memberSameNameAndSignature)));
+      Assert.That(_comparer.GetHashCode(_member), Is.EqualTo(_comparer.GetHashCode(_memberSameNameAndSignature)));
     }
 
     void Member (string s) { Dev.Null = s; }

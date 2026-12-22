@@ -36,8 +36,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     protected CustomConstructorInfo (CustomType declaringType, MethodAttributes attributes)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      Assertion.IsTrue (attributes.IsSet (MethodAttributes.SpecialName | MethodAttributes.RTSpecialName));
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      Assertion.IsTrue(attributes.IsSet(MethodAttributes.SpecialName | MethodAttributes.RTSpecialName));
 
       _declaringType = declaringType;
       _attributes = attributes;
@@ -68,43 +68,43 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (bool inherit)
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (this, inherit);
+      return TypePipeCustomAttributeData.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (bool inherit)
     {
-      return CustomAttributeFinder.GetCustomAttributes (this, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.GetCustomAttributes (this, attributeType, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, attributeType, inherit);
     }
 
     public override bool IsDefined (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.IsDefined (this, attributeType, inherit);
+      return CustomAttributeFinder.IsDefined(this, attributeType, inherit);
     }
 
     public override string ToString ()
     {
-      return SignatureDebugStringGenerator.GetConstructorSignature (this);
+      return SignatureDebugStringGenerator.GetConstructorSignature(this);
     }
 
     public string ToDebugString ()
     {
-      return string.Format ("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType().Name.Replace ("Info", ""), ToString(), DeclaringType);
+      return string.Format("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType().Name.Replace("Info", ""), ToString(), DeclaringType);
     }
 
     #region Not Implemented from ConstructorInfo interface
 
     public override MethodImplAttributes GetMethodImplementationFlags ()
     {
-      throw new NotImplementedException ();
+      throw new NotImplementedException();
     }
 
     #endregion
@@ -113,22 +113,22 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override RuntimeMethodHandle MethodHandle
     {
-      get { throw new NotSupportedException ("Property MethodHandle is not supported."); }
+      get { throw new NotSupportedException("Property MethodHandle is not supported."); }
     }
 
     public override Type ReflectedType
     {
-      get { throw new NotSupportedException ("Property ReflectedType is not supported."); }
+      get { throw new NotSupportedException("Property ReflectedType is not supported."); }
     }
 
     public override object Invoke (object obj, BindingFlags invokeAttr, Binder binder, object[] parameters, CultureInfo culture)
     {
-      throw new NotSupportedException ("Method Invoke is not supported.");
+      throw new NotSupportedException("Method Invoke is not supported.");
     }
 
     public override object Invoke (BindingFlags invokeAttr, Binder binder, object[] parameters, CultureInfo culture)
     {
-      throw new NotSupportedException ("Method Invoke is not supported.");
+      throw new NotSupportedException("Method Invoke is not supported.");
     }
 
     #endregion

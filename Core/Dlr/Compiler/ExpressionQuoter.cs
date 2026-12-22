@@ -81,7 +81,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
                 Expression b = Visit(node.Body);
                 _shadowedVars.Pop();
 
-                return node.Update (b, node.Parameters);
+                return node.Update(b, node.Parameters);
             }
 
             protected internal override Expression VisitBlock (BlockExpression node) {

@@ -38,45 +38,45 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
     /// <returns></returns>
     public static Expression ReplaceParameters (IEnumerable<ParameterExpression> parameters, Expression body, IEnumerable<Expression> arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameters), parameters);
-      ArgumentUtility.CheckNotNull (nameof(body), body);
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
+      ArgumentUtility.CheckNotNull(nameof(body), body);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
       var parameterCollection = parameters.ToList();
       var argumentCollection = arguments.ToList();
 
       if (parameterCollection.Count != argumentCollection.Count)
       {
-        var message = string.Format (
+        var message = string.Format(
             "The argument count ({0}) does not match the parameter count ({1}).", argumentCollection.Count, parameterCollection.Count);
-        throw new ArgumentException (message, nameof(arguments));
+        throw new ArgumentException(message, nameof(arguments));
       }
 
       var replacements = parameterCollection
-          .Select ((p, i) => new { Parameter = p, Index = i })
-          .Zip (argumentCollection, (t, a) => new { t.Parameter, Argument = EnsureCorrectType (a, t.Parameter.Type, t.Index, "arguments") })
-          .ToDictionary (t => (Expression) t.Parameter, t => t.Argument);
+          .Select((p, i) => new { Parameter = p, Index = i })
+          .Zip(argumentCollection, (t, a) => new { t.Parameter, Argument = EnsureCorrectType(a, t.Parameter.Type, t.Index, "arguments") })
+          .ToDictionary(t => (Expression) t.Parameter, t => t.Argument);
 
-      return body.Replace (replacements);
+      return body.Replace(replacements);
     }
 
     public static Type[] GetArgumentTypes (IEnumerable<Expression> arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return arguments.Select (GetArgumentType).ToArray();
+      return arguments.Select(GetArgumentType).ToArray();
     }
 
     private static Expression EnsureCorrectType (Expression expression, Type type, int argumentIndex, string parameterName)
     {
       try
       {
-        return ExpressionTypeUtility.EnsureCorrectType (expression, type);
+        return ExpressionTypeUtility.EnsureCorrectType(expression, type);
       }
       catch (InvalidOperationException ex)
       {
-        var message = String.Format ("The argument at index {0} has an invalid type: {1}", argumentIndex, ex.Message);
-        throw new ArgumentException (message, parameterName, ex);
+        var message = String.Format("The argument at index {0} has an invalid type: {1}", argumentIndex, ex.Message);
+        throw new ArgumentException(message, parameterName, ex);
       }
     }
 

@@ -33,11 +33,11 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         ParameterAttributes attributes = (ParameterAttributes) 7,
         IEnumerable<ICustomAttributeData> customAttributes = null)
     {
-      member = member ?? NormalizingMemberInfoFromExpressionUtility.GetMethod (() => UnspecifiedMember());
+      member = member ?? NormalizingMemberInfoFromExpressionUtility.GetMethod(() => UnspecifiedMember());
       type = type ?? ReflectionObjectMother.GetSomeType();
       customAttributes = customAttributes ?? new ICustomAttributeData[0];
 
-      return new TestableCustomParameterInfo (member, position, name, type, attributes) { CustomAttributeDatas = customAttributes };
+      return new TestableCustomParameterInfo(member, position, name, type, attributes) { CustomAttributeDatas = customAttributes };
     }
 
     private static void UnspecifiedMember () { }

@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.Development.UnitTesting
     /// </summary>
     public static void ResetPipelineRegistry ()
     {
-      PrivateInvoke.SetNonPublicStaticField (typeof (PipelineRegistry), "s_instanceProvider", null);
+      PrivateInvoke.SetNonPublicStaticField(typeof (PipelineRegistry), "s_instanceProvider", null);
     }
   }
 }

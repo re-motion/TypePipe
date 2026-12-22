@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       declaringType = declaringType ?? CustomTypeObjectMother.Create();
       parameters = parameters ?? ParameterDeclaration.None;
 
-      return new ConstructorOnCustomType (declaringType, attributes, parameters);
+      return new ConstructorOnCustomType(declaringType, attributes, parameters);
     }
   }
 }

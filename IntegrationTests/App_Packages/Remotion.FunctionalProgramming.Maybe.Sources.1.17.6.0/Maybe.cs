@@ -36,7 +36,7 @@ namespace Remotion.FunctionalProgramming
     /// <see cref="Maybe{T}"/> that encapsulates the given <paramref name="valueOrNull"/>.</returns>
     public static Maybe<T> ForValue<T> (T valueOrNull)
     {
-      return new Maybe<T> (valueOrNull);
+      return new Maybe<T>(valueOrNull);
     }
 
     /// <summary>
@@ -50,7 +50,7 @@ namespace Remotion.FunctionalProgramming
     /// <see cref="Maybe{T}"/> that encapsulates the underlying value of <paramref name="nullableValue"/>.</returns>
     public static Maybe<T> ForValue<T> (T? nullableValue) where T : struct
     {
-      return nullableValue.HasValue ? new Maybe<T> (nullableValue.Value) : Maybe<T>.Nothing;
+      return nullableValue.HasValue ? new Maybe<T>(nullableValue.Value) : Maybe<T>.Nothing;
     }
 
     /// <summary>
@@ -66,7 +66,7 @@ namespace Remotion.FunctionalProgramming
     /// </returns>
     public static Maybe<T> ForCondition<T> (bool condition, T valueIfTrue)
     {
-      return ForValue (valueIfTrue).Where (v => condition);
+      return ForValue(valueIfTrue).Where(v => condition);
     }
 
     /// <summary>
@@ -85,7 +85,7 @@ namespace Remotion.FunctionalProgramming
     /// </returns>
     public static Maybe<T> ForCondition<T> (bool condition, T? nullableValueIfTrue) where T : struct
     {
-      return condition ? ForValue (nullableValueIfTrue) : Maybe<T>.Nothing;
+      return condition ? ForValue(nullableValueIfTrue) : Maybe<T>.Nothing;
     }
 
     /// <summary>
@@ -96,7 +96,7 @@ namespace Remotion.FunctionalProgramming
     /// <returns>An enumerable sequence containing all non-<see langword="null" /> values</returns>
     public static IEnumerable<T> EnumerateValues<T> (IEnumerable<Maybe<T>> maybeValues)
     {
-      return maybeValues.Where (v => v.HasValue).Select (v => v.ValueOrDefault ());
+      return maybeValues.Where(v => v.HasValue).Select(v => v.ValueOrDefault());
     }
 
     /// <summary>
@@ -107,7 +107,7 @@ namespace Remotion.FunctionalProgramming
     /// <returns>An enumerable sequence containing all non-<see langword="null" /> values</returns>
     public static IEnumerable<T> EnumerateValues<T> (params Maybe<T>[] maybeValues)
     {
-      return EnumerateValues ((IEnumerable<Maybe<T>>) maybeValues);
+      return EnumerateValues((IEnumerable<Maybe<T>>) maybeValues);
     }
   }
 
@@ -117,7 +117,7 @@ namespace Remotion.FunctionalProgramming
   [Serializable]
   partial struct Maybe<T>
   {
-    public static readonly Maybe<T> Nothing = new Maybe<T> ();
+    public static readonly Maybe<T> Nothing = new Maybe<T>();
 
     private readonly T _value;
     private readonly bool _hasValue;
@@ -155,7 +155,7 @@ namespace Remotion.FunctionalProgramming
     /// </returns>
     public override string ToString ()
     {
-      return string.Format ("{0} ({1})", (HasValue ? "Value: " + _value : "Nothing"), typeof (T).Name);
+      return string.Format("{0} ({1})", (HasValue ? "Value: " + _value : "Nothing"), typeof (T).Name);
     }
 
     /// <summary>
@@ -164,7 +164,7 @@ namespace Remotion.FunctionalProgramming
     /// <returns>The value held by this instance, or the default value of <typeparamref name="T"/> if this instance does not have a value.</returns>
     public T ValueOrDefault ()
     {
-      return ValueOrDefault (default (T));
+      return ValueOrDefault(default (T));
     }
 
     /// <summary>
@@ -185,7 +185,7 @@ namespace Remotion.FunctionalProgramming
     public T Value ()
     {
       if (!_hasValue)
-        throw new InvalidOperationException ("Maybe instance does not have a value.");
+        throw new InvalidOperationException("Maybe instance does not have a value.");
       return _value;
     }
 
@@ -197,7 +197,7 @@ namespace Remotion.FunctionalProgramming
     public Maybe<T> Do (Action<T> action)
     {
       if (_hasValue)
-        action (_value);
+        action(_value);
 
       return this;
     }
@@ -210,7 +210,7 @@ namespace Remotion.FunctionalProgramming
     /// <returns>This instance.</returns>
     public Maybe<T> Do (Action<T> action, Action otherwise)
     {
-      return Do (action).OtherwiseDo (otherwise);
+      return Do(action).OtherwiseDo(otherwise);
     }
 
     /// <summary>
@@ -237,10 +237,10 @@ namespace Remotion.FunctionalProgramming
     /// </returns>
     public Maybe<TR> Select<TR> (Func<T, TR> selector)
     {
-      ArgumentUtility.CheckNotNull (nameof(selector), selector);
+      ArgumentUtility.CheckNotNull(nameof(selector), selector);
 
       if (_hasValue)
-        return Maybe.ForValue (selector (_value));
+        return Maybe.ForValue(selector(_value));
       else
         return Maybe<TR>.Nothing;
     }
@@ -277,11 +277,11 @@ namespace Remotion.FunctionalProgramming
       if (!_hasValue)
         return Maybe<TResult>.Nothing;
 
-      var otherMaybe = otherMaybeSelector (_value);
+      var otherMaybe = otherMaybeSelector(_value);
       if (!otherMaybe._hasValue)
         return Maybe<TResult>.Nothing;
 
-      return Maybe.ForValue (resultSelector (_value, otherMaybe._value));
+      return Maybe.ForValue(resultSelector(_value, otherMaybe._value));
     }
    
 
@@ -297,10 +297,10 @@ namespace Remotion.FunctionalProgramming
     /// </returns>
     public Maybe<TR> Select<TR> (Func<T, TR?> selector) where TR : struct
     {
-      ArgumentUtility.CheckNotNull (nameof(selector), selector);
+      ArgumentUtility.CheckNotNull(nameof(selector), selector);
 
       if (_hasValue)
-        return Maybe.ForValue (selector (_value));
+        return Maybe.ForValue(selector(_value));
       else
         return Maybe<TR>.Nothing;
     }
@@ -315,12 +315,12 @@ namespace Remotion.FunctionalProgramming
     /// </returns>
     public Maybe<T> OtherwiseSelect (Func<T> selector)
     {
-      ArgumentUtility.CheckNotNull (nameof(selector), selector);
+      ArgumentUtility.CheckNotNull(nameof(selector), selector);
 
       if (_hasValue)
         return this;
       else
-        return Maybe.ForValue (selector());
+        return Maybe.ForValue(selector());
     }
 
     /// <summary>
@@ -333,7 +333,7 @@ namespace Remotion.FunctionalProgramming
     /// otherwise, this instance.</returns>
     public Maybe<T> Where (Func<T, bool> predicate)
     {
-      return _hasValue && predicate (_value) ? this : Nothing;
+      return _hasValue && predicate(_value) ? this : Nothing;
     }
   }
 }

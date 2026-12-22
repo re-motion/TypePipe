@@ -29,8 +29,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     private static string GetArrayTypeName (string elementTypeName, int rank)
     {
-      var rankNotation = new string (',', rank - 1);
-      return string.Format ("{0}[{1}]", elementTypeName, rankNotation);
+      var rankNotation = new string(',', rank - 1);
+      return string.Format("{0}[{1}]", elementTypeName, rankNotation);
     }
 
     private const BindingFlags c_all = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
@@ -44,26 +44,26 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     protected ArrayTypeBase (CustomType elementType, int rank)
         : base (
-            GetArrayTypeName (ArgumentUtility.CheckNotNull (nameof(elementType), elementType).Name, rank),
+            GetArrayTypeName(ArgumentUtility.CheckNotNull(nameof(elementType), elementType).Name, rank),
             elementType.Namespace,
             TypeAttributes.Public | TypeAttributes.Sealed,
             null,
             EmptyTypes)
     {
-      Assertion.IsTrue (rank > 0);
+      Assertion.IsTrue(rank > 0);
       _elementType = elementType;
       _rank = rank;
 
-      SetBaseType (typeof (Array));
+      SetBaseType(typeof (Array));
 
       // TODO 5452: Use unification instead of endless recursion.
       // The lazy initialization of members is not only a performance optimization, but is needed to prevent eager evaluation of endless recursions.
       // Example: typeof (T[]).GetInterface ("ICollection`1").GetMethod ("CopyTo").GetParameters()[0] --> T[]
 
       // ReSharper disable DoNotCallOverridableMethodsInConstructor
-      _interfaces = new Lazy<IReadOnlyCollection<Type>> (() => CreateInterfaces (elementType).ToList().AsReadOnly());
-      _constructors = new Lazy<IReadOnlyCollection<ConstructorInfo>> (() => CreateConstructors (rank).ToList().AsReadOnly());
-      _methods = new Lazy<IReadOnlyCollection<MethodInfo>> (() => CreateMethods (elementType, rank).ToList().AsReadOnly());
+      _interfaces = new Lazy<IReadOnlyCollection<Type>>(() => CreateInterfaces(elementType).ToList().AsReadOnly());
+      _constructors = new Lazy<IReadOnlyCollection<ConstructorInfo>>(() => CreateConstructors(rank).ToList().AsReadOnly());
+      _methods = new Lazy<IReadOnlyCollection<MethodInfo>>(() => CreateMethods(elementType, rank).ToList().AsReadOnly());
       // ReSharper restore DoNotCallOverridableMethodsInConstructor
     }
 
@@ -87,7 +87,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override bool Equals (object obj)
     {
-      return Equals (obj as Type);
+      return Equals(obj as Type);
     }
 
     public override bool Equals (Type type)
@@ -98,12 +98,12 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       // ReSharper restore PossibleMistakenCallToGetType.2
 
       var other = (ArrayTypeBase) type;
-      return Equals (_elementType, other._elementType) && _rank == other._rank;
+      return Equals(_elementType, other._elementType) && _rank == other._rank;
     }
 
     public override int GetHashCode ()
     {
-      return EqualityUtility.GetRotatedHashCode (_elementType, _rank);
+      return EqualityUtility.GetRotatedHashCode(_elementType, _rank);
     }
 
     protected override bool IsArrayImpl ()
@@ -138,25 +138,25 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override IEnumerable<PropertyInfo> GetAllProperties ()
     {
-      return typeof (Array).GetProperties (c_all);
+      return typeof (Array).GetProperties(c_all);
     }
 
     public override IEnumerable<EventInfo> GetAllEvents ()
     {
-      return typeof (Array).GetEvents (c_all);
+      return typeof (Array).GetEvents(c_all);
     }
 
     private IEnumerable<MethodInfo> CreateMethods (CustomType elementType, int rank)
     {
       var attributes = MethodAttributes.Public;
-      var indexParameters = Enumerable.Range (0, rank).Select (i => new ParameterDeclaration (typeof (int), "index" + i)).ToList();
-      var valueParameter = new ParameterDeclaration (elementType, "value");
+      var indexParameters = Enumerable.Range(0, rank).Select(i => new ParameterDeclaration(typeof (int), "index" + i)).ToList();
+      var valueParameter = new ParameterDeclaration(elementType, "value");
 
-      yield return new MethodOnCustomType (this, "Address", attributes, EmptyTypes, elementType.MakeByRefType(), indexParameters);
-      yield return new MethodOnCustomType (this, "Get", attributes, EmptyTypes, elementType, indexParameters);
-      yield return new MethodOnCustomType (this, "Set", attributes, EmptyTypes, typeof (void), indexParameters.Concat (new[] { valueParameter }));
+      yield return new MethodOnCustomType(this, "Address", attributes, EmptyTypes, elementType.MakeByRefType(), indexParameters);
+      yield return new MethodOnCustomType(this, "Get", attributes, EmptyTypes, elementType, indexParameters);
+      yield return new MethodOnCustomType(this, "Set", attributes, EmptyTypes, typeof (void), indexParameters.Concat(new[] { valueParameter }));
 
-      foreach (var baseMethods in typeof (Array).GetMethods (c_all))
+      foreach (var baseMethods in typeof (Array).GetMethods(c_all))
         yield return baseMethods;
     }
   }

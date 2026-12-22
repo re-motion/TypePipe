@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       parameters = parameters ?? new ParameterInfo[0];
       customAttributes = customAttributes ?? new ICustomAttributeData[0];
 
-      return new TestableCustomConstructorInfo (declaringType, attributes)
+      return new TestableCustomConstructorInfo(declaringType, attributes)
              {
                  CustomAttributeDatas = customAttributes,
                  Parameters = parameters.ToArray()

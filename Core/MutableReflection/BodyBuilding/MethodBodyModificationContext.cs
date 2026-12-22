@@ -55,23 +55,23 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       get
       {
         if (!HasPreviousBody)
-          throw new InvalidOperationException ("An abstract method has no body.");
+          throw new InvalidOperationException("An abstract method has no body.");
         
         return _previousBody; }
     }
 
     public Expression InvokePreviousBodyWithArguments (params Expression[] arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return InvokePreviousBodyWithArguments ((IEnumerable<Expression>) arguments);
+      return InvokePreviousBodyWithArguments((IEnumerable<Expression>) arguments);
     }
 
     public Expression InvokePreviousBodyWithArguments (IEnumerable<Expression> arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return BodyContextUtility.ReplaceParameters (Parameters, PreviousBody, arguments);
+      return BodyContextUtility.ReplaceParameters(Parameters, PreviousBody, arguments);
     }
   }
 }

@@ -32,10 +32,10 @@ namespace Remotion.TypePipe.Development.UnitTesting
 
     public override void Participate (object id, IProxyTypeAssemblyContext proxyTypeAssemblyContext)
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new ModifiedAssembledTypeAttribute());
-      var attribute = new CustomAttributeDeclaration (constructor, new object[0]);
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new ModifiedAssembledTypeAttribute());
+      var attribute = new CustomAttributeDeclaration(constructor, new object[0]);
 
-      proxyTypeAssemblyContext.ProxyType.AddCustomAttribute (attribute);
+      proxyTypeAssemblyContext.ProxyType.AddCustomAttribute(attribute);
     }
   }
 }

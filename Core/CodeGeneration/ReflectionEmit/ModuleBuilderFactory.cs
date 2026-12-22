@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
   public class ModuleBuilderFactory : IModuleBuilderFactory
   {
     private static readonly ConstructorInfo s_typePipeAssemblyAttributeCtor =
-        MemberInfoFromExpressionUtility.GetConstructor (() => new TypePipeAssemblyAttribute ("participantConfigurationID"));
+        MemberInfoFromExpressionUtility.GetConstructor(() => new TypePipeAssemblyAttribute("participantConfigurationID"));
 
     private readonly string _participantConfigurationID;
 
@@ -58,36 +58,36 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     [CLSCompliant (false)]
     public IModuleBuilder CreateModuleBuilder (string assemblyName, string assemblyDirectoryOrNull, bool strongNamed, string keyFilePathOrNull)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(assemblyName), assemblyName);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(assemblyName), assemblyName);
 
-      var assemName = new AssemblyName (assemblyName);
+      var assemName = new AssemblyName(assemblyName);
       if (strongNamed)
       {
 #if FEATURE_STRONGNAMESIGNING
-        assemName.KeyPair = GetKeyPair (keyFilePathOrNull);
+        assemName.KeyPair = GetKeyPair(keyFilePathOrNull);
 #else
         throw new PlatformNotSupportedException();
 #endif
       }
 
 #if FEATURE_ASSEMBLYBUILDER_SAVE
-      var assemblyBuilder = AppDomain.CurrentDomain.DefineDynamicAssembly (assemName, AssemblyBuilderAccess.RunAndSave, assemblyDirectoryOrNull);
+      var assemblyBuilder = AppDomain.CurrentDomain.DefineDynamicAssembly(assemName, AssemblyBuilderAccess.RunAndSave, assemblyDirectoryOrNull);
 #else
-      var assemblyBuilder = AssemblyBuilder.DefineDynamicAssembly (assemName, AssemblyBuilderAccess.Run);
+      var assemblyBuilder = AssemblyBuilder.DefineDynamicAssembly(assemName, AssemblyBuilderAccess.Run);
 #endif
 
       var moduleName = assemblyName + ".dll";
 
 #if FEATURE_PDBEMIT
-      var moduleBuilder = assemblyBuilder.DefineDynamicModule (moduleName, emitSymbolInfo: true);
+      var moduleBuilder = assemblyBuilder.DefineDynamicModule(moduleName, emitSymbolInfo: true);
 #else
-      var moduleBuilder = assemblyBuilder.DefineDynamicModule (moduleName);
+      var moduleBuilder = assemblyBuilder.DefineDynamicModule(moduleName);
 #endif
 
-      var moduleBuilderAdapter = new ModuleBuilderAdapter (moduleBuilder);
+      var moduleBuilderAdapter = new ModuleBuilderAdapter(moduleBuilder);
 
-      var typePipeAttribute = new CustomAttributeDeclaration (s_typePipeAssemblyAttributeCtor, new object[] { _participantConfigurationID });
-      moduleBuilderAdapter.AssemblyBuilder.SetCustomAttribute (typePipeAttribute);
+      var typePipeAttribute = new CustomAttributeDeclaration(s_typePipeAssemblyAttributeCtor, new object[] { _participantConfigurationID });
+      moduleBuilderAdapter.AssemblyBuilder.SetCustomAttribute(typePipeAttribute);
 
       return moduleBuilderAdapter;
     }
@@ -96,11 +96,11 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     [NotNull]
     private StrongNameKeyPair GetKeyPair ([CanBeNull]string keyFilePathOrNull)
     {
-      if (string.IsNullOrEmpty (keyFilePathOrNull))
+      if (string.IsNullOrEmpty(keyFilePathOrNull))
         return FallbackKey.KeyPair;
 
-      using (var fileStream = File.OpenRead (keyFilePathOrNull))
-        return new StrongNameKeyPair (fileStream);
+      using (var fileStream = File.OpenRead(keyFilePathOrNull))
+        return new StrongNameKeyPair(fileStream);
     }
 #endif
   }

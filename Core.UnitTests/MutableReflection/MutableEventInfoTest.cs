@@ -48,88 +48,88 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       _attributes = (EventAttributes) 7;
       _argumentType = ReflectionObjectMother.GetSomeType();
       _returnType = ReflectionObjectMother.GetSomeOtherType();
-      _handlerType = typeof (Func<,>).MakeGenericType (_argumentType, _returnType);
-      _addMethod = MutableMethodInfoObjectMother.Create (
+      _handlerType = typeof (Func<,>).MakeGenericType(_argumentType, _returnType);
+      _addMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Public,
           returnType: typeof (void),
-          parameters: new[] { new ParameterDeclaration (_handlerType, "handler") });
-      _removeMethod = MutableMethodInfoObjectMother.Create (
+          parameters: new[] { new ParameterDeclaration(_handlerType, "handler") });
+      _removeMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Public,
           returnType: typeof (void),
-          parameters: new[] { new ParameterDeclaration (_handlerType, "handler") });
-      _raiseMethod = MutableMethodInfoObjectMother.Create (
+          parameters: new[] { new ParameterDeclaration(_handlerType, "handler") });
+      _raiseMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Public,
           returnType: _returnType,
-          parameters: new[] { new ParameterDeclaration (_argumentType, "") });
+          parameters: new[] { new ParameterDeclaration(_argumentType, "") });
 
-      _event = new MutableEventInfo (_declaringType, _name, _attributes, _addMethod, _removeMethod, _raiseMethod);
+      _event = new MutableEventInfo(_declaringType, _name, _attributes, _addMethod, _removeMethod, _raiseMethod);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_event.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_event.MutableDeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_event.Name, Is.EqualTo (_name));
-      Assert.That (_event.Attributes, Is.EqualTo (_attributes));
-      Assert.That (_event.EventHandlerType, Is.SameAs (_handlerType));
-      Assert.That (_event.MutableAddMethod, Is.SameAs (_addMethod));
-      Assert.That (_event.MutableRemoveMethod, Is.SameAs (_removeMethod));
-      Assert.That (_event.MutableRaiseMethod, Is.SameAs (_raiseMethod));
+      Assert.That(_event.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_event.MutableDeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_event.Name, Is.EqualTo(_name));
+      Assert.That(_event.Attributes, Is.EqualTo(_attributes));
+      Assert.That(_event.EventHandlerType, Is.SameAs(_handlerType));
+      Assert.That(_event.MutableAddMethod, Is.SameAs(_addMethod));
+      Assert.That(_event.MutableRemoveMethod, Is.SameAs(_removeMethod));
+      Assert.That(_event.MutableRaiseMethod, Is.SameAs(_raiseMethod));
     }
 
     [Test]
     public void Initialization_NoRaiseMethod ()
     {
-      var event_ = new MutableEventInfo (_declaringType, _name, _attributes, _addMethod, _removeMethod, null);
+      var event_ = new MutableEventInfo(_declaringType, _name, _attributes, _addMethod, _removeMethod, null);
 
-      Assert.That (event_.MutableRaiseMethod, Is.Null);
+      Assert.That(event_.MutableRaiseMethod, Is.Null);
     }
 
     [Test]
     public void Initialization_PrivateAccessors ()
     {
-      var addMethod = MutableMethodInfoObjectMother.Create (
+      var addMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Private,
           returnType: typeof (void),
-          parameters: new[] { new ParameterDeclaration (_handlerType, "handler") });
-      var removeMethod = MutableMethodInfoObjectMother.Create (
+          parameters: new[] { new ParameterDeclaration(_handlerType, "handler") });
+      var removeMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Private,
           returnType: typeof (void),
-          parameters: new[] { new ParameterDeclaration (_handlerType, "handler") });
-      var raiseMethod = MutableMethodInfoObjectMother.Create (
+          parameters: new[] { new ParameterDeclaration(_handlerType, "handler") });
+      var raiseMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Private,
           returnType: _returnType,
-          parameters: new[] { new ParameterDeclaration (_argumentType, "") });
+          parameters: new[] { new ParameterDeclaration(_argumentType, "") });
 
-      var event_ = new MutableEventInfo (_declaringType, _name, _attributes, addMethod, removeMethod, raiseMethod);
+      var event_ = new MutableEventInfo(_declaringType, _name, _attributes, addMethod, removeMethod, raiseMethod);
 
-      Assert.That (event_.MutableAddMethod, Is.SameAs (addMethod));
-      Assert.That (event_.MutableRemoveMethod, Is.SameAs (removeMethod));
-      Assert.That (event_.MutableRaiseMethod, Is.SameAs (raiseMethod));
+      Assert.That(event_.MutableAddMethod, Is.SameAs(addMethod));
+      Assert.That(event_.MutableRemoveMethod, Is.SameAs(removeMethod));
+      Assert.That(event_.MutableRaiseMethod, Is.SameAs(raiseMethod));
     }
 
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create (typeof (ObsoleteAttribute));
-      _event.AddCustomAttribute (declaration);
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute));
+      _event.AddCustomAttribute(declaration);
 
-      Assert.That (_event.AddedCustomAttributes, Is.EqualTo (new[] { declaration }));
-      Assert.That (_event.GetCustomAttributeData().Select (a => a.Type), Is.EquivalentTo (new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_event.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
+      Assert.That(_event.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof (ObsoleteAttribute) }));
     }
 
     [Test]
     public void ToDebugString ()
     {
       // Note: ToDebugString is defined in CustomEventInfo base class.
-      Assertion.IsNotNull (_event.DeclaringType);
+      Assertion.IsNotNull(_event.DeclaringType);
       var declaringTypeName = _event.DeclaringType.Name;
       var eventHandlerTypeName = _event.EventHandlerType.Name + "[" + _argumentType.Name + "," + _returnType.Name + "]";
       var eventName = _event.Name;
       var expected = "MutableEvent = \"" + eventHandlerTypeName + " " + eventName + "\", DeclaringType = \"" + declaringTypeName + "\"";
 
-      Assert.That (_event.ToDebugString(), Is.EqualTo (expected));
+      Assert.That(_event.ToDebugString(), Is.EqualTo(expected));
     }
   }
 }

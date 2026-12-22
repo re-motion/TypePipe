@@ -31,13 +31,13 @@ namespace Remotion.TypePipe.MutableReflection
   {
     public static void AddTypeInitialization (this MutableType declaringType, Expression typeInitialization)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNull (nameof(typeInitialization), typeInitialization);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNull(nameof(typeInitialization), typeInitialization);
 
       if (declaringType.MutableTypeInitializer == null)
-        declaringType.AddTypeInitializer (ctx => typeInitialization);
+        declaringType.AddTypeInitializer(ctx => typeInitialization);
       else
-        declaringType.MutableTypeInitializer.SetBody (ctx => Expression.Block (ctx.PreviousBody, typeInitialization));
+        declaringType.MutableTypeInitializer.SetBody(ctx => Expression.Block(ctx.PreviousBody, typeInitialization));
     }
 
     public static MutableMethodInfo AddMethod (
@@ -48,12 +48,12 @@ namespace Remotion.TypePipe.MutableReflection
         IEnumerable<ParameterDeclaration> parameters = null,
         Func<MethodBodyCreationContext, Expression> bodyProvider = null)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       returnType = returnType ?? typeof (void);
       parameters = parameters ?? ParameterDeclaration.None;
       // Body provider may be null (for abstract methods).
 
-      return declaringType.AddMethod (name, attributes, GenericParameterDeclaration.None, ctx => returnType, ctx => parameters, bodyProvider);
+      return declaringType.AddMethod(name, attributes, GenericParameterDeclaration.None, ctx => returnType, ctx => parameters, bodyProvider);
     }
 
     public static MutableMethodInfo AddMethod (
@@ -63,13 +63,13 @@ namespace Remotion.TypePipe.MutableReflection
         MethodDeclaration methodDeclaration,
         Func<MethodBodyCreationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(methodDeclaration), methodDeclaration);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(methodDeclaration), methodDeclaration);
       // Body provider may be null (for abstract methods).
 
       var md = methodDeclaration;
-      return declaringType.AddMethod (name, attributes, md.GenericParameters, md.ReturnTypeProvider, md.ParameterProvider, bodyProvider);
+      return declaringType.AddMethod(name, attributes, md.GenericParameters, md.ReturnTypeProvider, md.ParameterProvider, bodyProvider);
     }
 
     public static MutableMethodInfo AddAbstractMethod (
@@ -79,13 +79,13 @@ namespace Remotion.TypePipe.MutableReflection
         Type returnType = null,
         IEnumerable<ParameterDeclaration> parameters = null)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       returnType = returnType ?? typeof (void);
       parameters = parameters ?? ParameterDeclaration.None;
 
-      var abstractAttributes = attributes.Set (MethodAttributes.Abstract | MethodAttributes.Virtual);
-      return declaringType.AddMethod (name, abstractAttributes, returnType, parameters, bodyProvider: null);
+      var abstractAttributes = attributes.Set(MethodAttributes.Abstract | MethodAttributes.Virtual);
+      return declaringType.AddMethod(name, abstractAttributes, returnType, parameters, bodyProvider: null);
     }
   }
 }

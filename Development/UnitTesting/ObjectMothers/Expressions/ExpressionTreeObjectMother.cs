@@ -26,44 +26,44 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.Expressions
   {
     public static Expression GetSomeExpression ()
     {
-      return Expression.Constant ("some expression");
+      return Expression.Constant("some expression");
     }
 
     public static Expression GetSomeExpression (Type type)
     {
-      return Expression.Default (type);
+      return Expression.Default(type);
     }
 
     public static Expression GetSomeWritableExpression (Type type)
     {
-      return Expression.Variable (type);
+      return Expression.Variable(type);
     }
 
     public static ThisExpression GetSomeThisExpression (Type type = null)
     {
-      return new ThisExpression (type ?? ReflectionObjectMother.GetSomeType());
+      return new ThisExpression(type ?? ReflectionObjectMother.GetSomeType());
     }
 
     public static NewDelegateExpression GetSomeNewDelegateExpression ()
     {
       var delegateType = typeof (Func<int, object, string>);
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.DomainMethod (7, null));
-      var target = GetSomeExpression (method.DeclaringType);
-      return new NewDelegateExpression (delegateType, target, method);
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.DomainMethod(7, null));
+      var target = GetSomeExpression(method.DeclaringType);
+      return new NewDelegateExpression(delegateType, target, method);
     }
 
     public static BoxAndCastExpression GetSomeBoxAndCastExpression ()
     {
       var operand = GetSomeExpression();
       var type = ReflectionObjectMother.GetSomeType();
-      return new BoxAndCastExpression (operand, type);
+      return new BoxAndCastExpression(operand, type);
     }
 
     public static UnboxExpression GetSomeUnboxExpression ()
     {
       var operand = GetSomeExpression();
       var type = ReflectionObjectMother.GetSomeType();
-      return new UnboxExpression (operand, type);
+      return new UnboxExpression(operand, type);
     }
 
     class DomainType

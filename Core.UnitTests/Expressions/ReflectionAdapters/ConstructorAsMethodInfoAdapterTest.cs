@@ -30,25 +30,25 @@ namespace Remotion.TypePipe.UnitTests.Expressions.ReflectionAdapters
     public void SetUp ()
     {
       var adaptedConstructor = ReflectionObjectMother.GetSomeConstructor();
-      _adapter = new ConstructorAsMethodInfoAdapter (adaptedConstructor);
+      _adapter = new ConstructorAsMethodInfoAdapter(adaptedConstructor);
     }
 
     [Test]
     public void ReturnType ()
     {
-      Assert.That (_adapter.ReturnType, Is.SameAs (typeof (void)));
+      Assert.That(_adapter.ReturnType, Is.SameAs(typeof (void)));
     }
 
     [Test]
     public void ReturnTypeCustomAttributes ()
     {
-      Assert.That (() => _adapter.ReturnTypeCustomAttributes, Throws.TypeOf<NotSupportedException>());
+      Assert.That(() => _adapter.ReturnTypeCustomAttributes, Throws.TypeOf<NotSupportedException>());
     }
 
     [Test]
     public void GetBaseDefinition ()
     {
-      Assert.That (() => _adapter.GetBaseDefinition(), Throws.TypeOf<NotSupportedException>());
+      Assert.That(() => _adapter.GetBaseDefinition(), Throws.TypeOf<NotSupportedException>());
     }
   }
 }

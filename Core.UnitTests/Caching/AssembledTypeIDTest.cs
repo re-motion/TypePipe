@@ -32,38 +32,38 @@ namespace Remotion.TypePipe.UnitTests.Caching
     [SetUp]
     public void SetUp ()
     {
-      _id1 = new AssembledTypeID (typeof (int), new object[] { 1, 2 });
-      _id2 = new AssembledTypeID (typeof (string), new object[] { 1, 2 });
-      _id3 = new AssembledTypeID (typeof (int), new object[] { 1, 3 });
-      _id4 = new AssembledTypeID (typeof (int), new object[] { 1, 2 });
+      _id1 = new AssembledTypeID(typeof (int), new object[] { 1, 2 });
+      _id2 = new AssembledTypeID(typeof (string), new object[] { 1, 2 });
+      _id3 = new AssembledTypeID(typeof (int), new object[] { 1, 3 });
+      _id4 = new AssembledTypeID(typeof (int), new object[] { 1, 2 });
     }
 
     [Test]
     public void IsStruct_ForPerformance ()
     {
-      Assert.That (typeof (AssembledTypeID).IsValueType, Is.True);
+      Assert.That(typeof (AssembledTypeID).IsValueType, Is.True);
     }
 
     [Test]
     public void Equals ()
     {
-      Assert.That (_id1, Is.Not.EqualTo (_id2));
-      Assert.That (_id1, Is.Not.EqualTo (_id3));
-      Assert.That (_id1, Is.EqualTo (_id4));
+      Assert.That(_id1, Is.Not.EqualTo(_id2));
+      Assert.That(_id1, Is.Not.EqualTo(_id3));
+      Assert.That(_id1, Is.EqualTo(_id4));
     }
 
     [Test]
     public void Equals_Object ()
     {
-      Assert.That (
-          () => Dev.Null = _id1.Equals (null),
+      Assert.That(
+          () => Dev.Null = _id1.Equals(null),
           Throws.InstanceOf<NotSupportedException>());
     }
     
     [Test]
     public new void GetHashCode ()
     {
-      Assert.That (_id1.GetHashCode (), Is.EqualTo (_id4.GetHashCode ()));
+      Assert.That(_id1.GetHashCode(), Is.EqualTo(_id4.GetHashCode()));
     }
   }
 }

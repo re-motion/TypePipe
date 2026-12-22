@@ -311,7 +311,7 @@ namespace System.Linq.Expressions.Compiler {
                 lc.IL.EmitInt(i++);
                 Type boxType = typeof(System.Runtime.CompilerServices.StrongBox<>).MakeTypePipeGenericType(v.Type);
                 // TODO 5619: GetConstructor (Type[]) no longer supports custom types, so we need to explicitly search for the right ctor.
-                var boxTypeCtor = boxType.GetConstructors().Where (c => c.GetParameters().Length == 1 ).First();
+                var boxTypeCtor = boxType.GetConstructors().Where(c => c.GetParameters().Length == 1 ).First();
 
                 if (IsMethod && lc.Parameters.Contains(v)) {
                     // array[i] = new StrongBox<T>(argument);

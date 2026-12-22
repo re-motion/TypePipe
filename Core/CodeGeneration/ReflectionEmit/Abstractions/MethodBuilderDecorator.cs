@@ -45,35 +45,35 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     public void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableMethodInfo method)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
-      _methodBuilder.RegisterWith (emittableOperandProvider, method);
+      _methodBuilder.RegisterWith(emittableOperandProvider, method);
     }
 
     public IGenericTypeParameterBuilder[] DefineGenericParameters (string[] names)
     {
-      ArgumentUtility.CheckNotNull (nameof(names), names);
+      ArgumentUtility.CheckNotNull(nameof(names), names);
 
       return _methodBuilder
-          .DefineGenericParameters (names)
-          .Select (b => new GenericTypeParameterBuilderDecorator (b, EmittableOperandProvider)).Cast<IGenericTypeParameterBuilder>().ToArray();
+          .DefineGenericParameters(names)
+          .Select(b => new GenericTypeParameterBuilderDecorator(b, EmittableOperandProvider)).Cast<IGenericTypeParameterBuilder>().ToArray();
     }
 
     public void SetReturnType (Type returnType)
     {
-      ArgumentUtility.CheckNotNull (nameof(returnType), returnType);
+      ArgumentUtility.CheckNotNull(nameof(returnType), returnType);
 
-      var emittableReturnType = EmittableOperandProvider.GetEmittableType (returnType);
-      _methodBuilder.SetReturnType (emittableReturnType);
+      var emittableReturnType = EmittableOperandProvider.GetEmittableType(returnType);
+      _methodBuilder.SetReturnType(emittableReturnType);
     }
 
     public void SetParameters (Type[] parameterTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameterTypes), parameterTypes);
+      ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
 
-      var emittableParameterTypes = parameterTypes.Select (EmittableOperandProvider.GetEmittableType).ToArray();
-      _methodBuilder.SetParameters (emittableParameterTypes);
+      var emittableParameterTypes = parameterTypes.Select(EmittableOperandProvider.GetEmittableType).ToArray();
+      _methodBuilder.SetParameters(emittableParameterTypes);
     }
   }
 }

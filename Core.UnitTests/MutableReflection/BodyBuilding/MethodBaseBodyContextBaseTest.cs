@@ -38,26 +38,26 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
       _declaringType = MutableTypeObjectMother.Create();
       _isStatic = BooleanObjectMother.GetRandomBoolean();
 
-      _context = new TestableMethodBaseBodyContextBase (_declaringType, new ParameterExpression[0], _isStatic);
+      _context = new TestableMethodBaseBodyContextBase(_declaringType, new ParameterExpression[0], _isStatic);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_context.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_context.IsStatic, Is.EqualTo (_isStatic));
-      Assert.That (_context.Parameters, Is.Empty);
+      Assert.That(_context.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_context.IsStatic, Is.EqualTo(_isStatic));
+      Assert.That(_context.Parameters, Is.Empty);
     }
 
     [Test]
     public void Initialization_Parameters ()
     {
-      var parameter1 = Expression.Parameter (typeof (int), "i");
-      var parameter2 = Expression.Parameter (typeof (string), "s");
+      var parameter1 = Expression.Parameter(typeof (int), "i");
+      var parameter2 = Expression.Parameter(typeof (string), "s");
 
-      var context = new TestableMethodBaseBodyContextBase (_declaringType, new[] { parameter1, parameter2 }, _isStatic);
+      var context = new TestableMethodBaseBodyContextBase(_declaringType, new[] { parameter1, parameter2 }, _isStatic);
 
-      Assert.That (context.Parameters, Is.EqualTo (new[] { parameter1, parameter2 }));
+      Assert.That(context.Parameters, Is.EqualTo(new[] { parameter1, parameter2 }));
     }
   }
 }

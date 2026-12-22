@@ -29,41 +29,41 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void GetBaseDefinition_ForCustomMethodInfo_NotCached ()
     {
-      var customMethodInfoMock = new Mock<CustomMethodInfo> (
+      var customMethodInfoMock = new Mock<CustomMethodInfo>(
           MockBehavior.Strict, ReflectionObjectMother.GetSomeType(), "method", MethodAttributes.Public, null, Type.EmptyTypes);
 
       var fakeMethodDefinition1 = ReflectionObjectMother.GetSomeMethod();
       var fakeMethodDefinition2 = ReflectionObjectMother.GetSomeMethod();
 
       customMethodInfoMock
-          .SetupSequence (mock => mock.GetBaseDefinition())
-          .Returns (fakeMethodDefinition1)
-          .Returns (fakeMethodDefinition2);
+          .SetupSequence(mock => mock.GetBaseDefinition())
+          .Returns(fakeMethodDefinition1)
+          .Returns(fakeMethodDefinition2);
 
-      var result1 = MethodBaseDefinitionCache.GetBaseDefinition (customMethodInfoMock.Object);
-      var result2 = MethodBaseDefinitionCache.GetBaseDefinition (customMethodInfoMock.Object);
+      var result1 = MethodBaseDefinitionCache.GetBaseDefinition(customMethodInfoMock.Object);
+      var result2 = MethodBaseDefinitionCache.GetBaseDefinition(customMethodInfoMock.Object);
 
       customMethodInfoMock.Verify();
 
-      Assert.That (result1, Is.SameAs (fakeMethodDefinition1));
-      Assert.That (result2, Is.SameAs (fakeMethodDefinition2));
+      Assert.That(result1, Is.SameAs(fakeMethodDefinition1));
+      Assert.That(result2, Is.SameAs(fakeMethodDefinition2));
     }
 
     [Test]
     public void GetBaseDefinition_ForStandardMethodInfo_Cached ()
     {
-      var standardMethodInfoMock = new Mock<MethodInfo> (MockBehavior.Strict);
+      var standardMethodInfoMock = new Mock<MethodInfo>(MockBehavior.Strict);
 
-      var fakeMethodDefinition = ReflectionObjectMother.GetSomeMethod ();
-      standardMethodInfoMock.Setup (mock => mock.GetBaseDefinition ()).Returns (fakeMethodDefinition).Verifiable();
+      var fakeMethodDefinition = ReflectionObjectMother.GetSomeMethod();
+      standardMethodInfoMock.Setup(mock => mock.GetBaseDefinition()).Returns(fakeMethodDefinition).Verifiable();
 
-      var result1 = MethodBaseDefinitionCache.GetBaseDefinition (standardMethodInfoMock.Object);
-      var result2 = MethodBaseDefinitionCache.GetBaseDefinition (standardMethodInfoMock.Object);
+      var result1 = MethodBaseDefinitionCache.GetBaseDefinition(standardMethodInfoMock.Object);
+      var result2 = MethodBaseDefinitionCache.GetBaseDefinition(standardMethodInfoMock.Object);
 
       standardMethodInfoMock.Verify();
 
-      Assert.That (result1, Is.SameAs (fakeMethodDefinition));
-      Assert.That (result2, Is.SameAs (fakeMethodDefinition));
+      Assert.That(result1, Is.SameAs(fakeMethodDefinition));
+      Assert.That(result2, Is.SameAs(fakeMethodDefinition));
     } 
   }
 }

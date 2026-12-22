@@ -30,57 +30,57 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     [Test]
     public void Visit_NoModifications ()
     {
-      var replacedExpr = Expression.Constant ("I am not present in the original tree.");
-      var replacementExpr = Expression.Constant ("I are baboon!");
-      var visitor = CreateVisitor (replacedExpr, replacementExpr);
+      var replacedExpr = Expression.Constant("I am not present in the original tree.");
+      var replacementExpr = Expression.Constant("I are baboon!");
+      var visitor = CreateVisitor(replacedExpr, replacementExpr);
       
-      var originalTree = Expression.Block (Expression.Constant("test"), Expression.Constant (7));
+      var originalTree = Expression.Block(Expression.Constant("test"), Expression.Constant(7));
 
-      var actualTree = visitor.Visit (originalTree);
+      var actualTree = visitor.Visit(originalTree);
 
-      Assert.That (actualTree, Is.SameAs (originalTree));
+      Assert.That(actualTree, Is.SameAs(originalTree));
     }
 
     [Test]
     public void Visit_Modifications ()
     {
-      var replacedExpr = Expression.Constant ("Replace me!");
-      var replacementExpr = Expression.Constant ("I are baboon!");
-      var visitor = CreateVisitor (replacedExpr, replacementExpr);
+      var replacedExpr = Expression.Constant("Replace me!");
+      var replacementExpr = Expression.Constant("I are baboon!");
+      var visitor = CreateVisitor(replacedExpr, replacementExpr);
 
-      var originalTree = Expression.Block (replacedExpr, Expression.Block (replacedExpr), Expression.Constant (7));
-      var expectedTree = Expression.Block (replacementExpr, Expression.Block (replacementExpr), Expression.Constant (7));
+      var originalTree = Expression.Block(replacedExpr, Expression.Block(replacedExpr), Expression.Constant(7));
+      var expectedTree = Expression.Block(replacementExpr, Expression.Block(replacementExpr), Expression.Constant(7));
 
-      var actualTree = visitor.Visit (originalTree);
+      var actualTree = visitor.Visit(originalTree);
 
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedTree, actualTree);
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedTree, actualTree);
     }
 
     [Test]
     public void Visit_DoesNotReplaceWithinReplacementExpression ()
     {
-      var replacedExpr = Expression.Constant ("Only replace me in original!");
+      var replacedExpr = Expression.Constant("Only replace me in original!");
       // Replacement expression contains replaced expression
-      var replacementExpr = Expression.Block (replacedExpr);
-      var visitor = CreateVisitor (replacedExpr, replacementExpr);
+      var replacementExpr = Expression.Block(replacedExpr);
+      var visitor = CreateVisitor(replacedExpr, replacementExpr);
 
-      var actualTree = visitor.Visit (replacedExpr);
+      var actualTree = visitor.Visit(replacedExpr);
 
-      Assert.That (actualTree, Is.SameAs (replacementExpr));
+      Assert.That(actualTree, Is.SameAs(replacementExpr));
     }
 
     [Test]
     public void Visit_Null ()
     {
-      var visitor = CreateVisitor (ExpressionTreeObjectMother.GetSomeExpression(), null);
+      var visitor = CreateVisitor(ExpressionTreeObjectMother.GetSomeExpression(), null);
 
-      Assert.That (() => visitor.Visit ((Expression) null), Throws.Nothing);
+      Assert.That(() => visitor.Visit((Expression) null), Throws.Nothing);
     }
 
     private ReplacingExpressionVisitor CreateVisitor (Expression replacedExpr, Expression replacingExpr)
     {
       var replacements = new Dictionary<Expression, Expression> { { replacedExpr, replacingExpr } };
-      return new ReplacingExpressionVisitor (replacements);
+      return new ReplacingExpressionVisitor(replacements);
     }
   }
 }

@@ -28,64 +28,64 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void Override ()
     {
-      var overriddenMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.Method1());
+      var overriddenMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.Method1());
 
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxy =>
           {
-            var override1 = proxy.GetOrAddOverride (overriddenMethod);
-            CheckMethodAttributes (override1);
+            var override1 = proxy.GetOrAddOverride(overriddenMethod);
+            CheckMethodAttributes(override1);
           });
 
-      var method = GetDeclaredMethod (type, "Method1");
-      CheckMethodAttributes (method);
+      var method = GetDeclaredMethod(type, "Method1");
+      CheckMethodAttributes(method);
     }
 
     [Test]
     public void Implementation ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IAddedInterface o) => o.AddedInterfaceMethod());
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IAddedInterface o) => o.AddedInterfaceMethod());
 
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxy =>
           {
-            proxy.AddInterface (typeof (IAddedInterface));
-            var implementation = proxy.GetOrAddImplementation (interfaceMethod);
-            CheckMethodAttributes (implementation);
+            proxy.AddInterface(typeof (IAddedInterface));
+            var implementation = proxy.GetOrAddImplementation(interfaceMethod);
+            CheckMethodAttributes(implementation);
           });
 
-      var method = GetDeclaredMethod (type, "AddedInterfaceMethod");
-      CheckMethodAttributes (method);
+      var method = GetDeclaredMethod(type, "AddedInterfaceMethod");
+      CheckMethodAttributes(method);
     }
 
     [Test]
     public void ReImplementation ()
     {
-      var interfaceMethod1 = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IMyInterface o) => o.InterfaceMethod1());
-      var interfaceMethod2 = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IMyInterface o) => o.InterfaceMethod2());
+      var interfaceMethod1 = NormalizingMemberInfoFromExpressionUtility.GetMethod((IMyInterface o) => o.InterfaceMethod1());
+      var interfaceMethod2 = NormalizingMemberInfoFromExpressionUtility.GetMethod((IMyInterface o) => o.InterfaceMethod2());
 
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxy =>
           {
-            var implementation1 = proxy.GetOrAddImplementation (interfaceMethod1);
-            var implementation2 = proxy.GetOrAddImplementation (interfaceMethod2);
+            var implementation1 = proxy.GetOrAddImplementation(interfaceMethod1);
+            var implementation2 = proxy.GetOrAddImplementation(interfaceMethod2);
 
             // Interface method is implemented by a virtual method which will be overidden (and is not marked [SpecialName]).
-            Assert.That (implementation1.Attributes.IsSet (MethodAttributes.SpecialName), Is.False);
-            CheckMethodAttributes (implementation2);
+            Assert.That(implementation1.Attributes.IsSet(MethodAttributes.SpecialName), Is.False);
+            CheckMethodAttributes(implementation2);
           });
 
-      var method1 = GetDeclaredMethod (type, "InterfaceMethod1");
-      var method2 = GetDeclaredMethod (type, "InterfaceMethod2");
+      var method1 = GetDeclaredMethod(type, "InterfaceMethod1");
+      var method2 = GetDeclaredMethod(type, "InterfaceMethod2");
 
       // Interface method is implemented by a virtual method which will be overidden (and is not marked [SpecialName]).
-      Assert.That (method1.Attributes.IsSet (MethodAttributes.SpecialName), Is.False);
-      CheckMethodAttributes (method2);
+      Assert.That(method1.Attributes.IsSet(MethodAttributes.SpecialName), Is.False);
+      CheckMethodAttributes(method2);
     }
 
     private void CheckMethodAttributes (MethodInfo method)
     {
-      Assert.That (method.Attributes.IsSet (MethodAttributes.SpecialName), Is.True);
+      Assert.That(method.Attributes.IsSet(MethodAttributes.SpecialName), Is.True);
     }
 
     public class DomainType : IMyInterface

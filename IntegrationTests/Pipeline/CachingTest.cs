@@ -33,65 +33,65 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void SameType_EqualCacheKey ()
     {
-      var reflectionService = CreateReflectionService (t => "a", t => "b");
+      var reflectionService = CreateReflectionService(t => "a", t => "b");
 
-      var type1 = reflectionService.GetAssembledType (_type1);
-      var type2 = reflectionService.GetAssembledType (_type1);
+      var type1 = reflectionService.GetAssembledType(_type1);
+      var type2 = reflectionService.GetAssembledType(_type1);
 
-      Assert.That (type1, Is.SameAs (type2));
+      Assert.That(type1, Is.SameAs(type2));
     }
 
     [Test]
     public void SameType_NullCacheKeyProvider ()
     {
-      var reflectionService = CreateReflectionService (t => "a", null);
+      var reflectionService = CreateReflectionService(t => "a", null);
 
-      var type1 = reflectionService.GetAssembledType (_type1);
-      var type2 = reflectionService.GetAssembledType (_type1);
+      var type1 = reflectionService.GetAssembledType(_type1);
+      var type2 = reflectionService.GetAssembledType(_type1);
 
-      Assert.That (type1, Is.SameAs (type2));
+      Assert.That(type1, Is.SameAs(type2));
     }
 
     [Test]
     public void SameType_NonEqualCacheKey ()
     {
       var count = 1;
-      var reflectionService = CreateReflectionService (t => "a", t => "b" + count++);
+      var reflectionService = CreateReflectionService(t => "a", t => "b" + count++);
 
-      var type1 = reflectionService.GetAssembledType (_type1);
-      var type2 = reflectionService.GetAssembledType (_type1);
+      var type1 = reflectionService.GetAssembledType(_type1);
+      var type2 = reflectionService.GetAssembledType(_type1);
 
-      Assert.That (type1, Is.Not.SameAs (type2));
+      Assert.That(type1, Is.Not.SameAs(type2));
     }
 
     [Test]
     public void DifferentTypes_EqualCacheKey ()
     {
-      var reflectionService = CreateReflectionService (t => "a", t => "b");
+      var reflectionService = CreateReflectionService(t => "a", t => "b");
 
-      var type1 = reflectionService.GetAssembledType (_type1);
-      var type2 = reflectionService.GetAssembledType (_type2);
+      var type1 = reflectionService.GetAssembledType(_type1);
+      var type2 = reflectionService.GetAssembledType(_type2);
 
-      Assert.That (type1, Is.Not.SameAs (type2));
+      Assert.That(type1, Is.Not.SameAs(type2));
     }
 
     private IReflectionService CreateReflectionService (params Func<Type, object>[] cacheKeyProviders)
     {
-      var cacheKeyProviderStubs = cacheKeyProviders.Select (
+      var cacheKeyProviderStubs = cacheKeyProviders.Select(
           providerFunc =>
           {
             if (providerFunc == null)
               return null;
 
             var stub = new Mock<ITypeIdentifierProvider>();
-            stub.Setup (x => x.GetID (It.IsAny<Type>())).Returns (providerFunc);
-            stub.Setup (x => x.GetExpression (It.IsAny<object>())).Returns ((object id) => Expression.Constant (id));
+            stub.Setup(x => x.GetID(It.IsAny<Type>())).Returns(providerFunc);
+            stub.Setup(x => x.GetExpression(It.IsAny<object>())).Returns((object id) => Expression.Constant(id));
             return stub.Object;
           });
 
-      var participantStubs = cacheKeyProviderStubs.Select (typeIdProvider => CreateParticipant (typeIdentifierProvider: typeIdProvider));
+      var participantStubs = cacheKeyProviderStubs.Select(typeIdProvider => CreateParticipant(typeIdentifierProvider: typeIdProvider));
 
-      return CreatePipeline (participantStubs.ToArray()).ReflectionService;
+      return CreatePipeline(participantStubs.ToArray()).ReflectionService;
     }
 
     public class DomainType1 {}

@@ -47,13 +47,13 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public TypeInstantiation (TypeInstantiationInfo instantiationInfo, TypeInstantiationContext instantiationContext)
         : base (
-            ArgumentUtility.CheckNotNull (nameof(instantiationInfo), instantiationInfo).GenericTypeDefinition.Name,
+            ArgumentUtility.CheckNotNull(nameof(instantiationInfo), instantiationInfo).GenericTypeDefinition.Name,
             instantiationInfo.GenericTypeDefinition.Namespace,
             instantiationInfo.GenericTypeDefinition.Attributes,
             genericTypeDefinition: instantiationInfo.GenericTypeDefinition,
             typeArguments: instantiationInfo.TypeArguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(instantiationContext), instantiationContext);
+      ArgumentUtility.CheckNotNull(nameof(instantiationContext), instantiationContext);
 
       _instantiationInfo = instantiationInfo;
       _instantiationContext = instantiationContext;
@@ -67,41 +67,41 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
       // ReSharper disable ConditionIsAlwaysTrueOrFalse // ReSharper is wrong here, declaringType can be null.
       var outerMapping = declaringType != null
-          ? declaringType.GetGenericArguments().Zip (instantiationInfo.TypeArguments, Tuple.Create)
+          ? declaringType.GetGenericArguments().Zip(instantiationInfo.TypeArguments, Tuple.Create)
           : new Tuple<Type, Type>[0];
       // ReSharper restore ConditionIsAlwaysTrueOrFalse
-      var mapping = genericTypeDefinition.GetGenericArguments().Zip (instantiationInfo.TypeArguments, Tuple.Create);
-      _parametersToArguments = outerMapping.Concat (mapping).ToDictionary (t => t.Item1, t => t.Item2);
+      var mapping = genericTypeDefinition.GetGenericArguments().Zip(instantiationInfo.TypeArguments, Tuple.Create);
+      _parametersToArguments = outerMapping.Concat(mapping).ToDictionary(t => t.Item1, t => t.Item2);
 
       // Add own instantation to context before substituting any generic parameters. 
-      instantiationContext.Add (instantiationInfo, this);
+      instantiationContext.Add(instantiationInfo, this);
 
       // ReSharper disable ConditionIsAlwaysTrueOrFalse // ReSharper is wrong here, declaringType can be null.
       if (declaringType != null)
-        SetDeclaringType (SubstituteGenericParameters (declaringType));
+        SetDeclaringType(SubstituteGenericParameters(declaringType));
       // ReSharper restore ConditionIsAlwaysTrueOrFalse
       if (genericTypeDefinition.BaseType != null)
-        SetBaseType (SubstituteGenericParameters (genericTypeDefinition.BaseType));
+        SetBaseType(SubstituteGenericParameters(genericTypeDefinition.BaseType));
 
-      _nestedTypes = new Lazy<IReadOnlyCollection<Type>> (() => CreateNestedType().ToList().AsReadOnly());
-      _interfaces = new Lazy<IReadOnlyCollection<Type>> (() => CreateInterfaces().ToList().AsReadOnly());
-      _fields = new Lazy<IReadOnlyCollection<FieldInfo>> (() => CreateFields().Cast<FieldInfo>().ToList().AsReadOnly());
-      _constructors = new Lazy<IReadOnlyCollection<ConstructorInfo>> (() => CreateConstructors().Cast<ConstructorInfo>().ToList().AsReadOnly());
-      _methods = new Lazy<IReadOnlyCollection<MethodOnTypeInstantiation>> (() => CreateMethods().ToList().AsReadOnly());
-      _properties = new Lazy<IReadOnlyCollection<PropertyInfo>> (() => CreateProperties().Cast<PropertyInfo>().ToList().AsReadOnly());
-      _events = new Lazy<IReadOnlyCollection<EventInfo>> (() => CreateEvents().Cast<EventInfo>().ToList().AsReadOnly());
+      _nestedTypes = new Lazy<IReadOnlyCollection<Type>>(() => CreateNestedType().ToList().AsReadOnly());
+      _interfaces = new Lazy<IReadOnlyCollection<Type>>(() => CreateInterfaces().ToList().AsReadOnly());
+      _fields = new Lazy<IReadOnlyCollection<FieldInfo>>(() => CreateFields().Cast<FieldInfo>().ToList().AsReadOnly());
+      _constructors = new Lazy<IReadOnlyCollection<ConstructorInfo>>(() => CreateConstructors().Cast<ConstructorInfo>().ToList().AsReadOnly());
+      _methods = new Lazy<IReadOnlyCollection<MethodOnTypeInstantiation>>(() => CreateMethods().ToList().AsReadOnly());
+      _properties = new Lazy<IReadOnlyCollection<PropertyInfo>>(() => CreateProperties().Cast<PropertyInfo>().ToList().AsReadOnly());
+      _events = new Lazy<IReadOnlyCollection<EventInfo>>(() => CreateEvents().Cast<EventInfo>().ToList().AsReadOnly());
     }
 
     public Type SubstituteGenericParameters (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      return _instantiationContext.SubstituteGenericParameters (type, _parametersToArguments);
+      return _instantiationContext.SubstituteGenericParameters(type, _parametersToArguments);
     }
 
     public override bool Equals (object obj)
     {
-      return Equals (obj as Type);
+      return Equals(obj as Type);
     }
 
     public override bool Equals (Type type)
@@ -110,7 +110,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
       if (other == null)
         return false;
 
-      return _instantiationInfo.Equals (other._instantiationInfo);
+      return _instantiationInfo.Equals(other._instantiationInfo);
     }
 
     public override int GetHashCode ()
@@ -120,7 +120,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (GetGenericTypeDefinition());
+      return TypePipeCustomAttributeData.GetCustomAttributes(GetGenericTypeDefinition());
     }
 
     public override IEnumerable<Type> GetAllNestedTypes ()
@@ -160,61 +160,61 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     private IEnumerable<Type> CreateNestedType ()
     {
-      throw new NotImplementedException ("TODO 5816");
+      throw new NotImplementedException("TODO 5816");
     }
 
     private IEnumerable<Type> CreateInterfaces ()
     {
-      return _instantiationInfo.GenericTypeDefinition.GetInterfaces().Select (SubstituteGenericParameters);
+      return _instantiationInfo.GenericTypeDefinition.GetInterfaces().Select(SubstituteGenericParameters);
     }
 
     private IEnumerable<FieldOnTypeInstantiation> CreateFields ()
     {
-      return _instantiationInfo.GenericTypeDefinition.GetFields (c_allMembers).Select (f => new FieldOnTypeInstantiation (this, f));
+      return _instantiationInfo.GenericTypeDefinition.GetFields(c_allMembers).Select(f => new FieldOnTypeInstantiation(this, f));
     }
 
     private IEnumerable<ConstructorOnTypeInstantiation> CreateConstructors ()
     {
-      return _instantiationInfo.GenericTypeDefinition.GetConstructors (c_allMembers).Select (c => new ConstructorOnTypeInstantiation (this, c));
+      return _instantiationInfo.GenericTypeDefinition.GetConstructors(c_allMembers).Select(c => new ConstructorOnTypeInstantiation(this, c));
     }
 
     private IEnumerable<MethodOnTypeInstantiation> CreateMethods ()
     {
-      return _instantiationInfo.GenericTypeDefinition.GetMethods (c_allMembers).Select (m => new MethodOnTypeInstantiation (this, m));
+      return _instantiationInfo.GenericTypeDefinition.GetMethods(c_allMembers).Select(m => new MethodOnTypeInstantiation(this, m));
     }
 
     private IEnumerable<PropertyOnTypeInstantiation> CreateProperties ()
     {
-      return _instantiationInfo.GenericTypeDefinition.GetProperties (c_allMembers).Select (CreateProperty);
+      return _instantiationInfo.GenericTypeDefinition.GetProperties(c_allMembers).Select(CreateProperty);
     }
 
     private IEnumerable<EventOnTypeInstantiation> CreateEvents ()
     {
-      return _instantiationInfo.GenericTypeDefinition.GetEvents (c_allMembers).Select (CreateEvent);
+      return _instantiationInfo.GenericTypeDefinition.GetEvents(c_allMembers).Select(CreateEvent);
     }
 
     private PropertyOnTypeInstantiation CreateProperty (PropertyInfo genericProperty)
     {
       var mapping = GetGenericMethodToInstantiationMapping();
-      var getMethod = GetMethodOrNull (mapping, genericProperty.GetGetMethod (true));
-      var setMethod = GetMethodOrNull (mapping, genericProperty.GetSetMethod (true));
+      var getMethod = GetMethodOrNull(mapping, genericProperty.GetGetMethod(true));
+      var setMethod = GetMethodOrNull(mapping, genericProperty.GetSetMethod(true));
 
-      return new PropertyOnTypeInstantiation (this, genericProperty, getMethod, setMethod);
+      return new PropertyOnTypeInstantiation(this, genericProperty, getMethod, setMethod);
     }
 
     private EventOnTypeInstantiation CreateEvent (EventInfo genericEvent)
     {
       var mapping = GetGenericMethodToInstantiationMapping();
-      var addMethod = GetMethodOrNull (mapping, genericEvent.GetAddMethod (true));
-      var removeMethod = GetMethodOrNull (mapping, genericEvent.GetRemoveMethod (true));
-      var raiseMethod = GetMethodOrNull (mapping, genericEvent.GetRaiseMethod (true));
+      var addMethod = GetMethodOrNull(mapping, genericEvent.GetAddMethod(true));
+      var removeMethod = GetMethodOrNull(mapping, genericEvent.GetRemoveMethod(true));
+      var raiseMethod = GetMethodOrNull(mapping, genericEvent.GetRaiseMethod(true));
 
-      return new EventOnTypeInstantiation (this, genericEvent, addMethod, removeMethod, raiseMethod);
+      return new EventOnTypeInstantiation(this, genericEvent, addMethod, removeMethod, raiseMethod);
     }
 
     private Dictionary<MethodInfo, MethodOnTypeInstantiation> GetGenericMethodToInstantiationMapping ()
     {
-      return _methods.Value.ToDictionary (m => m.MethodOnGenericType);
+      return _methods.Value.ToDictionary(m => m.MethodOnGenericType);
     }
 
     private MethodOnTypeInstantiation GetMethodOrNull (Dictionary<MethodInfo, MethodOnTypeInstantiation> methodMapping, MethodInfo genericMethod)

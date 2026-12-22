@@ -34,8 +34,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     {
       base.SetUp();
 
-      _baseMethod = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition ((DomainType o) => o.GenericMethod<C, D> (null, null));
-      var genericParameters = _baseMethod.GetGenericArguments ();
+      _baseMethod = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition((DomainType o) => o.GenericMethod<C, D>(null, null));
+      var genericParameters = _baseMethod.GetGenericArguments();
       _t1 = genericParameters[0];
       _t2 = genericParameters[1];
     }
@@ -43,89 +43,89 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void ToGenericParameter_FromGenericParameter ()
     {
-      CheckAssignability (_t1, _t1);
+      CheckAssignability(_t1, _t1);
 
-      CheckConversion (_t1, _t2); // TODO 5480: Should be implicitly convertible.
-      CheckConversion (_t2, _t1);
+      CheckConversion(_t1, _t2); // TODO 5480: Should be implicitly convertible.
+      CheckConversion(_t2, _t1);
     }
 
     [Test]
     public void ToReferenceType_FromGenericParameter ()
     {
-      CheckConversion (typeof (object), _t1);// TODO 5480: Should be implicitly convertible.
-      CheckConversion (typeof (A), _t1);// TODO 5480: Should be implicitly convertible.
-      CheckConversion (typeof (B), _t1);// TODO 5480: Should be implicitly convertible.
+      CheckConversion(typeof (object), _t1);// TODO 5480: Should be implicitly convertible.
+      CheckConversion(typeof (A), _t1);// TODO 5480: Should be implicitly convertible.
+      CheckConversion(typeof (B), _t1);// TODO 5480: Should be implicitly convertible.
 
-      CheckInvalidConversion (typeof (C), _t1);
-      CheckInvalidConversion (typeof (D), _t1);
+      CheckInvalidConversion(typeof (C), _t1);
+      CheckInvalidConversion(typeof (D), _t1);
     }
 
     [Test]
     public void ToGenericParameter_FromReferenceType ()
     {
-      CheckConversion (_t1, typeof (object));
-      CheckConversion (_t1, typeof (A));
-      CheckConversion (_t1, typeof (B));
+      CheckConversion(_t1, typeof (object));
+      CheckConversion(_t1, typeof (A));
+      CheckConversion(_t1, typeof (B));
 
-      CheckInvalidConversion (_t1, typeof (C));
-      CheckInvalidConversion (_t1, typeof (D));
+      CheckInvalidConversion(_t1, typeof (C));
+      CheckInvalidConversion(_t1, typeof (D));
     }
 
     [Test]
     public void ToValueType_FromGenericType ()
     {
       SkipSavingAndPeVerification();
-      CheckInvalidConversion (typeof (int), _t1);
+      CheckInvalidConversion(typeof (int), _t1);
     }
 
     [Test]
     public void ToGenericParameter_FromValueType ()
     {
       SkipSavingAndPeVerification();
-      CheckInvalidConversion (_t1, typeof (int));
+      CheckInvalidConversion(_t1, typeof (int));
     }
 
     private void CheckAssignability (Type toType, Type fromType)
     {
       Func<MethodBodyModificationContext, Expression> bodyProvider = ctx =>
       {
-        var variable = Expression.Variable (toType);
-        var assignment = Expression.Assign (variable, Expression.Default (fromType));
-        var conversion = Expression.Convert (Expression.Default (fromType), toType);
+        var variable = Expression.Variable(toType);
+        var assignment = Expression.Assign(variable, Expression.Default(fromType));
+        var conversion = Expression.Convert(Expression.Default(fromType), toType);
 
-        return Expression.Block (new[] { variable }, assignment, conversion);
+        return Expression.Block(new[] { variable }, assignment, conversion);
       };
-      CreateType (bodyProvider);
+      CreateType(bodyProvider);
     }
 
     private void CheckConversion (Type toType, Type fromType)
     {
-      Assert.That (
-          () => Expression.Assign (Expression.Variable (toType), Expression.Default (fromType)),
-          Throws.ArgumentException.With.Message.Contains ("cannot be used for assignment"));
+      Assert.That(
+          () => Expression.Assign(Expression.Variable(toType), Expression.Default(fromType)),
+          Throws.ArgumentException.With.Message.Contains("cannot be used for assignment"));
 
       Func<MethodBodyModificationContext, Expression> bodyProvider =
-          ctx => Expression.Convert (Expression.Default (fromType), toType);
-      CreateType (bodyProvider);
+          ctx => Expression.Convert(Expression.Default(fromType), toType);
+      CreateType(bodyProvider);
     }
 
     private void CheckInvalidConversion (Type toType, Type fromType)
     {
-      Assert.That (
-          () => Expression.Assign (Expression.Variable (toType), Expression.Default (fromType)),
-          Throws.ArgumentException.With.Message.Contains ("cannot be used for assignment"));
+      Assert.That(
+          () => Expression.Assign(Expression.Variable(toType), Expression.Default(fromType)),
+          Throws.ArgumentException.With.Message.Contains("cannot be used for assignment"));
 
-      Assert.That (
-          () => Expression.Convert (Expression.Default (fromType), toType),
-          Throws.InvalidOperationException.With.Message.StartsWith ("No coercion operator is defined between types"));
+      Assert.That(
+          () => Expression.Convert(Expression.Default(fromType), toType),
+          Throws.InvalidOperationException.With.Message.StartsWith("No coercion operator is defined between types"));
     }
 
     private void CreateType (Func<MethodBodyModificationContext, Expression> bodyProvider)
     {
-      var type = AssembleType<DomainType> (p => p.GetOrAddOverride (_baseMethod).SetBody (bodyProvider));
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var type = AssembleType<DomainType>(p => p.GetOrAddOverride(_baseMethod).SetBody(bodyProvider));
+      var instance = (DomainType) Activator.CreateInstance(type);
 
-      Assert.That (() => instance.GenericMethod<C, D> (null, null), Throws.Nothing);
+      Assert.That(() => instance.GenericMethod<C, D>(null, null), Throws.Nothing);
     }
 
     public class DomainType

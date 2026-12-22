@@ -38,10 +38,10 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     protected CustomFieldInfo (CustomType declaringType, string name, Type type, FieldAttributes attributes)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      Assertion.IsTrue (type != typeof (void));
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      Assertion.IsTrue(type != typeof (void));
 
       _declaringType = declaringType;
       _name = name;
@@ -73,58 +73,58 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (bool inherit)
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (this, inherit);
+      return TypePipeCustomAttributeData.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (bool inherit)
     {
-      return CustomAttributeFinder.GetCustomAttributes (this, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.GetCustomAttributes (this, attributeType, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, attributeType, inherit);
     }
 
     public override bool IsDefined (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.IsDefined (this, attributeType, inherit);
+      return CustomAttributeFinder.IsDefined(this, attributeType, inherit);
     }
 
     public override string ToString ()
     {
-      return SignatureDebugStringGenerator.GetFieldSignature (this);
+      return SignatureDebugStringGenerator.GetFieldSignature(this);
     }
 
     public string ToDebugString ()
     {
-      return string.Format ("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType().Name.Replace ("Info", ""), ToString(), DeclaringType);
+      return string.Format("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType().Name.Replace("Info", ""), ToString(), DeclaringType);
     }
 
     #region Unsupported Members
 
     public override RuntimeFieldHandle FieldHandle
     {
-      get { throw new NotSupportedException ("Property FieldHandle is not supported."); }
+      get { throw new NotSupportedException("Property FieldHandle is not supported."); }
     }
 
     public override Type ReflectedType
     {
-      get { throw new NotSupportedException ("Property ReflectedType is not supported."); }
+      get { throw new NotSupportedException("Property ReflectedType is not supported."); }
     }
 
     public override object GetValue (object obj)
     {
-      throw new NotSupportedException ("Method GetValue is not supported.");
+      throw new NotSupportedException("Method GetValue is not supported.");
     }
 
     public override void SetValue (object obj, object value, BindingFlags invokeAttr, Binder binder, CultureInfo culture)
     {
-      throw new NotSupportedException ("Method SetValue is not supported.");
+      throw new NotSupportedException("Method SetValue is not supported.");
     }
 
     #endregion

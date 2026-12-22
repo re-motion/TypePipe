@@ -30,77 +30,77 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Domain ("simple")]
     public void Unwrap_Simple ()
     {
-      var typedArgument = GetTypedArgument (MethodBase.GetCurrentMethod());
+      var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
 
-      var result = CustomAttributeTypedArgumentUtility.Unwrap (typedArgument);
+      var result = CustomAttributeTypedArgumentUtility.Unwrap(typedArgument);
 
-      Assert.That (result, Is.EqualTo ("simple"));
+      Assert.That(result, Is.EqualTo("simple"));
     }
 
     [Test]
     [Domain (MyEnum.C)]
     public void Unwrap_Enum ()
     {
-      var typedArgument = GetTypedArgument (MethodBase.GetCurrentMethod());
+      var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
 
-      var result = CustomAttributeTypedArgumentUtility.Unwrap (typedArgument);
+      var result = CustomAttributeTypedArgumentUtility.Unwrap(typedArgument);
 
-      Assert.That (result, Is.EqualTo (MyEnum.C));
+      Assert.That(result, Is.EqualTo(MyEnum.C));
     }
 
     [Test]
     [Domain (new[] { 1, 2, 3 })]
     public void Unwrap_Array ()
     {
-      var typedArgument = GetTypedArgument (MethodBase.GetCurrentMethod());
+      var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
 
-      var result = CustomAttributeTypedArgumentUtility.Unwrap (typedArgument);
+      var result = CustomAttributeTypedArgumentUtility.Unwrap(typedArgument);
 
-      Assert.That (result, Is.TypeOf<int[]>());
-      Assert.That (result, Is.EqualTo (new[] { 1, 2, 3 }));
+      Assert.That(result, Is.TypeOf<int[]>());
+      Assert.That(result, Is.EqualTo(new[] { 1, 2, 3 }));
     }
 
     [Test]
     [Domain (new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof (int), new[] { 4, 5 } })]
     public void Unwrap_Recursive ()
     {
-      var typedArgument = GetTypedArgument (MethodBase.GetCurrentMethod());
+      var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
 
-      var result = CustomAttributeTypedArgumentUtility.Unwrap (typedArgument);
+      var result = CustomAttributeTypedArgumentUtility.Unwrap(typedArgument);
 
-      Assert.That (result, Is.TypeOf<object[]>());
+      Assert.That(result, Is.TypeOf<object[]>());
       var array = ((object[]) result);
-      Assert.That (array[2], Is.TypeOf<MyEnum[]>());
-      Assert.That (array[4], Is.TypeOf<int[]>());
-      Assert.That (array, Is.EqualTo (new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof (int), new[] { 4, 5 } }));
+      Assert.That(array[2], Is.TypeOf<MyEnum[]>());
+      Assert.That(array[4], Is.TypeOf<int[]>());
+      Assert.That(array, Is.EqualTo(new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof (int), new[] { 4, 5 } }));
     }
 
     [Test]
     [Domain (null)]
     public void Unwrap_Null ()
     {
-      var typedArgument = GetTypedArgument (MethodBase.GetCurrentMethod());
+      var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
 
-      var result = CustomAttributeTypedArgumentUtility.Unwrap (typedArgument);
+      var result = CustomAttributeTypedArgumentUtility.Unwrap(typedArgument);
 
-      Assert.That (result, Is.Null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     [Domain (new[] { "1", "2", null })]
     public void Unwrap_RecursiveNull ()
     {
-      var typedArgument = GetTypedArgument (MethodBase.GetCurrentMethod());
+      var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
 
-      var result = CustomAttributeTypedArgumentUtility.Unwrap (typedArgument);
+      var result = CustomAttributeTypedArgumentUtility.Unwrap(typedArgument);
 
-      Assert.That (result, Is.EqualTo (new[] { "1", "2", null }));
+      Assert.That(result, Is.EqualTo(new[] { "1", "2", null }));
     }
 
     private CustomAttributeTypedArgument GetTypedArgument (MethodBase method)
     {
-      return CustomAttributeData.GetCustomAttributes (method)
-          .Single (a => a.Constructor.DeclaringType == typeof (DomainAttribute))
+      return CustomAttributeData.GetCustomAttributes(method)
+          .Single(a => a.Constructor.DeclaringType == typeof (DomainAttribute))
           .ConstructorArguments.Single();
     }
 

@@ -36,13 +36,13 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     public void PipelineConfiguration ()
     {
       var configurationID = "configurationID";
-      var participant1 = CreateParticipant ((id, ctx) => Assert.That (ctx.ParticipantConfigurationID, Is.EqualTo (configurationID)));
+      var participant1 = CreateParticipant((id, ctx) => Assert.That(ctx.ParticipantConfigurationID, Is.EqualTo(configurationID)));
       var participant2 = CreateParticipant();
 
-      var pipeline = new DefaultPipelineFactory().Create (configurationID, participant1, participant2);
+      var pipeline = new DefaultPipelineFactory().Create(configurationID, participant1, participant2);
 
-      Assert.That (pipeline.ParticipantConfigurationID, Is.EqualTo (configurationID));
-      Assert.That (pipeline.Participants, Is.EqualTo (new[] { participant1, participant2 }));
+      Assert.That(pipeline.ParticipantConfigurationID, Is.EqualTo(configurationID));
+      Assert.That(pipeline.Participants, Is.EqualTo(new[] { participant1, participant2 }));
     }
 
     [Test]
@@ -50,13 +50,13 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       var typeIDPart = "type ID part";
       var typeIdentifierProviderStub = new Mock<ITypeIdentifierProvider>();
-      typeIdentifierProviderStub.Setup (_ => _.GetID (typeof (RequestedType))).Returns (typeIDPart);
+      typeIdentifierProviderStub.Setup(_ => _.GetID(typeof (RequestedType))).Returns(typeIDPart);
 
-      var participant1 = CreateParticipant ((id, ctx) => Assert.That (id, Is.Null));
-      var participant2 = CreateParticipant ((id, ctx) => Assert.That (id, Is.EqualTo (typeIDPart)), typeIdentifierProviderStub.Object);
-      var pipeline = CreatePipeline (participant1, participant2);
+      var participant1 = CreateParticipant((id, ctx) => Assert.That(id, Is.Null));
+      var participant2 = CreateParticipant((id, ctx) => Assert.That(id, Is.EqualTo(typeIDPart)), typeIdentifierProviderStub.Object);
+      var pipeline = CreatePipeline(participant1, participant2);
 
-      Assert.That (() => pipeline.Create<RequestedType>(), Throws.Nothing);
+      Assert.That(() => pipeline.Create<RequestedType>(), Throws.Nothing);
     }
 
     public class RequestedType

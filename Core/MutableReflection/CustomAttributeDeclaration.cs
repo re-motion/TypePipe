@@ -36,13 +36,13 @@ namespace Remotion.TypePipe.MutableReflection
         object[] constructorArguments,
         params NamedArgumentDeclaration[] namedArguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(constructor), constructor);
-      ArgumentUtility.CheckNotNull (nameof(constructorArguments), constructorArguments);
-      ArgumentUtility.CheckNotNull (nameof(namedArguments), namedArguments);
+      ArgumentUtility.CheckNotNull(nameof(constructor), constructor);
+      ArgumentUtility.CheckNotNull(nameof(constructorArguments), constructorArguments);
+      ArgumentUtility.CheckNotNull(nameof(namedArguments), namedArguments);
 
-      CheckConstructor (constructor);
+      CheckConstructor(constructor);
       CheckConstructorArguments(constructor, constructorArguments);
-      CheckDeclaringTypes (constructor, namedArguments);
+      CheckDeclaringTypes(constructor, namedArguments);
 
       _constructor = constructor;
       _constructorArgumentsTemplate = constructorArguments.ToList().AsReadOnly();
@@ -62,13 +62,13 @@ namespace Remotion.TypePipe.MutableReflection
     // The value is returned to the user, who might change the array contents. Therefore create a safe copy.
     public IReadOnlyList<object> ConstructorArguments
     {
-      get { return _constructorArgumentsTemplate.Select (DeepCopyArrays).ToList().AsReadOnly(); }
+      get { return _constructorArgumentsTemplate.Select(DeepCopyArrays).ToList().AsReadOnly(); }
     }
 
     // The value is returned to the user, who might change the array contents. Therefore create a safe copy.
     public IReadOnlyCollection<ICustomAttributeNamedArgument> NamedArguments
     {
-      get { return _namedArguments.Select (CopyNamedArgument).ToList().AsReadOnly(); }
+      get { return _namedArguments.Select(CopyNamedArgument).ToList().AsReadOnly(); }
     }
 
     private ICustomAttributeNamedArgument CopyNamedArgument (ICustomAttributeNamedArgument namedArgument)
@@ -76,9 +76,9 @@ namespace Remotion.TypePipe.MutableReflection
       var copiedValue = DeepCopyArrays(namedArgument.Value);
       
       if (namedArgument.MemberInfo is PropertyInfo)
-        return new NamedArgumentDeclaration (((PropertyInfo) namedArgument.MemberInfo), copiedValue);
+        return new NamedArgumentDeclaration(((PropertyInfo) namedArgument.MemberInfo), copiedValue);
       else
-        return new NamedArgumentDeclaration (((FieldInfo) namedArgument.MemberInfo), copiedValue);
+        return new NamedArgumentDeclaration(((FieldInfo) namedArgument.MemberInfo), copiedValue);
     }
 
     private object DeepCopyArrays (object value)
@@ -86,9 +86,9 @@ namespace Remotion.TypePipe.MutableReflection
       var array = value as Array;
       if (array != null)
       {
-        var copy = (Array) array.Clone ();
+        var copy = (Array) array.Clone();
         for (int i = 0; i < array.Length; i++)
-          copy.SetValue (DeepCopyArrays (array.GetValue (i)), i);
+          copy.SetValue(DeepCopyArrays(array.GetValue(i)), i);
 
         return copy;
       }
@@ -98,32 +98,32 @@ namespace Remotion.TypePipe.MutableReflection
 
     private void CheckConstructor (ConstructorInfo constructor)
     {
-      if (!typeof (Attribute).IsTypePipeAssignableFrom (constructor.DeclaringType))
+      if (!typeof (Attribute).IsTypePipeAssignableFrom(constructor.DeclaringType))
       {
-        var message = string.Format ("Type '{0}' does not derive from '{1}'.", constructor.DeclaringType.FullName, typeof(Attribute).FullName);
-        throw new ArgumentException (message, nameof(constructor));
+        var message = string.Format("Type '{0}' does not derive from '{1}'.", constructor.DeclaringType.FullName, typeof(Attribute).FullName);
+        throw new ArgumentException(message, nameof(constructor));
       }
 
       if (!constructor.IsPublic)
       {
-        var message = string.Format ("The attribute constructor '{0}' is not a public instance constructor.", constructor);
-        throw new ArgumentException (message, nameof(constructor));
+        var message = string.Format("The attribute constructor '{0}' is not a public instance constructor.", constructor);
+        throw new ArgumentException(message, nameof(constructor));
       }
 
       if (!constructor.DeclaringType.IsVisible)
       {
-        var message = string.Format ("The attribute type '{0}' is not publicly visible.", constructor.DeclaringType.FullName);
-        throw new ArgumentException (message, nameof(constructor));
+        var message = string.Format("The attribute type '{0}' is not publicly visible.", constructor.DeclaringType.FullName);
+        throw new ArgumentException(message, nameof(constructor));
       }
     }
 
     private void CheckConstructorArguments (ConstructorInfo constructor, object[] constructorArguments)
     {
-      var parameters = constructor.GetParameters ();
+      var parameters = constructor.GetParameters();
       if (parameters.Length != constructorArguments.Length)
       {
-        var message = string.Format ("Expected {0} constructor argument(s), but was {1}.", parameters.Length, constructorArguments.Length);
-        throw new ArgumentException (message, nameof(constructorArguments));
+        var message = string.Format("Expected {0} constructor argument(s), but was {1}.", parameters.Length, constructorArguments.Length);
+        throw new ArgumentException(message, nameof(constructorArguments));
       }
 
       for (int i = 0; i < parameters.Length; i++)
@@ -133,15 +133,15 @@ namespace Remotion.TypePipe.MutableReflection
 
         if (argument == null)
         {
-          if (!NullableTypeUtility.IsNullableType (parameterType))
+          if (!NullableTypeUtility.IsNullableType(parameterType))
           {
-            var message = string.Format ("Constructor parameter at position {0} of type '{1}' cannot be null.", i, parameterType);
-            throw new ArgumentException (message, nameof(constructorArguments));
+            var message = string.Format("Constructor parameter at position {0} of type '{1}' cannot be null.", i, parameterType);
+            throw new ArgumentException(message, nameof(constructorArguments));
           }
         }
-        else if (!parameterType.IsInstanceOfType (argument))
+        else if (!parameterType.IsInstanceOfType(argument))
         {
-          throw ArgumentUtility.CreateArgumentItemTypeException (nameof(constructorArguments), i, parameterType, argument.GetType());
+          throw ArgumentUtility.CreateArgumentItemTypeException(nameof(constructorArguments), i, parameterType, argument.GetType());
         }
       }
     }
@@ -152,11 +152,11 @@ namespace Remotion.TypePipe.MutableReflection
       foreach (var namedArgument in namedArguments)
       {
         var memberDeclaringType = namedArgument.MemberInfo.DeclaringType;
-        if (!memberDeclaringType.IsTypePipeAssignableFrom (attributeType))
+        if (!memberDeclaringType.IsTypePipeAssignableFrom(attributeType))
         {
-          var message = string.Format (
+          var message = string.Format(
             "Named argument '{0}' cannot be used with custom attribute type '{1}'.", namedArgument.MemberInfo.Name, attributeType);
-          throw new ArgumentException (message, nameof(namedArguments));
+          throw new ArgumentException(message, nameof(namedArguments));
         }
       }
     }

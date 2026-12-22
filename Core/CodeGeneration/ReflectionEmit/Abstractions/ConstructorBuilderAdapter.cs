@@ -34,38 +34,38 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly ConstructorBuilder _constructorBuilder;
 
     public ConstructorBuilderAdapter (ConstructorBuilder constructorBuilder)
-        : base (ArgumentUtility.CheckNotNull (nameof(constructorBuilder), constructorBuilder).SetCustomAttribute)
+        : base (ArgumentUtility.CheckNotNull(nameof(constructorBuilder), constructorBuilder).SetCustomAttribute)
     {
       _constructorBuilder = constructorBuilder;
     }
 
     public void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableConstructorInfo constructor)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(constructor), constructor);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(constructor), constructor);
 
-      emittableOperandProvider.AddMapping (constructor, _constructorBuilder);
+      emittableOperandProvider.AddMapping(constructor, _constructorBuilder);
     }
 
     public IParameterBuilder DefineParameter (int iSequence, ParameterAttributes attributes, string strParamName)
     {
       // Parameter name may be null.
 
-      var parameterBuilder = _constructorBuilder.DefineParameter (iSequence, attributes, strParamName);
-      return new ParameterBuilderAdapter (parameterBuilder);
+      var parameterBuilder = _constructorBuilder.DefineParameter(iSequence, attributes, strParamName);
+      return new ParameterBuilderAdapter(parameterBuilder);
     }
 
     [CLSCompliant (false)]
     public void SetBody (LambdaExpression body, IILGeneratorFactory ilGeneratorFactory, DebugInfoGenerator debugInfoGeneratorOrNull)
     {
-      ArgumentUtility.CheckNotNull (nameof(body), body);
-      ArgumentUtility.CheckNotNull (nameof(ilGeneratorFactory), ilGeneratorFactory);
+      ArgumentUtility.CheckNotNull(nameof(body), body);
+      ArgumentUtility.CheckNotNull(nameof(ilGeneratorFactory), ilGeneratorFactory);
 
       if (body.ReturnType != typeof (void))
         throw new ArgumentException("Body must be of void type.", nameof(body));
 
       var builderForLambdaCompiler = new ConstructorBuilderForLambdaCompiler(_constructorBuilder, ilGeneratorFactory);
-      LambdaCompiler.Compile (body, builderForLambdaCompiler, debugInfoGeneratorOrNull);
+      LambdaCompiler.Compile(body, builderForLambdaCompiler, debugInfoGeneratorOrNull);
     }
   }
 }

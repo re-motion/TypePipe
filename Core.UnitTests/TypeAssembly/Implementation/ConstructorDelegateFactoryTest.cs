@@ -35,9 +35,9 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     [SetUp]
     public void SetUp ()
     {
-      _constructorFinderMock = new Mock<IConstructorFinder> (MockBehavior.Strict);
+      _constructorFinderMock = new Mock<IConstructorFinder>(MockBehavior.Strict);
 
-      _factory = new ConstructorDelegateFactory (_constructorFinderMock.Object);
+      _factory = new ConstructorDelegateFactory(_constructorFinderMock.Object);
     }
 
     [Test]
@@ -49,15 +49,15 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var assembledType = ReflectionObjectMother.GetSomeOtherType();
 
       _constructorFinderMock
-          .Setup (mock => mock.GetConstructor (requestedType, new[] { typeof (string), typeof (int) }, allowNonPublic, assembledType))
-          .Returns (NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainType ("", 7)))
+          .Setup(mock => mock.GetConstructor(requestedType, new[] { typeof (string), typeof (int) }, allowNonPublic, assembledType))
+          .Returns(NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainType("", 7)))
           .Verifiable();
 
-      var result = (Func<string, int, DomainType>) _factory.CreateConstructorCall (requestedType, assembledType, delegateType, allowNonPublic);
+      var result = (Func<string, int, DomainType>) _factory.CreateConstructorCall(requestedType, assembledType, delegateType, allowNonPublic);
 
-      var instance = result ("abc", 7);
-      Assert.That (instance.String, Is.EqualTo ("abc"));
-      Assert.That (instance.Int, Is.EqualTo (7));
+      var instance = result("abc", 7);
+      Assert.That(instance.String, Is.EqualTo("abc"));
+      Assert.That(instance.Int, Is.EqualTo(7));
     }
 
     [Test]
@@ -69,15 +69,15 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var assembledType = ReflectionObjectMother.GetSomeOtherType();
 
       _constructorFinderMock
-          .Setup (mock => mock.GetConstructor (requestedType, new[] { typeof (string), typeof (int) }, allowNonPublic, assembledType))
-          .Returns (NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainValueType ("", 7)))
+          .Setup(mock => mock.GetConstructor(requestedType, new[] { typeof (string), typeof (int) }, allowNonPublic, assembledType))
+          .Returns(NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainValueType("", 7)))
           .Verifiable();
 
-      var result = (Func<string, int, DomainValueType>) _factory.CreateConstructorCall (requestedType, assembledType, delegateType, allowNonPublic);
+      var result = (Func<string, int, DomainValueType>) _factory.CreateConstructorCall(requestedType, assembledType, delegateType, allowNonPublic);
 
-      var instance = result ("abc", 7);
-      Assert.That (instance.String, Is.EqualTo ("abc"));
-      Assert.That (instance.Int, Is.EqualTo (7));
+      var instance = result("abc", 7);
+      Assert.That(instance.String, Is.EqualTo("abc"));
+      Assert.That(instance.Int, Is.EqualTo(7));
     }
 
     [Test]
@@ -89,15 +89,15 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var assembledType = ReflectionObjectMother.GetSomeOtherType();
 
       _constructorFinderMock
-          .Setup (mock => mock.GetConstructor (requestedType, new[] { typeof (string), typeof (int) }, allowNonPublic, assembledType))
-          .Returns (NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainValueType ("", 7)))
+          .Setup(mock => mock.GetConstructor(requestedType, new[] { typeof (string), typeof (int) }, allowNonPublic, assembledType))
+          .Returns(NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainValueType("", 7)))
           .Verifiable();
 
-      var result = (Func<string, int, object>) _factory.CreateConstructorCall (requestedType, assembledType, delegateType, allowNonPublic);
+      var result = (Func<string, int, object>) _factory.CreateConstructorCall(requestedType, assembledType, delegateType, allowNonPublic);
 
-      var instance = (DomainValueType) result ("abc", 7);
-      Assert.That (instance.String, Is.EqualTo ("abc"));
-      Assert.That (instance.Int, Is.EqualTo (7));
+      var instance = (DomainValueType) result("abc", 7);
+      Assert.That(instance.String, Is.EqualTo("abc"));
+      Assert.That(instance.Int, Is.EqualTo(7));
     }
 
     private class DomainType

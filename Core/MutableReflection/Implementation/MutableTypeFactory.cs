@@ -37,72 +37,72 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public MutableType CreateType (string name, string @namespace, TypeAttributes attributes, Type baseType, MutableType declaringType)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       // Name space may be null.
       // Base type may be null (for interfaces).
       // Declaring type may be null.
 
-      var isInterface = attributes.IsSet (TypeAttributes.Interface);
+      var isInterface = attributes.IsSet(TypeAttributes.Interface);
       if (!isInterface && baseType == null)
-        throw new ArgumentException ("Base type cannot be null.", nameof(baseType));
+        throw new ArgumentException("Base type cannot be null.", nameof(baseType));
       if (isInterface && baseType != null)
-        throw new ArgumentException (string.Format ("Base type must be null for interfaces. Type: '{0}'", baseType.FullName), nameof(baseType));
+        throw new ArgumentException(string.Format("Base type must be null for interfaces. Type: '{0}'", baseType.FullName), nameof(baseType));
 
-      if (baseType != null && !IsValidBaseType (baseType))
+      if (baseType != null && !IsValidBaseType(baseType))
       {
-        throw new ArgumentException (
-            string.Format (
+        throw new ArgumentException(
+            string.Format(
                 "Base type must not be sealed, an interface, an array, a byref type, a pointer, a generic parameter, "
                 + "contain generic parameters and must have an accessible constructor. Type: '{0}'",
                 baseType.FullName),
             nameof(baseType));
       }
 
-      return CreateMutableType (name, @namespace, attributes, baseType, declaringType);
+      return CreateMutableType(name, @namespace, attributes, baseType, declaringType);
     }
 
     public ITypeModificationTracker CreateProxy (Type baseType, ProxyKind proxyKind)
     {
-      ArgumentUtility.CheckNotNull (nameof(baseType), baseType);
+      ArgumentUtility.CheckNotNull(nameof(baseType), baseType);
 
-      var incrementedCounter = Interlocked.Increment (ref _counter);
+      var incrementedCounter = Interlocked.Increment(ref _counter);
 
-      var name = string.Format ("{0}_{1}Proxy_{2}", baseType.Name, proxyKind, incrementedCounter);
+      var name = string.Format("{0}_{1}Proxy_{2}", baseType.Name, proxyKind, incrementedCounter);
       var attributes = TypeAttributes.Public | TypeAttributes.BeforeFieldInit;
 
-      var proxyType = CreateType (name, baseType.Namespace, attributes, baseType, null);
-      var constructorBodies = CopyConstructors (baseType, proxyType);
+      var proxyType = CreateType(name, baseType.Namespace, attributes, baseType, null);
+      var constructorBodies = CopyConstructors(baseType, proxyType);
 
-      return new ProxyTypeModificationTracker (proxyType, constructorBodies);
+      return new ProxyTypeModificationTracker(proxyType, constructorBodies);
     }
 
     private bool IsValidBaseType (Type baseType)
     {
-      return SubclassFilterUtility.IsSubclassable (baseType) && !baseType.ContainsGenericParameters;
+      return SubclassFilterUtility.IsSubclassable(baseType) && !baseType.ContainsGenericParameters;
     }
 
     private MutableType CreateMutableType (string name, string @namespace, TypeAttributes attributes, Type baseType, MutableType declaringType)
     {
       var interfaceMappingComputer = new InterfaceMappingComputer();
-      var mutableMemberFactory = new MutableMemberFactory (new RelatedMethodFinder());
+      var mutableMemberFactory = new MutableMemberFactory(new RelatedMethodFinder());
 
-      return new MutableType (declaringType, baseType, name, @namespace, attributes, interfaceMappingComputer, mutableMemberFactory);
+      return new MutableType(declaringType, baseType, name, @namespace, attributes, interfaceMappingComputer, mutableMemberFactory);
     }
 
     private Expression[] CopyConstructors (Type baseType, MutableType proxyType)
     {
       var bindingFlags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-      var accessibleInstanceCtors = baseType.GetConstructors (bindingFlags).Where (SubclassFilterUtility.IsVisibleFromSubclass);
+      var accessibleInstanceCtors = baseType.GetConstructors(bindingFlags).Where(SubclassFilterUtility.IsVisibleFromSubclass);
 
       var attributes = MethodAttributes.Public | MethodAttributes.HideBySig;
-      var copiedConstructors = accessibleInstanceCtors.Select (ctor => CopyConstructor (proxyType, attributes, ctor));
-      return copiedConstructors.Select (ctor => ctor.Body).ToArray();
+      var copiedConstructors = accessibleInstanceCtors.Select(ctor => CopyConstructor(proxyType, attributes, ctor));
+      return copiedConstructors.Select(ctor => ctor.Body).ToArray();
     }
 
     private static MutableConstructorInfo CopyConstructor (MutableType proxyType, MethodAttributes attributes, ConstructorInfo constructor)
     {
-      var parameters = constructor.GetParameters().Select (p => new ParameterDeclaration (p.ParameterType, p.Name, p.Attributes));
-      return proxyType.AddConstructor (attributes, parameters, ctx => ctx.CallBaseConstructor (ctx.Parameters));
+      var parameters = constructor.GetParameters().Select(p => new ParameterDeclaration(p.ParameterType, p.Name, p.Attributes));
+      return proxyType.AddConstructor(attributes, parameters, ctx => ctx.CallBaseConstructor(ctx.Parameters));
     }
   }
 }

@@ -46,16 +46,16 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
         MethodInfo removeMethod,
         MethodInfo raiseMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(addMethod), addMethod);
-      ArgumentUtility.CheckNotNull (nameof(removeMethod), removeMethod);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(addMethod), addMethod);
+      ArgumentUtility.CheckNotNull(nameof(removeMethod), removeMethod);
       // Raise method may be null.
       var delegateType = addMethod.GetParameters().Single().ParameterType;
-      Assertion.IsTrue (typeof (Delegate).IsTypePipeAssignableFrom (delegateType));
-      Assertion.IsTrue (removeMethod.GetParameters().Single().ParameterType == delegateType);
-      var parameterTypes = delegateType.GetMethod ("Invoke").GetParameters().Select (p => p.ParameterType);
-      Assertion.IsTrue (raiseMethod == null || raiseMethod.GetParameters().Select (p => p.ParameterType).SequenceEqual (parameterTypes));
+      Assertion.IsTrue(typeof (Delegate).IsTypePipeAssignableFrom(delegateType));
+      Assertion.IsTrue(removeMethod.GetParameters().Single().ParameterType == delegateType);
+      var parameterTypes = delegateType.GetMethod("Invoke").GetParameters().Select(p => p.ParameterType);
+      Assertion.IsTrue(raiseMethod == null || raiseMethod.GetParameters().Select(p => p.ParameterType).SequenceEqual(parameterTypes));
 
       _declaringType = declaringType;
       _name = name;
@@ -104,43 +104,43 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (bool inherit)
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (this, inherit);
+      return TypePipeCustomAttributeData.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (bool inherit)
     {
-      return CustomAttributeFinder.GetCustomAttributes (this, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.GetCustomAttributes (this, attributeType, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, attributeType, inherit);
     }
 
     public override bool IsDefined (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.IsDefined (this, attributeType, inherit);
+      return CustomAttributeFinder.IsDefined(this, attributeType, inherit);
     }
 
     public override string ToString ()
     {
-      return SignatureDebugStringGenerator.GetEventSignature (this);
+      return SignatureDebugStringGenerator.GetEventSignature(this);
     }
 
     public string ToDebugString ()
     {
-      return string.Format ("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType().Name.Replace ("Info", ""), ToString(), DeclaringType);
+      return string.Format("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType().Name.Replace("Info", ""), ToString(), DeclaringType);
     }
 
     #region Unsupported Members
 
     public override Type ReflectedType
     {
-      get { throw new NotSupportedException ("Property ReflectedType is not supported."); }
+      get { throw new NotSupportedException("Property ReflectedType is not supported."); }
     }
 
     #endregion

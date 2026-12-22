@@ -44,15 +44,15 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       baseType = baseType ?? typeof (UnspecifiedType);
       // Declaring type stays null.
 
-      memberSelector = memberSelector ?? new MemberSelector (new BindingFlagsEvaluator());
+      memberSelector = memberSelector ?? new MemberSelector(new BindingFlagsEvaluator());
       interfaceMappingComputer = interfaceMappingComputer ?? new InterfaceMappingComputer();
-      mutableMemberFactory = mutableMemberFactory ?? new MutableMemberFactory (new RelatedMethodFinder());
+      mutableMemberFactory = mutableMemberFactory ?? new MutableMemberFactory(new RelatedMethodFinder());
 
-      var mutableType = new MutableType (declaringType, baseType, name, @namespace, attributes, interfaceMappingComputer, mutableMemberFactory);
-      mutableType.SetMemberSelector (memberSelector);
+      var mutableType = new MutableType(declaringType, baseType, name, @namespace, attributes, interfaceMappingComputer, mutableMemberFactory);
+      mutableType.SetMemberSelector(memberSelector);
 
       if (copyCtorsFromBase)
-        CopyConstructors (baseType, mutableType);
+        CopyConstructors(baseType, mutableType);
 
       return mutableType;
     }
@@ -69,14 +69,14 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     {
       // Declaring type stays null.
 
-      memberSelector = memberSelector ?? new MemberSelector (new BindingFlagsEvaluator());
+      memberSelector = memberSelector ?? new MemberSelector(new BindingFlagsEvaluator());
       relatedMethodFinder = relatedMethodFinder ?? new RelatedMethodFinder();
       interfaceMappingComputer = interfaceMappingComputer ?? new InterfaceMappingComputer();
-      mutableMemberFactory = mutableMemberFactory ?? new MutableMemberFactory (relatedMethodFinder);
-      Assertion.IsTrue (attributes.IsSet (TypeAttributes.Interface | TypeAttributes.Abstract));
+      mutableMemberFactory = mutableMemberFactory ?? new MutableMemberFactory(relatedMethodFinder);
+      Assertion.IsTrue(attributes.IsSet(TypeAttributes.Interface | TypeAttributes.Abstract));
 
-      var mutableType = new MutableType (declaringType, null, name, @namespace, attributes, interfaceMappingComputer, mutableMemberFactory);
-      mutableType.SetMemberSelector (memberSelector);
+      var mutableType = new MutableType(declaringType, null, name, @namespace, attributes, interfaceMappingComputer, mutableMemberFactory);
+      mutableType.SetMemberSelector(memberSelector);
 
       return mutableType;
     }
@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     private static void CopyConstructors (Type baseType, MutableType proxyType)
     {
       var proxyTypeModelFactory = new MutableTypeFactory();
-      var result = (IEnumerable<Expression>) PrivateInvoke.InvokeNonPublicMethod (proxyTypeModelFactory, "CopyConstructors", baseType, proxyType);
+      var result = (IEnumerable<Expression>) PrivateInvoke.InvokeNonPublicMethod(proxyTypeModelFactory, "CopyConstructors", baseType, proxyType);
       // ReSharper disable ReturnValueOfPureMethodIsNotUsed
       result.ToArray();
       // ReSharper restore ReturnValueOfPureMethodIsNotUsed

@@ -39,11 +39,11 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     protected CustomParameterInfo (MemberInfo declaringMember, int position, string name, Type type, ParameterAttributes attributes)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringMember), declaringMember);
+      ArgumentUtility.CheckNotNull(nameof(declaringMember), declaringMember);
       // Name may be null.
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      Assertion.IsTrue (type != typeof (void) || position == -1);
-      Assertion.IsTrue (position >= -1);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      Assertion.IsTrue(type != typeof (void) || position == -1);
+      Assertion.IsTrue(position >= -1);
 
       _member = declaringMember;
       _position = position;
@@ -86,36 +86,36 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (bool inherit)
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (this);
+      return TypePipeCustomAttributeData.GetCustomAttributes(this);
     }
 
     public override object[] GetCustomAttributes (bool inherit)
     {
-      return CustomAttributeFinder.GetCustomAttributes (this, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.GetCustomAttributes (this, attributeType, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, attributeType, inherit);
     }
 
     public override bool IsDefined (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.IsDefined (this, attributeType, inherit);
+      return CustomAttributeFinder.IsDefined(this, attributeType, inherit);
     }
 
     public override string ToString ()
     {
-      return SignatureDebugStringGenerator.GetParameterSignature (this);
+      return SignatureDebugStringGenerator.GetParameterSignature(this);
     }
 
     public string ToDebugString ()
     {
-      return string.Format ("{0} = \"{1}\", Member = \"{2}\"", GetType().Name.Replace ("Info", ""), ToString(), Member.Name);
+      return string.Format("{0} = \"{1}\", Member = \"{2}\"", GetType().Name.Replace("Info", ""), ToString(), Member.Name);
     }
   }
 }

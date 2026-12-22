@@ -37,12 +37,12 @@ namespace Remotion.Utilities
       if (type == null)
         throw new ArgumentNullException(nameof(type));
 
-      return IsNullableType_NoArgumentCheck (type);
+      return IsNullableType_NoArgumentCheck(type);
     }
 
     internal static bool IsNullableType_NoArgumentCheck (Type expectedType)
     {
-      return !expectedType.GetTypeInfo().IsValueType || Nullable.GetUnderlyingType (expectedType) != null;
+      return !expectedType.GetTypeInfo().IsValueType || Nullable.GetUnderlyingType(expectedType) != null;
     }
 
     public static Type GetNullableType (Type type)
@@ -50,10 +50,10 @@ namespace Remotion.Utilities
       if (type == null)
         throw new ArgumentNullException(nameof(type));
 
-      if (IsNullableType (type))
+      if (IsNullableType(type))
         return type;
       else
-        return typeof (Nullable<>).MakeGenericType (type);
+        return typeof (Nullable<>).MakeGenericType(type);
     }
 
     public static Type GetBasicType (Type type)
@@ -61,7 +61,7 @@ namespace Remotion.Utilities
       if (type == null)
         throw new ArgumentNullException(nameof(type));
 
-      return Nullable.GetUnderlyingType (type) ?? type;
+      return Nullable.GetUnderlyingType(type) ?? type;
     }
   }
 }

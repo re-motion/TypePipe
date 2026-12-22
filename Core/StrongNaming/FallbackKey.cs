@@ -23,7 +23,7 @@ namespace Remotion.TypePipe.StrongNaming
 {
   public static class FallbackKey
   {
-    private static readonly Lazy<StrongNameKeyPair> s_instance = new Lazy<StrongNameKeyPair> (Load);
+    private static readonly Lazy<StrongNameKeyPair> s_instance = new Lazy<StrongNameKeyPair>(Load);
 
     public static StrongNameKeyPair KeyPair
     {
@@ -33,11 +33,11 @@ namespace Remotion.TypePipe.StrongNaming
     private static StrongNameKeyPair Load ()
     {
       var assembly = typeof (FallbackKey).Assembly;
-      using (var resourceStream = assembly.GetManifestResourceStream (typeof (FallbackKey), "FallbackKey.snk"))
-      using (var reader = new BinaryReader (Assertion.IsNotNull (resourceStream, "Resource 'FallbackKey.snk' was not found.")))
+      using (var resourceStream = assembly.GetManifestResourceStream(typeof (FallbackKey), "FallbackKey.snk"))
+      using (var reader = new BinaryReader(Assertion.IsNotNull(resourceStream, "Resource 'FallbackKey.snk' was not found.")))
       {
-        var bytes = reader.ReadBytes (596);
-        return new StrongNameKeyPair (bytes);
+        var bytes = reader.ReadBytes(596);
+        return new StrongNameKeyPair(bytes);
       }
     }
   }

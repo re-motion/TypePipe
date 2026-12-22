@@ -96,7 +96,7 @@ namespace JetBrains.Annotations
     /// <returns>A hash code for the current <see cref="LocalizationRequiredAttribute"/>.</returns>
     public override int GetHashCode ()
     {
-      return base.GetHashCode ();
+      return base.GetHashCode();
     }
   }
 }

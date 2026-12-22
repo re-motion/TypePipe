@@ -27,51 +27,51 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public static string GetTypeSignature (Type type)
     {
-      return GetShortTypeName (type);
+      return GetShortTypeName(type);
     }
 
     public static string GetFieldSignature (FieldInfo field)
     {
-      return GetShortTypeName (field.FieldType) + " " + field.Name;
+      return GetShortTypeName(field.FieldType) + " " + field.Name;
     }
 
     public static string GetConstructorSignature (ConstructorInfo constructor)
     {
-      return GetSignatureString (typeof (void), constructor.Name, Type.EmptyTypes, constructor.GetParameters());
+      return GetSignatureString(typeof (void), constructor.Name, Type.EmptyTypes, constructor.GetParameters());
     }
 
     public static string GetMethodSignature (MethodInfo method)
     {
-      return GetSignatureString (method.ReturnType, method.Name, method.GetGenericArguments(), method.GetParameters());
+      return GetSignatureString(method.ReturnType, method.Name, method.GetGenericArguments(), method.GetParameters());
     }
 
     public static string GetParameterSignature (ParameterInfo parameter)
     {
-      return GetShortTypeName (parameter.ParameterType) + " " + parameter.Name;
+      return GetShortTypeName(parameter.ParameterType) + " " + parameter.Name;
     }
 
     public static string GetPropertySignature (PropertyInfo property)
     {
-      return GetShortTypeName (property.PropertyType) + " " + property.Name;
+      return GetShortTypeName(property.PropertyType) + " " + property.Name;
     }
 
     public static string GetEventSignature (EventInfo event_)
     {
-      return GetShortTypeName (event_.EventHandlerType) + " " + event_.Name;
+      return GetShortTypeName(event_.EventHandlerType) + " " + event_.Name;
     }
 
     private static string GetShortTypeName (Type type)
     {
-      return type.Name + GetGenericArgumentSignature (type.GetGenericArguments());
+      return type.Name + GetGenericArgumentSignature(type.GetGenericArguments());
     }
 
     private static string GetSignatureString (Type returnType, string name, Type[] genericArguments, ParameterInfo[] parameters)
     {
-      var returnTypeName = GetShortTypeName (returnType);
-      var genericArgumentSignature = GetGenericArgumentSignature (genericArguments);
-      var parameterTypeNames = string.Join (", ", parameters.Select (p => p.ParameterType).Select (GetShortTypeName));
+      var returnTypeName = GetShortTypeName(returnType);
+      var genericArgumentSignature = GetGenericArgumentSignature(genericArguments);
+      var parameterTypeNames = string.Join(", ", parameters.Select(p => p.ParameterType).Select(GetShortTypeName));
 
-      return string.Format ("{0} {1}{2}({3})", returnTypeName, name, genericArgumentSignature, parameterTypeNames);
+      return string.Format("{0} {1}{2}({3})", returnTypeName, name, genericArgumentSignature, parameterTypeNames);
     }
 
     private static string GetGenericArgumentSignature (Type[] genericArguments)
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       if (genericArguments.Length == 0)
         return string.Empty;
 
-      return "[" + string.Join (",", genericArguments.Select (GetShortTypeName)) + "]";
+      return "[" + string.Join(",", genericArguments.Select(GetShortTypeName)) + "]";
     }
   }
 }

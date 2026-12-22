@@ -47,41 +47,41 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
       _participantWithoutIdentifierProvider = new Mock<IParticipant>();
       _participantWithIdentifierProvider = new Mock<IParticipant>();
       _identifierProviderMock = new Mock<ITypeIdentifierProvider>();
-      _participantWithIdentifierProvider.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (_identifierProviderMock.Object);
+      _participantWithIdentifierProvider.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(_identifierProviderMock.Object);
 
-      _provider = new AssembledTypeIdentifierProvider (new[] { _participantWithoutIdentifierProvider.Object, _participantWithIdentifierProvider.Object }.AsOneTime());
+      _provider = new AssembledTypeIdentifierProvider(new[] { _participantWithoutIdentifierProvider.Object, _participantWithIdentifierProvider.Object }.AsOneTime());
     }
 
     [Test]
     public void ComputeTypeID ()
     {
       var requestedType = ReflectionObjectMother.GetSomeType();
-      _identifierProviderMock.Setup (_ => _.GetID (requestedType)).Returns ("abc");
+      _identifierProviderMock.Setup(_ => _.GetID(requestedType)).Returns("abc");
 
-      var result = _provider.ComputeTypeID (requestedType);
+      var result = _provider.ComputeTypeID(requestedType);
 
-      var expectedTypeID = new AssembledTypeID (requestedType, new object[] { "abc" });
-      Assert.That (result, Is.EqualTo (expectedTypeID));
+      var expectedTypeID = new AssembledTypeID(requestedType, new object[] { "abc" });
+      Assert.That(result, Is.EqualTo(expectedTypeID));
     }
 
     [Test]
     public void GetPart_ParticipantDidNotContributeToTypeID ()
     {
-      var typeID = AssembledTypeIDObjectMother.Create (parts: new object[0]);
+      var typeID = AssembledTypeIDObjectMother.Create(parts: new object[0]);
 
-      var result = _provider.GetPart (typeID, _participantWithoutIdentifierProvider.Object);
+      var result = _provider.GetPart(typeID, _participantWithoutIdentifierProvider.Object);
 
-      Assert.That (result, Is.Null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetPart_ParticipantContributedToTypeID ()
     {
-      var typeID = AssembledTypeIDObjectMother.Create (parts: new object[] { "abc", "def" });
+      var typeID = AssembledTypeIDObjectMother.Create(parts: new object[] { "abc", "def" });
 
-      var result = _provider.GetPart (typeID, _participantWithIdentifierProvider.Object);
+      var result = _provider.GetPart(typeID, _participantWithIdentifierProvider.Object);
 
-      Assert.That (result, Is.EqualTo ("abc"));
+      Assert.That(result, Is.EqualTo("abc"));
     }
 
     [Test]
@@ -89,75 +89,75 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     {
       var proxyType = MutableTypeObjectMother.Create();
       var requestedType = ReflectionObjectMother.GetSomeType();
-      var typeID = AssembledTypeIDObjectMother.Create (requestedType, new object[] { "abc" });
+      var typeID = AssembledTypeIDObjectMother.Create(requestedType, new object[] { "abc" });
       var idPartExpression = ExpressionTreeObjectMother.GetSomeExpression();
-      _identifierProviderMock.Setup (_ => _.GetExpression ("abc")).Returns (idPartExpression);
+      _identifierProviderMock.Setup(_ => _.GetExpression("abc")).Returns(idPartExpression);
 
-      _provider.AddTypeID (proxyType, typeID);
+      _provider.AddTypeID(proxyType, typeID);
 
-      Assert.That (proxyType.AddedFields, Has.Count.EqualTo (1));
+      Assert.That(proxyType.AddedFields, Has.Count.EqualTo(1));
       var typeIDField = proxyType.AddedFields.Single();
-      Assert.That (typeIDField.Name, Is.EqualTo ("__typeID"));
-      Assert.That (typeIDField.Attributes, Is.EqualTo (FieldAttributes.Private | FieldAttributes.Static));
-      Assert.That (typeIDField.FieldType, Is.SameAs (typeof (AssembledTypeID)));
+      Assert.That(typeIDField.Name, Is.EqualTo("__typeID"));
+      Assert.That(typeIDField.Attributes, Is.EqualTo(FieldAttributes.Private | FieldAttributes.Static));
+      Assert.That(typeIDField.FieldType, Is.SameAs(typeof (AssembledTypeID)));
 
-      CheckTypeIDInitialization (proxyType, typeID.RequestedType, idPartExpression);
+      CheckTypeIDInitialization(proxyType, typeID.RequestedType, idPartExpression);
     }
 
     [Test]
     public void AddTypeID_ProviderNotCalledForNull ()
     {
       var proxyType = MutableTypeObjectMother.Create();
-      var typeID = AssembledTypeIDObjectMother.Create (parts: new object[] { null });
+      var typeID = AssembledTypeIDObjectMother.Create(parts: new object[] { null });
 
-      _provider.AddTypeID (proxyType, typeID);
+      _provider.AddTypeID(proxyType, typeID);
 
-      _identifierProviderMock.Verify (mock => mock.GetExpression (It.IsAny<object>()), Times.Never());
-      var expectedIdPartExpression = Expression.Constant (null);
-      CheckTypeIDInitialization (proxyType, typeID.RequestedType, expectedIdPartExpression);
+      _identifierProviderMock.Verify(mock => mock.GetExpression(It.IsAny<object>()), Times.Never());
+      var expectedIdPartExpression = Expression.Constant(null);
+      CheckTypeIDInitialization(proxyType, typeID.RequestedType, expectedIdPartExpression);
     }
 
     [Test]
     public void AddTypeID_ProviderReturnsNull_IsSubstitutedForConstantNullExpression ()
     {
       var proxyType = MutableTypeObjectMother.Create();
-      var typeID = AssembledTypeIDObjectMother.Create (parts: new object[] { "abc" });
-      _identifierProviderMock.Setup (_ => _.GetExpression ("abc")).Returns ((Expression) null);
+      var typeID = AssembledTypeIDObjectMother.Create(parts: new object[] { "abc" });
+      _identifierProviderMock.Setup(_ => _.GetExpression("abc")).Returns((Expression) null);
 
-      _provider.AddTypeID (proxyType, typeID);
+      _provider.AddTypeID(proxyType, typeID);
 
-      var expectedIdPartExpression = Expression.Constant (null);
-      CheckTypeIDInitialization (proxyType, typeID.RequestedType, expectedIdPartExpression);
+      var expectedIdPartExpression = Expression.Constant(null);
+      CheckTypeIDInitialization(proxyType, typeID.RequestedType, expectedIdPartExpression);
     }
     
     [Test]
     public void ExtractTypeID ()
     {
-      var result = _provider.ExtractTypeID (typeof (AssembledType));
+      var result = _provider.ExtractTypeID(typeof (AssembledType));
 
-      Assert.That (result.RequestedType, Is.SameAs (typeof (int)));
-      Assert.That (result.Parts, Is.EqualTo (new object[] { 1, "2" }));
+      Assert.That(result.RequestedType, Is.SameAs(typeof (int)));
+      Assert.That(result.Parts, Is.EqualTo(new object[] { 1, "2" }));
     }
 
     private static void CheckTypeIDInitialization (MutableType proxyType, Type requestedType, Expression idPartExpression)
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new AssembledTypeID (null, null));
-      var typeIDField = proxyType.AddedFields.Single ();
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new AssembledTypeID(null, null));
+      var typeIDField = proxyType.AddedFields.Single();
 
-      Assert.That (proxyType.MutableTypeInitializer, Is.Not.Null);
-      var expected = Expression.Block (
+      Assert.That(proxyType.MutableTypeInitializer, Is.Not.Null);
+      var expected = Expression.Block(
           typeof (void),
-          Expression.Assign (
-              Expression.Field (null, typeIDField),
-              Expression.New (constructor, Expression.Constant (requestedType), Expression.NewArrayInit (typeof (object), idPartExpression))));
-      ExpressionTreeComparer.CheckAreEqualTrees (expected, proxyType.MutableTypeInitializer.Body);
+          Expression.Assign(
+              Expression.Field(null, typeIDField),
+              Expression.New(constructor, Expression.Constant(requestedType), Expression.NewArrayInit(typeof (object), idPartExpression))));
+      ExpressionTreeComparer.CheckAreEqualTrees(expected, proxyType.MutableTypeInitializer.Body);
     }
 
     private class AssembledType
     {
       // ReSharper disable InconsistentNaming
       // ReSharper disable UnusedMember.Local
-      private static AssembledTypeID __typeID = new AssembledTypeID (typeof (int), new object[] { 1, "2" });
+      private static AssembledTypeID __typeID = new AssembledTypeID(typeof (int), new object[] { 1, "2" });
       // ReSharper restore UnusedMember.Local
       // ReSharper restore InconsistentNaming
     }

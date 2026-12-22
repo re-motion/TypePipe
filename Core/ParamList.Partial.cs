@@ -25,7 +25,7 @@ namespace Remotion.TypePipe
   /// </summary>
   public abstract partial class ParamList
   {
-    private static readonly ParamList _empty = new ParamListImplementation ();
+    private static readonly ParamList _empty = new ParamListImplementation();
 
     /// <summary>
     /// Represents an empty parameter list. This is equivalent to calling the <see cref="Create()"/> overload without parameters.
@@ -49,10 +49,10 @@ namespace Remotion.TypePipe
     /// <returns>A <see cref="ParamList"/> encapsulating the passed parameters.</returns>
     public static ParamList CreateDynamic (Type[] parameterTypes, object[] parameterValues)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameterTypes), parameterTypes);
-      ArgumentUtility.CheckNotNull (nameof(parameterValues), parameterValues);
+      ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
+      ArgumentUtility.CheckNotNull(nameof(parameterValues), parameterValues);
 
-      return new DynamicParamList (parameterTypes, parameterValues);
+      return new DynamicParamList(parameterTypes, parameterValues);
     }
 
     /// <summary>
@@ -62,10 +62,10 @@ namespace Remotion.TypePipe
     /// <returns>A <see cref="ParamList"/> encapsulating the passed parameters.</returns>
     public static ParamList CreateDynamic (params object[] parameterValues)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameterValues), parameterValues);
+      ArgumentUtility.CheckNotNull(nameof(parameterValues), parameterValues);
 
-      var parameterTypes = Array.ConvertAll (parameterValues, p => p != null ? p.GetType () : typeof (object));
-      return CreateDynamic (parameterTypes, parameterValues);
+      var parameterTypes = Array.ConvertAll(parameterValues, p => p != null ? p.GetType() : typeof (object));
+      return CreateDynamic(parameterTypes, parameterValues);
     }
 
     /// <summary>

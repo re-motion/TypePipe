@@ -39,45 +39,45 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     [SetUp]
     public void SetUp ()
     {
-      _nonVirtualInstanceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod (() => Method (7, null));
+      _nonVirtualInstanceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => Method(7, null));
       _delegateType = typeof (Func<int, object, string>);
-      _target = ExpressionTreeObjectMother.GetSomeExpression (_nonVirtualInstanceMethod.DeclaringType);
+      _target = ExpressionTreeObjectMother.GetSomeExpression(_nonVirtualInstanceMethod.DeclaringType);
 
-      _expression = new NewDelegateExpression (_delegateType, _target, _nonVirtualInstanceMethod);
+      _expression = new NewDelegateExpression(_delegateType, _target, _nonVirtualInstanceMethod);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_expression.Type, Is.SameAs (_delegateType));
-      Assert.That (_expression.Target, Is.SameAs (_target));
-      Assert.That (_expression.Method, Is.SameAs (_nonVirtualInstanceMethod));
+      Assert.That(_expression.Type, Is.SameAs(_delegateType));
+      Assert.That(_expression.Target, Is.SameAs(_target));
+      Assert.That(_expression.Method, Is.SameAs(_nonVirtualInstanceMethod));
     }
 
     [Test]
     public void Initialization_StaticMethod ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod (() => StaticMethod());
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => StaticMethod());
 
-      var expression = new NewDelegateExpression (typeof (Action), null, method);
+      var expression = new NewDelegateExpression(typeof (Action), null, method);
 
-      Assert.That (expression.Target, Is.Null);
+      Assert.That(expression.Target, Is.Null);
     }
 
     [Test]
     public void Initialization_DelegateTypeIsSubclassOfMulticastDelegate ()
     {
-      Assert.That (
-          () => new NewDelegateExpression (typeof (string), _target, _nonVirtualInstanceMethod),
-          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (
+      Assert.That(
+          () => new NewDelegateExpression(typeof (string), _target, _nonVirtualInstanceMethod),
+          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "Delegate type must be subclass of 'System.MulticastDelegate'.", "delegateType"));
-      Assert.That (
-          () => new NewDelegateExpression (typeof (Delegate), _target, _nonVirtualInstanceMethod),
-          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (
+      Assert.That(
+          () => new NewDelegateExpression(typeof (Delegate), _target, _nonVirtualInstanceMethod),
+          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "Delegate type must be subclass of 'System.MulticastDelegate'.", "delegateType"));
-      Assert.That (
-          () => new NewDelegateExpression (typeof (MulticastDelegate), _target, _nonVirtualInstanceMethod),
-          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (
+      Assert.That(
+          () => new NewDelegateExpression(typeof (MulticastDelegate), _target, _nonVirtualInstanceMethod),
+          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "Delegate type must be subclass of 'System.MulticastDelegate'.", "delegateType"));
     }
 
@@ -85,10 +85,10 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     public void Initialization_InstanceMethodRequiresTarget ()
     {
       var method = ReflectionObjectMother.GetSomeInstanceMethod();
-      Assert.That (
-          () => new NewDelegateExpression (typeof (Action), null, method),
+      Assert.That(
+          () => new NewDelegateExpression(typeof (Action), null, method),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Instance method requires target.", "target"));
     }
 
@@ -96,77 +96,77 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     public void Initialization_StaticMethodRequiresNullTarget ()
     {
       var method = ReflectionObjectMother.GetSomeStaticMethod();
-      var target = ExpressionTreeObjectMother.GetSomeExpression (method.DeclaringType);
-      Assert.That (
-          () => new NewDelegateExpression (typeof (Action), target, method),
+      var target = ExpressionTreeObjectMother.GetSomeExpression(method.DeclaringType);
+      Assert.That(
+          () => new NewDelegateExpression(typeof (Action), target, method),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Static method must not have target.", "target"));
     }
 
     [Test]
     public void Initialization_MethodDeclaringTypeIsAssignableFromTargetType ()
     {
-      var target = ExpressionTreeObjectMother.GetSomeExpression (typeof (DomainType));
+      var target = ExpressionTreeObjectMother.GetSomeExpression(typeof (DomainType));
 
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.Method ());
-      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((BaseType obj) => obj.Method ());
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IDomainInterface obj) => obj.Method ());
-      var unrelatedMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((UnrelatedType obj) => obj.Method ());
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
+      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((BaseType obj) => obj.Method());
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDomainInterface obj) => obj.Method());
+      var unrelatedMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((UnrelatedType obj) => obj.Method());
 
-      Assert.That (() => new NewDelegateExpression (typeof (Action), target, method), Throws.Nothing);
-      Assert.That (() => new NewDelegateExpression (typeof (Action), target, baseMethod), Throws.Nothing);
-      Assert.That (() => new NewDelegateExpression (typeof (Action), target, interfaceMethod), Throws.Nothing);
+      Assert.That(() => new NewDelegateExpression(typeof (Action), target, method), Throws.Nothing);
+      Assert.That(() => new NewDelegateExpression(typeof (Action), target, baseMethod), Throws.Nothing);
+      Assert.That(() => new NewDelegateExpression(typeof (Action), target, interfaceMethod), Throws.Nothing);
 
-      Assert.That (
-          () => new NewDelegateExpression (typeof (Action), target, unrelatedMethod),
-          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo ("Method is not declared on type hierarchy of target.", "method"));
+      Assert.That(
+          () => new NewDelegateExpression(typeof (Action), target, unrelatedMethod),
+          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo("Method is not declared on type hierarchy of target.", "method"));
     }
 
     [Test]
     public void Initialization_MethodSignatureMustMatchDelegateType ()
     {
       var delegateType = typeof (Action<string>);
-      var target = ExpressionTreeObjectMother.GetSomeExpression (typeof (DomainType));
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.Method ());
-      Assert.That (
-          () => new NewDelegateExpression (delegateType, target, method),
+      var target = ExpressionTreeObjectMother.GetSomeExpression(typeof (DomainType));
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
+      Assert.That(
+          () => new NewDelegateExpression(delegateType, target, method),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Method signature must match delegate type.", "method"));
     }
 
     [Test]
     public void Accept ()
     {
-      ExpressionTestHelper.CheckAccept (_expression, mock => mock.VisitNewDelegate (_expression));
+      ExpressionTestHelper.CheckAccept(_expression, mock => mock.VisitNewDelegate(_expression));
     }
 
     [Test]
     public void VisitChildren_NoChanges ()
     {
-      ExpressionTestHelper.CheckVisitChildren_NoChanges (_expression, _expression.Target);
+      ExpressionTestHelper.CheckVisitChildren_NoChanges(_expression, _expression.Target);
     }
 
     [Test]
     public void VisitChildren_WithChanges ()
     {
-      var newTargetExpression = ExpressionTreeObjectMother.GetSomeExpression (_expression.Target.Type);
+      var newTargetExpression = ExpressionTreeObjectMother.GetSomeExpression(_expression.Target.Type);
 
-      var expressionVisitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
-      expressionVisitorMock.Setup (mock => mock.Visit (_expression.Target)).Returns (newTargetExpression).Verifiable();
+      var expressionVisitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
+      expressionVisitorMock.Setup(mock => mock.Visit(_expression.Target)).Returns(newTargetExpression).Verifiable();
 
-      var result = _expression.Invoke<Expression> ("VisitChildren", expressionVisitorMock.Object);
+      var result = _expression.Invoke<Expression>("VisitChildren", expressionVisitorMock.Object);
 
       expressionVisitorMock.Verify();
 
-      Assert.That (result, Is.Not.SameAs (_expression));
-      Assert.That (result.Type, Is.SameAs (_expression.Type));
-      Assert.That (result, Is.TypeOf<NewDelegateExpression>());
+      Assert.That(result, Is.Not.SameAs(_expression));
+      Assert.That(result.Type, Is.SameAs(_expression.Type));
+      Assert.That(result, Is.TypeOf<NewDelegateExpression>());
 
       var virtualMethodAddressExpression = (NewDelegateExpression) result;
-      Assert.That (virtualMethodAddressExpression.Target, Is.SameAs (newTargetExpression));
-      Assert.That (virtualMethodAddressExpression.Method, Is.SameAs (_expression.Method));
+      Assert.That(virtualMethodAddressExpression.Target, Is.SameAs(newTargetExpression));
+      Assert.That(virtualMethodAddressExpression.Method, Is.SameAs(_expression.Method));
     }
 
     string Method (int i, object o)

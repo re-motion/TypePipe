@@ -46,72 +46,72 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       _name = "Property";
       _attributes = (PropertyAttributes) 7;
       _type = ReflectionObjectMother.GetSomeType();
-      _indexParameters = ParameterDeclarationObjectMother.CreateMultiple (2);
-      _getMethod = MutableMethodInfoObjectMother.Create (returnType: _type, parameters: _indexParameters);
+      _indexParameters = ParameterDeclarationObjectMother.CreateMultiple(2);
+      _getMethod = MutableMethodInfoObjectMother.Create(returnType: _type, parameters: _indexParameters);
       _setMethod =
-          MutableMethodInfoObjectMother.Create (parameters: _indexParameters.Concat (new[] { ParameterDeclarationObjectMother.Create (_type) }));
+          MutableMethodInfoObjectMother.Create(parameters: _indexParameters.Concat(new[] { ParameterDeclarationObjectMother.Create(_type) }));
 
-      _property = new MutablePropertyInfo (_declaringType, _name, _attributes, _getMethod, _setMethod);
+      _property = new MutablePropertyInfo(_declaringType, _name, _attributes, _getMethod, _setMethod);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_property.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_property.MutableDeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_property.Name, Is.EqualTo (_name));
-      Assert.That (_property.Attributes, Is.EqualTo (_attributes));
-      Assert.That (_property.PropertyType, Is.SameAs (_type));
-      Assert.That (_property.MutableGetMethod, Is.SameAs (_getMethod));
-      Assert.That (_property.MutableSetMethod, Is.SameAs (_setMethod));
+      Assert.That(_property.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_property.MutableDeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_property.Name, Is.EqualTo(_name));
+      Assert.That(_property.Attributes, Is.EqualTo(_attributes));
+      Assert.That(_property.PropertyType, Is.SameAs(_type));
+      Assert.That(_property.MutableGetMethod, Is.SameAs(_getMethod));
+      Assert.That(_property.MutableSetMethod, Is.SameAs(_setMethod));
 
       var actualIndexParameters = _property.GetIndexParameters();
-      Assert.That (actualIndexParameters, Has.Length.EqualTo (2));
-      CheckParameter (actualIndexParameters[0], _property, 0, _indexParameters[0].Name, _indexParameters[0].Type, _indexParameters[0].Attributes);
-      CheckParameter (actualIndexParameters[1], _property, 1, _indexParameters[1].Name, _indexParameters[1].Type, _indexParameters[1].Attributes);
+      Assert.That(actualIndexParameters, Has.Length.EqualTo(2));
+      CheckParameter(actualIndexParameters[0], _property, 0, _indexParameters[0].Name, _indexParameters[0].Type, _indexParameters[0].Attributes);
+      CheckParameter(actualIndexParameters[1], _property, 1, _indexParameters[1].Name, _indexParameters[1].Type, _indexParameters[1].Attributes);
     }
 
     [Test]
     public void Initialization_ReadOnly ()
     {
-      var property = new MutablePropertyInfo (_declaringType, _name, _attributes, getMethod: _getMethod, setMethod: null);
+      var property = new MutablePropertyInfo(_declaringType, _name, _attributes, getMethod: _getMethod, setMethod: null);
 
-      Assert.That (property.MutableSetMethod, Is.Null);
+      Assert.That(property.MutableSetMethod, Is.Null);
     }
 
     [Test]
     public void Initialization_WriteOnly ()
     {
-      var property = new MutablePropertyInfo (_declaringType, _name, _attributes, getMethod: null, setMethod: _setMethod);
+      var property = new MutablePropertyInfo(_declaringType, _name, _attributes, getMethod: null, setMethod: _setMethod);
 
-      Assert.That (property.MutableGetMethod, Is.Null);
+      Assert.That(property.MutableGetMethod, Is.Null);
       var actualIndexParameters = property.GetIndexParameters();
-      Assert.That (actualIndexParameters, Has.Length.EqualTo (2));
-      CheckParameter (actualIndexParameters[0], property, 0, _indexParameters[0].Name, _indexParameters[0].Type, _indexParameters[0].Attributes);
-      CheckParameter (actualIndexParameters[1], property, 1, _indexParameters[1].Name, _indexParameters[1].Type, _indexParameters[1].Attributes);
+      Assert.That(actualIndexParameters, Has.Length.EqualTo(2));
+      CheckParameter(actualIndexParameters[0], property, 0, _indexParameters[0].Name, _indexParameters[0].Type, _indexParameters[0].Attributes);
+      CheckParameter(actualIndexParameters[1], property, 1, _indexParameters[1].Name, _indexParameters[1].Type, _indexParameters[1].Attributes);
     }
 
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create (typeof (ObsoleteAttribute));
-      _property.AddCustomAttribute (declaration);
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute));
+      _property.AddCustomAttribute(declaration);
 
-      Assert.That (_property.AddedCustomAttributes, Is.EqualTo (new[] { declaration }));
-      Assert.That (_property.GetCustomAttributeData ().Select (a => a.Type), Is.EquivalentTo (new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_property.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
+      Assert.That(_property.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof (ObsoleteAttribute) }));
     }
 
     [Test]
     public void ToDebugString ()
     {
       // Note: ToDebugString is defined in CustomPropertyInfo base class.
-      Assertion.IsNotNull (_property.DeclaringType);
+      Assertion.IsNotNull(_property.DeclaringType);
       var declaringTypeName = _property.DeclaringType.Name;
       var propertyTypeName = _property.PropertyType.Name;
       var propertyName = _property.Name;
       var expected = "MutableProperty = \"" + propertyTypeName + " " + propertyName + "\", DeclaringType = \"" + declaringTypeName + "\"";
 
-      Assert.That (_property.ToDebugString (), Is.EqualTo (expected));
+      Assert.That(_property.ToDebugString(), Is.EqualTo(expected));
     }
 
     private static void CheckParameter (
@@ -122,12 +122,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
         Type expectedType,
         ParameterAttributes expectedAttributes)
     {
-      Assert.That (parameter, Is.TypeOf<PropertyParameterInfoWrapper>());
-      Assert.That (parameter.Member, Is.SameAs (expectedMember));
-      Assert.That (parameter.Position, Is.EqualTo (expectedPosition));
-      Assert.That (parameter.Name, Is.EqualTo (expectedName));
-      Assert.That (parameter.ParameterType, Is.SameAs (expectedType));
-      Assert.That (parameter.Attributes, Is.EqualTo (expectedAttributes));
+      Assert.That(parameter, Is.TypeOf<PropertyParameterInfoWrapper>());
+      Assert.That(parameter.Member, Is.SameAs(expectedMember));
+      Assert.That(parameter.Position, Is.EqualTo(expectedPosition));
+      Assert.That(parameter.Name, Is.EqualTo(expectedName));
+      Assert.That(parameter.ParameterType, Is.SameAs(expectedType));
+      Assert.That(parameter.Attributes, Is.EqualTo(expectedAttributes));
     }
   }
 }

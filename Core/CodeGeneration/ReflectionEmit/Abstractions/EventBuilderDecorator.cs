@@ -44,25 +44,25 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     [CLSCompliant (false)]
     public void SetAddOnMethod (IMethodBuilder addMethodBuilder)
     {
-      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator> (nameof(addMethodBuilder), addMethodBuilder);
+      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator>(nameof(addMethodBuilder), addMethodBuilder);
 
-      _eventBuilder.SetAddOnMethod (decorator.DecoratedMethodBuilder);
+      _eventBuilder.SetAddOnMethod(decorator.DecoratedMethodBuilder);
     }
 
     [CLSCompliant (false)]
     public void SetRemoveOnMethod (IMethodBuilder removeMethodBuilder)
     {
-      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator> (nameof(removeMethodBuilder), removeMethodBuilder);
+      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator>(nameof(removeMethodBuilder), removeMethodBuilder);
 
-      _eventBuilder.SetRemoveOnMethod (decorator.DecoratedMethodBuilder);
+      _eventBuilder.SetRemoveOnMethod(decorator.DecoratedMethodBuilder);
     }
 
     [CLSCompliant (false)]
     public void SetRaiseMethod (IMethodBuilder raiseMethodBuilder)
     {
-      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator> (nameof(raiseMethodBuilder), raiseMethodBuilder);
+      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator>(nameof(raiseMethodBuilder), raiseMethodBuilder);
 
-      _eventBuilder.SetRaiseMethod (decorator.DecoratedMethodBuilder);
+      _eventBuilder.SetRaiseMethod(decorator.DecoratedMethodBuilder);
     }
   }
 }

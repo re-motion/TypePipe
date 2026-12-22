@@ -32,9 +32,9 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     {
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
       if (getMethod == null && setMethod == null)
-        getMethod = MutableMethodInfoObjectMother.Create (declaringType, "Getter", returnType: typeof (int));
+        getMethod = MutableMethodInfoObjectMother.Create(declaringType, "Getter", returnType: typeof (int));
 
-      return new MutablePropertyInfo (declaringType, name, attributes, getMethod, setMethod);
+      return new MutablePropertyInfo(declaringType, name, attributes, getMethod, setMethod);
     }
 
     public static MutablePropertyInfo CreateReadWrite (
@@ -43,10 +43,10 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
       type = type ?? ReflectionObjectMother.GetSomeType();
 
-      var getMethod = MutableMethodInfoObjectMother.Create (returnType: type);
-      var setMethod = MutableMethodInfoObjectMother.Create (parameters: new[] { ParameterDeclarationObjectMother.Create (type) });
+      var getMethod = MutableMethodInfoObjectMother.Create(returnType: type);
+      var setMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(type) });
 
-      return new MutablePropertyInfo (declaringType, name, attributes, getMethod, setMethod);
+      return new MutablePropertyInfo(declaringType, name, attributes, getMethod, setMethod);
     }
   }
 }

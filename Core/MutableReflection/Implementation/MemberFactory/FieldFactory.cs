@@ -29,20 +29,20 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
   {
     public MutableFieldInfo CreateField (MutableType declaringType, string name, Type type, FieldAttributes attributes)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
       if (type == typeof (void))
-        throw new ArgumentException ("Field cannot be of type void.", nameof(type));
+        throw new ArgumentException("Field cannot be of type void.", nameof(type));
 
-      MemberAttributesUtility.ValidateAttributes ("fields", MemberAttributesUtility.InvalidFieldAttributes, attributes, "attributes");
+      MemberAttributesUtility.ValidateAttributes("fields", MemberAttributesUtility.InvalidFieldAttributes, attributes, "attributes");
 
-      var signature = new FieldSignature (type);
-      if (declaringType.AddedFields.Any (f => f.Name == name && FieldSignature.Create (f).Equals (signature)))
-        throw new InvalidOperationException ("Field with equal name and signature already exists.");
+      var signature = new FieldSignature(type);
+      if (declaringType.AddedFields.Any(f => f.Name == name && FieldSignature.Create(f).Equals(signature)))
+        throw new InvalidOperationException("Field with equal name and signature already exists.");
 
-      return new MutableFieldInfo (declaringType, name, type, attributes);
+      return new MutableFieldInfo(declaringType, name, type, attributes);
     }
   }
 }

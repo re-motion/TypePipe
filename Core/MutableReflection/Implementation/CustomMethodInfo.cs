@@ -45,10 +45,10 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
         MethodInfo genericMethodDefinition,
         IEnumerable<Type> typeArguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       // Generic method definition may be null (for non-generic methods and generic method definitions).
-      ArgumentUtility.CheckNotNull (nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNull(nameof(typeArguments), typeArguments);
 
       _declaringType = declaringType;
       _name = name;
@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       _genericMethodDefinition = genericMethodDefinition;
       _typeArguments = typeArguments.ToList().AsReadOnly();
 
-      Assertion.IsTrue (genericMethodDefinition == null || genericMethodDefinition.GetGenericArguments().Length == _typeArguments.Count);
+      Assertion.IsTrue(genericMethodDefinition == null || genericMethodDefinition.GetGenericArguments().Length == _typeArguments.Count);
     }
 
     public abstract override ParameterInfo ReturnParameter { get; }
@@ -88,12 +88,12 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override Type ReturnType
     {
-      get { return Assertion.IsNotNull (ReturnParameter).ParameterType; }
+      get { return Assertion.IsNotNull(ReturnParameter).ParameterType; }
     }
 
     public override ICustomAttributeProvider ReturnTypeCustomAttributes
     {
-      get { return Assertion.IsNotNull (ReturnParameter); }
+      get { return Assertion.IsNotNull(ReturnParameter); }
     }
 
     public override bool IsGenericMethod
@@ -108,13 +108,13 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override bool ContainsGenericParameters
     {
-      get { return _declaringType.ContainsGenericParameters || _typeArguments.Any (g => g.ContainsGenericParameters); }
+      get { return _declaringType.ContainsGenericParameters || _typeArguments.Any(g => g.ContainsGenericParameters); }
     }
 
     public override MethodInfo GetGenericMethodDefinition ()
     {
       if (!IsGenericMethod)
-        throw new InvalidOperationException ("GetGenericMethodDefinition can only be called on generic methods (IsGenericMethod must be true).");
+        throw new InvalidOperationException("GetGenericMethodDefinition can only be called on generic methods (IsGenericMethod must be true).");
 
       return _genericMethodDefinition ?? this;
     }
@@ -126,53 +126,53 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override MethodInfo MakeGenericMethod (params Type[] typeArguments)
     {
-      ArgumentUtility.CheckNotNullOrItemsNull (nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNullOrItemsNull(nameof(typeArguments), typeArguments);
 
       if (!IsGenericMethodDefinition)
-        throw new InvalidOperationException ("MakeGenericMethod can only be called on generic method definitions (IsGenericMethodDefinition must be true).");
+        throw new InvalidOperationException("MakeGenericMethod can only be called on generic method definitions (IsGenericMethodDefinition must be true).");
 
-      return this.MakeTypePipeGenericMethod (typeArguments);
+      return this.MakeTypePipeGenericMethod(typeArguments);
     }
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (bool inherit)
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (this, inherit);
+      return TypePipeCustomAttributeData.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (bool inherit)
     {
-      return CustomAttributeFinder.GetCustomAttributes (this, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.GetCustomAttributes (this, attributeType, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, attributeType, inherit);
     }
 
     public override bool IsDefined (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.IsDefined (this, attributeType, inherit);
+      return CustomAttributeFinder.IsDefined(this, attributeType, inherit);
     }
 
     public override string ToString ()
     {
-      return SignatureDebugStringGenerator.GetMethodSignature (this);
+      return SignatureDebugStringGenerator.GetMethodSignature(this);
     }
 
     public string ToDebugString ()
     {
-      return string.Format ("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType().Name.Replace ("Info", ""), ToString(), DeclaringType);
+      return string.Format("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType().Name.Replace("Info", ""), ToString(), DeclaringType);
     }
 
     #region Not YET Implemented from MethodInfo interface
 
     public override MethodImplAttributes GetMethodImplementationFlags ()
     {
-      throw new NotImplementedException ();
+      throw new NotImplementedException();
     }
 
     #endregion
@@ -181,32 +181,32 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override Type ReflectedType
     {
-      get { throw new NotSupportedException ("Property ReflectedType is not supported."); }
+      get { throw new NotSupportedException("Property ReflectedType is not supported."); }
     }
 
     public override int MetadataToken
     {
-      get { throw new NotSupportedException ("Property MetadataToken is not supported."); }
+      get { throw new NotSupportedException("Property MetadataToken is not supported."); }
     }
 
     public override Module Module
     {
-      get { throw new NotSupportedException ("Property Module is not supported."); }
+      get { throw new NotSupportedException("Property Module is not supported."); }
     }
 
     public override RuntimeMethodHandle MethodHandle
     {
-      get { throw new NotSupportedException ("Property MethodHandle is not supported."); }
+      get { throw new NotSupportedException("Property MethodHandle is not supported."); }
     }
 
     public override MethodBody GetMethodBody ()
     {
-      throw new NotSupportedException ("Method GetMethodBody is not supported.");
+      throw new NotSupportedException("Method GetMethodBody is not supported.");
     }
 
     public override object Invoke (object obj, BindingFlags invokeAttr, Binder binder, object[] parameters, CultureInfo culture)
     {
-      throw new NotSupportedException ("Method Invoke is not supported.");
+      throw new NotSupportedException("Method Invoke is not supported.");
     }
 
     #endregion

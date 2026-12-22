@@ -38,10 +38,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [SetUp]
     public void SetUp ()
     {
-      _innerMock = new Mock<IMethodBuilder> (MockBehavior.Strict);
-      _operandProviderMock = new Mock<IEmittableOperandProvider> (MockBehavior.Strict);
+      _innerMock = new Mock<IMethodBuilder>(MockBehavior.Strict);
+      _operandProviderMock = new Mock<IEmittableOperandProvider>(MockBehavior.Strict);
 
-      _decorator = new MethodBuilderDecorator (_innerMock.Object, _operandProviderMock.Object);
+      _decorator = new MethodBuilderDecorator(_innerMock.Object, _operandProviderMock.Object);
     }
 
     [Test]
@@ -49,14 +49,14 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     {
       var genericParameterNames = new[] { "T1", "T2" };
       var fakeGenericTypeParameterBuilder = new Mock<IGenericTypeParameterBuilder>().Object;
-      _innerMock.Setup (mock => mock.DefineGenericParameters (genericParameterNames)).Returns (new[] { fakeGenericTypeParameterBuilder }).Verifiable();
+      _innerMock.Setup(mock => mock.DefineGenericParameters(genericParameterNames)).Returns(new[] { fakeGenericTypeParameterBuilder }).Verifiable();
 
-      var results = _decorator.DefineGenericParameters (genericParameterNames);
+      var results = _decorator.DefineGenericParameters(genericParameterNames);
 
       var result = results.Single();
-      Assert.That (result, Is.TypeOf<GenericTypeParameterBuilderDecorator>());
+      Assert.That(result, Is.TypeOf<GenericTypeParameterBuilderDecorator>());
       // Use field from base class 'BuilderDecoratorBase'.
-      Assert.That (PrivateInvoke.GetNonPublicField (result, "_customAttributeTargetBuilder"), Is.SameAs (fakeGenericTypeParameterBuilder));
+      Assert.That(PrivateInvoke.GetNonPublicField(result, "_customAttributeTargetBuilder"), Is.SameAs(fakeGenericTypeParameterBuilder));
     }
 
     [Test]
@@ -64,10 +64,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     {
       var returnType = ReflectionObjectMother.GetSomeType();
       var emittableReturnType = ReflectionObjectMother.GetSomeOtherType();
-      _operandProviderMock.Setup (mock => mock.GetEmittableType (returnType)).Returns (emittableReturnType).Verifiable();
-      _innerMock.Setup (mock => mock.SetReturnType (emittableReturnType)).Verifiable();
+      _operandProviderMock.Setup(mock => mock.GetEmittableType(returnType)).Returns(emittableReturnType).Verifiable();
+      _innerMock.Setup(mock => mock.SetReturnType(emittableReturnType)).Verifiable();
 
-      _decorator.SetReturnType (returnType);
+      _decorator.SetReturnType(returnType);
 
       _operandProviderMock.Verify();
       _innerMock.Verify();
@@ -78,10 +78,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     {
       var parameterType = ReflectionObjectMother.GetSomeType();
       var emittableParameterType = ReflectionObjectMother.GetSomeOtherType();
-      _operandProviderMock.Setup (mock => mock.GetEmittableType (parameterType)).Returns (emittableParameterType).Verifiable();
-      _innerMock.Setup (mock => mock.SetParameters (new[] { emittableParameterType })).Verifiable();
+      _operandProviderMock.Setup(mock => mock.GetEmittableType(parameterType)).Returns(emittableParameterType).Verifiable();
+      _innerMock.Setup(mock => mock.SetParameters(new[] { emittableParameterType })).Verifiable();
 
-      _decorator.SetParameters (new[] { parameterType });
+      _decorator.SetParameters(new[] { parameterType });
 
       _operandProviderMock.Verify();
       _innerMock.Verify();
@@ -93,9 +93,9 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
       var emittableOperandProvider = new Mock<IEmittableOperandProvider>();
       var mutableMethod = MutableMethodInfoObjectMother.Create();
 
-      var helper = new DecoratorTestHelper<IMethodBuilder> (_decorator, _innerMock);
+      var helper = new DecoratorTestHelper<IMethodBuilder>(_decorator, _innerMock);
 
-      helper.CheckDelegation (d => d.RegisterWith (emittableOperandProvider.Object, mutableMethod));
+      helper.CheckDelegation(d => d.RegisterWith(emittableOperandProvider.Object, mutableMethod));
     }
   }
 }

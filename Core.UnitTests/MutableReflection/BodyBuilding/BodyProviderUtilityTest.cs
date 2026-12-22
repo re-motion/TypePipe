@@ -33,41 +33,41 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [SetUp]
     public void SetUp ()
     {
-      _context = new TestableBodyContextBase (MutableTypeObjectMother.Create(), false);
+      _context = new TestableBodyContextBase(MutableTypeObjectMother.Create(), false);
     }
 
     [Test]
     public void GetTypedBody_VoidConversion ()
     {
-      var body = ExpressionTreeObjectMother.GetSomeExpression (typeof (object));
+      var body = ExpressionTreeObjectMother.GetSomeExpression(typeof (object));
       var bodyProvider = CreateBodyProvider(body);
 
-      var result = BodyProviderUtility.GetTypedBody (typeof (void), bodyProvider, _context);
+      var result = BodyProviderUtility.GetTypedBody(typeof (void), bodyProvider, _context);
 
-      var expectedBody = Expression.Block (typeof (void), body);
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, result);
+      var expectedBody = Expression.Block(typeof (void), body);
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, result);
     }
 
     [Test]
     public void GetTypedBody_BoxingConversion ()
     {
-      var body = ExpressionTreeObjectMother.GetSomeExpression (typeof (int));
-      var bodyProvider = CreateBodyProvider (body);
+      var body = ExpressionTreeObjectMother.GetSomeExpression(typeof (int));
+      var bodyProvider = CreateBodyProvider(body);
 
-      var result = BodyProviderUtility.GetTypedBody (typeof (object), bodyProvider, _context);
+      var result = BodyProviderUtility.GetTypedBody(typeof (object), bodyProvider, _context);
 
-      var expectedBody = Expression.Convert (body, typeof (object));
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, result);
+      var expectedBody = Expression.Convert(body, typeof (object));
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, result);
     }
 
     [Test]
     public void GetTypedBody_ThrowsForNullBody ()
     {
-      var bodyProvider = CreateBodyProvider (returnedBody: null);
-      Assert.That (
-          () => BodyProviderUtility.GetTypedBody (typeof (void), bodyProvider, _context),
+      var bodyProvider = CreateBodyProvider(returnedBody: null);
+      Assert.That(
+          () => BodyProviderUtility.GetTypedBody(typeof (void), bodyProvider, _context),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Provider must not return null.", "bodyProvider"));
     }
 
@@ -75,7 +75,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     {
       return ctx =>
       {
-        Assert.That (ctx, Is.EqualTo (_context));
+        Assert.That(ctx, Is.EqualTo(_context));
         return returnedBody;
       };
     }

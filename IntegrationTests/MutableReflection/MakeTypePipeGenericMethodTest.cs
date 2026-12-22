@@ -38,39 +38,39 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     [SetUp]
     public void SetUp ()
     {
-      _genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (() => GenericMethod<Dev.T, Dev.T> (null));
-      _typeArg1 = MutableTypeObjectMother.Create (typeof (object));
-      _typeArg2 = MutableTypeObjectMother.Create (typeof (Exception));
+      _genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => GenericMethod<Dev.T, Dev.T>(null));
+      _typeArg1 = MutableTypeObjectMother.Create(typeof (object));
+      _typeArg2 = MutableTypeObjectMother.Create(typeof (Exception));
 
-      _instantiation = _genericMethodDefinition.MakeTypePipeGenericMethod (_typeArg1, _typeArg2);
+      _instantiation = _genericMethodDefinition.MakeTypePipeGenericMethod(_typeArg1, _typeArg2);
     }
 
     [Test]
     public void MethodInstantiation ()
     {
-      Assert.That (_instantiation, Is.TypeOf<MethodInstantiation>());
-      Assert.That (_instantiation.GetGenericMethodDefinition(), Is.SameAs (_genericMethodDefinition));
-      Assert.That (_instantiation.GetGenericArguments(), Is.EqualTo (new[] { _typeArg1, _typeArg2 }));
+      Assert.That(_instantiation, Is.TypeOf<MethodInstantiation>());
+      Assert.That(_instantiation.GetGenericMethodDefinition(), Is.SameAs(_genericMethodDefinition));
+      Assert.That(_instantiation.GetGenericArguments(), Is.EqualTo(new[] { _typeArg1, _typeArg2 }));
     }
 
     [Test]
     public void Names ()
     {
-      Assert.That (_instantiation.Name, Is.EqualTo ("GenericMethod"));
-      Assert.That (_instantiation.ToString(), Is.EqualTo ("Object_AssembledTypeProxy_1 GenericMethod[Object_AssembledTypeProxy_1,Exception_AssembledTypeProxy_1](Exception_AssembledTypeProxy_1)"));
+      Assert.That(_instantiation.Name, Is.EqualTo("GenericMethod"));
+      Assert.That(_instantiation.ToString(), Is.EqualTo("Object_AssembledTypeProxy_1 GenericMethod[Object_AssembledTypeProxy_1,Exception_AssembledTypeProxy_1](Exception_AssembledTypeProxy_1)"));
     }
 
     [Test]
     public void ReturnParameter ()
     {
       var returnParameter = _instantiation.ReturnParameter;
-      Assertion.IsNotNull (returnParameter);
+      Assertion.IsNotNull(returnParameter);
 
-      Assert.That (returnParameter, Is.TypeOf<MemberParameterOnInstantiation>());
-      Assert.That (
+      Assert.That(returnParameter, Is.TypeOf<MemberParameterOnInstantiation>());
+      Assert.That(
           returnParameter.As<MemberParameterOnInstantiation>().MemberParameterOnGenericDefinition,
-          Is.EqualTo (_genericMethodDefinition.ReturnParameter));
-      Assert.That (returnParameter.ParameterType, Is.SameAs (_typeArg1));
+          Is.EqualTo(_genericMethodDefinition.ReturnParameter));
+      Assert.That(returnParameter.ParameterType, Is.SameAs(_typeArg1));
     }
 
     [Test]
@@ -78,11 +78,11 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     {
       var parameter = _instantiation.GetParameters().Single();
 
-      Assert.That (parameter, Is.TypeOf<MemberParameterOnInstantiation>());
-      Assert.That (
+      Assert.That(parameter, Is.TypeOf<MemberParameterOnInstantiation>());
+      Assert.That(
           parameter.As<MemberParameterOnInstantiation>().MemberParameterOnGenericDefinition,
-          Is.EqualTo (_genericMethodDefinition.GetParameters().Single()));
-      Assert.That (parameter.ParameterType, Is.SameAs (_typeArg2));
+          Is.EqualTo(_genericMethodDefinition.GetParameters().Single()));
+      Assert.That(parameter.ParameterType, Is.SameAs(_typeArg2));
     }
 
     T1 GenericMethod<T1, T2> (T2 t) { return default (T1); }

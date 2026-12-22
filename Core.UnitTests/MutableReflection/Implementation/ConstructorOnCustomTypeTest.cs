@@ -38,26 +38,26 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       _declaringType = CustomTypeObjectMother.Create();
       _attributes = (MethodAttributes) 7 | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
-      _parameters = ParameterDeclarationObjectMother.CreateMultiple (2);
+      _parameters = ParameterDeclarationObjectMother.CreateMultiple(2);
 
-      _constructor = new ConstructorOnCustomType (_declaringType, _attributes, _parameters);
+      _constructor = new ConstructorOnCustomType(_declaringType, _attributes, _parameters);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_constructor.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_constructor.Attributes, Is.EqualTo (_attributes));
+      Assert.That(_constructor.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_constructor.Attributes, Is.EqualTo(_attributes));
       var parameters = _constructor.GetParameters();
-      Assert.That (parameters, Has.Length.EqualTo (2));
-      CustomParameterInfoTest.CheckParameter (parameters[0], _constructor, 0, _parameters[0].Name, _parameters[0].Type, _parameters[0].Attributes);
-      CustomParameterInfoTest.CheckParameter (parameters[1], _constructor, 1, _parameters[1].Name, _parameters[1].Type, _parameters[1].Attributes);
+      Assert.That(parameters, Has.Length.EqualTo(2));
+      CustomParameterInfoTest.CheckParameter(parameters[0], _constructor, 0, _parameters[0].Name, _parameters[0].Type, _parameters[0].Attributes);
+      CustomParameterInfoTest.CheckParameter(parameters[1], _constructor, 1, _parameters[1].Name, _parameters[1].Type, _parameters[1].Attributes);
     }
 
     [Test]
     public void GetCustomAttributeData ()
     {
-      Assert.That (_constructor.GetCustomAttributeData(), Is.Empty);
+      Assert.That(_constructor.GetCustomAttributeData(), Is.Empty);
     }
   }
 }

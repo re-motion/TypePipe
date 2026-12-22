@@ -32,35 +32,35 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void KeepPublicAndProtectedConstructors ()
     {
-      Assert.That (
-          GetCtorSignatures (typeof (DomainType)),
-          Is.EquivalentTo (new[] { ".ctor(System.String)", ".ctor()", ".ctor(Double)", ".ctor(Int32)", ".ctor(System.String, Int32)" }));
+      Assert.That(
+          GetCtorSignatures(typeof (DomainType)),
+          Is.EquivalentTo(new[] { ".ctor(System.String)", ".ctor()", ".ctor(Double)", ".ctor(Int32)", ".ctor(System.String, Int32)" }));
 
-      var type = AssembleType<DomainType> ((MutableType p) => { });
+      var type = AssembleType<DomainType>((MutableType p) => { });
 
-      Assert.That (type, Is.Not.SameAs (typeof (DomainType))); // No shortcut for zero modifications (yet).
-      Assert.That (GetCtorSignatures (type), Is.EquivalentTo (new[] { ".ctor(System.String)", ".ctor()", ".ctor(Double)" }));
+      Assert.That(type, Is.Not.SameAs(typeof (DomainType))); // No shortcut for zero modifications (yet).
+      Assert.That(GetCtorSignatures(type), Is.EquivalentTo(new[] { ".ctor(System.String)", ".ctor()", ".ctor(Double)" }));
 
-      CheckConstructorUsage ("public", -10, MethodAttributes.Public, type, "public");
-      CheckConstructorUsage ("protected", -20, MethodAttributes.Public, type);
-      CheckConstructorUsage ("protected internal", -30, MethodAttributes.Public, type, 17.7);
+      CheckConstructorUsage("public", -10, MethodAttributes.Public, type, "public");
+      CheckConstructorUsage("protected", -20, MethodAttributes.Public, type);
+      CheckConstructorUsage("protected internal", -30, MethodAttributes.Public, type, 17.7);
     }
 
     [Test]
     public void ConstructorWithOutAndRefParameters ()
     {
-      var type = AssembleType<DomainTypeWithWeirdCtor> ((MutableType p) => { });
+      var type = AssembleType<DomainTypeWithWeirdCtor>((MutableType p) => { });
 
-      Assert.That (GetCtorSignatures (type), Is.EquivalentTo (new[] { ".ctor(Int32 ByRef, System.String ByRef)" }));
+      Assert.That(GetCtorSignatures(type), Is.EquivalentTo(new[] { ".ctor(Int32 ByRef, System.String ByRef)" }));
       
       var ctor = type.GetConstructors().Single();
       var parameters = new object[] { null, "in" };
-      var instance = ctor.Invoke (parameters);
+      var instance = ctor.Invoke(parameters);
 
-      Assert.That (instance, Is.Not.Null);
-      Assert.That (instance.GetType(), Is.SameAs (type));
-      Assert.That (parameters[0], Is.EqualTo (88));
-      Assert.That (parameters[1], Is.EqualTo ("in and out"));
+      Assert.That(instance, Is.Not.Null);
+      Assert.That(instance.GetType(), Is.SameAs(type));
+      Assert.That(parameters[0], Is.EqualTo(88));
+      Assert.That(parameters[1], Is.EqualTo("in and out"));
     }
 
     private void CheckConstructorUsage (
@@ -70,23 +70,23 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
         Type generatedType,
         params object[] ctorArguments)
     {
-      var ctorParameterTypes = ctorArguments.Select (arg => arg.GetType()).ToArray();
-      var constructor = generatedType.GetConstructor (c_ctorBindingFlags, null, ctorParameterTypes, null);
+      var ctorParameterTypes = ctorArguments.Select(arg => arg.GetType()).ToArray();
+      var constructor = generatedType.GetConstructor(c_ctorBindingFlags, null, ctorParameterTypes, null);
       var additionalMethodAttributes = MethodAttributes.HideBySig | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
 
-      Assert.That (constructor.Attributes, Is.EqualTo (expectedVisibility | additionalMethodAttributes));
+      Assert.That(constructor.Attributes, Is.EqualTo(expectedVisibility | additionalMethodAttributes));
 
-      var instance = (DomainType) constructor.Invoke (ctorArguments);
+      var instance = (DomainType) constructor.Invoke(ctorArguments);
 
-      Assert.That (instance, Is.Not.Null);
-      Assert.That (instance.GetType(), Is.SameAs (generatedType));
-      Assert.That (instance.StringProperty, Is.EqualTo (expectedVal1));
-      Assert.That (instance.IntProperty, Is.EqualTo (expectedVal2));
+      Assert.That(instance, Is.Not.Null);
+      Assert.That(instance.GetType(), Is.SameAs(generatedType));
+      Assert.That(instance.StringProperty, Is.EqualTo(expectedVal1));
+      Assert.That(instance.IntProperty, Is.EqualTo(expectedVal2));
     }
 
     private IEnumerable<string> GetCtorSignatures (Type type)
     {
-      return type.GetConstructors (c_ctorBindingFlags).Select (ctor => ctor.ToString().Replace ("Void ", ""));
+      return type.GetConstructors(c_ctorBindingFlags).Select(ctor => ctor.ToString().Replace("Void ", ""));
     }
 
 // ReSharper disable MemberCanBePrivate.Global

@@ -29,56 +29,56 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void AddSimpleType ()
     {
-      var type = AssembleType<DomainType> (p => p.AddNestedType ("NestedType", TypeAttributes.NestedPublic, typeof (BaseType)));
+      var type = AssembleType<DomainType>(p => p.AddNestedType("NestedType", TypeAttributes.NestedPublic, typeof (BaseType)));
     
       var addedNestedType = type.GetNestedTypes().Single();
-      Assert.That (addedNestedType.Name, Is.EqualTo ("NestedType"));
-      Assert.That (addedNestedType.FullName, Is.EqualTo ("Remotion.TypePipe.IntegrationTests.TypeAssembly.DomainType_AssembledTypeProxy_1+NestedType"));
-      Assert.That (addedNestedType.Attributes, Is.EqualTo (TypeAttributes.NestedPublic));
-      Assert.That (addedNestedType.BaseType, Is.SameAs (typeof (BaseType)));
-      Assert.That (addedNestedType.DeclaringType, Is.SameAs (type));
+      Assert.That(addedNestedType.Name, Is.EqualTo("NestedType"));
+      Assert.That(addedNestedType.FullName, Is.EqualTo("Remotion.TypePipe.IntegrationTests.TypeAssembly.DomainType_AssembledTypeProxy_1+NestedType"));
+      Assert.That(addedNestedType.Attributes, Is.EqualTo(TypeAttributes.NestedPublic));
+      Assert.That(addedNestedType.BaseType, Is.SameAs(typeof (BaseType)));
+      Assert.That(addedNestedType.DeclaringType, Is.SameAs(type));
     }
 
     [Test]
     public void AddInterface ()
     {
       var attributes = TypeAttributes.NestedPublic | TypeAttributes.Interface | TypeAttributes.Abstract;
-      var type = AssembleType<DomainType> (p => p.AddNestedType ("NestedType", attributes, null));
+      var type = AssembleType<DomainType>(p => p.AddNestedType("NestedType", attributes, null));
 
-      var addedNestedType = type.GetNestedTypes ().Single ();
-      Assert.That (addedNestedType.Name, Is.EqualTo ("NestedType"));
-      Assert.That (addedNestedType.FullName, Is.EqualTo ("Remotion.TypePipe.IntegrationTests.TypeAssembly.DomainType_AssembledTypeProxy_1+NestedType"));
-      Assert.That (addedNestedType.IsInterface, Is.True);
-      Assert.That (addedNestedType.BaseType, Is.Null);
-      Assert.That (addedNestedType.DeclaringType, Is.SameAs (type));
+      var addedNestedType = type.GetNestedTypes().Single();
+      Assert.That(addedNestedType.Name, Is.EqualTo("NestedType"));
+      Assert.That(addedNestedType.FullName, Is.EqualTo("Remotion.TypePipe.IntegrationTests.TypeAssembly.DomainType_AssembledTypeProxy_1+NestedType"));
+      Assert.That(addedNestedType.IsInterface, Is.True);
+      Assert.That(addedNestedType.BaseType, Is.Null);
+      Assert.That(addedNestedType.DeclaringType, Is.SameAs(type));
     }
 
     [Test]
     public void NestedTypeUsedInSignature ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var nestedType = proxyType.AddNestedType ("NestedType", TypeAttributes.NestedPublic, typeof (object));
-            var field = proxyType.AddField ("field", FieldAttributes.Public | FieldAttributes.Static, nestedType);
-            nestedType.AddMethod (
+            var nestedType = proxyType.AddNestedType("NestedType", TypeAttributes.NestedPublic, typeof (object));
+            var field = proxyType.AddField("field", FieldAttributes.Public | FieldAttributes.Static, nestedType);
+            nestedType.AddMethod(
                 "Method",
                 MethodAttributes.Public | MethodAttributes.Static,
                 GenericParameterDeclaration.None,
                 ctx => nestedType,
                 ctx => ParameterDeclaration.None,
-                ctx => Expression.Field (null, field));
+                ctx => Expression.Field(null, field));
           });
 
       var addedNestedType = type.GetNestedTypes().Single();
-      var addedField = type.GetField ("field");
-      var instance = Activator.CreateInstance (addedNestedType);
-      addedField.SetValue (null, instance);
-      var method = addedNestedType.GetMethod ("Method");
+      var addedField = type.GetField("field");
+      var instance = Activator.CreateInstance(addedNestedType);
+      addedField.SetValue(null, instance);
+      var method = addedNestedType.GetMethod("Method");
 
-      var result = method.Invoke (null, new object[0]);
+      var result = method.Invoke(null, new object[0]);
 
-      Assert.That (result, Is.Not.Null.And.SameAs (instance));
+      Assert.That(result, Is.Not.Null.And.SameAs(instance));
     }
 
     [Test]
@@ -87,18 +87,18 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       // Using nested types as type dependencies (i.e., base type, interfaces) requires us to handle them like other top level types and not like
       // members. This means that they need to be included in the MutableType ordering before code is generated.
 
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           assemblyContext =>
           {
-            var nestedType = assemblyContext.ProxyType.AddNestedType ("NestedBaseType", TypeAttributes.NestedPublic, typeof (object));
-            nestedType.AddConstructor (MethodAttributes.Public, ParameterDeclaration.None, ctx => ctx.CallBaseConstructor());
-            assemblyContext.CreateAdditionalType (new object(), "TypeWithNestedBaseType", "MyNs", TypeAttributes.Public, nestedType);
+            var nestedType = assemblyContext.ProxyType.AddNestedType("NestedBaseType", TypeAttributes.NestedPublic, typeof (object));
+            nestedType.AddConstructor(MethodAttributes.Public, ParameterDeclaration.None, ctx => ctx.CallBaseConstructor());
+            assemblyContext.CreateAdditionalType(new object(), "TypeWithNestedBaseType", "MyNs", TypeAttributes.Public, nestedType);
           });
 
       var nestedBaseType = type.GetNestedTypes().Single();
-      var typeWithNestedBaseType = type.Assembly.GetType ("MyNs.TypeWithNestedBaseType", throwOnError: true);
+      var typeWithNestedBaseType = type.Assembly.GetType("MyNs.TypeWithNestedBaseType", throwOnError: true);
 
-      Assert.That (typeWithNestedBaseType.BaseType, Is.SameAs (nestedBaseType));
+      Assert.That(typeWithNestedBaseType.BaseType, Is.SameAs(nestedBaseType));
     }
 
     public class DomainType {}

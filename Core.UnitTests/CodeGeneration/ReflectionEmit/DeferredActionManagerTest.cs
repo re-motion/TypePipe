@@ -34,15 +34,15 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [Test]
     public void AddAction ()
     {
-      Assert.That (_manager.Actions, Is.Empty);
+      Assert.That(_manager.Actions, Is.Empty);
 
       Action action1 = () => { };
       Action action2 = () => { };
 
-      _manager.AddAction (action1);
-      _manager.AddAction (action2);
+      _manager.AddAction(action1);
+      _manager.AddAction(action2);
 
-      Assert.That (_manager.Actions, Is.EqualTo (new[] { action1, action2 }));
+      Assert.That(_manager.Actions, Is.EqualTo(new[] { action1, action2 }));
     }
 
     [Test]
@@ -50,12 +50,12 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     {
       var actionExecuted = false;
       Action action = () => actionExecuted = true;
-      _manager.AddAction (action);
-      Assert.That (actionExecuted, Is.False);
+      _manager.AddAction(action);
+      Assert.That(actionExecuted, Is.False);
 
       _manager.ExecuteAllActions();
 
-      Assert.That (actionExecuted, Is.True);
+      Assert.That(actionExecuted, Is.True);
     }
 
     [Test]
@@ -63,12 +63,12 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     {
       var actionExecuted = false;
       Action action1 = () => actionExecuted = true;
-      Action action2 = () => _manager.AddAction (action1);
-      _manager.AddAction (action2);
+      Action action2 = () => _manager.AddAction(action1);
+      _manager.AddAction(action2);
 
-      _manager.ExecuteAllActions ();
+      _manager.ExecuteAllActions();
 
-      Assert.That (actionExecuted, Is.True);
+      Assert.That(actionExecuted, Is.True);
     }
   }
 }

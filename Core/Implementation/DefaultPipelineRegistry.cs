@@ -41,49 +41,49 @@ namespace Remotion.TypePipe.Implementation
 
     public DefaultPipelineRegistry (IPipeline defaultPipeline)
     {
-      ArgumentUtility.CheckNotNull (nameof(defaultPipeline), defaultPipeline);
+      ArgumentUtility.CheckNotNull(nameof(defaultPipeline), defaultPipeline);
 
-      Register (defaultPipeline);
+      Register(defaultPipeline);
       DefaultPipeline = defaultPipeline;
     }
 
     public void Register (IPipeline pipeline)
     {
-      ArgumentUtility.CheckNotNull (nameof(pipeline), pipeline);
-      Assertion.IsNotNull (pipeline.ParticipantConfigurationID);
+      ArgumentUtility.CheckNotNull(nameof(pipeline), pipeline);
+      Assertion.IsNotNull(pipeline.ParticipantConfigurationID);
 
       lock (_pipelines.SyncRoot)
       {
-        if (_pipelines.ContainsKey (pipeline.ParticipantConfigurationID))
-          throw new InvalidOperationException ($"Another pipeline is already registered for identifier '{pipeline.ParticipantConfigurationID}'.");
+        if (_pipelines.ContainsKey(pipeline.ParticipantConfigurationID))
+          throw new InvalidOperationException($"Another pipeline is already registered for identifier '{pipeline.ParticipantConfigurationID}'.");
 
-        _pipelines.Add (pipeline.ParticipantConfigurationID, pipeline);
+        _pipelines.Add(pipeline.ParticipantConfigurationID, pipeline);
       }
     }
 
     public void Unregister (string participantConfigurationID)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(participantConfigurationID), participantConfigurationID);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(participantConfigurationID), participantConfigurationID);
 
       if (participantConfigurationID == DefaultPipeline.ParticipantConfigurationID)
-        throw new InvalidOperationException ($"The default pipeline ('{participantConfigurationID}') cannot be unregistered.");
+        throw new InvalidOperationException($"The default pipeline ('{participantConfigurationID}') cannot be unregistered.");
 
       lock (_pipelines.SyncRoot)
       {
-        _pipelines.Remove (participantConfigurationID);
+        _pipelines.Remove(participantConfigurationID);
       }
     }
 
     public IPipeline Get (string participantConfigurationID)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(participantConfigurationID), participantConfigurationID);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(participantConfigurationID), participantConfigurationID);
 
       // ReSharper disable once InconsistentlySynchronizedField
       // _pipeline is a Hashtable. Hashtable is threadsafe for multi-readers / single-writer.
       var pipeline = (IPipeline) _pipelines[participantConfigurationID];
 
       if (pipeline == null)
-        throw new InvalidOperationException ($"No pipeline registered for identifier '{participantConfigurationID}'.");
+        throw new InvalidOperationException($"No pipeline registered for identifier '{participantConfigurationID}'.");
 
       return pipeline;
     }

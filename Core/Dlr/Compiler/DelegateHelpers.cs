@@ -34,8 +34,8 @@ namespace System.Linq.Expressions.Compiler {
             Type returnType = types[types.Length - 1];
             Type[] parameters = types.RemoveLast();
 
-            if (types.Any (t => t is Remotion.TypePipe.MutableReflection.Implementation.CustomType))
-                return new DelegateTypePlaceholder (returnType, parameters);
+            if (types.Any(t => t is Remotion.TypePipe.MutableReflection.Implementation.CustomType))
+                return new DelegateTypePlaceholder(returnType, parameters);
 
             TypeBuilder builder = AssemblyGen.DefineDelegateType("Delegate" + types.Length);
             builder.DefineConstructor(CtorAttributes, CallingConventions.Standard, _DelegateCtorSignature).SetImplementationFlags(ImplAttributes);

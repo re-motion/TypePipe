@@ -29,64 +29,64 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     {
       var nestedType = typeof (DomainType.NestedType);
 
-      var result = MemberSignatureProvider.GetMemberSignature (nestedType);
+      var result = MemberSignatureProvider.GetMemberSignature(nestedType);
 
-      Assert.That (result, Is.TypeOf<NestedTypeSignature>());
-      Assert.That (result.ToString(), Is.EqualTo ("`0"));
+      Assert.That(result, Is.TypeOf<NestedTypeSignature>());
+      Assert.That(result.ToString(), Is.EqualTo("`0"));
     }
 
     [Test]
     public void GetMemberSignature_Constructor ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainType());
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainType());
 
-      var result = MemberSignatureProvider.GetMemberSignature (constructor);
+      var result = MemberSignatureProvider.GetMemberSignature(constructor);
 
-      Assert.That (result, Is.TypeOf<MethodSignature> ());
-      Assert.That (result.ToString(), Is.EqualTo("System.Void()"));
+      Assert.That(result, Is.TypeOf<MethodSignature>());
+      Assert.That(result.ToString(), Is.EqualTo("System.Void()"));
     }
 
     [Test]
     public void GetMemberSignature_Method ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.Method());
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
 
-      var result = MemberSignatureProvider.GetMemberSignature (method);
+      var result = MemberSignatureProvider.GetMemberSignature(method);
 
-      Assert.That (result, Is.TypeOf<MethodSignature> ());
-      Assert.That (result.ToString (), Is.EqualTo ("System.Double()"));
+      Assert.That(result, Is.TypeOf<MethodSignature>());
+      Assert.That(result.ToString(), Is.EqualTo("System.Double()"));
     }
 
     [Test]
     public void GetMemberSignature_Field ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetField ((DomainType obj) => obj.Field);
+      var method = NormalizingMemberInfoFromExpressionUtility.GetField((DomainType obj) => obj.Field);
 
-      var result = MemberSignatureProvider.GetMemberSignature (method);
+      var result = MemberSignatureProvider.GetMemberSignature(method);
 
-      Assert.That (result, Is.TypeOf<FieldSignature> ());
+      Assert.That(result, Is.TypeOf<FieldSignature>());
     }
 
     [Test]
     public void GetMemberSignature_Property ()
     {
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.Property);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.Property);
 
-      var result = MemberSignatureProvider.GetMemberSignature (property);
+      var result = MemberSignatureProvider.GetMemberSignature(property);
 
-      Assert.That (result, Is.TypeOf<PropertySignature> ());
-      Assert.That (result.ToString (), Is.EqualTo ("System.String()"));
+      Assert.That(result, Is.TypeOf<PropertySignature>());
+      Assert.That(result.ToString(), Is.EqualTo("System.String()"));
     }
 
     [Test]
     public void GetMemberSignature_Event ()
     {
-      var eventInfo = typeof (DomainType).GetEvent ("Event");
+      var eventInfo = typeof (DomainType).GetEvent("Event");
 
-      var result = MemberSignatureProvider.GetMemberSignature (eventInfo);
+      var result = MemberSignatureProvider.GetMemberSignature(eventInfo);
 
-      Assert.That (result, Is.TypeOf<EventSignature> ());
-      Assert.That (result.ToString (), Is.EqualTo ("System.Action"));
+      Assert.That(result, Is.TypeOf<EventSignature>());
+      Assert.That(result.ToString(), Is.EqualTo("System.Action"));
     }
 
     [Test]
@@ -94,9 +94,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     {
       var type = typeof(object);
 
-      Assert.That (
-          () => MemberSignatureProvider.GetMemberSignature (type),
-          Throws.TypeOf<NotSupportedException> ().With.Message.EqualTo (
+      Assert.That(
+          () => MemberSignatureProvider.GetMemberSignature(type),
+          Throws.TypeOf<NotSupportedException>().With.Message.EqualTo(
               "Cannot return a signature builder for member type 'TypeInfo'; only constructors, methods, fields, properties and events are supported."));
     }
 

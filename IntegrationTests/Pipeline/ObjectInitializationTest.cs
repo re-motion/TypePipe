@@ -46,38 +46,38 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       var instance = _pipeline.Create<DomainType>();
 
-      Assert.That (instance.String, Is.EqualTo ("construction"));
-      Assert.That (instance.CtorCalled, Is.True);
+      Assert.That(instance.String, Is.EqualTo("construction"));
+      Assert.That(instance.CtorCalled, Is.True);
     }
 
     [Test]
     public void GetAssembledType_CallWiredCtor ()
     {
-      var type = _pipeline.ReflectionService.GetAssembledType (typeof (DomainType));
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var type = _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
+      var instance = (DomainType) Activator.CreateInstance(type);
 
-      Assert.That (instance.String, Is.EqualTo ("construction"));
-      Assert.That (instance.CtorCalled, Is.True);
+      Assert.That(instance.String, Is.EqualTo("construction"));
+      Assert.That(instance.CtorCalled, Is.True);
     }
 
     [Test]
     public void GetAssembledType_PrepareAssembledTypeInstance ()
     {
-      var type = _pipeline.ReflectionService.GetAssembledType (typeof (DomainType));
+      var type = _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
 #if NETFRAMEWORK
-      var instance = (DomainType) FormatterServices.GetUninitializedObject (type);
+      var instance = (DomainType) FormatterServices.GetUninitializedObject(type);
 #else
-      var instance = (DomainType) RuntimeHelpers.GetUninitializedObject (type);
+      var instance = (DomainType) RuntimeHelpers.GetUninitializedObject(type);
 #endif
 
-      Assert.That (instance.CtorCalled, Is.False);
-      Assert.That (instance.String, Is.Null);
+      Assert.That(instance.CtorCalled, Is.False);
+      Assert.That(instance.String, Is.Null);
 
-      _pipeline.ReflectionService.PrepareExternalUninitializedObject (instance, InitializationSemantics.Construction);
-      Assert.That (instance.String, Is.EqualTo ("construction"));
+      _pipeline.ReflectionService.PrepareExternalUninitializedObject(instance, InitializationSemantics.Construction);
+      Assert.That(instance.String, Is.EqualTo("construction"));
 
-      _pipeline.ReflectionService.PrepareExternalUninitializedObject (instance, InitializationSemantics.Deserialization);
-      Assert.That (instance.String, Is.EqualTo ("construction deserialization"));
+      _pipeline.ReflectionService.PrepareExternalUninitializedObject(instance, InitializationSemantics.Deserialization);
+      Assert.That(instance.String, Is.EqualTo("construction deserialization"));
     }
 
     public class DomainType
@@ -90,32 +90,32 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
     private IPipeline CreatePipeline ()
     {
-      var field = NormalizingMemberInfoFromExpressionUtility.GetField ((DomainType obj) => obj.String);
-      var participant = CreateParticipant (
+      var field = NormalizingMemberInfoFromExpressionUtility.GetField((DomainType obj) => obj.String);
+      var participant = CreateParticipant(
           proxyType =>
           {
-            Assert.That (proxyType.Initialization.Expressions, Is.Empty);
+            Assert.That(proxyType.Initialization.Expressions, Is.Empty);
 
-            proxyType.AddInitialization (
+            proxyType.AddInitialization(
                 ctx =>
                 {
-                  Assert.That (ctx.IsStatic, Is.False);
+                  Assert.That(ctx.IsStatic, Is.False);
 
-                  var fieldExpr = Expression.Field (ctx.This, field);
-                  return Expression.Assign (
+                  var fieldExpr = Expression.Field(ctx.This, field);
+                  return Expression.Assign(
                       fieldExpr,
-                      ExpressionHelper.StringConcat (
+                      ExpressionHelper.StringConcat(
                           fieldExpr,
-                          Expression.Condition (
-                              Expression.Equal (ctx.InitializationSemantics, Expression.Constant (InitializationSemantics.Construction)),
-                              Expression.Constant ("construction"),
-                              Expression.Constant (" deserialization"))));
+                          Expression.Condition(
+                              Expression.Equal(ctx.InitializationSemantics, Expression.Constant(InitializationSemantics.Construction)),
+                              Expression.Constant("construction"),
+                              Expression.Constant(" deserialization"))));
                 });
 
-            Assert.That (proxyType.Initialization.Expressions, Is.Not.Empty);
+            Assert.That(proxyType.Initialization.Expressions, Is.Not.Empty);
           });
 
-      return CreatePipeline (new[] { participant });
+      return CreatePipeline(new[] { participant });
     }
   }
 }

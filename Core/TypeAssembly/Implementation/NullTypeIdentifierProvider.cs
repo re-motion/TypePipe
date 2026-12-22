@@ -33,9 +33,9 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
 
     public Expression GetExpression (object id)
     {
-      Assertion.IsNull (id);
+      Assertion.IsNull(id);
 
-      return Expression.Constant (null, typeof (object));
+      return Expression.Constant(null, typeof (object));
     }
   }
 }

@@ -31,56 +31,56 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainAttribute ((ValueType) null));
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainAttribute obj) => obj.Property);
-      var field = NormalizingMemberInfoFromExpressionUtility.GetField ((DomainAttribute obj) => obj.Field);
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType) null));
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainAttribute obj) => obj.Property);
+      var field = NormalizingMemberInfoFromExpressionUtility.GetField((DomainAttribute obj) => obj.Field);
 
-      var declaration = new CustomAttributeDeclaration (
+      var declaration = new CustomAttributeDeclaration(
           constructor,
           new object[] { 7 },
-          new NamedArgumentDeclaration (property, 7),
-          new NamedArgumentDeclaration (field, "value"));
+          new NamedArgumentDeclaration(property, 7),
+          new NamedArgumentDeclaration(field, "value"));
 
-      Assert.That (declaration.Type, Is.SameAs (typeof (DomainAttribute)));
-      Assert.That (declaration.Constructor, Is.SameAs (constructor));
-      Assert.That (declaration.ConstructorArguments, Is.EqualTo(new[] {7}));
-      var actualNamedArguments = declaration.NamedArguments.Select (na => new { na.MemberInfo, na.Value });
+      Assert.That(declaration.Type, Is.SameAs(typeof (DomainAttribute)));
+      Assert.That(declaration.Constructor, Is.SameAs(constructor));
+      Assert.That(declaration.ConstructorArguments, Is.EqualTo(new[] {7}));
+      var actualNamedArguments = declaration.NamedArguments.Select(na => new { na.MemberInfo, na.Value });
       var expectedNamedArguments =
           new[]
           {
               new { MemberInfo = (MemberInfo) property, Value = (object) 7 },
               new { MemberInfo = (MemberInfo) field, Value = (object) "value" }
           };
-      Assert.That (actualNamedArguments, Is.EqualTo (expectedNamedArguments));
+      Assert.That(actualNamedArguments, Is.EqualTo(expectedNamedArguments));
     }
 
     [Test]
     public void Initialization_WithNullArgument ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainAttribute ((ValueType) null));
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType) null));
 
-      var declaration = new CustomAttributeDeclaration (constructor, new object[] { null });
+      var declaration = new CustomAttributeDeclaration(constructor, new object[] { null });
 
-      Assert.That (declaration.ConstructorArguments[0], Is.Null);
+      Assert.That(declaration.ConstructorArguments[0], Is.Null);
     }
 
     [Test]
     public void Initialization_MemberDeclaringTypesAreAssignable ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainAttribute ());
-      var property = typeof (DomainAttribute).GetProperty ("Property");
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute());
+      var property = typeof (DomainAttribute).GetProperty("Property");
 
-      new CustomAttributeDeclaration (constructor, new object[0], new NamedArgumentDeclaration (property, 7));
+      new CustomAttributeDeclaration(constructor, new object[0], new NamedArgumentDeclaration(property, 7));
     }
 
     [Test]
     public void Initialization_NoAttributeType ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new NonAttributeClass());
-      Assert.That (
-          () => new CustomAttributeDeclaration (constructor, new object[0]),
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new NonAttributeClass());
+      Assert.That(
+          () => new CustomAttributeDeclaration(constructor, new object[0]),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Type 'Remotion.TypePipe.UnitTests.MutableReflection.CustomAttributeDeclarationTest+NonAttributeClass' does not derive from 'System.Attribute'.",
                   "constructor"));
     }
@@ -88,32 +88,32 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_NonPublicConstructor ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainAttribute ("internal"));
-      Assert.That (
-          () => new CustomAttributeDeclaration (constructor, new object[] { "ctorArg" }),
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute("internal"));
+      Assert.That(
+          () => new CustomAttributeDeclaration(constructor, new object[] { "ctorArg" }),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "The attribute constructor 'Void .ctor(System.String)' is not a public instance constructor.", "constructor"));
     }
 
     [Test]
     public void Initialization_TypeInitializer ()
     {
-      var constructor = typeof (DomainAttribute).GetConstructor (BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
-      Assert.That (
-          () => new CustomAttributeDeclaration (constructor, new object[0]),
+      var constructor = typeof (DomainAttribute).GetConstructor(BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
+      Assert.That(
+          () => new CustomAttributeDeclaration(constructor, new object[0]),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("The attribute constructor 'Void .cctor()' is not a public instance constructor.", "constructor"));
+              .With.ArgumentExceptionMessageEqualTo("The attribute constructor 'Void .cctor()' is not a public instance constructor.", "constructor"));
     }
 
     [Test]
     public void Initialization_NonVisibleCustomAttributeType ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new PrivateCustomAttribute ());
-      Assert.That (
-          () => new CustomAttributeDeclaration (constructor, new object[0]),
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new PrivateCustomAttribute());
+      Assert.That(
+          () => new CustomAttributeDeclaration(constructor, new object[0]),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "The attribute type 'Remotion.TypePipe.UnitTests.MutableReflection.CustomAttributeDeclarationTest+PrivateCustomAttribute' is not publicly "
                   + "visible.", "constructor"));
     }
@@ -121,21 +121,21 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_InvalidConstructorArgumentCount ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainAttribute ((ValueType) null));
-      Assert.That (
-          () => new CustomAttributeDeclaration (constructor, new object[] { 7, 8 }),
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType) null));
+      Assert.That(
+          () => new CustomAttributeDeclaration(constructor, new object[] { 7, 8 }),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Expected 1 constructor argument(s), but was 2.", "constructorArguments"));
+              .With.ArgumentExceptionMessageEqualTo("Expected 1 constructor argument(s), but was 2.", "constructorArguments"));
     }
 
     [Test]
     public void Initialization_InvalidConstructorArgumentType ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainAttribute ((ValueType) null));
-      Assert.That (
-          () => new CustomAttributeDeclaration (constructor, new object[] { "string" }),
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType) null));
+      Assert.That(
+          () => new CustomAttributeDeclaration(constructor, new object[] { "string" }),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Item 0 of parameter 'constructorArguments' has the type 'System.String' instead of 'System.ValueType'.",
                   "constructorArguments"));
     }
@@ -143,23 +143,23 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_InvalidNullArgument ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainAttribute (0));
-      Assert.That (
-          () => new CustomAttributeDeclaration (constructor, new object[] { null }),
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute(0));
+      Assert.That(
+          () => new CustomAttributeDeclaration(constructor, new object[] { null }),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Constructor parameter at position 0 of type 'System.Int32' cannot be null.", "constructorArguments"));
     }
 
     [Test]
     public void Initialization_InvalidMemberDeclaringType ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainAttribute ());
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DerivedAttribute attr) => attr.PropertyInDerivedType);
-      Assert.That (
-          () => new CustomAttributeDeclaration (constructor, new object[0], new NamedArgumentDeclaration(property, 7)),
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute());
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DerivedAttribute attr) => attr.PropertyInDerivedType);
+      Assert.That(
+          () => new CustomAttributeDeclaration(constructor, new object[0], new NamedArgumentDeclaration(property, 7)),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Named argument 'PropertyInDerivedType' cannot be used with custom attribute type "
                   + "'Remotion.TypePipe.UnitTests.MutableReflection.CustomAttributeDeclarationTest+DomainAttribute'.",
                   "namedArguments"));
@@ -168,21 +168,21 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void PropertiesCreateNewInstances ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new DomainAttribute ((object) null));
-      var field = NormalizingMemberInfoFromExpressionUtility.GetField ((DomainAttribute obj) => obj.ObjectField);
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((object) null));
+      var field = NormalizingMemberInfoFromExpressionUtility.GetField((DomainAttribute obj) => obj.ObjectField);
 
-      var declaration = new CustomAttributeDeclaration (
+      var declaration = new CustomAttributeDeclaration(
           constructor,
           new object[] { new object[] { 1, new[] { 2, 3 } } },
-          new NamedArgumentDeclaration (field, new object[] { new[] { 4 }, 5, 6 }));
+          new NamedArgumentDeclaration(field, new object[] { new[] { 4 }, 5, 6 }));
 
-      Assert.That (declaration.ConstructorArguments, Is.Not.SameAs (declaration.ConstructorArguments));
-      Assert.That (declaration.ConstructorArguments.Single (), Is.Not.SameAs (declaration.ConstructorArguments.Single ()));
-      Assert.That (((object[]) declaration.ConstructorArguments.Single ())[1], Is.Not.SameAs (((object[]) declaration.ConstructorArguments.Single ())[1]));
+      Assert.That(declaration.ConstructorArguments, Is.Not.SameAs(declaration.ConstructorArguments));
+      Assert.That(declaration.ConstructorArguments.Single(), Is.Not.SameAs(declaration.ConstructorArguments.Single()));
+      Assert.That(((object[]) declaration.ConstructorArguments.Single())[1], Is.Not.SameAs(((object[]) declaration.ConstructorArguments.Single())[1]));
 
-      Assert.That (declaration.NamedArguments, Is.Not.SameAs (declaration.NamedArguments));
-      Assert.That (declaration.NamedArguments.Single ().Value, Is.Not.SameAs (declaration.NamedArguments.Single ()));
-      Assert.That (((object[]) declaration.NamedArguments.Single ().Value)[0], Is.Not.SameAs (((object[]) declaration.NamedArguments.Single ().Value)[0]));
+      Assert.That(declaration.NamedArguments, Is.Not.SameAs(declaration.NamedArguments));
+      Assert.That(declaration.NamedArguments.Single().Value, Is.Not.SameAs(declaration.NamedArguments.Single()));
+      Assert.That(((object[]) declaration.NamedArguments.Single().Value)[0], Is.Not.SameAs(((object[]) declaration.NamedArguments.Single().Value)[0]));
     }
 
     public class DomainAttribute : Attribute

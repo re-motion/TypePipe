@@ -219,7 +219,7 @@ namespace System.Linq.Expressions {
     public partial class Expression {
 
         internal static LambdaExpression CreateLambda (Type delegateType, Expression body, string name, bool tailCall, ReadOnlyCollection<ParameterExpression> parameters) {
-            return new LambdaExpression (delegateType, name, body, tailCall, parameters);
+            return new LambdaExpression(delegateType, name, body, tailCall, parameters);
         }
 
         /// <summary>

@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
       type = type ?? ReflectionObjectMother.GetSomeType();
 
-      return new MutableFieldInfo (declaringType, name, type, attributes);
+      return new MutableFieldInfo(declaringType, name, type, attributes);
     }
   }
 }

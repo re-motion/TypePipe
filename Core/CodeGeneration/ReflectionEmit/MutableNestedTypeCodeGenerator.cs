@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
             memberEmitter,
             initializationBuilder)
     {
-      ArgumentUtility.CheckNotNull (nameof(enclosingTypeBuilder), enclosingTypeBuilder);
+      ArgumentUtility.CheckNotNull(nameof(enclosingTypeBuilder), enclosingTypeBuilder);
 
       _enclosingTypeBuilder = enclosingTypeBuilder;
     }
@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     [CLSCompliant (false)]
     protected override ITypeBuilder DefineType (IReflectionEmitCodeGenerator codeGenerator, IEmittableOperandProvider emittableOperandProvider)
     {
-      return _enclosingTypeBuilder.DefineNestedType (MutableType.Name, MutableType.Attributes);
+      return _enclosingTypeBuilder.DefineNestedType(MutableType.Name, MutableType.Attributes);
     }
   }
 }

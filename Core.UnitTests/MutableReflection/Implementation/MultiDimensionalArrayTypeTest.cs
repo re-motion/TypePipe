@@ -37,14 +37,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _elementType = CustomTypeObjectMother.Create();
       _rank = 2;
 
-      _type = new MultiDimensionalArrayType (_elementType, _rank);
+      _type = new MultiDimensionalArrayType(_elementType, _rank);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_type.GetElementType(), Is.SameAs (_elementType));
-      Assert.That (_type.GetArrayRank(), Is.EqualTo (2));
+      Assert.That(_type.GetElementType(), Is.SameAs(_elementType));
+      Assert.That(_type.GetArrayRank(), Is.EqualTo(2));
     }
 
     [Test]
@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       var result = _type.GetInterfaces();
 
-      Assert.That (result, Is.EquivalentTo (expectedInterfaces));
+      Assert.That(result, Is.EquivalentTo(expectedInterfaces));
     }
 
     [Test]
@@ -72,9 +72,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
               ".ctor(lowerBound0,length0,lowerBound1,length1), System.Void(System.Int32,System.Int32,System.Int32,System.Int32)",
           };
 
-      var result = _type.GetAllConstructors().Select (c => ArrayTypeBaseTest.NameAndSignatureProvider (c));
+      var result = _type.GetAllConstructors().Select(c => ArrayTypeBaseTest.NameAndSignatureProvider(c));
 
-      Assert.That (result, Is.EqualTo (expectedConstructors));
+      Assert.That(result, Is.EqualTo(expectedConstructors));
     }
   }
 }

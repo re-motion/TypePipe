@@ -35,12 +35,12 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         IEnumerable<ICustomAttributeData> customAttributes = null)
     {
       declaringType = declaringType ?? CustomTypeObjectMother.Create();
-      addMethod = addMethod ?? NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.AddMethod (null));
-      removeMethod = removeMethod ?? NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.RemoveMethod (null));
+      addMethod = addMethod ?? NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.AddMethod(null));
+      removeMethod = removeMethod ?? NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.RemoveMethod(null));
       // Raise method stays null.
       customAttributes = customAttributes ?? new ICustomAttributeData[0];
 
-      return new TestableCustomEventInfo (declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
+      return new TestableCustomEventInfo(declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
              {
                  CustomAttributeDatas = customAttributes
              };

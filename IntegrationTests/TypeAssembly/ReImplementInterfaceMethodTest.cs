@@ -30,99 +30,99 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void NoBase_Implement ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IAddedInterface o) => o.AddedMethod());
-      var type = AssembleType<DomainType> (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IAddedInterface o) => o.AddedMethod());
+      var type = AssembleType<DomainType>(
           p =>
           {
-            p.AddInterface (typeof (IAddedInterface));
+            p.AddInterface(typeof (IAddedInterface));
 
-            var method = p.GetOrAddImplementation (interfaceMethod);
-            Assert.That (method, Is.SameAs (p.GetOrAddImplementation (interfaceMethod)));
+            var method = p.GetOrAddImplementation(interfaceMethod);
+            Assert.That(method, Is.SameAs(p.GetOrAddImplementation(interfaceMethod)));
 
-            method.SetBody (
+            method.SetBody(
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  Assert.That (ctx.HasPreviousBody, Is.False);
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  Assert.That(ctx.HasPreviousBody, Is.False);
 
-                  return Expression.Constant ("added");
+                  return Expression.Constant("added");
                 });
           });
 
-      var instance = (IAddedInterface) Activator.CreateInstance (type);
+      var instance = (IAddedInterface) Activator.CreateInstance(type);
 
-      Assert.That (instance.AddedMethod(), Is.EqualTo ("added"));
+      Assert.That(instance.AddedMethod(), Is.EqualTo("added"));
     }
 
     [Test]
     public void VirtualBase_Overrides ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IMyInterface o) => o.Method1());
-      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.Method1());
-      var type = AssembleType<DomainType> (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IMyInterface o) => o.Method1());
+      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.Method1());
+      var type = AssembleType<DomainType>(
           p =>
           {
-            var method = p.GetOrAddImplementation (interfaceMethod);
-            Assert.That (method, Is.SameAs (p.GetOrAddImplementation (interfaceMethod)));
+            var method = p.GetOrAddImplementation(interfaceMethod);
+            Assert.That(method, Is.SameAs(p.GetOrAddImplementation(interfaceMethod)));
 
-            method.SetBody (ctx =>
+            method.SetBody(ctx =>
             {
-              Assert.That (ctx.BaseMethod, Is.EqualTo (baseMethod));
-              Assert.That (ctx.DeclaringType.AddedInterfaces, Is.Empty);
+              Assert.That(ctx.BaseMethod, Is.EqualTo(baseMethod));
+              Assert.That(ctx.DeclaringType.AddedInterfaces, Is.Empty);
 
-              return ExpressionHelper.StringConcat (ctx.PreviousBody, Expression.Constant (" override"));
+              return ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" override"));
             });
           });
 
-      var overrideMethod = GetDeclaredMethod (type, "Method1");
-      Assert.That (overrideMethod.Attributes.IsSet (MethodAttributes.VtableLayoutMask, MethodAttributes.ReuseSlot), Is.True);
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var overrideMethod = GetDeclaredMethod(type, "Method1");
+      Assert.That(overrideMethod.Attributes.IsSet(MethodAttributes.VtableLayoutMask, MethodAttributes.ReuseSlot), Is.True);
+      var instance = (DomainType) Activator.CreateInstance(type);
 
       var result1 = instance.Method1();
       var result2 = instance.As<IMyInterface>().Method1();
 
-      Assert.That (result1, Is.EqualTo ("1 override"));
-      Assert.That (result2, Is.EqualTo ("1 override"));
+      Assert.That(result1, Is.EqualTo("1 override"));
+      Assert.That(result2, Is.EqualTo("1 override"));
     }
 
     [Test]
     public void NonVirtualBase_ReImplements_AndCallsBase ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IMyInterface o) => o.Method2 ());
-      var type = AssembleType<DomainType> (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IMyInterface o) => o.Method2());
+      var type = AssembleType<DomainType>(
           p =>
           {
-            var method = p.GetOrAddImplementation (interfaceMethod);
-            Assert.That (method, Is.SameAs (p.GetOrAddImplementation (interfaceMethod)));
+            var method = p.GetOrAddImplementation(interfaceMethod);
+            Assert.That(method, Is.SameAs(p.GetOrAddImplementation(interfaceMethod)));
 
-            method.SetBody (ctx =>
+            method.SetBody(ctx =>
             {
-              Assert.That (ctx.HasBaseMethod, Is.False);
-              Assert.That (p.AddedInterfaces, Is.EqualTo (new[] { typeof (IMyInterface) }));
+              Assert.That(ctx.HasBaseMethod, Is.False);
+              Assert.That(p.AddedInterfaces, Is.EqualTo(new[] { typeof (IMyInterface) }));
 
-              return ExpressionHelper.StringConcat (ctx.PreviousBody, Expression.Constant (" re-implementation"));
+              return ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" re-implementation"));
             });
           });
 
-      var reImplementMethod = GetDeclaredMethod (type, "Method2");
-      Assert.That (reImplementMethod.Attributes.IsSet (MethodAttributes.NewSlot), Is.True);
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var reImplementMethod = GetDeclaredMethod(type, "Method2");
+      Assert.That(reImplementMethod.Attributes.IsSet(MethodAttributes.NewSlot), Is.True);
+      var instance = (DomainType) Activator.CreateInstance(type);
 
       var result1 = instance.Method2();
       var result2 = instance.As<IMyInterface>().Method2();
 
-      Assert.That (result1, Is.EqualTo ("2"));
-      Assert.That (result2, Is.EqualTo ("2 re-implementation"));
+      Assert.That(result1, Is.EqualTo("2"));
+      Assert.That(result2, Is.EqualTo("2 re-implementation"));
     }
 
     [Test]
     public void NonVirtualBase_ReImplement_BaseNonAccessible ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IMyInterface o) => o.Method3());
-      Assert.That (
-          () => AssembleType<DomainType> (p => p.GetOrAddImplementation (interfaceMethod).SetBody (ctx => null)),
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IMyInterface o) => o.Method3());
+      Assert.That(
+          () => AssembleType<DomainType>(p => p.GetOrAddImplementation(interfaceMethod).SetBody(ctx => null)),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "Cannot re-implement interface method 'Method3' because its base implementation on 'DomainType' is not accessible."));
     }
 

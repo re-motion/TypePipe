@@ -46,47 +46,47 @@ namespace Remotion.TypePipe.UnitTests.Caching
     [SetUp]
     public void SetUp ()
     {
-      _typeAssemblerMock = new Mock<ITypeAssembler> (MockBehavior.Strict);
-      _constructorDelegateFactoryMock = new Mock<IConstructorDelegateFactory> (MockBehavior.Strict);
+      _typeAssemblerMock = new Mock<ITypeAssembler>(MockBehavior.Strict);
+      _constructorDelegateFactoryMock = new Mock<IConstructorDelegateFactory>(MockBehavior.Strict);
 
-      _cache = new ConstructorForAssembledTypeCache (_typeAssemblerMock.Object, _constructorDelegateFactoryMock.Object);
+      _cache = new ConstructorForAssembledTypeCache(_typeAssemblerMock.Object, _constructorDelegateFactoryMock.Object);
 
-      _constructorCalls = (ConcurrentDictionary<ConstructorForAssembledTypeCacheKey, Delegate>) PrivateInvoke.GetNonPublicField (_cache, "_constructorCalls");
+      _constructorCalls = (ConcurrentDictionary<ConstructorForAssembledTypeCacheKey, Delegate>) PrivateInvoke.GetNonPublicField(_cache, "_constructorCalls");
 
       _assembledType = ReflectionObjectMother.GetSomeType();
       _delegateType = ReflectionObjectMother.GetSomeDelegateType();
       _allowNonPublic = BooleanObjectMother.GetRandomBoolean();
-      _generatedCtorCall = new Func<int> (() => 7);
+      _generatedCtorCall = new Func<int>(() => 7);
     }
 
     [Test]
     public void GetOrCreateConstructorCall_CacheHit ()
     {
-      _constructorCalls.Add (new ConstructorForAssembledTypeCacheKey (_assembledType, _delegateType, _allowNonPublic), _generatedCtorCall);
+      _constructorCalls.Add(new ConstructorForAssembledTypeCacheKey(_assembledType, _delegateType, _allowNonPublic), _generatedCtorCall);
 
-      var result = _cache.GetOrCreateConstructorCall (_assembledType, _delegateType, _allowNonPublic);
+      var result = _cache.GetOrCreateConstructorCall(_assembledType, _delegateType, _allowNonPublic);
 
-      Assert.That (result, Is.SameAs (_generatedCtorCall));
+      Assert.That(result, Is.SameAs(_generatedCtorCall));
     }
 
     [Test]
     public void GetOrCreateConstructorCall_CacheMiss ()
     {
       var requestedType = ReflectionObjectMother.GetSomeType();
-      _typeAssemblerMock.Setup (mock => mock.GetRequestedType (_assembledType)).Returns (requestedType).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.GetRequestedType(_assembledType)).Returns(requestedType).Verifiable();
 
       _constructorDelegateFactoryMock
-          .Setup (mock => mock.CreateConstructorCall (requestedType, _assembledType, _delegateType, _allowNonPublic))
-          .Returns (_generatedCtorCall)
+          .Setup(mock => mock.CreateConstructorCall(requestedType, _assembledType, _delegateType, _allowNonPublic))
+          .Returns(_generatedCtorCall)
           .Verifiable();
 
-      var result = _cache.GetOrCreateConstructorCall (_assembledType, _delegateType, _allowNonPublic);
+      var result = _cache.GetOrCreateConstructorCall(_assembledType, _delegateType, _allowNonPublic);
 
       _constructorDelegateFactoryMock.Verify();
-      Assert.That (result, Is.SameAs (_generatedCtorCall));
+      Assert.That(result, Is.SameAs(_generatedCtorCall));
       
-      var reverseConstructionKey = new ConstructorForAssembledTypeCacheKey (_assembledType, _delegateType, _allowNonPublic);
-      Assert.That (_constructorCalls[reverseConstructionKey], Is.SameAs (_generatedCtorCall));
+      var reverseConstructionKey = new ConstructorForAssembledTypeCacheKey(_assembledType, _delegateType, _allowNonPublic);
+      Assert.That(_constructorCalls[reverseConstructionKey], Is.SameAs(_generatedCtorCall));
     }
   }
 }

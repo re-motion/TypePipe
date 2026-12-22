@@ -63,7 +63,7 @@ for (int i = 0; i <= parameterCount; i++)
 
     public override void InvokeAction (Delegate action)
     {
-      ArgumentUtility.CheckNotNull (nameof(action), action);
+      ArgumentUtility.CheckNotNull(nameof(action), action);
 
       Action<#= typeArgumentsForAction #> castAction;
       try
@@ -72,15 +72,15 @@ for (int i = 0; i <= parameterCount; i++)
       }
       catch (InvalidCastException)
       {
-        throw ArgumentUtility.CreateArgumentTypeException ("action", action.GetType(), ActionType);
+        throw ArgumentUtility.CreateArgumentTypeException(nameof(action), action.GetType(), ActionType);
       }
 
-      castAction (<#= fieldAccess #>);
+      castAction(<#= fieldAccess #>);
     }
 
     public override object InvokeFunc (Delegate func)
     {
-      ArgumentUtility.CheckNotNull (nameof(func), func);
+      ArgumentUtility.CheckNotNull(nameof(func), func);
 
       Func<#= typeArgumentsForFunc #> castFunc;
       try
@@ -89,10 +89,10 @@ for (int i = 0; i <= parameterCount; i++)
       }
       catch (InvalidCastException)
       {
-        throw ArgumentUtility.CreateArgumentTypeException ("func", func.GetType(), FuncType);
+        throw ArgumentUtility.CreateArgumentTypeException(nameof(func), func.GetType(), FuncType);
       }
 
-      return castFunc (<#= fieldAccess #>);
+      return castFunc(<#= fieldAccess #>);
     }
 
     public override Type[] GetParameterTypes ()

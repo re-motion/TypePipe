@@ -37,15 +37,15 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
   public class UnemittableExpressionVisitor : ExpressionVisitor
   {
     private static readonly MethodInfo s_createInstanceMethod =
-        MemberInfoFromExpressionUtility.GetGenericMethodDefinition (() => Activator.CreateInstance<int>());
+        MemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => Activator.CreateInstance<int>());
 
     private readonly CodeGenerationContext _context;
     private readonly IMethodTrampolineProvider _methodTrampolineProvider;
 
     public UnemittableExpressionVisitor (CodeGenerationContext context, IMethodTrampolineProvider methodTrampolineProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(methodTrampolineProvider), methodTrampolineProvider);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(methodTrampolineProvider), methodTrampolineProvider);
 
       _context = context;
       _methodTrampolineProvider = methodTrampolineProvider;
@@ -53,19 +53,19 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
 
     protected internal override Expression VisitConstant (ConstantExpression node)
     {
-      ArgumentUtility.CheckNotNull (nameof(node), node);
+      ArgumentUtility.CheckNotNull(nameof(node), node);
 
       if (node.Value == null)
-        return base.VisitConstant (node);
+        return base.VisitConstant(node);
 
-      var emittableValue = GetEmittableValue (node.Value);
+      var emittableValue = GetEmittableValue(node.Value);
       if (emittableValue != node.Value)
       {
-        var emittableType = GetEmittableType (node.Type, emittableValue.GetType());
-        return Expression.Constant (emittableValue, emittableType);
+        var emittableType = GetEmittableType(node.Type, emittableValue.GetType());
+        return Expression.Constant(emittableValue, emittableType);
       }
 
-      return base.VisitConstant (node);
+      return base.VisitConstant(node);
     }
 
     protected internal override Expression VisitMethodCall (MethodCallExpression node)
@@ -75,10 +75,10 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
         var message = "Methods on array types containing a custom element type cannot be used in expression trees. "
                       + "For one-dimensional arrays use the specialized expression factories ArrayAccess and ArrayLength."
                       + "For multi-dimensional arrays call Array.GetValue, Array.SetValue, Array.Length and related base members.";
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
-      return base.VisitMethodCall (node);
+      return base.VisitMethodCall(node);
     }
 
     protected internal override Expression VisitNewArray (NewArrayExpression node)
@@ -88,15 +88,15 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
         var message =
             "The expression factory NewArrayBounds is not supported for multi-dimensional arrays. "
             + "To create a multi-dimensional array call the static method Array.CreateInstance and cast the result to the specific array type.";
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
-      return base.VisitNewArray (node);
+      return base.VisitNewArray(node);
     }
 
     protected internal override Expression VisitNew (NewExpression node)
     {
-      ArgumentUtility.CheckNotNull (nameof(node), node);
+      ArgumentUtility.CheckNotNull(nameof(node), node);
 
       var constructor = node.Constructor;
       if (constructor != null && constructor.DeclaringType is ArrayTypeBase)
@@ -104,37 +104,37 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
         var message = "Array constructors of array types containing a custom element type cannot be used directly in expression trees. "
                       + "For one-dimensional arrays use the NewArrayBounds or NewArrayInit expression factories. "
                       + "For multi-dimensional arrays call the static method Array.CreateInstance and cast the result to the specific array type.";
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
       if (constructor is GenericParameterDefaultConstructor)
       {
-        var createInstance = s_createInstanceMethod.MakeTypePipeGenericMethod (node.Type);
-        return Expression.Call (createInstance);
+        var createInstance = s_createInstanceMethod.MakeTypePipeGenericMethod(node.Type);
+        return Expression.Call(createInstance);
       }
 
-      return base.VisitNew (node);
+      return base.VisitNew(node);
     }
 
     protected internal override Expression VisitUnary (UnaryExpression node)
     {
-      ArgumentUtility.CheckNotNull (nameof(node), node);
+      ArgumentUtility.CheckNotNull(nameof(node), node);
 
       if (node.NodeType == ExpressionType.Convert)
       {
-        var adaptedConvert = GetAdaptedConvertExpression (node);
+        var adaptedConvert = GetAdaptedConvertExpression(node);
         if (adaptedConvert != node)
-          return Visit (adaptedConvert);
+          return Visit(adaptedConvert);
       }
 
-      return base.VisitUnary (node);
+      return base.VisitUnary(node);
     }
 
     protected internal override Expression VisitLambda (LambdaExpression node)
     {
-      ArgumentUtility.CheckNotNull (nameof(node), node);
+      ArgumentUtility.CheckNotNull(nameof(node), node);
 
-      var thisClosureVariable = Expression.Variable (_context.MutableType, "thisClosure");
+      var thisClosureVariable = Expression.Variable(_context.MutableType, "thisClosure");
       Func<Expression, Expression> lambdaPreparer = expr =>
       {
         if (expr is ThisExpression)
@@ -144,26 +144,26 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
         if (methodCall != null && methodCall.Method is NonVirtualCallMethodInfoAdapter)
         {
           var method = ((NonVirtualCallMethodInfoAdapter) methodCall.Method).AdaptedMethod;
-          var trampolineMethod = _methodTrampolineProvider.GetNonVirtualCallTrampoline (_context, method);
-          return Expression.Call (thisClosureVariable, trampolineMethod, methodCall.Arguments);
+          var trampolineMethod = _methodTrampolineProvider.GetNonVirtualCallTrampoline(_context, method);
+          return Expression.Call(thisClosureVariable, trampolineMethod, methodCall.Arguments);
         }
 
         return expr;
       };
 
-      var newBody = node.Body.InlinedVisit (lambdaPreparer);
+      var newBody = node.Body.InlinedVisit(lambdaPreparer);
       if (newBody != node.Body)
       {
-        var newLambda = node.Update (newBody, node.Parameters);
-        var block = Expression.Block (
+        var newLambda = node.Update(newBody, node.Parameters);
+        var block = Expression.Block(
             new[] { thisClosureVariable },
-            Expression.Assign (thisClosureVariable, new ThisExpression (_context.MutableType)),
+            Expression.Assign(thisClosureVariable, new ThisExpression(_context.MutableType)),
             newLambda);
 
-        return Visit (block);
+        return Visit(block);
       }
 
-      return base.VisitLambda (node);
+      return base.VisitLambda(node);
     }
 
     private object GetEmittableValue (object value)
@@ -171,13 +171,13 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
       var operandProvider = _context.EmittableOperandProvider;
 
       if (value is Type)
-        return operandProvider.GetEmittableType ((Type) value);
+        return operandProvider.GetEmittableType((Type) value);
       if (value is FieldInfo)
-        return operandProvider.GetEmittableField ((FieldInfo) value);
+        return operandProvider.GetEmittableField((FieldInfo) value);
       if (value is ConstructorInfo)
-        return operandProvider.GetEmittableConstructor ((ConstructorInfo) value);
+        return operandProvider.GetEmittableConstructor((ConstructorInfo) value);
       if (value is MethodInfo)
-        return operandProvider.GetEmittableMethod ((MethodInfo) value);
+        return operandProvider.GetEmittableMethod((MethodInfo) value);
 
       return value;
     }
@@ -185,7 +185,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
     private Type GetEmittableType (Type originalType, Type emittableValueType)
     {
       // Get most-derived base of the two types.
-      return EnumerableExtensions.CreateSequence (emittableValueType, t => t.BaseType).First (t => t.IsTypePipeAssignableFrom (originalType));
+      return EnumerableExtensions.CreateSequence(emittableValueType, t => t.BaseType).First(t => t.IsTypePipeAssignableFrom(originalType));
     }
 
     private Expression GetAdaptedConvertExpression (UnaryExpression node)
@@ -194,7 +194,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
       var toType = node.Type;
       var fromType = operand.Type;
 
-      if (Equals (toType, fromType))
+      if (Equals(toType, fromType))
         return node;
 
       // Note that generic parameters can be instantiated with both - a refernce type or a value type.
@@ -207,15 +207,15 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
       //   T1 Method<T1, T2> (T2 t2) { return (T1) (object) t2; }
 
       if (toType.IsGenericParameter && fromType.IsGenericParameter)
-        return BoxThenUnbox (operand, toType);
-      if (toType.IsGenericParameter && IsReferenceType (fromType))
-        return new UnboxExpression (operand, toType);
-      if (IsReferenceType (toType) && fromType.IsGenericParameter)
-        return new BoxAndCastExpression (operand, toType);
+        return BoxThenUnbox(operand, toType);
+      if (toType.IsGenericParameter && IsReferenceType(fromType))
+        return new UnboxExpression(operand, toType);
+      if (IsReferenceType(toType) && fromType.IsGenericParameter)
+        return new BoxAndCastExpression(operand, toType);
       if (toType.IsGenericParameter && fromType.IsValueType)
-        Debug.Fail ("Convert expression that converts from value type to generic parameter is not valid (must convert via object).");
+        Debug.Fail("Convert expression that converts from value type to generic parameter is not valid (must convert via object).");
       if (toType.IsValueType && fromType.IsGenericParameter)
-        Debug.Fail ("Convert expression that converts from generic parameter to value type is not valid (must convert via object).");
+        Debug.Fail("Convert expression that converts from generic parameter to value type is not valid (must convert via object).");
 
       return node;
     }
@@ -227,7 +227,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
 
     private UnboxExpression BoxThenUnbox (Expression operand, Type toType)
     {
-      return new UnboxExpression (new BoxAndCastExpression (operand, typeof (object)), toType);
+      return new UnboxExpression(new BoxAndCastExpression(operand, typeof (object)), toType);
     }
   }
 }

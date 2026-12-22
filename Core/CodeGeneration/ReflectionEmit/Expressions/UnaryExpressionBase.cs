@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
     protected UnaryExpressionBase (Expression operand, Type type)
         : base (type)
     {
-      ArgumentUtility.CheckNotNull (nameof(operand), operand);
+      ArgumentUtility.CheckNotNull(nameof(operand), operand);
 
       _operand = operand;
     }
@@ -47,15 +47,15 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
       if (operand == Operand)
         return this;
 
-      return CreateSimiliar (operand);
+      return CreateSimiliar(operand);
     }
 
     protected internal override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
-      var operand = visitor.Visit (_operand);
-      return Update (operand);
+      var operand = visitor.Visit(_operand);
+      return Update(operand);
     }
   }
 }

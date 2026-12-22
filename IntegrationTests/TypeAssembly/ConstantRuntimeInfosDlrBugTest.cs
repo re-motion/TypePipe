@@ -31,54 +31,54 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void TypeConstant ()
     {
-      var template = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.TypeConstant());
+      var template = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.TypeConstant());
       var type = typeof (int);
 
-      var instance = ReturnMemberInfoViaConstantExpression (template, type);
+      var instance = ReturnMemberInfoViaConstantExpression(template, type);
 
-      Assert.That (instance.TypeConstant(), Is.SameAs (type));
+      Assert.That(instance.TypeConstant(), Is.SameAs(type));
     }
 
     [Explicit ("FieldInfo inside Expression.Constant is not supported by the DLR.")]
     [Test]
     public void FieldConstant ()
     {
-      var template = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.FieldConstant());
-      var field = NormalizingMemberInfoFromExpressionUtility.GetField (() => Type.EmptyTypes);
+      var template = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.FieldConstant());
+      var field = NormalizingMemberInfoFromExpressionUtility.GetField(() => Type.EmptyTypes);
 
-      var instance = ReturnMemberInfoViaConstantExpression (template, field);
+      var instance = ReturnMemberInfoViaConstantExpression(template, field);
 
-      Assert.That (instance.FieldConstant(), Is.EqualTo (field));
+      Assert.That(instance.FieldConstant(), Is.EqualTo(field));
     }
 
     [Test]
     public void ConstructorConstant ()
     {
-      var template = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.ConstructorConstant());
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new object());
+      var template = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.ConstructorConstant());
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new object());
 
-      var instance = ReturnMemberInfoViaConstantExpression (template, constructor);
+      var instance = ReturnMemberInfoViaConstantExpression(template, constructor);
 
-      Assert.That (instance.ConstructorConstant(), Is.EqualTo (constructor));
+      Assert.That(instance.ConstructorConstant(), Is.EqualTo(constructor));
     }
 
     [Test]
     public void MethodConstant ()
     {
-      var template = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.MethodConstant());
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((object o) => o.ToString());
+      var template = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.MethodConstant());
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((object o) => o.ToString());
 
-      var instance = ReturnMemberInfoViaConstantExpression (template, method);
+      var instance = ReturnMemberInfoViaConstantExpression(template, method);
 
-      Assert.That (instance.MethodConstant(), Is.EqualTo (method));
+      Assert.That(instance.MethodConstant(), Is.EqualTo(method));
     }
 
     // PropertyInfo and EventInfo cannot be loaded via the 'ldtoken' opcode, so we don't need to test them.
 
     private DomainType ReturnMemberInfoViaConstantExpression (MethodInfo template, MemberInfo member)
     {
-      var type = AssembleType<DomainType> (p => p.GetOrAddOverride (template).SetBody (ctx => Expression.Constant (member)));
-      return (DomainType) Activator.CreateInstance (type);
+      var type = AssembleType<DomainType>(p => p.GetOrAddOverride(template).SetBody(ctx => Expression.Constant(member)));
+      return (DomainType) Activator.CreateInstance(type);
     }
 
     public class DomainType

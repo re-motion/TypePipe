@@ -32,40 +32,40 @@ namespace Remotion.TypePipe.CodeGeneration
 
     public ConstructorDelegateFactory (IConstructorFinder constructorFinder)
     {
-      ArgumentUtility.CheckNotNull (nameof(constructorFinder), constructorFinder);
+      ArgumentUtility.CheckNotNull(nameof(constructorFinder), constructorFinder);
       
       _constructorFinder = constructorFinder;
     }
 
     public Delegate CreateConstructorCall (Type requestedType, Type assembledType, Type delegateType, bool allowNonPublic)
     {
-      ArgumentUtility.CheckNotNull (nameof(requestedType), requestedType);
-      ArgumentUtility.CheckNotNull (nameof(assembledType), assembledType);
-      ArgumentUtility.CheckNotNullAndTypeIsAssignableFrom (nameof(delegateType), delegateType, typeof (Delegate));
+      ArgumentUtility.CheckNotNull(nameof(requestedType), requestedType);
+      ArgumentUtility.CheckNotNull(nameof(assembledType), assembledType);
+      ArgumentUtility.CheckNotNullAndTypeIsAssignableFrom(nameof(delegateType), delegateType, typeof (Delegate));
 
-      var ctorSignature = GetSignature (delegateType);
+      var ctorSignature = GetSignature(delegateType);
       var parameterTypes = ctorSignature.Item1;
       var returnType = ctorSignature.Item2;
 
-      var constructor = _constructorFinder.GetConstructor (requestedType, parameterTypes, allowNonPublic, assembledType);
+      var constructor = _constructorFinder.GetConstructor(requestedType, parameterTypes, allowNonPublic, assembledType);
 
-      var parameters = constructor.GetParameters().Select (p => Expression.Parameter (p.ParameterType, p.Name)).ToArray();
-      var constructorCall = Expression.New (constructor, parameters.Cast<Expression>());
-      var boxedConstructorCall = Expression.Convert (constructorCall, returnType);
-      var lambda = Expression.Lambda (delegateType, boxedConstructorCall, parameters);
+      var parameters = constructor.GetParameters().Select(p => Expression.Parameter(p.ParameterType, p.Name)).ToArray();
+      var constructorCall = Expression.New(constructor, parameters.Cast<Expression>());
+      var boxedConstructorCall = Expression.Convert(constructorCall, returnType);
+      var lambda = Expression.Lambda(delegateType, boxedConstructorCall, parameters);
 
       return lambda.Compile();
     }
 
     private Tuple<Type[], Type> GetSignature (Type delegateType)
     {
-      var invokeMethod = delegateType.GetMethod ("Invoke");
-      Assertion.IsNotNull (invokeMethod, "Delegate has no Invoke() method.");
+      var invokeMethod = delegateType.GetMethod("Invoke");
+      Assertion.IsNotNull(invokeMethod, "Delegate has no Invoke() method.");
 
-      var parameterTypes = invokeMethod.GetParameters().Select (p => p.ParameterType).ToArray();
+      var parameterTypes = invokeMethod.GetParameters().Select(p => p.ParameterType).ToArray();
       var returnType = invokeMethod.ReturnType;
 
-      return Tuple.Create (parameterTypes, returnType);
+      return Tuple.Create(parameterTypes, returnType);
     }
   }
 }

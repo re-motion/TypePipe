@@ -36,21 +36,21 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [SetUp]
     public void SetUp ()
     {
-      _innerMock = new Mock<IEventBuilder> (MockBehavior.Strict);
-      _operandProviderMock = new Mock<IEmittableOperandProvider> (MockBehavior.Strict);
+      _innerMock = new Mock<IEventBuilder>(MockBehavior.Strict);
+      _operandProviderMock = new Mock<IEmittableOperandProvider>(MockBehavior.Strict);
 
-      _decorator = new EventBuilderDecorator (_innerMock.Object, _operandProviderMock.Object);
+      _decorator = new EventBuilderDecorator(_innerMock.Object, _operandProviderMock.Object);
 
       _decoratedMethodBuilder = new Mock<IMethodBuilder>().Object;
-      _methodBuilderDecorator = new MethodBuilderDecorator (_decoratedMethodBuilder, _operandProviderMock.Object);
+      _methodBuilderDecorator = new MethodBuilderDecorator(_decoratedMethodBuilder, _operandProviderMock.Object);
     }
 
     [Test]
     public void SetAddOnMethod ()
     {
-      _innerMock.Setup (mock => mock.SetAddOnMethod (_decoratedMethodBuilder)).Verifiable();
+      _innerMock.Setup(mock => mock.SetAddOnMethod(_decoratedMethodBuilder)).Verifiable();
 
-      _decorator.SetAddOnMethod (_methodBuilderDecorator);
+      _decorator.SetAddOnMethod(_methodBuilderDecorator);
 
       _innerMock.Verify();
     }
@@ -58,9 +58,9 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [Test]
     public void SetRemoveOnMethod ()
     {
-      _innerMock.Setup (mock => mock.SetRemoveOnMethod (_decoratedMethodBuilder)).Verifiable();
+      _innerMock.Setup(mock => mock.SetRemoveOnMethod(_decoratedMethodBuilder)).Verifiable();
 
-      _decorator.SetRemoveOnMethod (_methodBuilderDecorator);
+      _decorator.SetRemoveOnMethod(_methodBuilderDecorator);
 
       _innerMock.Verify();
     }
@@ -68,9 +68,9 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [Test]
     public void SetRaiseMethod ()
     {
-      _innerMock.Setup (mock => mock.SetRaiseMethod (_decoratedMethodBuilder)).Verifiable();
+      _innerMock.Setup(mock => mock.SetRaiseMethod(_decoratedMethodBuilder)).Verifiable();
 
-      _decorator.SetRaiseMethod (_methodBuilderDecorator);
+      _decorator.SetRaiseMethod(_methodBuilderDecorator);
 
       _innerMock.Verify();
     }

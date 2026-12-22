@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
   {
     public static void ModifyConstructor (MutableConstructorInfo mutableConstructor)
     {
-      mutableConstructor.SetBody (ctx => ExpressionTreeObjectMother.GetSomeExpression (typeof (void)));
+      mutableConstructor.SetBody(ctx => ExpressionTreeObjectMother.GetSomeExpression(typeof (void)));
     }
   }
 }

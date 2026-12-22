@@ -33,44 +33,44 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var runtimeMethod = ReflectionObjectMother.GetSomeMethod();
       var customMethod = CustomMethodInfoObjectMother.Create();
 
-      Assert.That (runtimeMethod.IsRuntimeMethodInfo(), Is.True);
-      Assert.That (customMethod.IsRuntimeMethodInfo(), Is.False);
+      Assert.That(runtimeMethod.IsRuntimeMethodInfo(), Is.True);
+      Assert.That(customMethod.IsRuntimeMethodInfo(), Is.False);
     }
 
     [Test]
     public void IsGenericMethodInstantiation ()
     {
       var nonGenericMethod = ReflectionObjectMother.GetSomeNonGenericMethod();
-      var genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (() => Method<Dev.T, Dev.T>());
-      var methodInstantiation = NormalizingMemberInfoFromExpressionUtility.GetMethod (() => Method<int, string>());
+      var genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => Method<Dev.T, Dev.T>());
+      var methodInstantiation = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => Method<int, string>());
 
-      Assert.That (nonGenericMethod.IsGenericMethodInstantiation(), Is.False);
-      Assert.That (genericMethodDefinition.IsGenericMethodInstantiation(), Is.False);
-      Assert.That (methodInstantiation.IsGenericMethodInstantiation(), Is.True);
+      Assert.That(nonGenericMethod.IsGenericMethodInstantiation(), Is.False);
+      Assert.That(genericMethodDefinition.IsGenericMethodInstantiation(), Is.False);
+      Assert.That(methodInstantiation.IsGenericMethodInstantiation(), Is.True);
     }
 
     [Test]
     public void MakeTypePipeGenericMethod_MakesGenericMethodWithCustomTypeArgument ()
     {
-      var genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (() => Method<Dev.T, Dev.T>());
+      var genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => Method<Dev.T, Dev.T>());
       var runtimeType = ReflectionObjectMother.GetSomeType();
       var customType = CustomTypeObjectMother.Create();
 
-      var result = genericMethodDefinition.MakeTypePipeGenericMethod (runtimeType, customType);
+      var result = genericMethodDefinition.MakeTypePipeGenericMethod(runtimeType, customType);
 
-      Assert.That (result.IsGenericMethod, Is.True);
-      Assert.That (result.IsGenericMethodDefinition, Is.False);
-      Assert.That (result.GetGenericArguments(), Is.EqualTo (new[] { runtimeType, customType }));
+      Assert.That(result.IsGenericMethod, Is.True);
+      Assert.That(result.IsGenericMethodDefinition, Is.False);
+      Assert.That(result.GetGenericArguments(), Is.EqualTo(new[] { runtimeType, customType }));
     }
 
     [Test]
     public void MakeTypePipeGenericMethod_NoGenericTypeDefinition ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod (() => ToString());
-      Assert.That (
-          () => method.MakeTypePipeGenericMethod (typeof (int)),
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => ToString());
+      Assert.That(
+          () => method.MakeTypePipeGenericMethod(typeof (int)),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "'ToString' is not a generic method definition. MakeTypePipeGenericMethod may only be called on a method for which"
                   + " MethodInfo.IsGenericMethodDefinition is true."));
     }
@@ -78,11 +78,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void MakeTypePipeGenericType_UsesGenericArgumentUtilityToValidateGenericArguments ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (() => Method<Dev.T, Dev.T>());
-      Assert.That (
-          () => method.MakeTypePipeGenericMethod (typeof (int)),
+      var method = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => Method<Dev.T, Dev.T>());
+      Assert.That(
+          () => method.MakeTypePipeGenericMethod(typeof (int)),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "The generic definition 'Method' has 2 generic parameter(s), but 1 generic argument(s) were provided. "
                   + "A generic argument must be provided for each generic parameter.", "typeArguments"));
     }

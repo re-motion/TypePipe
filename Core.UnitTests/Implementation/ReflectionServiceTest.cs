@@ -39,12 +39,12 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [SetUp]
     public void SetUp ()
     {
-      _typeAssemblerMock = new Mock<ITypeAssembler> (MockBehavior.Strict);
-      _typeCacheMock = new Mock<ITypeCache> (MockBehavior.Strict);
-      _constructorCallCache = new Mock<IConstructorCallCache> (MockBehavior.Strict);
-      _constructorForAssembledTypeCacheMock = new Mock<IConstructorForAssembledTypeCache> (MockBehavior.Strict);
+      _typeAssemblerMock = new Mock<ITypeAssembler>(MockBehavior.Strict);
+      _typeCacheMock = new Mock<ITypeCache>(MockBehavior.Strict);
+      _constructorCallCache = new Mock<IConstructorCallCache>(MockBehavior.Strict);
+      _constructorForAssembledTypeCacheMock = new Mock<IConstructorForAssembledTypeCache>(MockBehavior.Strict);
 
-      _service = new ReflectionService (_typeAssemblerMock.Object, _typeCacheMock.Object, _constructorCallCache.Object, _constructorForAssembledTypeCacheMock.Object);
+      _service = new ReflectionService(_typeAssemblerMock.Object, _typeCacheMock.Object, _constructorCallCache.Object, _constructorForAssembledTypeCacheMock.Object);
     }
 
     [Test]
@@ -52,12 +52,12 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       var type = ReflectionObjectMother.GetSomeType();
       var fakeResult = BooleanObjectMother.GetRandomBoolean();
-      _typeAssemblerMock.Setup (mock => mock.IsAssembledType (type)).Returns (fakeResult).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.IsAssembledType(type)).Returns(fakeResult).Verifiable();
 
-      var result = _service.IsAssembledType (type);
+      var result = _service.IsAssembledType(type);
 
       _typeAssemblerMock.Verify();
-      Assert.That (result, Is.EqualTo (fakeResult));
+      Assert.That(result, Is.EqualTo(fakeResult));
     }
 
     [Test]
@@ -65,12 +65,12 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       var assembledType = ReflectionObjectMother.GetSomeType();
       var fakeRequestedType = ReflectionObjectMother.GetSomeOtherType();
-      _typeAssemblerMock.Setup (mock => mock.GetRequestedType (assembledType)).Returns (fakeRequestedType).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.GetRequestedType(assembledType)).Returns(fakeRequestedType).Verifiable();
 
-      var result = _service.GetRequestedType (assembledType);
+      var result = _service.GetRequestedType(assembledType);
 
       _typeAssemblerMock.Verify();
-      Assert.That (result, Is.SameAs (fakeRequestedType));
+      Assert.That(result, Is.SameAs(fakeRequestedType));
     }
 
     [Test]
@@ -78,12 +78,12 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       var fakeRequestedType = ReflectionObjectMother.GetSomeOtherType();
       var fakeTypeID = AssembledTypeIDObjectMother.Create();
-      _typeAssemblerMock.Setup (mock => mock.ComputeTypeID (fakeRequestedType)).Returns (fakeTypeID).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.ComputeTypeID(fakeRequestedType)).Returns(fakeTypeID).Verifiable();
 
-      var result = _service.GetTypeIDForRequestedType (fakeRequestedType);
+      var result = _service.GetTypeIDForRequestedType(fakeRequestedType);
 
       _typeAssemblerMock.Verify();
-      Assert.That (result, Is.EqualTo (fakeTypeID));
+      Assert.That(result, Is.EqualTo(fakeTypeID));
     }
 
     [Test]
@@ -91,12 +91,12 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       var assembledType = ReflectionObjectMother.GetSomeType();
       var fakeTypeID = AssembledTypeIDObjectMother.Create();
-      _typeAssemblerMock.Setup (mock => mock.ExtractTypeID (assembledType)).Returns (fakeTypeID).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.ExtractTypeID(assembledType)).Returns(fakeTypeID).Verifiable();
 
-      var result = _service.GetTypeIDForAssembledType (assembledType);
+      var result = _service.GetTypeIDForAssembledType(assembledType);
 
       _typeAssemblerMock.Verify();
-      Assert.That (result, Is.EqualTo (fakeTypeID));
+      Assert.That(result, Is.EqualTo(fakeTypeID));
     }
 
     [Test]
@@ -105,13 +105,13 @@ namespace Remotion.TypePipe.UnitTests.Implementation
       var requestedType = ReflectionObjectMother.GetSomeType();
       var typeID = AssembledTypeIDObjectMother.Create();
       var fakeAssembledType = ReflectionObjectMother.GetSomeOtherType();
-      _typeAssemblerMock.Setup (mock => mock.ComputeTypeID (requestedType)).Returns (typeID).Verifiable();
-      _typeCacheMock.Setup (mock => mock.GetOrCreateType (It.Is<AssembledTypeID> (id => id.Equals (typeID)))).Returns (fakeAssembledType).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.ComputeTypeID(requestedType)).Returns(typeID).Verifiable();
+      _typeCacheMock.Setup(mock => mock.GetOrCreateType(It.Is<AssembledTypeID>(id => id.Equals(typeID)))).Returns(fakeAssembledType).Verifiable();
 
-      var result = _service.GetAssembledType (requestedType);
+      var result = _service.GetAssembledType(requestedType);
 
       _typeCacheMock.Verify();
-      Assert.That (result, Is.SameAs (fakeAssembledType));
+      Assert.That(result, Is.SameAs(fakeAssembledType));
     }
 
     [Test]
@@ -119,12 +119,12 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       var typeID = AssembledTypeIDObjectMother.Create();
       var fakeAssembledType = ReflectionObjectMother.GetSomeOtherType();
-      _typeCacheMock.Setup (mock => mock.GetOrCreateType (It.Is<AssembledTypeID> (id => id.Equals (typeID)))).Returns (fakeAssembledType).Verifiable();
+      _typeCacheMock.Setup(mock => mock.GetOrCreateType(It.Is<AssembledTypeID>(id => id.Equals(typeID)))).Returns(fakeAssembledType).Verifiable();
 
-      var result = _service.GetAssembledType (typeID);
+      var result = _service.GetAssembledType(typeID);
 
       _typeCacheMock.Verify();
-      Assert.That (result, Is.SameAs (fakeAssembledType));
+      Assert.That(result, Is.SameAs(fakeAssembledType));
     }
 
     [Test]
@@ -132,50 +132,50 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       var additionalTypeID = new object();
       var fakeAdditionalType = ReflectionObjectMother.GetSomeType();
-      _typeCacheMock.Setup (mock => mock.GetOrCreateAdditionalType (additionalTypeID)).Returns (fakeAdditionalType).Verifiable();
+      _typeCacheMock.Setup(mock => mock.GetOrCreateAdditionalType(additionalTypeID)).Returns(fakeAdditionalType).Verifiable();
 
-      var result = _service.GetAdditionalType (additionalTypeID);
+      var result = _service.GetAdditionalType(additionalTypeID);
 
       _typeCacheMock.Verify();
-      Assert.That (result, Is.SameAs (fakeAdditionalType));
+      Assert.That(result, Is.SameAs(fakeAdditionalType));
     }    
 
     [Test]
     public void InstantiateAssembledType_WithAssembledTypeID ()
     {
       var typeID = AssembledTypeIDObjectMother.Create();
-      var arguments = ParamList.Create ("abc", 7);
+      var arguments = ParamList.Create("abc", 7);
       var allowNonPublic = BooleanObjectMother.GetRandomBoolean();
       _constructorCallCache
-          .Setup (
-              mock => mock.GetOrCreateConstructorCall (
+          .Setup(
+              mock => mock.GetOrCreateConstructorCall(
                   // Use strongly typed Equals overload.
-                  It.Is<AssembledTypeID> (id => id.Equals (typeID)),
+                  It.Is<AssembledTypeID>(id => id.Equals(typeID)),
                   arguments.FuncType,
                   allowNonPublic))
-          .Returns (new Func<string, int, object> ((s, i) => "blub"));
+          .Returns(new Func<string, int, object>((s, i) => "blub"));
 
-      var result = _service.InstantiateAssembledType (typeID, arguments, allowNonPublic);
+      var result = _service.InstantiateAssembledType(typeID, arguments, allowNonPublic);
 
       _typeCacheMock.Verify();
-      Assert.That (result, Is.EqualTo ("blub"));
+      Assert.That(result, Is.EqualTo("blub"));
     }
 
     [Test]
     public void InstantiateAssembledType_WithExactAssembledType ()
     {
       var assembledType = ReflectionObjectMother.GetSomeType();
-      var arguments = ParamList.Create ("abc", 7);
+      var arguments = ParamList.Create("abc", 7);
       var allowNonPublic = BooleanObjectMother.GetRandomBoolean();
       _constructorForAssembledTypeCacheMock
-          .Setup (mock => mock.GetOrCreateConstructorCall (assembledType, arguments.FuncType, allowNonPublic))
-          .Returns (new Func<string, int, object> ((s, i) => "blub"))
+          .Setup(mock => mock.GetOrCreateConstructorCall(assembledType, arguments.FuncType, allowNonPublic))
+          .Returns(new Func<string, int, object>((s, i) => "blub"))
           .Verifiable();
 
-      var result = _service.InstantiateAssembledType (assembledType, arguments, allowNonPublic);
+      var result = _service.InstantiateAssembledType(assembledType, arguments, allowNonPublic);
 
       _typeCacheMock.Verify();
-      Assert.That (result, Is.EqualTo ("blub"));
+      Assert.That(result, Is.EqualTo("blub"));
     }
     
     [Test]
@@ -184,15 +184,15 @@ namespace Remotion.TypePipe.UnitTests.Implementation
       var initializableObjectMock = new Mock<IInitializableObject>();
       var reason = BooleanObjectMother.GetRandomBoolean() ? InitializationSemantics.Construction : InitializationSemantics.Deserialization;
 
-      _service.PrepareExternalUninitializedObject (initializableObjectMock.Object, reason);
+      _service.PrepareExternalUninitializedObject(initializableObjectMock.Object, reason);
 
-      initializableObjectMock.Verify (mock => mock.Initialize (reason), Times.Once());
+      initializableObjectMock.Verify(mock => mock.Initialize(reason), Times.Once());
     }
 
     [Test]
     public void PrepareAssembledTypeInstance_NonInitializable ()
     {
-      Assert.That (() => _service.PrepareExternalUninitializedObject (new object(), 0), Throws.Nothing);
+      Assert.That(() => _service.PrepareExternalUninitializedObject(new object(), 0), Throws.Nothing);
     }
   }
 }

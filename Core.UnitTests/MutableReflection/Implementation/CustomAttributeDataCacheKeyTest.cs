@@ -35,38 +35,38 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var attributeTarget = ReflectionObjectMother.GetSomeType();
 
-      _key1 = new CustomAttributeDataCacheKey (attributeTarget, inherit: true);
-      _key2 = new CustomAttributeDataCacheKey (ReflectionObjectMother.GetSomeParameter(), true);
-      _key3 = new CustomAttributeDataCacheKey (attributeTarget, false);
-      _key4 = new CustomAttributeDataCacheKey (attributeTarget, true);
+      _key1 = new CustomAttributeDataCacheKey(attributeTarget, inherit: true);
+      _key2 = new CustomAttributeDataCacheKey(ReflectionObjectMother.GetSomeParameter(), true);
+      _key3 = new CustomAttributeDataCacheKey(attributeTarget, false);
+      _key4 = new CustomAttributeDataCacheKey(attributeTarget, true);
     }
 
     [Test]
     public void IsStruct_ForPerformance ()
     {
-      Assert.That (typeof (CustomAttributeDataCacheKey).IsValueType, Is.True);
+      Assert.That(typeof (CustomAttributeDataCacheKey).IsValueType, Is.True);
     }
 
     [Test]
     public void Equals ()
     {
-      Assert.That (_key1, Is.Not.EqualTo (_key2));
-      Assert.That (_key1, Is.Not.EqualTo (_key3));
-      Assert.That (_key1, Is.EqualTo (_key4));
+      Assert.That(_key1, Is.Not.EqualTo(_key2));
+      Assert.That(_key1, Is.Not.EqualTo(_key3));
+      Assert.That(_key1, Is.EqualTo(_key4));
     }
 
     [Test]
     public void Equals_Object ()
     {
-      Assert.That (
-          () => Dev.Null = _key1.Equals (null),
+      Assert.That(
+          () => Dev.Null = _key1.Equals(null),
           Throws.InstanceOf<NotSupportedException>());
     }
 
     [Test]
     public new void GetHashCode ()
     {
-      Assert.That (_key1.GetHashCode(), Is.EqualTo (_key4.GetHashCode()));
+      Assert.That(_key1.GetHashCode(), Is.EqualTo(_key4.GetHashCode()));
     }
   }
 }

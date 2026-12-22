@@ -40,7 +40,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
       returnType = returnType ?? typeof (void);
       // Base method stays null.
 
-      return new TestableMethodBodyContextBase (declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod);
+      return new TestableMethodBodyContextBase(declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod);
     }
   }
 }

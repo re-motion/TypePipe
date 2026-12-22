@@ -30,88 +30,88 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly TypeBuilder _typeBuilder;
 
     public TypeBuilderAdapter (TypeBuilder typeBuilder)
-        : base (ArgumentUtility.CheckNotNull (nameof(typeBuilder), typeBuilder).SetCustomAttribute)
+        : base (ArgumentUtility.CheckNotNull(nameof(typeBuilder), typeBuilder).SetCustomAttribute)
     {
       _typeBuilder = typeBuilder;
     }
 
     public void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableType type)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      emittableOperandProvider.AddMapping (type, _typeBuilder);
+      emittableOperandProvider.AddMapping(type, _typeBuilder);
     }
 
     public void SetParent (Type parent)
     {
-      ArgumentUtility.CheckNotNull (nameof(parent), parent);
+      ArgumentUtility.CheckNotNull(nameof(parent), parent);
 
-      _typeBuilder.SetParent (parent);
+      _typeBuilder.SetParent(parent);
     }
 
     public void AddInterfaceImplementation (Type interfaceType)
     {
-      ArgumentUtility.CheckNotNull (nameof(interfaceType), interfaceType);
+      ArgumentUtility.CheckNotNull(nameof(interfaceType), interfaceType);
 
-      _typeBuilder.AddInterfaceImplementation (interfaceType);
+      _typeBuilder.AddInterfaceImplementation(interfaceType);
     }
 
     [CLSCompliant (false)]
     public ITypeBuilder DefineNestedType (string name, TypeAttributes attributes)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
 
-      var typeBuilder = _typeBuilder.DefineNestedType (name, attributes);
-      return new TypeBuilderAdapter (typeBuilder);
+      var typeBuilder = _typeBuilder.DefineNestedType(name, attributes);
+      return new TypeBuilderAdapter(typeBuilder);
     }
 
     [CLSCompliant (false)]
     public IFieldBuilder DefineField (string name, Type type, FieldAttributes attributes)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      var fieldBuilder = _typeBuilder.DefineField (name, type, attributes);
-      return new FieldBuilderAdapter (fieldBuilder);
+      var fieldBuilder = _typeBuilder.DefineField(name, type, attributes);
+      return new FieldBuilderAdapter(fieldBuilder);
     }
 
     [CLSCompliant (false)]
     public IConstructorBuilder DefineConstructor (MethodAttributes attributes, CallingConventions callingConvention, Type[] parameterTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameterTypes), parameterTypes);
+      ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
 
-      var constructorBuilder = _typeBuilder.DefineConstructor (attributes, callingConvention, parameterTypes);
-      return new ConstructorBuilderAdapter (constructorBuilder);
+      var constructorBuilder = _typeBuilder.DefineConstructor(attributes, callingConvention, parameterTypes);
+      return new ConstructorBuilderAdapter(constructorBuilder);
     }
 
     [CLSCompliant (false)]
     public IMethodBuilder DefineMethod (string name, MethodAttributes attributes)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
 
-      var methodBuilder = _typeBuilder.DefineMethod (name, attributes);
-      return new MethodBuilderAdapter (methodBuilder);
+      var methodBuilder = _typeBuilder.DefineMethod(name, attributes);
+      return new MethodBuilderAdapter(methodBuilder);
     }
 
     public void DefineMethodOverride (MethodInfo methodInfoBody, MethodInfo methodInfoDeclaration)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodInfoBody), methodInfoBody);
-      ArgumentUtility.CheckNotNull (nameof(methodInfoDeclaration), methodInfoDeclaration);
+      ArgumentUtility.CheckNotNull(nameof(methodInfoBody), methodInfoBody);
+      ArgumentUtility.CheckNotNull(nameof(methodInfoDeclaration), methodInfoDeclaration);
 
-      _typeBuilder.DefineMethodOverride (methodInfoBody, methodInfoDeclaration);
+      _typeBuilder.DefineMethodOverride(methodInfoBody, methodInfoDeclaration);
     }
 
     [CLSCompliant (false)]
     public IPropertyBuilder DefineProperty (
         string name, PropertyAttributes attributes, CallingConventions callingConvention, Type returnType, Type[] parameterTypes)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(returnType), returnType);
-      ArgumentUtility.CheckNotNull (nameof(parameterTypes), parameterTypes);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(returnType), returnType);
+      ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
 
       // We need to use the complex overload which takes a CallingConventions parameter here to correctly emit 'instance properties'.
-      var propertyBuilder = _typeBuilder.DefineProperty (
+      var propertyBuilder = _typeBuilder.DefineProperty(
           name,
           attributes,
           callingConvention,
@@ -122,17 +122,17 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
           parameterTypeRequiredCustomModifiers: null,
           parameterTypeOptionalCustomModifiers: null);
 
-      return new PropertyBuilderAdapter (propertyBuilder);
+      return new PropertyBuilderAdapter(propertyBuilder);
     }
 
     [CLSCompliant (false)]
     public IEventBuilder DefineEvent (string name, EventAttributes attributes, Type eventtype)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(eventtype), eventtype);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(eventtype), eventtype);
 
-      var eventBuilder = _typeBuilder.DefineEvent (name, attributes, eventtype);
-      return new EventBuilderAdapter (eventBuilder);
+      var eventBuilder = _typeBuilder.DefineEvent(name, attributes, eventtype);
+      return new EventBuilderAdapter(eventBuilder);
     }
 
     public Type CreateType ()

@@ -31,30 +31,30 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     public void MaxStackSizeLargerThan8 ()
     {
       var methodWithManyArguments =
-          NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.MethodWithManyArguments ("", "", "", "", "", "", "", "", ""));
+          NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.MethodWithManyArguments("", "", "", "", "", "", "", "", ""));
 
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var abcdefghi = methodWithManyArguments.GetParameters().Select ((p, i) => "" + (char) ('a' + i)).Select (Expression.Constant);
-            proxyType.AddMethod (
+            var abcdefghi = methodWithManyArguments.GetParameters().Select((p, i) => "" + (char) ('a' + i)).Select(Expression.Constant);
+            proxyType.AddMethod(
                 "Method",
                 MethodAttributes.Public,
                 typeof (string),
                 ParameterDeclaration.None,
-                ctx => Expression.Call (ctx.This, methodWithManyArguments, abcdefghi.Cast<Expression>()));
+                ctx => Expression.Call(ctx.This, methodWithManyArguments, abcdefghi.Cast<Expression>()));
           });
 
-      var method = type.GetMethod ("Method");
+      var method = type.GetMethod("Method");
       var modifiedMethodBody = method.GetMethodBody();
-      Assertion.IsNotNull (modifiedMethodBody);
-      Assert.That (modifiedMethodBody.MaxStackSize, Is.EqualTo (10));
+      Assertion.IsNotNull(modifiedMethodBody);
+      Assert.That(modifiedMethodBody.MaxStackSize, Is.EqualTo(10));
       // This reference + 9 arguments = 10.
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      var result = method.Invoke (instance, null);
+      var instance = (DomainType) Activator.CreateInstance(type);
+      var result = method.Invoke(instance, null);
 
-      Assert.That (result, Is.EqualTo ("abcdefghi"));
+      Assert.That(result, Is.EqualTo("abcdefghi"));
     }
 
     public class DomainType

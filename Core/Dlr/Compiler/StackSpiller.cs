@@ -121,7 +121,7 @@ namespace System.Linq.Expressions.Compiler {
                 }
 
                 // Clone the lambda, replacing the body & variables
-                return lambda.Update (newBody, lambda.Parameters);
+                return lambda.Update(newBody, lambda.Parameters);
             }
 
             return lambda;

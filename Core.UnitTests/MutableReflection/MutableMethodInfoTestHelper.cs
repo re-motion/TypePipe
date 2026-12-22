@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
   {
     public static void ModifyMethod (MutableMethodInfo mutableMethod)
     {
-      mutableMethod.SetBody (ctx => ExpressionTreeObjectMother.GetSomeExpression (mutableMethod.ReturnType));
+      mutableMethod.SetBody(ctx => ExpressionTreeObjectMother.GetSomeExpression(mutableMethod.ReturnType));
     }
   }
 }

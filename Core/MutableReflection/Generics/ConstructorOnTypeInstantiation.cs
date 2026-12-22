@@ -32,12 +32,12 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     private readonly IReadOnlyCollection<ParameterInfo> _parameters;
 
     public ConstructorOnTypeInstantiation (TypeInstantiation declaringType, ConstructorInfo constructor)
-        : base (declaringType, ArgumentUtility.CheckNotNull (nameof(constructor), constructor).Attributes)
+        : base (declaringType, ArgumentUtility.CheckNotNull(nameof(constructor), constructor).Attributes)
     {
       _constructor = constructor;
       _parameters = constructor
           .GetParameters()
-          .Select (p => new MemberParameterOnInstantiation (this, p)).Cast<ParameterInfo>().ToList().AsReadOnly();
+          .Select(p => new MemberParameterOnInstantiation(this, p)).Cast<ParameterInfo>().ToList().AsReadOnly();
     }
 
     public ConstructorInfo ConstructorOnGenericType
@@ -47,7 +47,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (_constructor);
+      return TypePipeCustomAttributeData.GetCustomAttributes(_constructor);
     }
 
     public override ParameterInfo[] GetParameters ()

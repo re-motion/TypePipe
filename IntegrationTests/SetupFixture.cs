@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.IntegrationTests
     {
       get
       {
-        Assertion.IsNotNull (s_generatedFileDirectory, "GeneratedFileDirectory can only be called after SetUp has run.");
+        Assertion.IsNotNull(s_generatedFileDirectory, "GeneratedFileDirectory can only be called after SetUp has run.");
         return s_generatedFileDirectory; 
       }
     }
@@ -44,10 +44,10 @@ namespace Remotion.TypePipe.IntegrationTests
     [OneTimeSetUp]
     public void SetUp ()
     {
-      s_generatedFileDirectory = Path.Combine (AppDomain.CurrentDomain.BaseDirectory, "GeneratedAssemblies");
+      s_generatedFileDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GeneratedAssemblies");
       _copiedFileNames = new HashSet<string>();
       
-      PrepareOutputDirectory ();
+      PrepareOutputDirectory();
     }
 
     [OneTimeTearDown]
@@ -58,28 +58,28 @@ namespace Remotion.TypePipe.IntegrationTests
 
     private void PrepareOutputDirectory ()
     {
-      Directory.CreateDirectory (s_generatedFileDirectory);
+      Directory.CreateDirectory(s_generatedFileDirectory);
 
-      CopyModuleToOutputDirectory (GetType().Assembly.ManifestModule);
-      CopyModuleToOutputDirectory (typeof (Closure).Assembly.ManifestModule);
+      CopyModuleToOutputDirectory(GetType().Assembly.ManifestModule);
+      CopyModuleToOutputDirectory(typeof (Closure).Assembly.ManifestModule);
     }
 
     private void CopyModuleToOutputDirectory (Module copiedModule)
     {
       var sourcePath = copiedModule.FullyQualifiedName;
-      var destPath = Path.Combine (s_generatedFileDirectory, copiedModule.Name);
-      File.Copy (sourcePath, destPath, true);
-      _copiedFileNames.Add (copiedModule.Name);
+      var destPath = Path.Combine(s_generatedFileDirectory, copiedModule.Name);
+      File.Copy(sourcePath, destPath, true);
+      _copiedFileNames.Add(copiedModule.Name);
     }
 
     private void CleanupOutputDirectory ()
     {
       // Only delete directory if no generated files left
-      var fileNamesInGeeratedDirectory = Directory.GetFiles (s_generatedFileDirectory).Select (Path.GetFileName);
-      if (fileNamesInGeeratedDirectory.Any (f => !_copiedFileNames.Contains (f)))
+      var fileNamesInGeeratedDirectory = Directory.GetFiles(s_generatedFileDirectory).Select(Path.GetFileName);
+      if (fileNamesInGeeratedDirectory.Any(f => !_copiedFileNames.Contains(f)))
         return;
 
-      Directory.Delete (s_generatedFileDirectory, true);
+      Directory.Delete(s_generatedFileDirectory, true);
     }
   }
 }

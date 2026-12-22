@@ -58,12 +58,12 @@ namespace System.Linq.Expressions.Compiler {
                 new CustomAttributeBuilder(typeof(SecurityTransparentAttribute).GetConstructor(Type.EmptyTypes), new object[0])
             };
 
-            _myAssembly = AssemblyBuilder.DefineDynamicAssembly (name, AssemblyBuilderAccess.Run, attributes);
+            _myAssembly = AssemblyBuilder.DefineDynamicAssembly(name, AssemblyBuilderAccess.Run, attributes);
 
 #if FEATURE_PDBEMIT
-            _myModule = _myAssembly.DefineDynamicModule (name.Name, false);
+            _myModule = _myAssembly.DefineDynamicModule(name.Name, false);
 #else
-            _myModule = _myAssembly.DefineDynamicModule (name.Name);
+            _myModule = _myAssembly.DefineDynamicModule(name.Name);
 #endif
 
 #if FEATURE_ASSEMBLYBUILDER_SAVE

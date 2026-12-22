@@ -26,7 +26,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.Caching
       requestedType = requestedType ?? typeof (int);
       parts = parts ?? new object[0];
 
-      return new AssembledTypeID (requestedType, parts);
+      return new AssembledTypeID(requestedType, parts);
     }
   }
 }

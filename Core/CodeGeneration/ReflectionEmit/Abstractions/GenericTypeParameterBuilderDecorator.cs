@@ -41,31 +41,31 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     public void SetGenericParameterAttributes (GenericParameterAttributes genericParameterAttributes)
     {
-      _genericTypeParameterBuilder.SetGenericParameterAttributes (genericParameterAttributes);
+      _genericTypeParameterBuilder.SetGenericParameterAttributes(genericParameterAttributes);
     }
 
     public void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableGenericParameter genericParameter)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(genericParameter), genericParameter);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(genericParameter), genericParameter);
 
-      _genericTypeParameterBuilder.RegisterWith (emittableOperandProvider, genericParameter);
+      _genericTypeParameterBuilder.RegisterWith(emittableOperandProvider, genericParameter);
     }
 
     public void SetBaseTypeConstraint (Type baseTypeConstraint)
     {
-      ArgumentUtility.CheckNotNull (nameof(baseTypeConstraint), baseTypeConstraint);
+      ArgumentUtility.CheckNotNull(nameof(baseTypeConstraint), baseTypeConstraint);
 
-      var emittableBaseTypeConstraint = EmittableOperandProvider.GetEmittableType (baseTypeConstraint);
-      _genericTypeParameterBuilder.SetBaseTypeConstraint (emittableBaseTypeConstraint);
+      var emittableBaseTypeConstraint = EmittableOperandProvider.GetEmittableType(baseTypeConstraint);
+      _genericTypeParameterBuilder.SetBaseTypeConstraint(emittableBaseTypeConstraint);
     }
 
     public void SetInterfaceConstraints (Type[] interfaceConstraints)
     {
-      ArgumentUtility.CheckNotNull (nameof(interfaceConstraints), interfaceConstraints);
+      ArgumentUtility.CheckNotNull(nameof(interfaceConstraints), interfaceConstraints);
 
-      var emittableInterfaceConstraints = interfaceConstraints.Select (EmittableOperandProvider.GetEmittableType).ToArray();
-      _genericTypeParameterBuilder.SetInterfaceConstraints (emittableInterfaceConstraints);
+      var emittableInterfaceConstraints = interfaceConstraints.Select(EmittableOperandProvider.GetEmittableType).ToArray();
+      _genericTypeParameterBuilder.SetInterfaceConstraints(emittableInterfaceConstraints);
     }
   }
 }

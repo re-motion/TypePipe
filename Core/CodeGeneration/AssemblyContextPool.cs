@@ -39,21 +39,21 @@ namespace Remotion.TypePipe.CodeGeneration
 
     public AssemblyContextPool (IEnumerable<AssemblyContext> assemblyContexts)
     {
-      ArgumentUtility.CheckNotNull (nameof(assemblyContexts), assemblyContexts);
-      var allContexts = assemblyContexts.ToDictionary (c => c, c => (object) null);
+      ArgumentUtility.CheckNotNull(nameof(assemblyContexts), assemblyContexts);
+      var allContexts = assemblyContexts.ToDictionary(c => c, c => (object) null);
       if (allContexts.Count == 0)
-        throw new ArgumentException ("The AssemblyContextPool cannot be initialized with an empty list.", nameof(assemblyContexts));
+        throw new ArgumentException("The AssemblyContextPool cannot be initialized with an empty list.", nameof(assemblyContexts));
 
       _registeredContexts = allContexts;
-      _enqueuedContexts = new ConcurrentDictionary<AssemblyContext, object> (allContexts);
-      _contextPool = new BlockingCollection<AssemblyContext> (new ConcurrentStack<AssemblyContext> (allContexts.Keys));
+      _enqueuedContexts = new ConcurrentDictionary<AssemblyContext, object>(allContexts);
+      _contextPool = new BlockingCollection<AssemblyContext>(new ConcurrentStack<AssemblyContext>(allContexts.Keys));
     }
 
     public AssemblyContext[] DequeueAll ()
     {
       lock (_dequeueAllLockObject)
       {
-        var assemblyContexts = _contextPool.GetConsumingEnumerable().Take (_registeredContexts.Count).ToArray();
+        var assemblyContexts = _contextPool.GetConsumingEnumerable().Take(_registeredContexts.Count).ToArray();
 
         _enqueuedContexts.Clear();
 
@@ -63,15 +63,15 @@ namespace Remotion.TypePipe.CodeGeneration
 
     public void Enqueue (AssemblyContext assemblyContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(assemblyContext), assemblyContext);
+      ArgumentUtility.CheckNotNull(nameof(assemblyContext), assemblyContext);
 
-      if (!_registeredContexts.ContainsKey (assemblyContext))
-        throw new InvalidOperationException ("The provided AssemblyContext is not registered with this AssemblyContextPool.");
+      if (!_registeredContexts.ContainsKey(assemblyContext))
+        throw new InvalidOperationException("The provided AssemblyContext is not registered with this AssemblyContextPool.");
 
-      if (!_enqueuedContexts.TryAdd (assemblyContext, null))
-        throw new InvalidOperationException ("The provided AssemblyContext is already enqueued in this AssemblyContextPool.");
+      if (!_enqueuedContexts.TryAdd(assemblyContext, null))
+        throw new InvalidOperationException("The provided AssemblyContext is already enqueued in this AssemblyContextPool.");
 
-      _contextPool.Add (assemblyContext);
+      _contextPool.Add(assemblyContext);
     }
 
     public AssemblyContext Dequeue ()
@@ -80,8 +80,8 @@ namespace Remotion.TypePipe.CodeGeneration
       var assemblyContext = _contextPool.Take();
 
       object value;
-      var result = _enqueuedContexts.TryRemove (assemblyContext, out value);
-      Assertion.IsTrue (result);
+      var result = _enqueuedContexts.TryRemove(assemblyContext, out value);
+      Assertion.IsTrue(result);
 
       return assemblyContext;
     }

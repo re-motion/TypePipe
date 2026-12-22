@@ -27,40 +27,40 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void BaseMethod ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainTypeBase obj) => obj.BaseMethod());
-      var type = AssembleType<DomainType> (
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBase obj) => obj.BaseMethod());
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var explicitOverride = proxyType.AddExplicitOverride (
-                method, ctx => ExpressionHelper.StringConcat (ctx.CallBase (method), Expression.Constant (" explicitly overridden")));
-            Assert.That (explicitOverride.BaseMethod, Is.Null);
+            var explicitOverride = proxyType.AddExplicitOverride(
+                method, ctx => ExpressionHelper.StringConcat(ctx.CallBase(method), Expression.Constant(" explicitly overridden")));
+            Assert.That(explicitOverride.BaseMethod, Is.Null);
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      Assert.That (instance.BaseMethod(), Is.EqualTo ("DomainTypeBase.BaseMethod explicitly overridden"));
+      var instance = (DomainType) Activator.CreateInstance(type);
+      Assert.That(instance.BaseMethod(), Is.EqualTo("DomainTypeBase.BaseMethod explicitly overridden"));
     }
 
     [Test]
     public void InterfaceMethod ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IDomainInterface obj) => obj.Method());
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDomainInterface obj) => obj.Method());
 
-      var type = AssembleType<DomainType> (p => p.AddExplicitOverride (method, ctx => Expression.Constant ("explicitly implemented")));
+      var type = AssembleType<DomainType>(p => p.AddExplicitOverride(method, ctx => Expression.Constant("explicitly implemented")));
 
-      var instance = Activator.CreateInstance (type);
-      Assert.That (((DomainType) instance).Method(), Is.EqualTo ("DomainType.Method"));
-      Assert.That (((IDomainInterface) instance).Method(), Is.EqualTo ("explicitly implemented"));
+      var instance = Activator.CreateInstance(type);
+      Assert.That(((DomainType) instance).Method(), Is.EqualTo("DomainType.Method"));
+      Assert.That(((IDomainInterface) instance).Method(), Is.EqualTo("explicitly implemented"));
     }
 
     [Test]
     public void InterfaceMethod_AlreadyExplicitlyImplemented ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IDomainInterface obj) => obj.ExplicitlyImplemented());
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDomainInterface obj) => obj.ExplicitlyImplemented());
 
-      var type = AssembleType<DomainType> (p => p.AddExplicitOverride (method, ctx => Expression.Constant ("new explicit impl")));
+      var type = AssembleType<DomainType>(p => p.AddExplicitOverride(method, ctx => Expression.Constant("new explicit impl")));
 
-      var instance = Activator.CreateInstance (type);
-      Assert.That (((IDomainInterface) instance).ExplicitlyImplemented(), Is.EqualTo ("new explicit impl"));
+      var instance = Activator.CreateInstance(type);
+      Assert.That(((IDomainInterface) instance).ExplicitlyImplemented(), Is.EqualTo("new explicit impl"));
     }
 
     public class DomainTypeBase

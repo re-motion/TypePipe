@@ -29,72 +29,72 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
     public override void SetUp ()
     {
-      base.SetUp ();
+      base.SetUp();
 
-      _createDelegate = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DerivedType obj) => obj.CreateDelegate());
+      _createDelegate = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.CreateDelegate());
     }
 
     [Test]
     public void CreateFunc_FromStaticMethod ()
     {
-      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod (() => DerivedType.StaticMethod());
+      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => DerivedType.StaticMethod());
 
-      CheckStaticDelegateInstantiation (typeof (Func<string>), targetMethod, "static method");
+      CheckStaticDelegateInstantiation(typeof (Func<string>), targetMethod, "static method");
     }
 
     [Test]
     public void CreateFunc_FromInstanceMethod ()
     {
-      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DerivedType obj) => obj.Method());
+      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.Method());
 
-      CheckDelegateInstantiation (typeof (Func<string>), targetMethod, expectedReturnValue: "method");
+      CheckDelegateInstantiation(typeof (Func<string>), targetMethod, expectedReturnValue: "method");
     }
 
     [Test]
     public void CreateAction ()
     {
-      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DerivedType obj) => obj.VoidMethod());
+      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.VoidMethod());
 
-      CheckDelegateInstantiation (typeof (Action), targetMethod, expectedFieldValue: "void method");
+      CheckDelegateInstantiation(typeof (Action), targetMethod, expectedFieldValue: "void method");
     }
 
     [Test]
     public void CreateVirtualFunc_FromTargetMethod ()
     {
-      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DerivedType obj) => obj.VirtualMethod ());
+      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.VirtualMethod());
       var expectedDelegateTargetMethod = targetMethod;
 
-      CheckDelegateInstantiation (typeof (Func<string>), targetMethod, expectedDelegateTargetMethod, expectedReturnValue: "derived");
+      CheckDelegateInstantiation(typeof (Func<string>), targetMethod, expectedDelegateTargetMethod, expectedReturnValue: "derived");
     }
 
     [Test]
     public void CreateVirtualFunc_FromBaseDefinition ()
     {
-      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((BaseType obj) => obj.VirtualMethod());
-      var expectedDelegateTargetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DerivedType obj) => obj.VirtualMethod());
+      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((BaseType obj) => obj.VirtualMethod());
+      var expectedDelegateTargetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.VirtualMethod());
 
-      CheckDelegateInstantiation (typeof (Func<string>), targetMethod, expectedDelegateTargetMethod, expectedReturnValue: "derived");
+      CheckDelegateInstantiation(typeof (Func<string>), targetMethod, expectedDelegateTargetMethod, expectedReturnValue: "derived");
     }
 
     [Test]
     public void CreateVirtualFunc_PreventsMultipleExecutionOfSideEffects ()
     {
-      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DerivedType obj) => obj.VirtualMethod());
-      var targetProviderMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DerivedType obj) => obj.SideEffectMethod());
+      var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.VirtualMethod());
+      var targetProviderMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.SideEffectMethod());
 
-      var type = AssembleType<DerivedType> (
-          p => p.GetOrAddOverride (_createDelegate).SetBody (
+      var type = AssembleType<DerivedType>(
+          p => p.GetOrAddOverride(_createDelegate).SetBody(
               ctx =>
               {
-                var targetExpression = Expression.Call (ctx.This, targetProviderMethod);
-                return Expression.NewDelegate (typeof (Func<string>), targetExpression, targetMethod);
+                var targetExpression = Expression.Call(ctx.This, targetProviderMethod);
+                return Expression.NewDelegate(typeof (Func<string>), targetExpression, targetMethod);
               }));
 
-      var instance = (DerivedType) Activator.CreateInstance (type);
+      var instance = (DerivedType) Activator.CreateInstance(type);
 
-      Assert.That (instance.SideEffectCounter, Is.EqualTo (0));
-      instance.CreateDelegate ();
-      Assert.That (instance.SideEffectCounter, Is.EqualTo (1));
+      Assert.That(instance.SideEffectCounter, Is.EqualTo(0));
+      instance.CreateDelegate();
+      Assert.That(instance.SideEffectCounter, Is.EqualTo(1));
     }
 
     private void CheckDelegateInstantiation (
@@ -104,29 +104,29 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
         string expectedReturnValue = null,
         string expectedFieldValue = null)
     {
-      var type = AssembleType<DerivedType> (
-          p => p.GetOrAddOverride (_createDelegate).SetBody (ctx => Expression.NewDelegate (delegateType, ctx.This, targetMethod)));
+      var type = AssembleType<DerivedType>(
+          p => p.GetOrAddOverride(_createDelegate).SetBody(ctx => Expression.NewDelegate(delegateType, ctx.This, targetMethod)));
 
-      var instance = (DerivedType) Activator.CreateInstance (type);
+      var instance = (DerivedType) Activator.CreateInstance(type);
       var delegate_ = instance.CreateDelegate();
 
-      Assert.That (delegate_.Method, Is.EqualTo (expectedDelegateTargetMethod ?? targetMethod));
-      Assert.That (delegate_.Target, Is.EqualTo (instance));
-      Assert.That (delegate_.DynamicInvoke(), Is.EqualTo (expectedReturnValue));
-      Assert.That (instance.Field, Is.EqualTo (expectedFieldValue));
+      Assert.That(delegate_.Method, Is.EqualTo(expectedDelegateTargetMethod ?? targetMethod));
+      Assert.That(delegate_.Target, Is.EqualTo(instance));
+      Assert.That(delegate_.DynamicInvoke(), Is.EqualTo(expectedReturnValue));
+      Assert.That(instance.Field, Is.EqualTo(expectedFieldValue));
     }
 
     private void CheckStaticDelegateInstantiation (Type delegateType, MethodInfo targetMethod, string expectedReturnValue)
     {
-      var type = AssembleType<DerivedType> (
-          p => p.GetOrAddOverride (_createDelegate).SetBody (ctx => Expression.NewDelegate (delegateType, null, targetMethod)));
+      var type = AssembleType<DerivedType>(
+          p => p.GetOrAddOverride(_createDelegate).SetBody(ctx => Expression.NewDelegate(delegateType, null, targetMethod)));
 
-      var instance = (DerivedType) Activator.CreateInstance (type);
-      var delegate_ = instance.CreateDelegate ();
+      var instance = (DerivedType) Activator.CreateInstance(type);
+      var delegate_ = instance.CreateDelegate();
 
-      Assert.That (delegate_.Method, Is.EqualTo (targetMethod));
-      Assert.That (delegate_.Target, Is.Null);
-      Assert.That (delegate_.DynamicInvoke (), Is.EqualTo (expectedReturnValue));
+      Assert.That(delegate_.Method, Is.EqualTo(targetMethod));
+      Assert.That(delegate_.Target, Is.Null);
+      Assert.That(delegate_.DynamicInvoke(), Is.EqualTo(expectedReturnValue));
     }
 
     public class BaseType

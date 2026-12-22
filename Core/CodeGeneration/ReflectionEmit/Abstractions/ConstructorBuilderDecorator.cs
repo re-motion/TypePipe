@@ -44,10 +44,10 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     public void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableConstructorInfo constructor)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(constructor), constructor);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(constructor), constructor);
 
-      _constructorBuilder.RegisterWith (emittableOperandProvider, constructor);
+      _constructorBuilder.RegisterWith(emittableOperandProvider, constructor);
     }
   }
 }

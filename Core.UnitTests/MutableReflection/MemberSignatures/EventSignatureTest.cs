@@ -26,60 +26,60 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void Create ()
     {
-      var eventInfo = typeof (AppDomain).GetEvent ("AssemblyResolve");
-      var signature = EventSignature.Create (eventInfo);
+      var eventInfo = typeof (AppDomain).GetEvent("AssemblyResolve");
+      var signature = EventSignature.Create(eventInfo);
 
-      Assert.That (signature.EventHandlerType, Is.SameAs (typeof (ResolveEventHandler)));
+      Assert.That(signature.EventHandlerType, Is.SameAs(typeof (ResolveEventHandler)));
     }
 
     [Test]
     public new void ToString ()
     {
-      var signature = new EventSignature (typeof (EventHandler));
+      var signature = new EventSignature(typeof (EventHandler));
 
-      Assert.That (signature.ToString(), Is.EqualTo ("System.EventHandler"));
+      Assert.That(signature.ToString(), Is.EqualTo("System.EventHandler"));
     }
 
     [Test]
     public void Equals_True ()
     {
-      var signature1 = new EventSignature (typeof (Action));
-      var signature2 = new EventSignature (typeof (Action));
+      var signature1 = new EventSignature(typeof (Action));
+      var signature2 = new EventSignature(typeof (Action));
 
-      Assert.That (signature1.Equals (signature2), Is.True);
+      Assert.That(signature1.Equals(signature2), Is.True);
     }
 
     [Test]
     public void Equals_False ()
     {
-      var signature = new EventSignature (typeof (Action));
-      Assert.That (signature.Equals (null), Is.False);
+      var signature = new EventSignature(typeof (Action));
+      Assert.That(signature.Equals(null), Is.False);
 
-      var signatureWithDifferentEventHandlerType = new EventSignature (typeof (EventHandler));
-      Assert.That (signature.Equals (signatureWithDifferentEventHandlerType), Is.False);
+      var signatureWithDifferentEventHandlerType = new EventSignature(typeof (EventHandler));
+      Assert.That(signature.Equals(signatureWithDifferentEventHandlerType), Is.False);
     }
 
     [Test]
     public void Equals_Object ()
     {
-      var signature = new EventSignature (typeof (Action));
+      var signature = new EventSignature(typeof (Action));
 
-      object otherSignatureAsObject = new EventSignature (typeof (Action));
-      Assert.That (signature.Equals (otherSignatureAsObject), Is.True);
+      object otherSignatureAsObject = new EventSignature(typeof (Action));
+      Assert.That(signature.Equals(otherSignatureAsObject), Is.True);
 
-      Assert.That (signature.Equals ((object) null), Is.False);
+      Assert.That(signature.Equals((object) null), Is.False);
 
-      object completelyUnrelatedObject = new object ();
-      Assert.That (signature.Equals (completelyUnrelatedObject), Is.False);
+      object completelyUnrelatedObject = new object();
+      Assert.That(signature.Equals(completelyUnrelatedObject), Is.False);
     }
 
     [Test]
     public void GetHashCode_ForEqualObjects ()
     {
-      var signature1 = new EventSignature (typeof (Action));
-      var signature2 = new EventSignature (typeof (Action));
+      var signature1 = new EventSignature(typeof (Action));
+      var signature2 = new EventSignature(typeof (Action));
 
-      Assert.That (signature1.GetHashCode(), Is.EqualTo (signature2.GetHashCode()));
+      Assert.That(signature1.GetHashCode(), Is.EqualTo(signature2.GetHashCode()));
     }
   }
 }

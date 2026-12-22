@@ -32,30 +32,30 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [SetUp]
     public void SetUp ()
     {
-      _declaringType = MutableGenericParameterObjectMother.Create ();
+      _declaringType = MutableGenericParameterObjectMother.Create();
 
-      _constructor = new GenericParameterDefaultConstructor (_declaringType);
+      _constructor = new GenericParameterDefaultConstructor(_declaringType);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_constructor.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_constructor.Attributes, Is.EqualTo (MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName));
-      Assert.That (_constructor.IsPublic, Is.True);
-      Assert.That (_constructor.IsStatic, Is.False);
+      Assert.That(_constructor.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_constructor.Attributes, Is.EqualTo(MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName));
+      Assert.That(_constructor.IsPublic, Is.True);
+      Assert.That(_constructor.IsStatic, Is.False);
     }
 
     [Test]
     public void GetCustomAttributeData ()
     {
-      Assert.That (_constructor.GetCustomAttributeData(), Is.Empty);
+      Assert.That(_constructor.GetCustomAttributeData(), Is.Empty);
     }
 
     [Test]
     public void GetParameters ()
     {
-      Assert.That (_constructor.GetParameters(), Is.Empty);
+      Assert.That(_constructor.GetParameters(), Is.Empty);
     }
   }
 }

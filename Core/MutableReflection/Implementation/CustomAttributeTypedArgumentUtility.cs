@@ -28,20 +28,20 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public static object Unwrap (CustomAttributeTypedArgument typedArgument)
     {
-      ArgumentUtility.CheckNotNull (nameof(typedArgument), typedArgument);
+      ArgumentUtility.CheckNotNull(nameof(typedArgument), typedArgument);
 
       if (typedArgument.ArgumentType.IsArray)
       {
         var wrappedValues = (IList<CustomAttributeTypedArgument>) typedArgument.Value;
-        var array = Array.CreateInstance (typedArgument.ArgumentType.GetElementType(), wrappedValues.Count);
+        var array = Array.CreateInstance(typedArgument.ArgumentType.GetElementType(), wrappedValues.Count);
         for (int i = 0; i < wrappedValues.Count; i++)
-          array.SetValue (Unwrap (wrappedValues[i]), i);
+          array.SetValue(Unwrap(wrappedValues[i]), i);
 
         return array;
       }
 
       if (typedArgument.ArgumentType.IsEnum)
-        return Enum.ToObject (typedArgument.ArgumentType, typedArgument.Value);
+        return Enum.ToObject(typedArgument.ArgumentType, typedArgument.Value);
 
       return typedArgument.Value;
     }

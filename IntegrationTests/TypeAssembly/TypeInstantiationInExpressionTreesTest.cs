@@ -31,64 +31,64 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void LocalVariable ()
     {
-      var type = AssembleType<DomainType> (
-          p => p.AddMethod (
+      var type = AssembleType<DomainType>(
+          p => p.AddMethod(
               "Method",
               MethodAttributes.Public,
               typeof(void),
               ParameterDeclaration.None,
               ctx =>
               {
-                var instantiation = typeof (Func<>).MakeTypePipeGenericType (p);
-                var localVariable = Expression.Parameter (instantiation);
-                return Expression.Block (new[] { localVariable }, Expression.Empty());
+                var instantiation = typeof (Func<>).MakeTypePipeGenericType(p);
+                var localVariable = Expression.Parameter(instantiation);
+                return Expression.Block(new[] { localVariable }, Expression.Empty());
               }));
 
-      var methodBody = type.GetMethod ("Method").GetMethodBody();
-      Assertion.IsNotNull (methodBody);
+      var methodBody = type.GetMethod("Method").GetMethodBody();
+      Assertion.IsNotNull(methodBody);
       var localVariableType = methodBody.LocalVariables.Single().LocalType;
-      Assertion.IsNotNull (localVariableType);
+      Assertion.IsNotNull(localVariableType);
 
-      Assert.That (localVariableType.GetGenericTypeDefinition(), Is.SameAs (typeof (Func<>)));
-      Assert.That (localVariableType.GetGenericArguments().Single(), Is.SameAs (type));
+      Assert.That(localVariableType.GetGenericTypeDefinition(), Is.SameAs(typeof (Func<>)));
+      Assert.That(localVariableType.GetGenericArguments().Single(), Is.SameAs(type));
     }
 
     [Test]
     public void AddField_UseConstructor_UseMethod ()
     {
-      var type = AssembleType<DomainType> (proxyType =>
+      var type = AssembleType<DomainType>(proxyType =>
       {
-        var listType = typeof (List<>).MakeTypePipeGenericType (proxyType);
-        var field = proxyType.AddField ("_list", FieldAttributes.Private, listType);
+        var listType = typeof (List<>).MakeTypePipeGenericType(proxyType);
+        var field = proxyType.AddField("_list", FieldAttributes.Private, listType);
 
         var ctor = proxyType.AddedConstructors.Single();
-        ctor.SetBody (
-            ctx => Expression.Block (
-                Expression.Assign (Expression.Field (ctx.This, field), Expression.New (listType)),
+        ctor.SetBody(
+            ctx => Expression.Block(
+                Expression.Assign(Expression.Field(ctx.This, field), Expression.New(listType)),
                 ctx.PreviousBody));
 
-        proxyType.AddMethod (
+        proxyType.AddMethod(
             "Method",
             MethodAttributes.Public,
             typeof (int),
             ParameterDeclaration.None,
             ctx =>
             {
-              var list = Expression.Field (ctx.This, field);
-              var addMethod = listType.GetMethod ("Add");
-              var countProperty = listType.GetProperty ("Count");
-              return Expression.Block (
-                  Expression.Call (list, addMethod, Expression.New (proxyType)),
-                  Expression.Call (list, addMethod, Expression.New (proxyType)),
-                  Expression.Property (list, countProperty));
+              var list = Expression.Field(ctx.This, field);
+              var addMethod = listType.GetMethod("Add");
+              var countProperty = listType.GetProperty("Count");
+              return Expression.Block(
+                  Expression.Call(list, addMethod, Expression.New(proxyType)),
+                  Expression.Call(list, addMethod, Expression.New(proxyType)),
+                  Expression.Property(list, countProperty));
             });
       });
 
-      var method = type.GetMethod ("Method");
-      var instance = Activator.CreateInstance (type);
-      var result = method.Invoke (instance, null);
+      var method = type.GetMethod("Method");
+      var instance = Activator.CreateInstance(type);
+      var result = method.Invoke(instance, null);
 
-      Assert.That (result, Is.EqualTo (2));
+      Assert.That(result, Is.EqualTo(2));
     }
 
     [Test]
@@ -98,33 +98,33 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       //   return GenericType<Tx>.GenericMethod<Ux> (key, value, dictionary);
       // }
 
-      var type = AssembleType<DomainType> (
-          proxyType => proxyType.AddMethod (
+      var type = AssembleType<DomainType>(
+          proxyType => proxyType.AddMethod(
               "Method",
               MethodAttributes.Public,
-              new[] { new GenericParameterDeclaration ("Tx"), new GenericParameterDeclaration ("Ux") },
+              new[] { new GenericParameterDeclaration("Tx"), new GenericParameterDeclaration("Ux") },
               ctx => ctx.GenericParameters[1],
               ctx =>
               new[]
               {
-                  new ParameterDeclaration (ctx.GenericParameters[0], "key"),
-                  new ParameterDeclaration (ctx.GenericParameters[1], "value"),
-                  new ParameterDeclaration (typeof (IDictionary<,>).MakeTypePipeGenericType (ctx.GenericParameters.ToArray()), "dictionary")
+                  new ParameterDeclaration(ctx.GenericParameters[0], "key"),
+                  new ParameterDeclaration(ctx.GenericParameters[1], "value"),
+                  new ParameterDeclaration(typeof (IDictionary<,>).MakeTypePipeGenericType(ctx.GenericParameters.ToArray()), "dictionary")
               },
               ctx =>
               {
-                var typeInstantiation = typeof (GenericType<>).MakeTypePipeGenericType (ctx.GenericParameters[0]);
-                var methodInstantiation = typeInstantiation.GetMethod ("GenericMethod").MakeTypePipeGenericMethod (ctx.GenericParameters[1]);
+                var typeInstantiation = typeof (GenericType<>).MakeTypePipeGenericType(ctx.GenericParameters[0]);
+                var methodInstantiation = typeInstantiation.GetMethod("GenericMethod").MakeTypePipeGenericMethod(ctx.GenericParameters[1]);
 
-                return Expression.Call (methodInstantiation, ctx.Parameters.Cast<Expression>());
+                return Expression.Call(methodInstantiation, ctx.Parameters.Cast<Expression>());
               }));
 
-      var method = type.GetMethod ("Method").MakeGenericMethod (typeof (int), typeof (string));
-      var instance = Activator.CreateInstance (type);
+      var method = type.GetMethod("Method").MakeGenericMethod(typeof (int), typeof (string));
+      var instance = Activator.CreateInstance(type);
       var dictionary = new Dictionary<int, string>();
-      var result = method.Invoke (instance, new object[] { 7, "test", dictionary });
+      var result = method.Invoke(instance, new object[] { 7, "test", dictionary });
 
-      Assert.That (result, Is.EqualTo ("test"));
+      Assert.That(result, Is.EqualTo("test"));
     }
 
     public class DomainType { }

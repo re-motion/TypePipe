@@ -35,20 +35,20 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [Test]
     public void Initialization ()
     {
-      Assert.That (_context.MethodBuilders, Is.Empty);
-      Assert.That (_context.TrampolineMethods, Is.Empty);
-      Assert.That (_context.PostDeclarationsActionManager.Actions, Is.Empty);
+      Assert.That(_context.MethodBuilders, Is.Empty);
+      Assert.That(_context.TrampolineMethods, Is.Empty);
+      Assert.That(_context.PostDeclarationsActionManager.Actions, Is.Empty);
     }
 
     [Test]
     public void TrampolineMethods_MemberInfoEqualityComparer ()
     {
-      var method1 = NormalizingMemberInfoFromExpressionUtility.GetMethod ((object obj) => obj.ToString());
-      var method2 = typeof (CodeGenerationContextTest).GetMethod ("ToString");
-      Assert.That (method1, Is.Not.SameAs (method2));
+      var method1 = NormalizingMemberInfoFromExpressionUtility.GetMethod((object obj) => obj.ToString());
+      var method2 = typeof (CodeGenerationContextTest).GetMethod("ToString");
+      Assert.That(method1, Is.Not.SameAs(method2));
 
-      _context.TrampolineMethods.Add (method1, null);
-      Assert.That (_context.TrampolineMethods.ContainsKey (method2), Is.True);
+      _context.TrampolineMethods.Add(method1, null);
+      Assert.That(_context.TrampolineMethods.ContainsKey(method2), Is.True);
     }
   }
 }

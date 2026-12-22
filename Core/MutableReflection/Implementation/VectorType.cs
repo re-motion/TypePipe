@@ -32,20 +32,20 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     protected override IEnumerable<Type> CreateInterfaces (CustomType elementType)
     {
-      yield return typeof (IEnumerable<>).MakeTypePipeGenericType (elementType);
-      yield return typeof (ICollection<>).MakeTypePipeGenericType (elementType);
-      yield return typeof (IList<>).MakeTypePipeGenericType (elementType);
+      yield return typeof (IEnumerable<>).MakeTypePipeGenericType(elementType);
+      yield return typeof (ICollection<>).MakeTypePipeGenericType(elementType);
+      yield return typeof (IList<>).MakeTypePipeGenericType(elementType);
 
-      foreach (var baseInterface in typeof (Array).GetInterfaces ())
+      foreach (var baseInterface in typeof (Array).GetInterfaces())
         yield return baseInterface;
     }
 
     protected override IEnumerable<ConstructorInfo> CreateConstructors (int rank)
     {
       var attributes = MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
-      var parameters = new[] { new ParameterDeclaration (typeof (int), "length") };
+      var parameters = new[] { new ParameterDeclaration(typeof (int), "length") };
 
-      yield return new ConstructorOnCustomType (this, attributes, parameters);
+      yield return new ConstructorOnCustomType(this, attributes, parameters);
     }
   }
 }

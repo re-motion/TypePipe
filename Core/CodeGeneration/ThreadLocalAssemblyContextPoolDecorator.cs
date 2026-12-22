@@ -54,7 +54,7 @@ namespace Remotion.TypePipe.CodeGeneration
 
       public void DecrementCount ()
       {
-        Assertion.IsTrue (_count > 0, "Count can never be decremented past 0.");
+        Assertion.IsTrue(_count > 0, "Count can never be decremented past 0.");
         _count--;
       }
     }
@@ -76,21 +76,21 @@ namespace Remotion.TypePipe.CodeGeneration
 
       if (data is ThreadLocalAssemblyContext)
       {
-        throw new InvalidOperationException (
+        throw new InvalidOperationException(
             "DequeueAll() cannot be invoked from the same thread as Dequeue() until all dequeued AssemblyContext have been returned to the pool.");
       }
 
       if (data is HashSet<AssemblyContext>)
       {
-        throw new InvalidOperationException (
+        throw new InvalidOperationException(
             "DequeueAll() cannot be invoked from the same thread as a previous call to DequeueAll() "
             + "until all dequeued AssemblyContext have been returned to the pool.");
       }
 
-      Assertion.IsNull (data, "No information should be available for thread ID '{0}'.", Thread.CurrentThread.ManagedThreadId);
+      Assertion.IsNull(data, "No information should be available for thread ID '{0}'.", Thread.CurrentThread.ManagedThreadId);
 
       var assemblyContexts = _assemblyContextPool.DequeueAll();
-      _threadLocalCache.Value = new HashSet<AssemblyContext> (assemblyContexts);
+      _threadLocalCache.Value = new HashSet<AssemblyContext>(assemblyContexts);
 
       return assemblyContexts;
     }
@@ -100,7 +100,7 @@ namespace Remotion.TypePipe.CodeGeneration
       var data = _threadLocalCache.Value;
       if (data is HashSet<AssemblyContext>)
       {
-        throw new InvalidOperationException (
+        throw new InvalidOperationException(
             "Dequeue() cannot be invoked from the same thread as DequeueAll() until all dequeued AssemblyContext have been returned to the pool.");
       }
 
@@ -108,7 +108,7 @@ namespace Remotion.TypePipe.CodeGeneration
       if (threadLocalAssemblyContext == null)
       {
         var assemblyContext = _assemblyContextPool.Dequeue();
-        threadLocalAssemblyContext = new ThreadLocalAssemblyContext (assemblyContext);
+        threadLocalAssemblyContext = new ThreadLocalAssemblyContext(assemblyContext);
         _threadLocalCache.Value = threadLocalAssemblyContext;
       }
 
@@ -118,21 +118,21 @@ namespace Remotion.TypePipe.CodeGeneration
 
     public void Enqueue (AssemblyContext assemblyContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(assemblyContext), assemblyContext);
+      ArgumentUtility.CheckNotNull(nameof(assemblyContext), assemblyContext);
 
       var data = _threadLocalCache.Value;
       if (data == null)
       {
-        throw new InvalidOperationException (
+        throw new InvalidOperationException(
             "No AssemblyContext has been dequeued on the current thread. "
             + "An AssemblyContext must be enqueued on the same thread it was dequeued from.");
       }
 
       bool isComplete;
       if (data is ThreadLocalAssemblyContext)
-        isComplete = EnqueueAfterDequeue ((ThreadLocalAssemblyContext) data, assemblyContext);
+        isComplete = EnqueueAfterDequeue((ThreadLocalAssemblyContext) data, assemblyContext);
       else
-        isComplete = EnqueueAfterDequeueAll ((HashSet<AssemblyContext>) data, assemblyContext);
+        isComplete = EnqueueAfterDequeueAll((HashSet<AssemblyContext>) data, assemblyContext);
 
       if (isComplete)
         _threadLocalCache.Value = null;
@@ -142,7 +142,7 @@ namespace Remotion.TypePipe.CodeGeneration
     {
       if (threadLocalAssemblyContext.Value != assemblyContext)
       {
-        throw new InvalidOperationException (
+        throw new InvalidOperationException(
             "The specified AssemblyContext has been dequeued on a different thread. "
             + "An AssemblyContext must be enqueued on the same thread it was dequeued from.");
       }
@@ -153,7 +153,7 @@ namespace Remotion.TypePipe.CodeGeneration
       {
         try
         {
-          _assemblyContextPool.Enqueue (assemblyContext);
+          _assemblyContextPool.Enqueue(assemblyContext);
         }
         catch
         {
@@ -167,8 +167,8 @@ namespace Remotion.TypePipe.CodeGeneration
 
     private bool EnqueueAfterDequeueAll (HashSet<AssemblyContext> dequeuedAssemblyContexts, AssemblyContext assemblyContext)
     {
-      _assemblyContextPool.Enqueue (assemblyContext);
-      dequeuedAssemblyContexts.Remove (assemblyContext);
+      _assemblyContextPool.Enqueue(assemblyContext);
+      dequeuedAssemblyContexts.Remove(assemblyContext);
       return dequeuedAssemblyContexts.Count == 0;
     }
   }

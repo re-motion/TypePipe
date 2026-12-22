@@ -48,76 +48,76 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [Test]
     public void CreateInstanceInitializationMembers ()
     {
-      _mutableType.AddInitialization (ctx => Expression.Constant ("blub"));
-      _mutableType.AddInitialization (ctx => ctx.InitializationSemantics);
+      _mutableType.AddInitialization(ctx => Expression.Constant("blub"));
+      _mutableType.AddInitialization(ctx => ctx.InitializationSemantics);
 
-      var result = _builder.CreateInitializationMembers (_mutableType);
+      var result = _builder.CreateInitializationMembers(_mutableType);
 
       var counter = (MutableFieldInfo) result.Item1;
       var initMethod = (MutableMethodInfo) result.Item2;
 
       // Interface added.
-      Assert.That (_mutableType.AddedInterfaces, Is.EqualTo (new[] { typeof (IInitializableObject) }));
+      Assert.That(_mutableType.AddedInterfaces, Is.EqualTo(new[] { typeof (IInitializableObject) }));
 
       // Field added.
-      Assert.That (_mutableType.AddedFields, Is.EqualTo (new[] { counter }));
-      Assert.That (counter.Name, Is.EqualTo ("<tp>_ctorRunCounter"));
-      Assert.That (counter.FieldType, Is.SameAs (typeof (int)));
+      Assert.That(_mutableType.AddedFields, Is.EqualTo(new[] { counter }));
+      Assert.That(counter.Name, Is.EqualTo("<tp>_ctorRunCounter"));
+      Assert.That(counter.FieldType, Is.SameAs(typeof (int)));
 
       // Initialization method added.
       var methodAttributes = MethodAttributes.Private | MethodAttributes.Virtual | MethodAttributes.NewSlot | MethodAttributes.HideBySig;
-      Assert.That (_mutableType.AddedMethods, Is.EqualTo (new[] { initMethod }));
-      Assert.That (initMethod.DeclaringType, Is.SameAs (_mutableType));
-      Assert.That (initMethod.Name, Is.EqualTo ("Remotion.TypePipe.Implementation.IInitializableObject.Initialize"));
-      Assert.That (initMethod.Attributes, Is.EqualTo (methodAttributes));
-      Assert.That (initMethod.ReturnType, Is.SameAs (typeof (void)));
+      Assert.That(_mutableType.AddedMethods, Is.EqualTo(new[] { initMethod }));
+      Assert.That(initMethod.DeclaringType, Is.SameAs(_mutableType));
+      Assert.That(initMethod.Name, Is.EqualTo("Remotion.TypePipe.Implementation.IInitializableObject.Initialize"));
+      Assert.That(initMethod.Attributes, Is.EqualTo(methodAttributes));
+      Assert.That(initMethod.ReturnType, Is.SameAs(typeof (void)));
       var parameters = initMethod.GetParameters();
-      Assert.That (parameters, Has.Length.EqualTo (1));
-      Assert.That (parameters[0].ParameterType, Is.SameAs (typeof (InitializationSemantics)));
+      Assert.That(parameters, Has.Length.EqualTo(1));
+      Assert.That(parameters[0].ParameterType, Is.SameAs(typeof (InitializationSemantics)));
 
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IInitializableObject obj) => obj.Initialize (0));
-      Assert.That (initMethod.AddedExplicitBaseDefinitions, Is.EqualTo (new[] { interfaceMethod }));
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IInitializableObject obj) => obj.Initialize(0));
+      Assert.That(initMethod.AddedExplicitBaseDefinitions, Is.EqualTo(new[] { interfaceMethod }));
 
-      var expectedBody = Expression.Block (typeof (void), Expression.Constant ("blub"), initMethod.ParameterExpressions[0]);
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, initMethod.Body);
+      var expectedBody = Expression.Block(typeof (void), Expression.Constant("blub"), initMethod.ParameterExpressions[0]);
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, initMethod.Body);
     }
 
     [Test]
     public void CreateInstanceInitializationMembers_Empty ()
     {
-      var result = _builder.CreateInitializationMembers (_mutableType);
+      var result = _builder.CreateInitializationMembers(_mutableType);
 
-      Assert.That (result, Is.Null);
-      Assert.That (_mutableType.AddedInterfaces, Is.Empty);
-      Assert.That (_mutableType.AddedFields, Is.Empty);
-      Assert.That (_mutableType.AddedMethods, Is.Empty);
+      Assert.That(result, Is.Null);
+      Assert.That(_mutableType.AddedInterfaces, Is.Empty);
+      Assert.That(_mutableType.AddedFields, Is.Empty);
+      Assert.That(_mutableType.AddedMethods, Is.Empty);
     }
 
     [Test]
     public void WireConstructorWithInitialization ()
     {
-      var counter = MutableFieldInfoObjectMother.Create (_mutableType, type: typeof (int));
-      var initMethod = MutableMethodInfoObjectMother.Create (
-          _mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create (typeof (InitializationSemantics)) });
-      var initializationMembers = Tuple.Create<FieldInfo, MethodInfo> (counter, initMethod);
-      var constructor = MutableConstructorInfoObjectMother.Create (_mutableType);
+      var counter = MutableFieldInfoObjectMother.Create(_mutableType, type: typeof (int));
+      var initMethod = MutableMethodInfoObjectMother.Create(
+          _mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (InitializationSemantics)) });
+      var initializationMembers = Tuple.Create<FieldInfo, MethodInfo>(counter, initMethod);
+      var constructor = MutableConstructorInfoObjectMother.Create(_mutableType);
       var oldBody = constructor.Body;
 
-      _builder.WireConstructorWithInitialization (constructor, initializationMembers);
+      _builder.WireConstructorWithInitialization(constructor, initializationMembers);
 
-      var expectedBody = Expression.Block (
-          Expression.Assign (
-              Expression.Field (new ThisExpression (_mutableType), counter),
-              Expression.Add (Expression.Field (new ThisExpression (_mutableType), counter), Expression.Constant (1))),
+      var expectedBody = Expression.Block(
+          Expression.Assign(
+              Expression.Field(new ThisExpression(_mutableType), counter),
+              Expression.Add(Expression.Field(new ThisExpression(_mutableType), counter), Expression.Constant(1))),
           oldBody,
-          Expression.Assign (
-              Expression.Field (new ThisExpression (_mutableType), counter),
-              Expression.Subtract (Expression.Field (new ThisExpression (_mutableType), counter), Expression.Constant (1))),
-          Expression.IfThen (
-              Expression.Equal (Expression.Field (new ThisExpression (_mutableType), counter), Expression.Constant (0)),
-              Expression.Call (new ThisExpression (_mutableType), initMethod, Expression.Constant (InitializationSemantics.Construction))));
+          Expression.Assign(
+              Expression.Field(new ThisExpression(_mutableType), counter),
+              Expression.Subtract(Expression.Field(new ThisExpression(_mutableType), counter), Expression.Constant(1))),
+          Expression.IfThen(
+              Expression.Equal(Expression.Field(new ThisExpression(_mutableType), counter), Expression.Constant(0)),
+              Expression.Call(new ThisExpression(_mutableType), initMethod, Expression.Constant(InitializationSemantics.Construction))));
 
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, constructor.Body);
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, constructor.Body);
     }
 
     [Test]
@@ -126,9 +126,9 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var constructor = MutableConstructorInfoObjectMother.Create();
       var oldBody = constructor.Body;
 
-      _builder.WireConstructorWithInitialization (constructor, initializationMembers: null);
+      _builder.WireConstructorWithInitialization(constructor, initializationMembers: null);
 
-      Assert.That (constructor.Body, Is.SameAs (oldBody));
+      Assert.That(constructor.Body, Is.SameAs(oldBody));
     }
   }
 }

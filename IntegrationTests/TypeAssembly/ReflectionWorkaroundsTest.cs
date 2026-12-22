@@ -29,53 +29,53 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void PreventDisappearanceOfPropertyWhenModifying ()
     {
-      var modifiedType = ModifyOrOverrideProperty (typeof (DomainType), "Property");
-      Assert.That (modifiedType.GetProperty ("Property"), Is.Not.Null.And.Property ("DeclaringType").SameAs (typeof (DomainType)));
+      var modifiedType = ModifyOrOverrideProperty(typeof (DomainType), "Property");
+      Assert.That(modifiedType.GetProperty("Property"), Is.Not.Null.And.Property("DeclaringType").SameAs(typeof (DomainType)));
     }
 
     [Test]
     public void PreventDisappearanceOfPropertyWhenImplicitlyOverriding ()
     {
-      var modifiedType = ModifyOrOverrideProperty (typeof (DomainTypeBase), "PropertyInBaseType");
-      Assert.That (modifiedType.GetProperty ("PropertyInBaseType"), Is.Not.Null.And.Property ("DeclaringType").SameAs (typeof (DomainTypeBase)));
+      var modifiedType = ModifyOrOverrideProperty(typeof (DomainTypeBase), "PropertyInBaseType");
+      Assert.That(modifiedType.GetProperty("PropertyInBaseType"), Is.Not.Null.And.Property("DeclaringType").SameAs(typeof (DomainTypeBase)));
     }
 
     [Test]
     public void PreventDisappearanceOfPropertyWhenExplicitlyOverriding_IsNotNecessary ()
     {
       // DomainTypeBase.Property cannot be accessed via reflection, therefore we do not need to align the visibility of explicit overrides.
-      Assert.That (
-          typeof (DomainType).GetProperty ("Property").DeclaringType,
-          Is.SameAs (typeof (DomainType)),
+      Assert.That(
+          typeof (DomainType).GetProperty("Property").DeclaringType,
+          Is.SameAs(typeof (DomainType)),
           "Base property is hidden from Reflection, even without any overrides");
-      Assert.That (
-          typeof (DomainType).GetProperties ().Single (p => p.Name == "Property").DeclaringType,
-          Is.SameAs (typeof (DomainType)),
+      Assert.That(
+          typeof (DomainType).GetProperties().Single(p => p.Name == "Property").DeclaringType,
+          Is.SameAs(typeof (DomainType)),
           "Base property is hidden from Reflection, even without any overrides");
 
       // Even after adding an explicit override for DomainTypeBase.Property, GetProperty still returns DomainType.Property
-      var modifiedType = ModifyOrOverrideProperty (typeof (DomainTypeBase), "Property");
+      var modifiedType = ModifyOrOverrideProperty(typeof (DomainTypeBase), "Property");
 
-      Assert.That (
-          modifiedType.GetProperty ("Property").DeclaringType,
-          Is.SameAs (typeof (DomainType)),
+      Assert.That(
+          modifiedType.GetProperty("Property").DeclaringType,
+          Is.SameAs(typeof (DomainType)),
           "Base property is still hidden from Reflection");
-      Assert.That (
-          modifiedType.GetProperties ().Single (p => p.Name == "Property").DeclaringType,
-          Is.SameAs (typeof (DomainType)),
+      Assert.That(
+          modifiedType.GetProperties().Single(p => p.Name == "Property").DeclaringType,
+          Is.SameAs(typeof (DomainType)),
           "Base property is still hidden from Reflection");
     }
 
     private Type ModifyOrOverrideProperty (Type declaringType, string propertyName)
     {
-      var property = declaringType.GetProperty (propertyName);
-      Assert.That (property, Is.Not.Null);
+      var property = declaringType.GetProperty(propertyName);
+      Assert.That(property, Is.Not.Null);
 
-      return AssembleType<DomainType> (
+      return AssembleType<DomainType>(
           proxyType =>
           {
-            var mutableGetter = proxyType.GetOrAddOverride (property.GetGetMethod());
-            mutableGetter.SetBody (ctx => Expression.Constant (""));
+            var mutableGetter = proxyType.GetOrAddOverride(property.GetGetMethod());
+            mutableGetter.SetBody(ctx => Expression.Constant(""));
           });
     }
 

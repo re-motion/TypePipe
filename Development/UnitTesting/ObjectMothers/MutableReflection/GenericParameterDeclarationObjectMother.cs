@@ -29,12 +29,12 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         GenericParameterAttributes attributes = GenericParameterAttributes.None,
         Func<GenericParameterContext, IEnumerable<Type>> constraintProvider = null)
     {
-      return new GenericParameterDeclaration (name, attributes, constraintProvider);
+      return new GenericParameterDeclaration(name, attributes, constraintProvider);
     }
 
     public static GenericParameterDeclaration[] CreateMultiple (int count)
     {
-      return Enumerable.Range (1, count).Select (i => Create (name: "p" + i)).ToArray();
+      return Enumerable.Range(1, count).Select(i => Create(name: "p" + i)).ToArray();
     }
   }
 }

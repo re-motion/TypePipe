@@ -32,220 +32,220 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void Implement ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IAddedInterface obj) => obj.AddedMethod());
-      var type = AssembleType<DomainType> (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IAddedInterface obj) => obj.AddedMethod());
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            proxyType.AddInterface (typeof (IAddedInterface));
-            var method = proxyType.GetOrAddImplementation (interfaceMethod);
-            method.SetBody (
+            proxyType.AddInterface(typeof (IAddedInterface));
+            var method = proxyType.GetOrAddImplementation(interfaceMethod);
+            method.SetBody(
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  Assert.That (ctx.HasPreviousBody, Is.False);
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  Assert.That(ctx.HasPreviousBody, Is.False);
 
-                  return Expression.Constant ("implemented");
+                  return Expression.Constant("implemented");
                 });
           });
 
-      var instance = (IAddedInterface) Activator.CreateInstance (type);
+      var instance = (IAddedInterface) Activator.CreateInstance(type);
 
-      Assert.That (instance.AddedMethod(), Is.EqualTo ("implemented"));
+      Assert.That(instance.AddedMethod(), Is.EqualTo("implemented"));
     }
 
     [Test]
     public void Implement_Generic ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(
           (IAddedInterfaceWithGenericMethod obj) => obj.GenericAddedMethod<MemoryStream>());
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            proxyType.AddInterface (typeof (IAddedInterfaceWithGenericMethod));
-            var mutableMethod = proxyType.GetOrAddImplementation (interfaceMethod);
+            proxyType.AddInterface(typeof (IAddedInterfaceWithGenericMethod));
+            var mutableMethod = proxyType.GetOrAddImplementation(interfaceMethod);
 
-            Assert.That (mutableMethod.BaseMethod, Is.Null);
-            Assert.That (mutableMethod.IsGenericMethodDefinition, Is.True);
+            Assert.That(mutableMethod.BaseMethod, Is.Null);
+            Assert.That(mutableMethod.IsGenericMethodDefinition, Is.True);
             var mutableGenericParameter = mutableMethod.MutableGenericParameters.Single();
-            Assert.That (mutableGenericParameter.Name, Is.EqualTo ("TPar"));
-            Assert.That (mutableGenericParameter.GenericParameterAttributes, Is.EqualTo (GenericParameterAttributes.DefaultConstructorConstraint));
-            Assert.That (mutableGenericParameter.GetGenericParameterConstraints(), Is.EqualTo (new[] { typeof (IDisposable) }));
+            Assert.That(mutableGenericParameter.Name, Is.EqualTo("TPar"));
+            Assert.That(mutableGenericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
+            Assert.That(mutableGenericParameter.GetGenericParameterConstraints(), Is.EqualTo(new[] { typeof (IDisposable) }));
 
-            mutableMethod.SetBody (
+            mutableMethod.SetBody(
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  Assert.That (ctx.HasPreviousBody, Is.False);
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  Assert.That(ctx.HasPreviousBody, Is.False);
 
-                  return Expression.Constant ("implemented");
+                  return Expression.Constant("implemented");
                 });
           });
 
-      var method = GetDeclaredMethod (type, "GenericAddedMethod");
-      Assert.That (method.GetBaseDefinition(), Is.SameAs (method));
-      Assert.That (method.IsGenericMethodDefinition, Is.True);
+      var method = GetDeclaredMethod(type, "GenericAddedMethod");
+      Assert.That(method.GetBaseDefinition(), Is.SameAs(method));
+      Assert.That(method.IsGenericMethodDefinition, Is.True);
       var genericParameter = method.GetGenericArguments().Single();
-      Assert.That (genericParameter.GetGenericParameterConstraints(), Is.EquivalentTo (new[] { typeof (object), typeof (IDisposable) }));
-      Assert.That (genericParameter.GenericParameterAttributes, Is.EqualTo (GenericParameterAttributes.DefaultConstructorConstraint));
+      Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EquivalentTo(new[] { typeof (object), typeof (IDisposable) }));
+      Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
 
-      var instance = (IAddedInterfaceWithGenericMethod) Activator.CreateInstance (type);
-      Assert.That (instance.GenericAddedMethod<MemoryStream>(), Is.EqualTo ("implemented"));
+      var instance = (IAddedInterfaceWithGenericMethod) Activator.CreateInstance(type);
+      Assert.That(instance.GenericAddedMethod<MemoryStream>(), Is.EqualTo("implemented"));
     }
 
     [Test]
     public void Implement_InvalidCandidates ()
     {
-      var interfaceMethod1 = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IInvalidCandidates obj) => obj.NonPublicCandidate());
-      var interfaceMethod2 = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IInvalidCandidates obj) => obj.NonVirtualCandidate());
+      var interfaceMethod1 = NormalizingMemberInfoFromExpressionUtility.GetMethod((IInvalidCandidates obj) => obj.NonPublicCandidate());
+      var interfaceMethod2 = NormalizingMemberInfoFromExpressionUtility.GetMethod((IInvalidCandidates obj) => obj.NonVirtualCandidate());
 
-      AssembleType<DomainType> (
+      AssembleType<DomainType>(
           proxyType =>
           {
-            proxyType.AddMethod (
+            proxyType.AddMethod(
                 "NonPublicCandidate", MethodAttributes.Assembly | MethodAttributes.Virtual, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty());
-            proxyType.AddMethod ("NonVirtualCandidate", MethodAttributes.Public, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty());
+            proxyType.AddMethod("NonVirtualCandidate", MethodAttributes.Public, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty());
 
-            proxyType.AddInterface (typeof (IInvalidCandidates));
+            proxyType.AddInterface(typeof (IInvalidCandidates));
 
             var messageFormat = "Interface method '{0}' cannot be implemented because a method with equal name and signature already exists. "
                                 + "Use AddExplicitOverride to create an explicit implementation.";
-            Assert.That (
-                () => proxyType.GetOrAddImplementation (interfaceMethod1),
-                Throws.InvalidOperationException.With.Message.EqualTo (string.Format (messageFormat, interfaceMethod1.Name)));
-            Assert.That (
-                () => proxyType.GetOrAddImplementation (interfaceMethod2),
-                Throws.InvalidOperationException.With.Message.EqualTo (string.Format (messageFormat, interfaceMethod2.Name)));
+            Assert.That(
+                () => proxyType.GetOrAddImplementation(interfaceMethod1),
+                Throws.InvalidOperationException.With.Message.EqualTo(string.Format(messageFormat, interfaceMethod1.Name)));
+            Assert.That(
+                () => proxyType.GetOrAddImplementation(interfaceMethod2),
+                Throws.InvalidOperationException.With.Message.EqualTo(string.Format(messageFormat, interfaceMethod2.Name)));
 
             // Implement the interface, otherwise the type is invalid and cannot be generated.
-            proxyType.AddExplicitOverride (interfaceMethod1, ctx => Expression.Empty());
-            proxyType.AddExplicitOverride (interfaceMethod2, ctx => Expression.Empty());
+            proxyType.AddExplicitOverride(interfaceMethod1, ctx => Expression.Empty());
+            proxyType.AddExplicitOverride(interfaceMethod2, ctx => Expression.Empty());
           });
     }
 
     [Test]
     public void Modify_Implicit ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IDomainInterface obj) => obj.Method());
-      var type = AssembleType<DomainType> (
-          p => p.GetOrAddImplementation (interfaceMethod)
-                .SetBody (ctx => ExpressionHelper.StringConcat (ctx.PreviousBody, Expression.Constant (" modified"))));
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDomainInterface obj) => obj.Method());
+      var type = AssembleType<DomainType>(
+          p => p.GetOrAddImplementation(interfaceMethod)
+                .SetBody(ctx => ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" modified"))));
 
-      var instance = (IDomainInterface) Activator.CreateInstance (type);
+      var instance = (IDomainInterface) Activator.CreateInstance(type);
 
-      Assert.That (instance.Method(), Is.EqualTo ("DomainType.Method modified"));
+      Assert.That(instance.Method(), Is.EqualTo("DomainType.Method modified"));
     }
 
     [Test]
     public void Modify_Implicit_Generic ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition ((IDomainInterface o) => o.GenericMethod<Dev.T>());
-      var type = AssembleType<DomainType> (
-          p => p.GetOrAddImplementation (interfaceMethod)
-                .SetBody (ctx => ExpressionHelper.StringConcat (ctx.PreviousBody, Expression.Constant (" modified"))));
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition((IDomainInterface o) => o.GenericMethod<Dev.T>());
+      var type = AssembleType<DomainType>(
+          p => p.GetOrAddImplementation(interfaceMethod)
+                .SetBody(ctx => ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" modified"))));
 
-      var instance = (IDomainInterface) Activator.CreateInstance (type);
+      var instance = (IDomainInterface) Activator.CreateInstance(type);
 
-      Assert.That (instance.GenericMethod<string> (), Is.EqualTo ("DomainType.GenericMethod String modified"));
+      Assert.That(instance.GenericMethod<string>(), Is.EqualTo("DomainType.GenericMethod String modified"));
     }
 
     [Test]
     public void Modify_Explicit_Added ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IDomainInterface obj) => obj.Method());
-      var type = AssembleType<DomainType> (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDomainInterface obj) => obj.Method());
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.UnrelatedMethod());
-            var explicitImplementation = proxyType.GetOrAddOverride (baseMethod);
-            explicitImplementation.AddExplicitBaseDefinition (interfaceMethod);
+            var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.UnrelatedMethod());
+            var explicitImplementation = proxyType.GetOrAddOverride(baseMethod);
+            explicitImplementation.AddExplicitBaseDefinition(interfaceMethod);
 
-            proxyType.GetOrAddImplementation (interfaceMethod)
-                     .SetBody (ctx => ExpressionHelper.StringConcat (ctx.PreviousBody, Expression.Constant (" modified")));
+            proxyType.GetOrAddImplementation(interfaceMethod)
+                     .SetBody(ctx => ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" modified")));
           });
 
-      var instance = (IDomainInterface) Activator.CreateInstance (type);
+      var instance = (IDomainInterface) Activator.CreateInstance(type);
 
-      Assert.That (instance.Method(), Is.EqualTo ("DomainType.UnrelatedMethod modified"));
+      Assert.That(instance.Method(), Is.EqualTo("DomainType.UnrelatedMethod modified"));
     }
 
     [Test]
     public void Modify_Explicit_Existing ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IDomainInterface obj) => obj.ExplicitlyImplemented());
-      Assert.That (
-          () => AssembleType<DomainType> (p => p.GetOrAddImplementation (interfaceMethod)),
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDomainInterface obj) => obj.ExplicitlyImplemented());
+      Assert.That(
+          () => AssembleType<DomainType>(p => p.GetOrAddImplementation(interfaceMethod)),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "Cannot re-implement interface method 'ExplicitlyImplemented' because its base implementation on 'DomainType' is not accessible."));
     }
 
     [Test]
     public void Modify_Explicit_ExistingOnBase ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IBaseInterface obj) => obj.ExplicitlyImplemented());
-      Assert.That (
-          () => AssembleType<DomainType> (p => p.GetOrAddImplementation (interfaceMethod)),
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IBaseInterface obj) => obj.ExplicitlyImplemented());
+      Assert.That(
+          () => AssembleType<DomainType>(p => p.GetOrAddImplementation(interfaceMethod)),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "Cannot re-implement interface method 'ExplicitlyImplemented' because its base implementation on 'DomainTypeBase' is not accessible."));
     }
 
     [Test]
     public void Override_Implicit ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IBaseInterface obj) => obj.BaseMethod());
-      var type = AssembleType<DomainType> (
-          p => p.GetOrAddImplementation (interfaceMethod)
-                .SetBody (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IBaseInterface obj) => obj.BaseMethod());
+      var type = AssembleType<DomainType>(
+          p => p.GetOrAddImplementation(interfaceMethod)
+                .SetBody(
                     ctx =>
                     {
-                      Assert.That (ctx.HasBaseMethod, Is.True);
-                      return ExpressionHelper.StringConcat (ctx.PreviousBody, Expression.Constant (" implicitly overridden"));
+                      Assert.That(ctx.HasBaseMethod, Is.True);
+                      return ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" implicitly overridden"));
                     }));
 
-      var instance = (IBaseInterface) Activator.CreateInstance (type);
+      var instance = (IBaseInterface) Activator.CreateInstance(type);
 
-      Assert.That (instance.BaseMethod(), Is.EqualTo ("DomainTypeBase.BaseMethod implicitly overridden"));
+      Assert.That(instance.BaseMethod(), Is.EqualTo("DomainTypeBase.BaseMethod implicitly overridden"));
     }
 
     [Test]
     public void Override_Implicit_Generic ()
     {
       var interfaceMethod =
-          NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition ((IBaseInterface o) => o.GenericBaseMethod<Dev.T>());
-      var type = AssembleType<DomainType> (
-          p => p.GetOrAddImplementation (interfaceMethod)
-                .SetBody (
+          NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition((IBaseInterface o) => o.GenericBaseMethod<Dev.T>());
+      var type = AssembleType<DomainType>(
+          p => p.GetOrAddImplementation(interfaceMethod)
+                .SetBody(
                     ctx =>
                     {
-                      Assert.That (ctx.HasBaseMethod, Is.True);
-                      return ExpressionHelper.StringConcat (ctx.PreviousBody, Expression.Constant (" implicitly overridden"));
+                      Assert.That(ctx.HasBaseMethod, Is.True);
+                      return ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" implicitly overridden"));
                     }));
 
-      var instance = (IBaseInterface) Activator.CreateInstance (type);
+      var instance = (IBaseInterface) Activator.CreateInstance(type);
 
-      Assert.That (instance.GenericBaseMethod<int> (), Is.EqualTo ("DomainType.GenericBaseMethod Int32 implicitly overridden"));
+      Assert.That(instance.GenericBaseMethod<int>(), Is.EqualTo("DomainType.GenericBaseMethod Int32 implicitly overridden"));
     }
 
     [Test]
     public void Override_Explicit_ShadowedBase ()
     {
-      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IBaseInterface obj) => obj.ShadowedBaseMethod());
-      var type = AssembleType<DomainType> (
+      var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IBaseInterface obj) => obj.ShadowedBaseMethod());
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var method = proxyType.GetOrAddImplementation (interfaceMethod);
-            method.SetBody (
+            var method = proxyType.GetOrAddImplementation(interfaceMethod);
+            method.SetBody(
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  return ExpressionHelper.StringConcat (ctx.PreviousBody, Expression.Constant (" explicitly overridden"));
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  return ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" explicitly overridden"));
                 });
           });
 
-      var instance = (IBaseInterface) Activator.CreateInstance (type);
+      var instance = (IBaseInterface) Activator.CreateInstance(type);
 
-      Assert.That (instance.ShadowedBaseMethod(), Is.EqualTo ("DomainTypeBase.ShadowedBaseMethod explicitly overridden"));
+      Assert.That(instance.ShadowedBaseMethod(), Is.EqualTo("DomainTypeBase.ShadowedBaseMethod explicitly overridden"));
     }
 
     public class DomainTypeBase : IBaseInterface

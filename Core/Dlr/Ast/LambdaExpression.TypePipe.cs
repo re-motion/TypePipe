@@ -36,17 +36,17 @@ namespace Remotion.TypePipe.Dlr.Ast
       if (body == Body && parameters == Parameters)
         return this;
 
-      return Expression.Lambda (Type, body, Name, TailCall, parameters);
+      return Expression.Lambda(Type, body, Name, TailCall, parameters);
     }
 
     protected internal override Expression Accept (ExpressionVisitor visitor)
     {
-      return visitor.VisitLambda (this);
+      return visitor.VisitLambda(this);
     }
 
     internal LambdaExpression Accept (StackSpiller spiller)
     {
-      return spiller.Rewrite (this);
+      return spiller.Rewrite(this);
     }
   }
 }

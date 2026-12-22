@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       parameters = parameters ?? ParameterDeclaration.None;
       body = body ?? Expression.Empty();
 
-      return new MutableConstructorInfo (declaringType, attributes, parameters, body);
+      return new MutableConstructorInfo(declaringType, attributes, parameters, body);
     }
   }
 }

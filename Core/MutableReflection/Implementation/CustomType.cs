@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   [DebuggerDisplay ("{ToDebugString(),nq}")]
   public abstract class CustomType : Type, ICustomAttributeDataProvider
   {
-    private readonly IMemberSelector _memberSelector = new MemberSelector (new BindingFlagsEvaluator());
+    private readonly IMemberSelector _memberSelector = new MemberSelector(new BindingFlagsEvaluator());
 
     private readonly string _name;
     private readonly string _namespace;
@@ -54,10 +54,10 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
         Type genericTypeDefinition,
         IEnumerable<Type> typeArguments)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       // Namespace may be null.
       // Generic type definition may be null (for non-generic types and generic type definitions).
-      ArgumentUtility.CheckNotNull (nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNull(nameof(typeArguments), typeArguments);
 
       _name = name;
       _namespace = @namespace;
@@ -65,7 +65,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       _genericTypeDefinition = genericTypeDefinition;
       _typeArguments = typeArguments.ToList().AsReadOnly();
 
-      Assertion.IsTrue (genericTypeDefinition == null || genericTypeDefinition.GetGenericArguments ().Length == _typeArguments.Count);
+      Assertion.IsTrue(genericTypeDefinition == null || genericTypeDefinition.GetGenericArguments().Length == _typeArguments.Count);
     }
 
     public abstract IEnumerable<ICustomAttributeData> GetCustomAttributeData ();
@@ -85,8 +85,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     protected void SetBaseType (Type baseType)
     {
-      Assertion.IsTrue (baseType != null || _attributes.IsSet (TypeAttributes.Interface));
-      Assertion.IsTrue (baseType == null || _attributes.IsSet (TypeAttributes.ClassSemanticsMask, TypeAttributes.Class) || baseType.IsClass);
+      Assertion.IsTrue(baseType != null || _attributes.IsSet(TypeAttributes.Interface));
+      Assertion.IsTrue(baseType == null || _attributes.IsSet(TypeAttributes.ClassSemanticsMask, TypeAttributes.Class) || baseType.IsClass);
 
       _baseType = baseType;
     }
@@ -136,20 +136,20 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       {
         var name = new StringBuilder();
 
-        if (!string.IsNullOrEmpty (_namespace))
+        if (!string.IsNullOrEmpty(_namespace))
         {
-          name.Append (_namespace);
-          name.Append ('.');
+          name.Append(_namespace);
+          name.Append('.');
         }
 
-        var declaringTypes = EnumerableExtensions.CreateSequence<Type> (this, x => x.DeclaringType).Reverse();
-        name.Append (string.Join ("+", declaringTypes.Select (t => t.Name)));
+        var declaringTypes = EnumerableExtensions.CreateSequence<Type>(this, x => x.DeclaringType).Reverse();
+        name.Append(string.Join("+", declaringTypes.Select(t => t.Name)));
 
         if (IsGenericType)
         {
-          name.Append ('[');
-          name.Append (string.Join (",", _typeArguments.Select (t => '[' + t.AssemblyQualifiedName + ']')));
-          name.Append (']');
+          name.Append('[');
+          name.Append(string.Join(",", _typeArguments.Select(t => '[' + t.AssemblyQualifiedName + ']')));
+          name.Append(']');
         }
 
         return name.ToString();
@@ -174,7 +174,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     public override Type GetGenericTypeDefinition ()
     {
       if (!IsGenericType)
-        throw new InvalidOperationException ("GetGenericTypeDefinition can only be called on generic types (IsGenericType must be true).");
+        throw new InvalidOperationException("GetGenericTypeDefinition can only be called on generic types (IsGenericType must be true).");
 
       return _genericTypeDefinition ?? this;
     }
@@ -186,12 +186,12 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override Type MakeGenericType (params Type[] typeArguments)
     {
-      ArgumentUtility.CheckNotNullOrItemsNull (nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNullOrItemsNull(nameof(typeArguments), typeArguments);
 
       if (!IsGenericTypeDefinition)
-        throw new InvalidOperationException ("MakeGenericType can only be called on generic type definitions (IsGenericTypeDefinition must be true).");
+        throw new InvalidOperationException("MakeGenericType can only be called on generic type definitions (IsGenericTypeDefinition must be true).");
 
-      return this.MakeTypePipeGenericType (typeArguments);
+      return this.MakeTypePipeGenericType(typeArguments);
     }
 
     /// <summary>
@@ -199,7 +199,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     /// </summary>
     public override bool Equals (object other)
     {
-      return ReferenceEquals (this, other);
+      return ReferenceEquals(this, other);
     }
 
     /// <summary>
@@ -207,7 +207,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     /// </summary>
     public override bool Equals (Type other)
     {
-      return object.ReferenceEquals (this, other);
+      return object.ReferenceEquals(this, other);
     }
 
     /// <summary>
@@ -215,7 +215,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     /// </summary>
     public override int GetHashCode ()
     {
-      return RuntimeHelpers.GetHashCode (this);
+      return RuntimeHelpers.GetHashCode(this);
     }
 
     public override Type GetElementType ()
@@ -225,49 +225,49 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override Type MakeByRefType ()
     {
-      return new ByRefType (this);
+      return new ByRefType(this);
     }
 
     public override Type MakeArrayType ()
     {
-      return new VectorType (this);
+      return new VectorType(this);
     }
 
     public override Type MakeArrayType (int rank)
     {
       if (rank <= 0)
-        throw new ArgumentOutOfRangeException (nameof(rank), "Array rank must be greater than zero.");
+        throw new ArgumentOutOfRangeException(nameof(rank), "Array rank must be greater than zero.");
 
-      return new MultiDimensionalArrayType (this, rank);
+      return new MultiDimensionalArrayType(this, rank);
     }
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (bool inherit)
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (this, inherit);
+      return TypePipeCustomAttributeData.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (bool inherit)
     {
-      return CustomAttributeFinder.GetCustomAttributes (this, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.GetCustomAttributes (this, attributeType, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, attributeType, inherit);
     }
 
     public override bool IsDefined (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.IsDefined (this, attributeType, inherit);
+      return CustomAttributeFinder.IsDefined(this, attributeType, inherit);
     }
 
     public override Type[] GetNestedTypes (BindingFlags bindingAttr)
     {
-      return _memberSelector.SelectTypes (GetAllNestedTypes(), bindingAttr).ToArray();
+      return _memberSelector.SelectTypes(GetAllNestedTypes(), bindingAttr).ToArray();
     }
 
     public override Type GetNestedType (string name, BindingFlags bindingAttr)
@@ -277,9 +277,9 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       // Note that a generic type definition is not instantiated (at least not fully) and should "stay" a generic type definition.
       // See MethodOnTypeInstantiation constructor and GetGenericMethodDefinition. (Should work similiar for NestedTypeOnTypeInstantiation).
       // Create an integration test for this!
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
 
-      return _memberSelector.SelectSingleType (GetAllNestedTypes(), bindingAttr, name);
+      return _memberSelector.SelectSingleType(GetAllNestedTypes(), bindingAttr, name);
     }
 
     public override Type[] GetInterfaces ()
@@ -289,30 +289,30 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override Type GetInterface (string name, bool ignoreCase)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
 
       var comparisonMode = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-      var interfaces = GetAllInterfaces().Where (iface => iface.Name.Equals (name, comparisonMode)).ToArray();
+      var interfaces = GetAllInterfaces().Where(iface => iface.Name.Equals(name, comparisonMode)).ToArray();
       if (interfaces.Length > 1)
-        throw new AmbiguousMatchException (string.Format ("Ambiguous interface name '{0}'.", name));
+        throw new AmbiguousMatchException(string.Format("Ambiguous interface name '{0}'.", name));
       return interfaces.SingleOrDefault();
     }
 
     public override FieldInfo[] GetFields (BindingFlags bindingAttr)
     {
-      return _memberSelector.SelectFields (GetAllFields(), bindingAttr, this).ToArray();
+      return _memberSelector.SelectFields(GetAllFields(), bindingAttr, this).ToArray();
     }
 
     public override FieldInfo GetField (string name, BindingFlags bindingAttr)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
 
-      return _memberSelector.SelectSingleField (GetAllFields(), bindingAttr, name, this);
+      return _memberSelector.SelectSingleField(GetAllFields(), bindingAttr, name, this);
     }
 
     public override ConstructorInfo[] GetConstructors (BindingFlags bindingAttr)
     {
-      return _memberSelector.SelectMethods (GetAllConstructors(), bindingAttr, this).ToArray();
+      return _memberSelector.SelectMethods(GetAllConstructors(), bindingAttr, this).ToArray();
     }
 
     public override MethodInfo[] GetMethods (BindingFlags bindingAttr)
@@ -322,24 +322,24 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       if (bindingAttr == allBindingFlags)
         return GetAllMethods().ToArray();
 
-      return _memberSelector.SelectMethods (GetAllMethods(), bindingAttr, this).ToArray();
+      return _memberSelector.SelectMethods(GetAllMethods(), bindingAttr, this).ToArray();
     }
 
     public override PropertyInfo[] GetProperties (BindingFlags bindingAttr)
     {
-      return _memberSelector.SelectProperties (GetAllProperties(), bindingAttr, this).ToArray();
+      return _memberSelector.SelectProperties(GetAllProperties(), bindingAttr, this).ToArray();
     }
 
     public override EventInfo[] GetEvents (BindingFlags bindingAttr)
     {
-      return _memberSelector.SelectEvents (GetAllEvents(), bindingAttr, this).ToArray();
+      return _memberSelector.SelectEvents(GetAllEvents(), bindingAttr, this).ToArray();
     }
 
     public override EventInfo GetEvent (string name, BindingFlags bindingAttr)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
 
-      return _memberSelector.SelectSingleEvent (GetAllEvents(), bindingAttr, name, this);
+      return _memberSelector.SelectSingleEvent(GetAllEvents(), bindingAttr, name, this);
     }
 
     protected override TypeAttributes GetAttributeFlagsImpl ()
@@ -351,7 +351,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
         BindingFlags bindingAttr, Binder binderOrNull, CallingConventions callConvention, Type[] typesOrNull, ParameterModifier[] modifiersOrNull)
     {
       var binder = binderOrNull ?? DefaultBinder;
-      return _memberSelector.SelectSingleMethod (GetAllConstructors(), binder, bindingAttr, null, this, typesOrNull, modifiersOrNull);
+      return _memberSelector.SelectSingleMethod(GetAllConstructors(), binder, bindingAttr, null, this, typesOrNull, modifiersOrNull);
     }
 
     protected override MethodInfo GetMethodImpl (
@@ -364,14 +364,14 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     {
       // TODO 4836: Consider CallingConventions.
       var binder = binderOrNull ?? DefaultBinder;
-      return _memberSelector.SelectSingleMethod (GetAllMethods(), binder, bindingAttr, name, this, typesOrNull, modifiersOrNull);
+      return _memberSelector.SelectSingleMethod(GetAllMethods(), binder, bindingAttr, name, this, typesOrNull, modifiersOrNull);
     }
 
     protected override PropertyInfo GetPropertyImpl (
         string name, BindingFlags bindingAttr, Binder binderOrNull, Type returnTypeOrNull, Type[] typesOrNull, ParameterModifier[] modifiersOrNull)
     {
       var binder = binderOrNull ?? DefaultBinder;
-      return _memberSelector.SelectSingleProperty (GetAllProperties(), binder, bindingAttr, name, this, returnTypeOrNull, typesOrNull, modifiersOrNull);
+      return _memberSelector.SelectSingleProperty(GetAllProperties(), binder, bindingAttr, name, this, returnTypeOrNull, typesOrNull, modifiersOrNull);
     }
 
     protected override bool HasElementTypeImpl ()
@@ -416,12 +416,12 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override string ToString ()
     {
-      return SignatureDebugStringGenerator.GetTypeSignature (this);
+      return SignatureDebugStringGenerator.GetTypeSignature(this);
     }
 
     public string ToDebugString ()
     {
-      return string.Format ("{0} = \"{1}\"", GetType ().Name, ToString ());
+      return string.Format("{0} = \"{1}\"", GetType().Name, ToString());
     }
 
     #region Members supported only by generic parameters
@@ -435,22 +435,22 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override MethodBase DeclaringMethod
     {
-      get { throw new InvalidOperationException ("Property DeclaringMethod" + c_noGenericParameterMessage); }
+      get { throw new InvalidOperationException("Property DeclaringMethod" + c_noGenericParameterMessage); }
     }
 
     public override int GenericParameterPosition
     {
-      get { throw new InvalidOperationException ("Property GenericParameterPosition" + c_noGenericParameterMessage); }
+      get { throw new InvalidOperationException("Property GenericParameterPosition" + c_noGenericParameterMessage); }
     }
 
     public override GenericParameterAttributes GenericParameterAttributes
     {
-      get { throw new InvalidOperationException ("Property GenericParameterAttributes" + c_noGenericParameterMessage); }
+      get { throw new InvalidOperationException("Property GenericParameterAttributes" + c_noGenericParameterMessage); }
     }
 
     public override Type[] GetGenericParameterConstraints ()
     {
-      throw new InvalidOperationException ("Method GetGenericParameterConstraints" + c_noGenericParameterMessage);
+      throw new InvalidOperationException("Method GetGenericParameterConstraints" + c_noGenericParameterMessage);
     }
 
     #endregion
@@ -459,7 +459,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override MemberInfo[] GetMembers (BindingFlags bindingAttr)
     {
-      throw new NotImplementedException ();
+      throw new NotImplementedException();
     }
 
     public override MemberInfo[] GetMember (string name, MemberTypes type, BindingFlags bindingAttr)
@@ -485,7 +485,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     {
       get
       {
-        throw new NotSupportedException (
+        throw new NotSupportedException(
             "Property UnderlyingSystemType is not supported. "
             + "Use a replacement method from class TypeExtensions (e.g. IsTypePipeAssignableFrom) to avoid accessing the property.");
       }
@@ -493,52 +493,52 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override Type ReflectedType
     {
-      get { throw new NotSupportedException ("Property ReflectedType is not supported."); }
+      get { throw new NotSupportedException("Property ReflectedType is not supported."); }
     }
 
     public override int MetadataToken
     {
-      get { throw new NotSupportedException ("Property MetadataToken is not supported."); }
+      get { throw new NotSupportedException("Property MetadataToken is not supported."); }
     }
 
     public override Guid GUID
     {
-      get { throw new NotSupportedException ("Property GUID is not supported."); }
+      get { throw new NotSupportedException("Property GUID is not supported."); }
     }
 
     public override StructLayoutAttribute StructLayoutAttribute
     {
-      get { throw new NotSupportedException ("Property StructLayoutAttribute is not supported."); }
+      get { throw new NotSupportedException("Property StructLayoutAttribute is not supported."); }
     }
 
     public override RuntimeTypeHandle TypeHandle
     {
-      get { throw new NotSupportedException ("Property TypeHandle is not supported."); }
+      get { throw new NotSupportedException("Property TypeHandle is not supported."); }
     }
 
     public override InterfaceMapping GetInterfaceMap (Type interfaceType)
     {
-      throw new NotSupportedException ("Method GetInterfaceMap is not supported.");
+      throw new NotSupportedException("Method GetInterfaceMap is not supported.");
     }
 
     public override MemberInfo[] GetDefaultMembers ()
     {
-      throw new NotSupportedException ("Method GetDefaultMembers is not supported.");
+      throw new NotSupportedException("Method GetDefaultMembers is not supported.");
     }
 
     public override object InvokeMember (string name, BindingFlags invokeAttr, Binder binderOrNull, object target, object[] args, ParameterModifier[] modifiers, CultureInfo culture, string[] namedParameters)
     {
-      throw new NotSupportedException ("Method InvokeMember is not supported.");
+      throw new NotSupportedException("Method InvokeMember is not supported.");
     }
 
     public override Type MakePointerType ()
     {
-      throw new NotSupportedException ("Method MakePointerType is not supported.");
+      throw new NotSupportedException("Method MakePointerType is not supported.");
     }
 
     public override int GetArrayRank ()
     {
-      throw new NotSupportedException ("Method GetArrayRank is not supported.");
+      throw new NotSupportedException("Method GetArrayRank is not supported.");
     }
 
     #endregion

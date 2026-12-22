@@ -38,18 +38,18 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     {
       var requestedType = ReflectionObjectMother.GetSomeType();
 
-      Assert.That (_provider.GetID (requestedType), Is.Null);
+      Assert.That(_provider.GetID(requestedType), Is.Null);
     }
 
     [Test]
     public void GetExpression ()
     {
-      var result = _provider.GetExpression (id: null);
+      var result = _provider.GetExpression(id: null);
 
-      Assert.That (result, Is.TypeOf<ConstantExpression>());
+      Assert.That(result, Is.TypeOf<ConstantExpression>());
       var constantExpression = (ConstantExpression) result;
-      Assert.That (constantExpression.Type, Is.SameAs (typeof (object)));
-      Assert.That (constantExpression.Value, Is.Null);
+      Assert.That(constantExpression.Type, Is.SameAs(typeof (object)));
+      Assert.That(constantExpression.Value, Is.Null);
     }
   }
 }

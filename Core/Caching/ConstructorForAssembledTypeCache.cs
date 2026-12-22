@@ -50,8 +50,8 @@ namespace Remotion.TypePipe.Caching
 
     public ConstructorForAssembledTypeCache (ITypeAssembler typeAssembler, IConstructorDelegateFactory constructorDelegateFactory)
     {
-      ArgumentUtility.CheckNotNull (nameof(typeAssembler), typeAssembler);
-      ArgumentUtility.CheckNotNull (nameof(constructorDelegateFactory), constructorDelegateFactory);
+      ArgumentUtility.CheckNotNull(nameof(typeAssembler), typeAssembler);
+      ArgumentUtility.CheckNotNull(nameof(constructorDelegateFactory), constructorDelegateFactory);
 
       _typeAssembler = typeAssembler;
       _constructorDelegateFactory = constructorDelegateFactory;
@@ -60,18 +60,18 @@ namespace Remotion.TypePipe.Caching
 
     public Delegate GetOrCreateConstructorCall (Type assembledType, Type delegateType, bool allowNonPublic)
     {
-      ArgumentUtility.CheckNotNull (nameof(assembledType), assembledType);
-      ArgumentUtility.CheckNotNullAndTypeIsAssignableFrom (nameof(delegateType), delegateType, typeof (Delegate));
+      ArgumentUtility.CheckNotNull(nameof(assembledType), assembledType);
+      ArgumentUtility.CheckNotNullAndTypeIsAssignableFrom(nameof(delegateType), delegateType, typeof (Delegate));
 
-      var reverseConstructionKey = new ConstructorForAssembledTypeCacheKey (assembledType, delegateType, allowNonPublic);
+      var reverseConstructionKey = new ConstructorForAssembledTypeCacheKey(assembledType, delegateType, allowNonPublic);
 
-      return _constructorCalls.GetOrAdd (reverseConstructionKey, _createConstructorCallFunc);
+      return _constructorCalls.GetOrAdd(reverseConstructionKey, _createConstructorCallFunc);
     }
 
     private Delegate CreateConstructorCall (ConstructorForAssembledTypeCacheKey key)
     {
-      var requestedType = _typeAssembler.GetRequestedType (key.AssembledType);
-      return _constructorDelegateFactory.CreateConstructorCall (requestedType, key.AssembledType, key.DelegateType, key.AllowNonPublic);
+      var requestedType = _typeAssembler.GetRequestedType(key.AssembledType);
+      return _constructorDelegateFactory.CreateConstructorCall(requestedType, key.AssembledType, key.DelegateType, key.AllowNonPublic);
     }
   }
 }

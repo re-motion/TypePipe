@@ -37,20 +37,20 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       _elementType = CustomTypeObjectMother.Create();
 
-      _type = new VectorType (_elementType);
+      _type = new VectorType(_elementType);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_type.GetElementType(), Is.SameAs (_elementType));
-      Assert.That (_type.GetArrayRank(), Is.EqualTo (1));
+      Assert.That(_type.GetElementType(), Is.SameAs(_elementType));
+      Assert.That(_type.GetArrayRank(), Is.EqualTo(1));
     }
 
     [Test]
     public void GetAllInterfaces ()
     {
-      var result = _type.GetInterfaces ();
+      var result = _type.GetInterfaces();
 
       var expectedInterfaces =
           new[]
@@ -58,11 +58,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
               typeof (ICloneable), typeof (IList), typeof (ICollection), typeof (IEnumerable),
               typeof (IStructuralComparable),
               typeof (IStructuralEquatable),
-              typeof (IList<>).MakeTypePipeGenericType (_elementType),
-              typeof (ICollection<>).MakeTypePipeGenericType (_elementType),
-              typeof (IEnumerable<>).MakeTypePipeGenericType (_elementType)
+              typeof (IList<>).MakeTypePipeGenericType(_elementType),
+              typeof (ICollection<>).MakeTypePipeGenericType(_elementType),
+              typeof (IEnumerable<>).MakeTypePipeGenericType(_elementType)
           };
-      Assert.That (result, Is.EquivalentTo (expectedInterfaces));
+      Assert.That(result, Is.EquivalentTo(expectedInterfaces));
     }
 
     [Test]
@@ -70,9 +70,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var expectedConstructors = new[] { ".ctor(length), System.Void(System.Int32)" };
 
-      var result = _type.GetAllConstructors().Select (c => ArrayTypeBaseTest.NameAndSignatureProvider (c));
+      var result = _type.GetAllConstructors().Select(c => ArrayTypeBaseTest.NameAndSignatureProvider(c));
 
-      Assert.That (result, Is.EqualTo (expectedConstructors));
+      Assert.That(result, Is.EqualTo(expectedConstructors));
     }
   }
 }

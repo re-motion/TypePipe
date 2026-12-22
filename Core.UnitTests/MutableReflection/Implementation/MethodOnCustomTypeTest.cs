@@ -46,29 +46,29 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _attributes = (MethodAttributes) 7;
       _typeArguments = new[] { ReflectionObjectMother.GetSomeType() };
       _returnType = ReflectionObjectMother.GetSomeType();
-      _parameters = ParameterDeclarationObjectMother.CreateMultiple (2);
+      _parameters = ParameterDeclarationObjectMother.CreateMultiple(2);
 
-      _method = new MethodOnCustomType (_declaringType, _name, _attributes, _typeArguments, _returnType, _parameters);
+      _method = new MethodOnCustomType(_declaringType, _name, _attributes, _typeArguments, _returnType, _parameters);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_method.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_method.Name, Is.EqualTo (_name));
-      Assert.That (_method.Attributes, Is.EqualTo (_attributes));
-      Assert.That (_method.GetGenericArguments(), Is.EqualTo (_typeArguments));
-      CustomParameterInfoTest.CheckParameter (_method.ReturnParameter, _method, -1, null, _returnType, ParameterAttributes.None);
+      Assert.That(_method.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_method.Name, Is.EqualTo(_name));
+      Assert.That(_method.Attributes, Is.EqualTo(_attributes));
+      Assert.That(_method.GetGenericArguments(), Is.EqualTo(_typeArguments));
+      CustomParameterInfoTest.CheckParameter(_method.ReturnParameter, _method, -1, null, _returnType, ParameterAttributes.None);
       var parameters = _method.GetParameters();
-      Assert.That (parameters, Has.Length.EqualTo (2));
-      CustomParameterInfoTest.CheckParameter (parameters[0], _method, 0, _parameters[0].Name, _parameters[0].Type, _parameters[0].Attributes);
-      CustomParameterInfoTest.CheckParameter (parameters[1], _method, 1, _parameters[1].Name, _parameters[1].Type, _parameters[1].Attributes);
+      Assert.That(parameters, Has.Length.EqualTo(2));
+      CustomParameterInfoTest.CheckParameter(parameters[0], _method, 0, _parameters[0].Name, _parameters[0].Type, _parameters[0].Attributes);
+      CustomParameterInfoTest.CheckParameter(parameters[1], _method, 1, _parameters[1].Name, _parameters[1].Type, _parameters[1].Attributes);
     }
 
     [Test]
     public void GetCustomAttributeData ()
     {
-      Assert.That (_method.GetCustomAttributeData (), Is.Empty);
+      Assert.That(_method.GetCustomAttributeData(), Is.Empty);
     }
   }
 }

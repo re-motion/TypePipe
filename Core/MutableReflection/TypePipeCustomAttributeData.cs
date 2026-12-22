@@ -43,141 +43,141 @@ namespace Remotion.TypePipe.MutableReflection
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (MemberInfo member, bool inherit = false)
     {
-      ArgumentUtility.CheckNotNull (nameof(member), member);
+      ArgumentUtility.CheckNotNull(nameof(member), member);
 
       switch (member.MemberType)
       {
         case MemberTypes.TypeInfo:
         case MemberTypes.NestedType:
-          return GetCustomAttributes ((Type) member, inherit);
+          return GetCustomAttributes((Type) member, inherit);
         case MemberTypes.Field:
-          return GetCustomAttributes ((FieldInfo) member);
+          return GetCustomAttributes((FieldInfo) member);
         case MemberTypes.Constructor:
-          return GetCustomAttributes ((ConstructorInfo) member);
+          return GetCustomAttributes((ConstructorInfo) member);
         case MemberTypes.Method:
-          return GetCustomAttributes ((MethodInfo) member, inherit);
+          return GetCustomAttributes((MethodInfo) member, inherit);
         case MemberTypes.Property:
-          return GetCustomAttributes ((PropertyInfo) member, inherit);
+          return GetCustomAttributes((PropertyInfo) member, inherit);
         case MemberTypes.Event:
-          return GetCustomAttributes ((EventInfo) member, inherit);
+          return GetCustomAttributes((EventInfo) member, inherit);
         case MemberTypes.Custom:
-          throw new NotSupportedException ("Member type 'Custom' is not supported.");
+          throw new NotSupportedException("Member type 'Custom' is not supported.");
         default:
-          throw new Exception ("unreachable");
+          throw new Exception("unreachable");
       }
     }
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (Type type, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      return GetCachedAttributes (type, inherit, s_baseTypeProvider);
+      return GetCachedAttributes(type, inherit, s_baseTypeProvider);
     }
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (FieldInfo field)
     {
-      ArgumentUtility.CheckNotNull (nameof(field), field);
+      ArgumentUtility.CheckNotNull(nameof(field), field);
 
-      return GetCachedAttributes (field, inherit: false, baseMemberProvider: null);
+      return GetCachedAttributes(field, inherit: false, baseMemberProvider: null);
     }
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (ConstructorInfo constructor)
     {
-      ArgumentUtility.CheckNotNull (nameof(constructor), constructor);
+      ArgumentUtility.CheckNotNull(nameof(constructor), constructor);
 
-      return GetCachedAttributes (constructor, inherit: false, baseMemberProvider: null);
+      return GetCachedAttributes(constructor, inherit: false, baseMemberProvider: null);
     }
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (MethodInfo method, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
-      return GetCachedAttributes (method, inherit, s_baseMethodProvider);
+      return GetCachedAttributes(method, inherit, s_baseMethodProvider);
     }
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (PropertyInfo property, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(property), property);
+      ArgumentUtility.CheckNotNull(nameof(property), property);
 
-      return GetCachedAttributes (property, inherit, s_basePropertyProvider);
+      return GetCachedAttributes(property, inherit, s_basePropertyProvider);
     }
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (EventInfo @event, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(@event), @event);
+      ArgumentUtility.CheckNotNull(nameof(@event), @event);
 
-      return GetCachedAttributes (@event, inherit, s_baseEventProvider);
+      return GetCachedAttributes(@event, inherit, s_baseEventProvider);
     }
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (ParameterInfo parameter)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameter), parameter);
+      ArgumentUtility.CheckNotNull(nameof(parameter), parameter);
 
-      return GetCachedAttributes (parameter, s_customAttributeDataRetriever.GetCustomAttributeData);
+      return GetCachedAttributes(parameter, s_customAttributeDataRetriever.GetCustomAttributeData);
     }
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (Assembly assembly)
     {
-      ArgumentUtility.CheckNotNull (nameof(assembly), assembly);
+      ArgumentUtility.CheckNotNull(nameof(assembly), assembly);
 
-      return GetCachedAttributes (assembly, s_customAttributeDataRetriever.GetCustomAttributeData);
+      return GetCachedAttributes(assembly, s_customAttributeDataRetriever.GetCustomAttributeData);
     }
 
     public static IEnumerable<ICustomAttributeData> GetCustomAttributes (Module module)
     {
-      ArgumentUtility.CheckNotNull (nameof(module), module);
+      ArgumentUtility.CheckNotNull(nameof(module), module);
 
-      return GetCachedAttributes (module, s_customAttributeDataRetriever.GetCustomAttributeData);
+      return GetCachedAttributes(module, s_customAttributeDataRetriever.GetCustomAttributeData);
     }
 
     private static IReadOnlyCollection<ICustomAttributeData> GetCachedAttributes<T> (
         T target, Func<T, IEnumerable<ICustomAttributeData>> attributeDataRetriever)
         where T : ICustomAttributeProvider
     {
-      var key = new CustomAttributeDataCacheKey (target, inherit: false);
+      var key = new CustomAttributeDataCacheKey(target, inherit: false);
 
       // Optimization: Do not extract code duplication into method with Func parameters. This would require creating a closure that captures
       // variables from an outer scope, which is expensive.
       IReadOnlyCollection<ICustomAttributeData> attributes;
-      if (s_cache.TryGetValue (key, out attributes))
+      if (s_cache.TryGetValue(key, out attributes))
         return attributes;
 
-      return s_cache.GetOrAdd (key, k => attributeDataRetriever ((T) k.AttributeTarget).ToList().AsReadOnly());
+      return s_cache.GetOrAdd(key, k => attributeDataRetriever((T) k.AttributeTarget).ToList().AsReadOnly());
     }
 
     private static IReadOnlyCollection<ICustomAttributeData> GetCachedAttributes<T> (T member, bool inherit, Func<T, T> baseMemberProvider)
         where T : MemberInfo
     {
       if (member is IMutableMember)
-        return GetAttributes (member, inherit, baseMemberProvider);
+        return GetAttributes(member, inherit, baseMemberProvider);
 
-      var key = new CustomAttributeDataCacheKey (member, inherit);
+      var key = new CustomAttributeDataCacheKey(member, inherit);
 
       // Optimization: Do not extract code duplication into method with Func parameters. This would require creating a closure that captures
       // variables from an outer scope, which is expensive.
       IReadOnlyCollection<ICustomAttributeData> attributes;
-      if (s_cache.TryGetValue (key, out attributes))
+      if (s_cache.TryGetValue(key, out attributes))
         return attributes;
 
-      return s_cache.GetOrAdd (key, k => GetAttributes ((T) k.AttributeTarget, k.Inherit, baseMemberProvider));
+      return s_cache.GetOrAdd(key, k => GetAttributes((T) k.AttributeTarget, k.Inherit, baseMemberProvider));
     }
 
     private static IReadOnlyCollection<ICustomAttributeData> GetAttributes<T> (T member, bool inherit, Func<T, T> baseMemberProvider)
         where T : MemberInfo
     {
-      var attributes = s_customAttributeDataRetriever.GetCustomAttributeData (member);
+      var attributes = s_customAttributeDataRetriever.GetCustomAttributeData(member);
       if (!inherit)
         return attributes.ToList().AsReadOnly();
 
-      var baseMember = baseMemberProvider (member);
+      var baseMember = baseMemberProvider(member);
       if (baseMember == null)
         return attributes.ToList().AsReadOnly();
 
-      var inheritedAttributes = GetCachedAttributes (baseMember, true, baseMemberProvider)
-          .Where (a => AttributeUtility.IsAttributeInherited (a.Type));
+      var inheritedAttributes = GetCachedAttributes(baseMember, true, baseMemberProvider)
+          .Where(a => AttributeUtility.IsAttributeInherited(a.Type));
 
-      var allAttributes = attributes.Concat (inheritedAttributes);
-      return EvaluateAllowMultiple (allAttributes).ToList().AsReadOnly();
+      var allAttributes = attributes.Concat(inheritedAttributes);
+      return EvaluateAllowMultiple(allAttributes).ToList().AsReadOnly();
     }
 
     private static IEnumerable<ICustomAttributeData> EvaluateAllowMultiple (IEnumerable<ICustomAttributeData> attributesFromDerivedToBase)
@@ -185,10 +185,10 @@ namespace Remotion.TypePipe.MutableReflection
       var encounteredAttributeTypes = new HashSet<Type>();
       foreach (var data in attributesFromDerivedToBase)
       {
-        if (!encounteredAttributeTypes.Contains (data.Type) || AttributeUtility.IsAttributeAllowMultiple (data.Type))
+        if (!encounteredAttributeTypes.Contains(data.Type) || AttributeUtility.IsAttributeAllowMultiple(data.Type))
           yield return data;
 
-        encounteredAttributeTypes.Add (data.Type);
+        encounteredAttributeTypes.Add(data.Type);
       }
     }
   }

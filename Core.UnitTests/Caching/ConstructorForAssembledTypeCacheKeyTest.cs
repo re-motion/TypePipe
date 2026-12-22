@@ -33,40 +33,40 @@ namespace Remotion.TypePipe.UnitTests.Caching
     [SetUp]
     public void SetUp ()
     {
-      _key1 = new ConstructorForAssembledTypeCacheKey (typeof (int), typeof (Action), true);
-      _key2 = new ConstructorForAssembledTypeCacheKey (typeof (Random), typeof (Action), true);
-      _key3 = new ConstructorForAssembledTypeCacheKey (typeof (int), typeof (Func<int>), true);
-      _key4 = new ConstructorForAssembledTypeCacheKey (typeof (int), typeof (Action), false);
-      _key5 = new ConstructorForAssembledTypeCacheKey (typeof (int), typeof (Action), true);
+      _key1 = new ConstructorForAssembledTypeCacheKey(typeof (int), typeof (Action), true);
+      _key2 = new ConstructorForAssembledTypeCacheKey(typeof (Random), typeof (Action), true);
+      _key3 = new ConstructorForAssembledTypeCacheKey(typeof (int), typeof (Func<int>), true);
+      _key4 = new ConstructorForAssembledTypeCacheKey(typeof (int), typeof (Action), false);
+      _key5 = new ConstructorForAssembledTypeCacheKey(typeof (int), typeof (Action), true);
     }
 
     [Test]
     public void IsStruct_ForPerformance ()
     {
-      Assert.That (typeof (ConstructorForAssembledTypeCacheKey).IsValueType, Is.True);
+      Assert.That(typeof (ConstructorForAssembledTypeCacheKey).IsValueType, Is.True);
     }
 
     [Test]
     public void Equals ()
     {
-      Assert.That (_key1, Is.Not.EqualTo (_key2));
-      Assert.That (_key1, Is.Not.EqualTo (_key3));
-      Assert.That (_key1, Is.Not.EqualTo (_key4));
-      Assert.That (_key1, Is.EqualTo (_key5));
+      Assert.That(_key1, Is.Not.EqualTo(_key2));
+      Assert.That(_key1, Is.Not.EqualTo(_key3));
+      Assert.That(_key1, Is.Not.EqualTo(_key4));
+      Assert.That(_key1, Is.EqualTo(_key5));
     }
 
     [Test]
     public void Equals_Object ()
     {
-      Assert.That (
-          () => Dev.Null = _key1.Equals (new object()),
+      Assert.That(
+          () => Dev.Null = _key1.Equals(new object()),
           Throws.InstanceOf<NotSupportedException>());
     }
 
     [Test]
     public new void GetHashCode ()
     {
-      Assert.That (_key1.GetHashCode(), Is.EqualTo (_key5.GetHashCode()));
+      Assert.That(_key1.GetHashCode(), Is.EqualTo(_key5.GetHashCode()));
     }
   }
 }

@@ -30,14 +30,14 @@ namespace Remotion.TypePipe.StrongNaming
 
     public bool IsStrongNamed (Assembly assembly)
     {
-      ArgumentUtility.CheckNotNull (nameof(assembly), assembly);
+      ArgumentUtility.CheckNotNull(nameof(assembly), assembly);
 
       bool value;
-      if (_cache.TryGetValue (assembly, out value))
+      if (_cache.TryGetValue(assembly, out value))
         return value;
 
-      value = CalculateIsStrongNamed (assembly);
-      _cache.Add (assembly, value);
+      value = CalculateIsStrongNamed(assembly);
+      _cache.Add(assembly, value);
       return value;
     }
 

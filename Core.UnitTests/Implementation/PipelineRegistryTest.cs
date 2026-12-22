@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [SetUp]
     public void SetUp ()
     {
-      Assert.That (PipelineRegistry.HasInstanceProvider, Is.False);
+      Assert.That(PipelineRegistry.HasInstanceProvider, Is.False);
 
       _registry = new Mock<IPipelineRegistry>().Object;
     }
@@ -43,17 +43,17 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void SetInstanceProvider_GetInstance ()
     {
-      PipelineRegistry.SetInstanceProvider (() => _registry);
-      Assert.That (PipelineRegistry.Instance, Is.SameAs (_registry));
+      PipelineRegistry.SetInstanceProvider(() => _registry);
+      Assert.That(PipelineRegistry.Instance, Is.SameAs(_registry));
     }
 
     [Test]
     public void GetInstance_NoInstanceProviderSet_ThrowsInvalidOperationException ()
     {
-      Assert.That (PipelineRegistry.HasInstanceProvider, Is.False);
-      Assert.That (
+      Assert.That(PipelineRegistry.HasInstanceProvider, Is.False);
+      Assert.That(
           () => PipelineRegistry.Instance,
-          Throws.InvalidOperationException.With.Message.EqualTo (
+          Throws.InvalidOperationException.With.Message.EqualTo(
               "No instance provider was set for the PipelineRegistry's Instance property. "
               + "Use PipelineRegistry.SetInstanceProvider (() => thePipelineRegistry) during application startup to initialize the TypePipe infrastructure."));
     }
@@ -61,10 +61,10 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void GetInstance_InstanceProviderReturnedNull_ThrowsInvalidOperationException ()
     {
-      PipelineRegistry.SetInstanceProvider (() => null);
-      Assert.That (
+      PipelineRegistry.SetInstanceProvider(() => null);
+      Assert.That(
           () => PipelineRegistry.Instance,
-          Throws.InvalidOperationException.With.Message.EqualTo (
+          Throws.InvalidOperationException.With.Message.EqualTo(
               "The registered instance provider returned null. "
               + "Use PipelineRegistry.SetInstanceProvider (() => thePipelineRegistry) during application startup to initialize the TypePipe infrastructure."));
     }
@@ -72,10 +72,10 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void GetHasInstanceProvider ()
     {
-      Assert.That (PipelineRegistry.HasInstanceProvider, Is.False);
+      Assert.That(PipelineRegistry.HasInstanceProvider, Is.False);
 
-      PipelineRegistry.SetInstanceProvider (() => _registry);
-      Assert.That (PipelineRegistry.HasInstanceProvider, Is.True);
+      PipelineRegistry.SetInstanceProvider(() => _registry);
+      Assert.That(PipelineRegistry.HasInstanceProvider, Is.True);
     }
   }
 }

@@ -34,12 +34,12 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
     public override void SetUp ()
     {
-      base.SetUp ();
+      base.SetUp();
 
-      _blockingMutexA = new Mutex (initiallyOwned: true);
-      _blockingMutexB = new Mutex (initiallyOwned: true);
+      _blockingMutexA = new Mutex(initiallyOwned: true);
+      _blockingMutexB = new Mutex(initiallyOwned: true);
 
-      var blockingParticipant = CreateParticipant (
+      var blockingParticipant = CreateParticipant(
           participateAction: (id, ctx) =>
           {
             if (ctx.RequestedType == typeof (DomainTypeCausingParticipantToBlockMutexA))
@@ -50,8 +50,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
           },
           additionalTypeFunc: (additionalTypeID, ctx) =>
           {
-            var baseType = Type.GetType ((string)additionalTypeID, true, false);
-            return ctx.CreateAddtionalProxyType (additionalTypeID, baseType);
+            var baseType = Type.GetType((string)additionalTypeID, true, false);
+            return ctx.CreateAddtionalProxyType(additionalTypeID, baseType);
           },
           getAdditionalTypeIDFunc: additionalType =>
           {
@@ -61,8 +61,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
             return additionalType.BaseType.FullName;
           });
 
-      var settings = PipelineSettings.New().SetDegreeOfParallelism (2).Build();
-      _pipeline = CreatePipelineWithIntegrationTestAssemblyLocation ("ConcurrencyTest_WithMultipleGenerationThreads", settings, blockingParticipant);
+      var settings = PipelineSettings.New().SetDegreeOfParallelism(2).Build();
+      _pipeline = CreatePipelineWithIntegrationTestAssemblyLocation("ConcurrencyTest_WithMultipleGenerationThreads", settings, blockingParticipant);
 
       // Disable saving - it would deadlock with a failing test while threads are blocked.
       SkipSavingAndPeVerification();
@@ -82,47 +82,47 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void CodeGenerationIsParallelInSeparateAssemblies_WithDegreeOfParallelismNotExceeded_CodeGenerationDoesNotBlock ()
     {
-      var t = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainTypeCausingParticipantToBlockMutexA>());
+      var t = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainTypeCausingParticipantToBlockMutexA>());
       _pipeline.Create<DomainType>();
 
       // [t] is blocked by the mutex, main thread can continue with the code generation.
-      Assert.That (t.ThreadState, Is.EqualTo (ThreadState.WaitSleepJoin));
+      Assert.That(t.ThreadState, Is.EqualTo(ThreadState.WaitSleepJoin));
       _blockingMutexA.ReleaseMutex();
 
       // Now both threads run to completion (code generation is serialized).
-      WaitUntilCompleted (t);
+      WaitUntilCompleted(t);
 
-      var typeFromMutexA = _pipeline.ReflectionService.GetAssembledType (typeof (DomainTypeCausingParticipantToBlockMutexA));
-      var domainType = _pipeline.ReflectionService.GetAssembledType (typeof (DomainType));
-      Assert.That (typeFromMutexA.Assembly, Is.Not.SameAs (domainType.Assembly));
+      var typeFromMutexA = _pipeline.ReflectionService.GetAssembledType(typeof (DomainTypeCausingParticipantToBlockMutexA));
+      var domainType = _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
+      Assert.That(typeFromMutexA.Assembly, Is.Not.SameAs(domainType.Assembly));
     }
 
     [Test]
     public void CodeGenerationIsParallelInSeparateAssemblies_WithDegreeOfParallelismExceeded_CodeGenerationBlocks ()
     {
-      var t1 = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainTypeCausingParticipantToBlockMutexA>());
-      var t2 = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainTypeCausingParticipantToBlockMutexB>());
-      var t3 = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainType>());
+      var t1 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainTypeCausingParticipantToBlockMutexA>());
+      var t2 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainTypeCausingParticipantToBlockMutexB>());
+      var t3 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainType>());
 
       // All threads are now blocked. [t1] and [t2] are blocked by the mutex-A and mutex-B, [t3] is blocked by the code generation in [t1] and [t2].
       _blockingMutexA.ReleaseMutex();
 
       // Now threads [t1] and [t3] can run to completion (code generation is serialized).
-      WaitUntilCompleted (t1, t3);
+      WaitUntilCompleted(t1, t3);
 
       // [t2] is still blocked by the mutex-B.
-      Assert.That (t2.ThreadState, Is.EqualTo (ThreadState.WaitSleepJoin));
+      Assert.That(t2.ThreadState, Is.EqualTo(ThreadState.WaitSleepJoin));
       _blockingMutexB.ReleaseMutex();
 
       // Now threads [t2] can run to completion.
-      WaitUntilCompleted (t2);
+      WaitUntilCompleted(t2);
 
-      var typeFromMutexA = _pipeline.ReflectionService.GetAssembledType (typeof (DomainTypeCausingParticipantToBlockMutexA));
-      var typeFromMutexB = _pipeline.ReflectionService.GetAssembledType (typeof (DomainTypeCausingParticipantToBlockMutexB));
-      var domainType = _pipeline.ReflectionService.GetAssembledType (typeof (DomainType));
+      var typeFromMutexA = _pipeline.ReflectionService.GetAssembledType(typeof (DomainTypeCausingParticipantToBlockMutexA));
+      var typeFromMutexB = _pipeline.ReflectionService.GetAssembledType(typeof (DomainTypeCausingParticipantToBlockMutexB));
+      var domainType = _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
 
-      Assert.That (typeFromMutexA.Assembly, Is.SameAs (domainType.Assembly));
-      Assert.That (typeFromMutexB.Assembly, Is.Not.SameAs (domainType.Assembly));
+      Assert.That(typeFromMutexA.Assembly, Is.SameAs(domainType.Assembly));
+      Assert.That(typeFromMutexB.Assembly, Is.Not.SameAs(domainType.Assembly));
     }
 
     [Test]
@@ -132,30 +132,30 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     public void LoadFlushedCodeInParallel_GetTypeIDForAssembledTypeBlocks ()
     {
       // Setup the assembly
-      var tempPipeline = CreatePipelineWithIntegrationTestAssemblyLocation (
+      var tempPipeline = CreatePipelineWithIntegrationTestAssemblyLocation(
           "ConcurrencyTest_WithMultipleGenerationThreads",
           PipelineSettings.Defaults,
           _pipeline.Participants.ToArray());
-      tempPipeline.ReflectionService.GetAdditionalType (typeof (DomainTypeCausingParticipantToBlockMutexA).FullName);
-      tempPipeline.ReflectionService.GetAdditionalType (typeof (DomainType).FullName);
+      tempPipeline.ReflectionService.GetAdditionalType(typeof (DomainTypeCausingParticipantToBlockMutexA).FullName);
+      tempPipeline.ReflectionService.GetAdditionalType(typeof (DomainType).FullName);
       var assemblyPaths = tempPipeline.CodeManager.FlushCodeToDisk();
-      var assembly = AssemblyLoader.LoadWithoutLocking (assemblyPaths.Single());
+      var assembly = AssemblyLoader.LoadWithoutLocking(assemblyPaths.Single());
 
       // Load the blocking code
-      var t1 = StartAndWaitUntilBlocked (() =>_pipeline.CodeManager.LoadFlushedCode (assembly));
+      var t1 = StartAndWaitUntilBlocked(() =>_pipeline.CodeManager.LoadFlushedCode(assembly));
       // [t1] is blocked by the mutex-A.
-      Assert.That (t1.ThreadState, Is.EqualTo (ThreadState.WaitSleepJoin));
+      Assert.That(t1.ThreadState, Is.EqualTo(ThreadState.WaitSleepJoin));
 
-      var t2 = StartAndWaitUntilBlocked (
-          () => _pipeline.ReflectionService.GetAdditionalType (typeof (DomainTypeCausingParticipantToBlockMutexA).FullName));
+      var t2 = StartAndWaitUntilBlocked(
+          () => _pipeline.ReflectionService.GetAdditionalType(typeof (DomainTypeCausingParticipantToBlockMutexA).FullName));
       // [t2] is blocked by the mutex-A.
-      Assert.That (t2.ThreadState, Is.EqualTo (ThreadState.WaitSleepJoin));
-      var domainTypeProxy = _pipeline.ReflectionService.GetAdditionalType (typeof (DomainType).FullName);
+      Assert.That(t2.ThreadState, Is.EqualTo(ThreadState.WaitSleepJoin));
+      var domainTypeProxy = _pipeline.ReflectionService.GetAdditionalType(typeof (DomainType).FullName);
 
       _blockingMutexA.ReleaseMutex();
       // Now threads [t1] and [t2] can run to completion.
-      WaitUntilCompleted (t1, t2);
-      Assert.That (domainTypeProxy.BaseType, Is.EqualTo (typeof (DomainType)));
+      WaitUntilCompleted(t1, t2);
+      Assert.That(domainTypeProxy.BaseType, Is.EqualTo(typeof (DomainType)));
     }
 
     [Test]
@@ -164,27 +164,27 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 #endif
     public void CodeManagerAPIs_FlushIsBlockedUntilAllCodeGenerationIsComplete ()
     {
-      var t1 = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainTypeCausingParticipantToBlockMutexA>());
-      var t2 = StartAndWaitUntilBlocked (() => Flush());
-      var t3 = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainType>());
+      var t1 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainTypeCausingParticipantToBlockMutexA>());
+      var t2 = StartAndWaitUntilBlocked(() => Flush());
+      var t3 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainType>());
 
       // All threads are now blocked. [t1] is blocked by the mutex, [t2] is blocked by the code generation in [t1], [3] is blocked by the flush in [t2].
       _blockingMutexA.ReleaseMutex();
 
       // Now all threads run to completion.
-      WaitUntilCompleted (t1, t2, t3);
+      WaitUntilCompleted(t1, t2, t3);
     }
 
     private Thread StartAndWaitUntilBlocked (ThreadStart action)
     {
-      var thread = new Thread (action);
+      var thread = new Thread(action);
       thread.Start();
 
       var startTime = DateTime.UtcNow;
       while (thread.ThreadState != ThreadState.WaitSleepJoin && (DateTime.UtcNow - startTime) <= TimeSpan.FromSeconds(0.5))
         Thread.Yield();
 
-      Assert.That (thread.ThreadState, Is.EqualTo (ThreadState.WaitSleepJoin), "Thread didn't block.");
+      Assert.That(thread.ThreadState, Is.EqualTo(ThreadState.WaitSleepJoin), "Thread didn't block.");
 
       return thread;
     }

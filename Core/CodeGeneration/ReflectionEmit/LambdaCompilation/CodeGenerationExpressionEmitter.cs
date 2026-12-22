@@ -39,8 +39,8 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
     [CLSCompliant (false)]
     public CodeGenerationExpressionEmitter (IILGenerator ilGenerator, Action<Expression> childExpressionEmitter)
     {
-      ArgumentUtility.CheckNotNull (nameof(ilGenerator), ilGenerator);
-      ArgumentUtility.CheckNotNull (nameof(childExpressionEmitter), childExpressionEmitter);
+      ArgumentUtility.CheckNotNull(nameof(ilGenerator), ilGenerator);
+      ArgumentUtility.CheckNotNull(nameof(childExpressionEmitter), childExpressionEmitter);
 
       _ilGenerator = ilGenerator;
       _childExpressionEmitter = childExpressionEmitter;
@@ -53,54 +53,54 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
 
     public Expression VisitThis (ThisExpression node)
     {
-      ArgumentUtility.CheckNotNull (nameof(node), node);
+      ArgumentUtility.CheckNotNull(nameof(node), node);
 
-      _ilGenerator.Emit (OpCodes.Ldarg_0);
+      _ilGenerator.Emit(OpCodes.Ldarg_0);
 
       return node;
     }
 
     public Expression VisitNewDelegate (NewDelegateExpression node)
     {
-      ArgumentUtility.CheckNotNull (nameof(node), node);
+      ArgumentUtility.CheckNotNull(nameof(node), node);
 
-      var constructorInfo = node.Type.GetConstructor (new[] { typeof (object), typeof (IntPtr) });
+      var constructorInfo = node.Type.GetConstructor(new[] { typeof (object), typeof (IntPtr) });
 
       if (node.Method.IsStatic)
-        _ilGenerator.Emit (OpCodes.Ldnull);
+        _ilGenerator.Emit(OpCodes.Ldnull);
       else
-        _childExpressionEmitter (node.Target);
+        _childExpressionEmitter(node.Target);
 
       if (node.Method.IsVirtual)
       {
-        _ilGenerator.Emit (OpCodes.Dup);
-        _ilGenerator.Emit (OpCodes.Ldvirtftn, node.Method);
+        _ilGenerator.Emit(OpCodes.Dup);
+        _ilGenerator.Emit(OpCodes.Ldvirtftn, node.Method);
       }
       else
-        _ilGenerator.Emit (OpCodes.Ldftn, node.Method);
+        _ilGenerator.Emit(OpCodes.Ldftn, node.Method);
 
-      _ilGenerator.Emit (OpCodes.Newobj, constructorInfo);
+      _ilGenerator.Emit(OpCodes.Newobj, constructorInfo);
 
       return node;
     }
 
     public Expression VisitBox (BoxAndCastExpression node)
     {
-      ArgumentUtility.CheckNotNull (nameof(node), node);
+      ArgumentUtility.CheckNotNull(nameof(node), node);
 
-      _childExpressionEmitter (node.Operand);
-      _ilGenerator.Emit (OpCodes.Box, node.Operand.Type);
-      _ilGenerator.Emit (OpCodes.Castclass, node.Type);
+      _childExpressionEmitter(node.Operand);
+      _ilGenerator.Emit(OpCodes.Box, node.Operand.Type);
+      _ilGenerator.Emit(OpCodes.Castclass, node.Type);
 
       return node;
     }
 
     public Expression VisitUnbox (UnboxExpression node)
     {
-      ArgumentUtility.CheckNotNull (nameof(node), node);
+      ArgumentUtility.CheckNotNull(nameof(node), node);
 
-      _childExpressionEmitter (node.Operand);
-      _ilGenerator.Emit (OpCodes.Unbox_Any, node.Type);
+      _childExpressionEmitter(node.Operand);
+      _ilGenerator.Emit(OpCodes.Unbox_Any, node.Type);
 
       return node;
     }

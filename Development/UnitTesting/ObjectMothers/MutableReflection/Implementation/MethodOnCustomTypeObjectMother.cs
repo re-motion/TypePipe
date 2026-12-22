@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       returnType = returnType ?? typeof (void);
       parameters = parameters ?? ParameterDeclaration.None;
 
-      return new MethodOnCustomType (declaringType, name, attributes, typeArguments, returnType, parameters);
+      return new MethodOnCustomType(declaringType, name, attributes, typeArguments, returnType, parameters);
     }
   }
 }

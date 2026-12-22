@@ -34,95 +34,95 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
     public override void SetUp ()
     {
-      base.SetUp ();
+      base.SetUp();
 
-      _add = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.Add (7, 8));
-      _method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.Method (7));
-      _multiply = NormalizingMemberInfoFromExpressionUtility.GetMethod (() => DomainType.Multiply (7, 8));
+      _add = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Add(7, 8));
+      _method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method(7));
+      _multiply = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => DomainType.Multiply(7, 8));
     }
 
     [Test]
     public void FromInstanceMethod ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var methodToCopy = proxyType.GetOrAddOverride (_add);
-            var method = proxyType.GetOrAddOverride (_method);
-            method.SetBody (ctx => ctx.CopyMethodBody (methodToCopy, ctx.Parameters[0], ctx.Parameters[0]));
+            var methodToCopy = proxyType.GetOrAddOverride(_add);
+            var method = proxyType.GetOrAddOverride(_method);
+            method.SetBody(ctx => ctx.CopyMethodBody(methodToCopy, ctx.Parameters[0], ctx.Parameters[0]));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var instance = (DomainType) Activator.CreateInstance(type);
 
-      Assert.That (instance.Method (7), Is.EqualTo (14));
-      Assert.That (instance.AddWasCalled, Is.True);
+      Assert.That(instance.Method(7), Is.EqualTo(14));
+      Assert.That(instance.AddWasCalled, Is.True);
     }
 
     [Test]
     public void FromInstanceMetod_ModifyingOriginalBodyDoesNotAffectCopiedBody ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var methodToCopy = proxyType.GetOrAddOverride (_add);
-            var method = proxyType.GetOrAddOverride (_method);
-            method.SetBody (ctx => ctx.CopyMethodBody (methodToCopy, ctx.Parameters[0], ctx.Parameters[0]));
-            methodToCopy.SetBody (ctx => Expression.Add (ctx.Parameters[0], ctx.Parameters[1]));
+            var methodToCopy = proxyType.GetOrAddOverride(_add);
+            var method = proxyType.GetOrAddOverride(_method);
+            method.SetBody(ctx => ctx.CopyMethodBody(methodToCopy, ctx.Parameters[0], ctx.Parameters[0]));
+            methodToCopy.SetBody(ctx => Expression.Add(ctx.Parameters[0], ctx.Parameters[1]));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var instance = (DomainType) Activator.CreateInstance(type);
 
-      instance.Add (1, 2);
-      Assert.That (instance.AddWasCalled, Is.False);
-      Assert.That (instance.Method (7), Is.EqualTo (14));
-      Assert.That (instance.AddWasCalled, Is.True);
+      instance.Add(1, 2);
+      Assert.That(instance.AddWasCalled, Is.False);
+      Assert.That(instance.Method(7), Is.EqualTo(14));
+      Assert.That(instance.AddWasCalled, Is.True);
     }
 
     [Test]
     public void FromStaticMetod_ToStaticMethod ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var methodToCopy = proxyType.AddMethod (
+            var methodToCopy = proxyType.AddMethod(
                 "from",
                 MethodAttributes.Static,
                 typeof (int),
-                new[] { new ParameterDeclaration (typeof (int), "i") },
-                ctx => Expression.Call (_multiply, ctx.Parameters[0], ctx.Parameters[0]));
+                new[] { new ParameterDeclaration(typeof (int), "i") },
+                ctx => Expression.Call(_multiply, ctx.Parameters[0], ctx.Parameters[0]));
 
-            proxyType.AddMethod (
+            proxyType.AddMethod(
                 "to",
                 MethodAttributes.Public | MethodAttributes.Static,
                 typeof (int),
-                new[] { new ParameterDeclaration (typeof (int), "i") },
-                ctx => ctx.CopyMethodBody (methodToCopy, ctx.Parameters[0]));
+                new[] { new ParameterDeclaration(typeof (int), "i") },
+                ctx => ctx.CopyMethodBody(methodToCopy, ctx.Parameters[0]));
           });
 
-      var method = type.GetMethod ("to");
+      var method = type.GetMethod("to");
 
-      var result = method.Invoke (null, new object[] { 7 });
-      Assert.That (result, Is.EqualTo (49));
+      var result = method.Invoke(null, new object[] { 7 });
+      Assert.That(result, Is.EqualTo(49));
     }
 
     [Test]
     public void FromInstanceMethod_ToConstructor ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var methodToCopy = proxyType.GetOrAddOverride (_add);
-            proxyType.AddConstructor (
+            var methodToCopy = proxyType.GetOrAddOverride(_add);
+            proxyType.AddConstructor(
                 MethodAttributes.Public,
-                new[] { new ParameterDeclaration (typeof (int), "i") },
-                ctx => Expression.Block (
+                new[] { new ParameterDeclaration(typeof (int), "i") },
+                ctx => Expression.Block(
                     ctx.CallThisConstructor(),
-                    ctx.CopyMethodBody (methodToCopy, ctx.Parameters[0], ctx.Parameters[0])));
+                    ctx.CopyMethodBody(methodToCopy, ctx.Parameters[0], ctx.Parameters[0])));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type, new object[] { 7 });
+      var instance = (DomainType) Activator.CreateInstance(type, new object[] { 7 });
 
-      Assert.That (instance.AddWasCalled, Is.True);
+      Assert.That(instance.AddWasCalled, Is.True);
     }
 
     [UsedImplicitly]

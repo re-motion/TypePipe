@@ -32,30 +32,30 @@ namespace Remotion.TypePipe.MutableReflection
   {
     public static MethodDeclaration CreateEquivalent (MethodInfo method)
     {
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
       if (method.IsGenericMethodInstantiation())
-        throw new ArgumentException (
+        throw new ArgumentException(
             "The specified method must be either a non-generic method or a generic method definition; it cannot be a method instantiation.", nameof(method));
 
       var oldGenericParameters = method.GetGenericArguments();
       var instantiationContext = new TypeInstantiationContext();
 
-      var genericParameters = oldGenericParameters.Select (g => CreateEquivalentGenericParameter (g, oldGenericParameters, instantiationContext));
+      var genericParameters = oldGenericParameters.Select(g => CreateEquivalentGenericParameter(g, oldGenericParameters, instantiationContext));
       Func<GenericParameterContext, Type> returnTypeProvider =
           ctx =>
           {
-            var parametersToArguments = oldGenericParameters.Zip (ctx.GenericParameters, Tuple.Create).ToDictionary (t => t.Item1, t => t.Item2);
-            return instantiationContext.SubstituteGenericParameters (method.ReturnType, parametersToArguments);
+            var parametersToArguments = oldGenericParameters.Zip(ctx.GenericParameters, Tuple.Create).ToDictionary(t => t.Item1, t => t.Item2);
+            return instantiationContext.SubstituteGenericParameters(method.ReturnType, parametersToArguments);
           };
       Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider =
           ctx =>
           {
-            var parametersToArguments = oldGenericParameters.Zip (ctx.GenericParameters, Tuple.Create).ToDictionary (t => t.Item1, t => t.Item2);
-            return method.GetParameters().Select (p => CreateEquivalentParameter (p, parametersToArguments, instantiationContext));
+            var parametersToArguments = oldGenericParameters.Zip(ctx.GenericParameters, Tuple.Create).ToDictionary(t => t.Item1, t => t.Item2);
+            return method.GetParameters().Select(p => CreateEquivalentParameter(p, parametersToArguments, instantiationContext));
           };
 
-      return new MethodDeclaration (genericParameters, returnTypeProvider, parameterProvider);
+      return new MethodDeclaration(genericParameters, returnTypeProvider, parameterProvider);
     }
 
     private static GenericParameterDeclaration CreateEquivalentGenericParameter (
@@ -63,19 +63,19 @@ namespace Remotion.TypePipe.MutableReflection
     {
       Func<GenericParameterContext, IEnumerable<Type>> constraintProvider = ctx =>
       {
-        var parametersToArguments = oldGenericParameters.Zip (ctx.GenericParameters, Tuple.Create).ToDictionary (t => t.Item1, t => t.Item2);
+        var parametersToArguments = oldGenericParameters.Zip(ctx.GenericParameters, Tuple.Create).ToDictionary(t => t.Item1, t => t.Item2);
         return genericParameter.GetGenericParameterConstraints()
-                               .Where (g => g != typeof (ValueType))
-                               .Select (c => instantiationContext.SubstituteGenericParameters (c, parametersToArguments));
+                               .Where(g => g != typeof (ValueType))
+                               .Select(c => instantiationContext.SubstituteGenericParameters(c, parametersToArguments));
       };
-      return new GenericParameterDeclaration (genericParameter.Name, genericParameter.GenericParameterAttributes, constraintProvider);
+      return new GenericParameterDeclaration(genericParameter.Name, genericParameter.GenericParameterAttributes, constraintProvider);
     }
 
     private static ParameterDeclaration CreateEquivalentParameter (
         ParameterInfo parameter, IDictionary<Type, Type> parametersToArguments, TypeInstantiationContext instantiationContext)
     {
-      var type = instantiationContext.SubstituteGenericParameters (parameter.ParameterType, parametersToArguments);
-      return new ParameterDeclaration (type, parameter.Name, parameter.Attributes);
+      var type = instantiationContext.SubstituteGenericParameters(parameter.ParameterType, parametersToArguments);
+      return new ParameterDeclaration(type, parameter.Name, parameter.Attributes);
     }
 
     private readonly IReadOnlyList<GenericParameterDeclaration> _genericParameters;
@@ -87,9 +87,9 @@ namespace Remotion.TypePipe.MutableReflection
         Func<GenericParameterContext, Type> returnTypeProvider,
         Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(genericParameters), genericParameters);
-      ArgumentUtility.CheckNotNull (nameof(returnTypeProvider), returnTypeProvider);
-      ArgumentUtility.CheckNotNull (nameof(parameterProvider), parameterProvider);
+      ArgumentUtility.CheckNotNull(nameof(genericParameters), genericParameters);
+      ArgumentUtility.CheckNotNull(nameof(returnTypeProvider), returnTypeProvider);
+      ArgumentUtility.CheckNotNull(nameof(parameterProvider), parameterProvider);
 
       _genericParameters = genericParameters.ToList().AsReadOnly();
       _returnTypeProvider = returnTypeProvider;

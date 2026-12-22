@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly MethodBuilder _methodBuilder;
 
     public MethodBuilderAdapter (MethodBuilder methodBuilder)
-        : base (ArgumentUtility.CheckNotNull (nameof(methodBuilder), methodBuilder).SetCustomAttribute)
+        : base (ArgumentUtility.CheckNotNull(nameof(methodBuilder), methodBuilder).SetCustomAttribute)
     {
       _methodBuilder = methodBuilder;
     }
@@ -47,51 +47,51 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     public void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableMethodInfo method)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
-      emittableOperandProvider.AddMapping (method, _methodBuilder);
+      emittableOperandProvider.AddMapping(method, _methodBuilder);
     }
 
     public IGenericTypeParameterBuilder[] DefineGenericParameters (string[] names)
     {
-      ArgumentUtility.CheckNotNull (nameof(names), names);
+      ArgumentUtility.CheckNotNull(nameof(names), names);
 
       return _methodBuilder
-          .DefineGenericParameters (names)
-          .Select (b => new GenericTypeParameterBuilderAdapter (b)).Cast<IGenericTypeParameterBuilder>().ToArray();
+          .DefineGenericParameters(names)
+          .Select(b => new GenericTypeParameterBuilderAdapter(b)).Cast<IGenericTypeParameterBuilder>().ToArray();
     }
 
     public void SetReturnType (Type returnType)
     {
-      ArgumentUtility.CheckNotNull (nameof(returnType), returnType);
+      ArgumentUtility.CheckNotNull(nameof(returnType), returnType);
 
-      _methodBuilder.SetReturnType (returnType);
+      _methodBuilder.SetReturnType(returnType);
     }
 
     public void SetParameters (Type[] parameterTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameterTypes), parameterTypes);
+      ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
 
-      _methodBuilder.SetParameters (parameterTypes);
+      _methodBuilder.SetParameters(parameterTypes);
     }
 
     public IParameterBuilder DefineParameter (int iSequence, ParameterAttributes attributes, string strParamName)
     {
       // Parameter name may be null.
 
-      var parameterBuilder = _methodBuilder.DefineParameter (iSequence, attributes, strParamName);
-      return new ParameterBuilderAdapter (parameterBuilder);
+      var parameterBuilder = _methodBuilder.DefineParameter(iSequence, attributes, strParamName);
+      return new ParameterBuilderAdapter(parameterBuilder);
     }
 
     [CLSCompliant (false)]
     public void SetBody (LambdaExpression body, IILGeneratorFactory ilGeneratorFactory, DebugInfoGenerator debugInfoGeneratorOrNull)
     {
-      ArgumentUtility.CheckNotNull (nameof(body), body);
-      ArgumentUtility.CheckNotNull (nameof(ilGeneratorFactory), ilGeneratorFactory);
+      ArgumentUtility.CheckNotNull(nameof(body), body);
+      ArgumentUtility.CheckNotNull(nameof(ilGeneratorFactory), ilGeneratorFactory);
 
-      var builderForLambdaCompiler = new MethodBuilderForLambdaCompiler (_methodBuilder, ilGeneratorFactory, true);
-      LambdaCompiler.Compile (body, builderForLambdaCompiler, debugInfoGeneratorOrNull);
+      var builderForLambdaCompiler = new MethodBuilderForLambdaCompiler(_methodBuilder, ilGeneratorFactory, true);
+      LambdaCompiler.Compile(body, builderForLambdaCompiler, debugInfoGeneratorOrNull);
     }
   }
 }

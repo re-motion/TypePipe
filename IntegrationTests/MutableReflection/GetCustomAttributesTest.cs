@@ -32,94 +32,94 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     [Test]
     public void GetCustomAttributes_AttributeInstantiation_NoFilter ()
     {
-      var attr1 = CreateAttribute<TestAttribute> (new object[0]);
-      var attr2 = CreateAttribute<DomainAttribute> (new object[] { "" });
-      var mutableInfo = CreateMutableInfo (attr1, attr2);
+      var attr1 = CreateAttribute<TestAttribute>(new object[0]);
+      var attr2 = CreateAttribute<DomainAttribute>(new object[] { "" });
+      var mutableInfo = CreateMutableInfo(attr1, attr2);
 
-      var attributes = mutableInfo.GetCustomAttributes (false);
+      var attributes = mutableInfo.GetCustomAttributes(false);
 
-      var attributeTypes = attributes.Select (a => a.GetType());
-      Assert.That (attributeTypes, Is.EquivalentTo (new[] { typeof (TestAttribute), typeof (DomainAttribute) }));
+      var attributeTypes = attributes.Select(a => a.GetType());
+      Assert.That(attributeTypes, Is.EquivalentTo(new[] { typeof (TestAttribute), typeof (DomainAttribute) }));
     }
 
     [Test]
     public virtual void GetCustomAttributes_AttributeInstantiation ()
     {
-      var field = NormalizingMemberInfoFromExpressionUtility.GetField ((DomainAttribute obj) => obj.Field);
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainAttribute obj) => obj.Property);
-      var attr = CreateAttribute<DomainAttribute> (
+      var field = NormalizingMemberInfoFromExpressionUtility.GetField((DomainAttribute obj) => obj.Field);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainAttribute obj) => obj.Property);
+      var attr = CreateAttribute<DomainAttribute>(
           new object[] { new object[] { "ctorArg", 7, null, typeof (double), MyEnum.B, new[] { 1, 2 } } },
-          new NamedArgumentDeclaration (field, "named arg"),
-          new NamedArgumentDeclaration (property, new object[] { "named arg", 8, typeof (int), MyEnum.C, new[] { 3, 4 } }));
-      var mutableInfo = CreateMutableInfo (attr);
+          new NamedArgumentDeclaration(field, "named arg"),
+          new NamedArgumentDeclaration(property, new object[] { "named arg", 8, typeof (int), MyEnum.C, new[] { 3, 4 } }));
+      var mutableInfo = CreateMutableInfo(attr);
 
-      var attributes = mutableInfo.GetCustomAttributes (typeof (DomainAttribute), false);
+      var attributes = mutableInfo.GetCustomAttributes(typeof (DomainAttribute), false);
 
       var attribute = (DomainAttribute) attributes.Single();
-      Assert.That (attribute.CtorArg, Is.EqualTo (new object[] { "ctorArg", 7, null, typeof (double), MyEnum.B, new[] { 1, 2 } }));
-      Assert.That (attribute.Field, Is.EqualTo ("named arg"));
-      Assert.That (attribute.Property, Is.EqualTo (new object[] { "named arg", 8, typeof (int), MyEnum.C, new[] { 3, 4 } }));
+      Assert.That(attribute.CtorArg, Is.EqualTo(new object[] { "ctorArg", 7, null, typeof (double), MyEnum.B, new[] { 1, 2 } }));
+      Assert.That(attribute.Field, Is.EqualTo("named arg"));
+      Assert.That(attribute.Property, Is.EqualTo(new object[] { "named arg", 8, typeof (int), MyEnum.C, new[] { 3, 4 } }));
     }
 
     [Test]
     public void GetCustomAttributes_AttributeInstantiation_AllowMultiple ()
     {
-      var attr1 = CreateAttribute<InheritableAllowMultipleAttribute> (new object[] { "1" });
-      var attr2 = CreateAttribute<InheritableAllowMultipleAttribute> (new object[] { "2" });
-      var mutableInfo = CreateMutableInfo (attr2, attr1); // mix order.
+      var attr1 = CreateAttribute<InheritableAllowMultipleAttribute>(new object[] { "1" });
+      var attr2 = CreateAttribute<InheritableAllowMultipleAttribute>(new object[] { "2" });
+      var mutableInfo = CreateMutableInfo(attr2, attr1); // mix order.
 
-      var attributes = mutableInfo.GetCustomAttributes (typeof (InheritableAllowMultipleAttribute), false);
+      var attributes = mutableInfo.GetCustomAttributes(typeof (InheritableAllowMultipleAttribute), false);
 
-      var attributeCtorArgs = attributes.Cast<InheritableAllowMultipleAttribute>().Select (a => a.CtorArg);
-      Assert.That (attributeCtorArgs, Is.EquivalentTo (new[] { "1", "2" }));
+      var attributeCtorArgs = attributes.Cast<InheritableAllowMultipleAttribute>().Select(a => a.CtorArg);
+      Assert.That(attributeCtorArgs, Is.EquivalentTo(new[] { "1", "2" }));
     }
 
     [Test]
     public void GetCustomAttributes_Inheritance_BehavesLikeReflection ()
     {
       var type = typeof (DomainType);
-      var mutableType = MutableTypeObjectMother.Create (type);
-      CheckAttributeInheritance (mutableType, type);
+      var mutableType = MutableTypeObjectMother.Create(type);
+      CheckAttributeInheritance(mutableType, type);
 
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.Method());
-      var mutableMethod = mutableType.GetOrAddOverride (method);
-      CheckAttributeInheritance (mutableMethod, method);
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
+      var mutableMethod = mutableType.GetOrAddOverride(method);
+      CheckAttributeInheritance(mutableMethod, method);
 
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.Property);
-      var mutableGetMethod = mutableType.GetOrAddOverride (property.GetGetMethod ());
-      var mutableSetMethod = mutableType.GetOrAddOverride (property.GetSetMethod ());
-      var mutableProperty = mutableType.AddProperty (property.Name, property.Attributes, mutableGetMethod, mutableSetMethod);
-      CheckAttributeInheritance (mutableProperty, property);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.Property);
+      var mutableGetMethod = mutableType.GetOrAddOverride(property.GetGetMethod());
+      var mutableSetMethod = mutableType.GetOrAddOverride(property.GetSetMethod());
+      var mutableProperty = mutableType.AddProperty(property.Name, property.Attributes, mutableGetMethod, mutableSetMethod);
+      CheckAttributeInheritance(mutableProperty, property);
 
-      var event_ = typeof (DomainType).GetEvent ("Event");
-      var mutableAddMethod = mutableType.GetOrAddOverride (event_.GetAddMethod ());
-      var mutableRemoveMethod = mutableType.GetOrAddOverride (event_.GetRemoveMethod ());
-      var mutableEvent = mutableType.AddEvent (event_.Name, event_.Attributes, mutableAddMethod, mutableRemoveMethod);
-      CheckAttributeInheritance (mutableEvent, event_);
+      var event_ = typeof (DomainType).GetEvent("Event");
+      var mutableAddMethod = mutableType.GetOrAddOverride(event_.GetAddMethod());
+      var mutableRemoveMethod = mutableType.GetOrAddOverride(event_.GetRemoveMethod());
+      var mutableEvent = mutableType.AddEvent(event_.Name, event_.Attributes, mutableAddMethod, mutableRemoveMethod);
+      CheckAttributeInheritance(mutableEvent, event_);
     }
 
     [Test]
     public void GetCustomAttributes_Inheritance_AllowMultiple_BehavesLikeReflection ()
     {
       var type = typeof (DomainType);
-      var mutableType = MutableTypeObjectMother.Create (type);
-      CheckAttributeInheritanceAllowMultiple (mutableType);
+      var mutableType = MutableTypeObjectMother.Create(type);
+      CheckAttributeInheritanceAllowMultiple(mutableType);
 
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.AllowMultipleMethod());
-      var mutableMethod = mutableType.GetOrAddOverride (method);
-      CheckAttributeInheritanceAllowMultiple (mutableMethod);
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.AllowMultipleMethod());
+      var mutableMethod = mutableType.GetOrAddOverride(method);
+      CheckAttributeInheritanceAllowMultiple(mutableMethod);
 
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.AllowMultipleProperty);
-      var mutableGetMethod = mutableType.GetOrAddOverride (property.GetGetMethod ());
-      var mutableSetMethod = mutableType.GetOrAddOverride (property.GetSetMethod ());
-      var mutableProperty = mutableType.AddProperty (property.Name, property.Attributes, mutableGetMethod, mutableSetMethod);
-      CheckAttributeInheritanceAllowMultiple (mutableProperty);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.AllowMultipleProperty);
+      var mutableGetMethod = mutableType.GetOrAddOverride(property.GetGetMethod());
+      var mutableSetMethod = mutableType.GetOrAddOverride(property.GetSetMethod());
+      var mutableProperty = mutableType.AddProperty(property.Name, property.Attributes, mutableGetMethod, mutableSetMethod);
+      CheckAttributeInheritanceAllowMultiple(mutableProperty);
 
-      var event_ = typeof (DomainType).GetEvent ("AllowMultipleEvent");
-      var mutableAddMethod = mutableType.GetOrAddOverride (event_.GetAddMethod ());
-      var mutableRemoveMethod = mutableType.GetOrAddOverride (event_.GetRemoveMethod ());
-      var mutableEvent = mutableType.AddEvent (event_.Name, event_.Attributes, mutableAddMethod, mutableRemoveMethod);
-      CheckAttributeInheritanceAllowMultiple (mutableEvent);
+      var event_ = typeof (DomainType).GetEvent("AllowMultipleEvent");
+      var mutableAddMethod = mutableType.GetOrAddOverride(event_.GetAddMethod());
+      var mutableRemoveMethod = mutableType.GetOrAddOverride(event_.GetRemoveMethod());
+      var mutableEvent = mutableType.AddEvent(event_.Name, event_.Attributes, mutableAddMethod, mutableRemoveMethod);
+      CheckAttributeInheritanceAllowMultiple(mutableEvent);
     }
 
     [Test]
@@ -129,91 +129,91 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       var mutableInfo = CreateMutableInfo();
       var inherit = BooleanObjectMother.GetRandomBoolean();
 
-      var expectedType1 = member.GetCustomAttributes (inherit).GetType();
-      Assert.That (mutableInfo.GetCustomAttributes (inherit), Is.TypeOf (expectedType1));
+      var expectedType1 = member.GetCustomAttributes(inherit).GetType();
+      Assert.That(mutableInfo.GetCustomAttributes(inherit), Is.TypeOf(expectedType1));
 
-      var expectedType2 = member.GetCustomAttributes (typeof (BaseAttribute), inherit).GetType();
-      Assert.That (mutableInfo.GetCustomAttributes (typeof (BaseAttribute), inherit), Is.TypeOf (expectedType2));
+      var expectedType2 = member.GetCustomAttributes(typeof (BaseAttribute), inherit).GetType();
+      Assert.That(mutableInfo.GetCustomAttributes(typeof (BaseAttribute), inherit), Is.TypeOf(expectedType2));
     }
 
     [Test]
     public void IsDefined ()
     {
-      var member = NormalizingMemberInfoFromExpressionUtility.GetMember (() => IsDefinedMemberWithDerivedAttribute());
+      var member = NormalizingMemberInfoFromExpressionUtility.GetMember(() => IsDefinedMemberWithDerivedAttribute());
 
-      Assert.That (member.IsDefined (typeof (UnrelatedAttribute), false), Is.False);
-      Assert.That (member.IsDefined (typeof (DerivedAttribute), false), Is.True);
-      Assert.That (member.IsDefined (typeof (BaseAttribute), false), Is.True);
-      Assert.That (member.IsDefined (typeof (IDerivedAttributeInterface), false), Is.True);
+      Assert.That(member.IsDefined(typeof (UnrelatedAttribute), false), Is.False);
+      Assert.That(member.IsDefined(typeof (DerivedAttribute), false), Is.True);
+      Assert.That(member.IsDefined(typeof (BaseAttribute), false), Is.True);
+      Assert.That(member.IsDefined(typeof (IDerivedAttributeInterface), false), Is.True);
     }
 
     [Test]
     public void IsDefined_Inheritance_BehavesLikeReflection ()
     {
       var type = typeof (DomainType);
-      var mutableType = MutableTypeObjectMother.Create (type);
-      CheckIsDefinedInheritance (mutableType);
+      var mutableType = MutableTypeObjectMother.Create(type);
+      CheckIsDefinedInheritance(mutableType);
 
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.Method());
-      var mutableMethod = mutableType.GetOrAddOverride (method);
-      CheckIsDefinedInheritance (mutableMethod);
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
+      var mutableMethod = mutableType.GetOrAddOverride(method);
+      CheckIsDefinedInheritance(mutableMethod);
 
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.Property);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.Property);
       var mutableGetMethod = mutableType.GetOrAddOverride(property.GetGetMethod());
       var mutableSetMethod = mutableType.GetOrAddOverride(property.GetSetMethod());
-      var mutableProperty = mutableType.AddProperty (property.Name, property.Attributes, mutableGetMethod, mutableSetMethod);
-      CheckIsDefinedInheritance (mutableProperty);
+      var mutableProperty = mutableType.AddProperty(property.Name, property.Attributes, mutableGetMethod, mutableSetMethod);
+      CheckIsDefinedInheritance(mutableProperty);
 
-      var event_ = typeof (DomainType).GetEvent ("Event");
-      var mutableAddMethod = mutableType.GetOrAddOverride (event_.GetAddMethod());
-      var mutableRemoveMethod = mutableType.GetOrAddOverride (event_.GetRemoveMethod());
-      var mutableEvent = mutableType.AddEvent (event_.Name, event_.Attributes, mutableAddMethod, mutableRemoveMethod);
-      CheckIsDefinedInheritance (mutableEvent);
+      var event_ = typeof (DomainType).GetEvent("Event");
+      var mutableAddMethod = mutableType.GetOrAddOverride(event_.GetAddMethod());
+      var mutableRemoveMethod = mutableType.GetOrAddOverride(event_.GetRemoveMethod());
+      var mutableEvent = mutableType.AddEvent(event_.Name, event_.Attributes, mutableAddMethod, mutableRemoveMethod);
+      CheckIsDefinedInheritance(mutableEvent);
     }
 
     private CustomAttributeDeclaration CreateAttribute<T> (object[] ctorArgs, params NamedArgumentDeclaration[] namedArguments)
         where T : Attribute
     {
       var ctor = typeof (T).GetConstructors().Single();
-      return new CustomAttributeDeclaration (ctor, ctorArgs, namedArguments);
+      return new CustomAttributeDeclaration(ctor, ctorArgs, namedArguments);
     }
 
     private IMutableMember CreateMutableInfo (params CustomAttributeDeclaration[] customAttributes)
     {
-      var member = new MutableFieldInfo (MutableTypeObjectMother.Create (GetType()), "member", typeof (int), FieldAttributes.Private);
+      var member = new MutableFieldInfo(MutableTypeObjectMother.Create(GetType()), "member", typeof (int), FieldAttributes.Private);
       foreach (var customAttriubte in customAttributes)
-        member.AddCustomAttribute (customAttriubte);
+        member.AddCustomAttribute(customAttriubte);
 
       return member;
     }
 
     private void CheckAttributeInheritance (IOwnCustomAttributeDataProvider ownAttributeDataProvider, ICustomAttributeProvider attributeProvider)
     {
-      var actualNonInheritableAttributes = ownAttributeDataProvider.GetCustomAttributes (false);
-      var actualInheritableAttributes = ownAttributeDataProvider.GetCustomAttributes (true);
-      var expectedNonInheritableAttributes = attributeProvider.GetCustomAttributes (false);
-      var expectedInheritableAttributes = attributeProvider.GetCustomAttributes (true);
+      var actualNonInheritableAttributes = ownAttributeDataProvider.GetCustomAttributes(false);
+      var actualInheritableAttributes = ownAttributeDataProvider.GetCustomAttributes(true);
+      var expectedNonInheritableAttributes = attributeProvider.GetCustomAttributes(false);
+      var expectedInheritableAttributes = attributeProvider.GetCustomAttributes(true);
 
       Comparison<object> typeComparer = (a, b) => a.GetType() == b.GetType() ? 0 : -1;
-      Assert.That (actualNonInheritableAttributes, Is.EqualTo (expectedNonInheritableAttributes).Using (typeComparer));
-      Assert.That (actualInheritableAttributes, Is.EqualTo (expectedInheritableAttributes).Using (typeComparer));
+      Assert.That(actualNonInheritableAttributes, Is.EqualTo(expectedNonInheritableAttributes).Using(typeComparer));
+      Assert.That(actualInheritableAttributes, Is.EqualTo(expectedInheritableAttributes).Using(typeComparer));
     }
 
     private void CheckAttributeInheritanceAllowMultiple (IMutableMember mutableInfo)
     {
-      mutableInfo.AddCustomAttribute (CreateAttribute<InheritableAllowMultipleAttribute> (new object[] { "derived1" }));
-      mutableInfo.AddCustomAttribute (CreateAttribute<NonInheritableAllowMultipleAttribute> (new object[] { "derived2" }));
+      mutableInfo.AddCustomAttribute(CreateAttribute<InheritableAllowMultipleAttribute>(new object[] { "derived1" }));
+      mutableInfo.AddCustomAttribute(CreateAttribute<NonInheritableAllowMultipleAttribute>(new object[] { "derived2" }));
 
       var filterType = typeof (AllowMultipleBaseAttribute);
-      var actualAttributes = (AllowMultipleBaseAttribute[]) mutableInfo.GetCustomAttributes (filterType, true);
+      var actualAttributes = (AllowMultipleBaseAttribute[]) mutableInfo.GetCustomAttributes(filterType, true);
 
-      Assert.That (actualAttributes.Select (a => a.CtorArg), Is.EquivalentTo (new[] { "derived1", "derived2", "base1" }));
+      Assert.That(actualAttributes.Select(a => a.CtorArg), Is.EquivalentTo(new[] { "derived1", "derived2", "base1" }));
     }
 
     private void CheckIsDefinedInheritance (IOwnCustomAttributeDataProvider ownAttributeDataProvider)
     {
-      Assert.That (ownAttributeDataProvider.IsDefined (typeof (InheritableAttribute), true), Is.True);
-      Assert.That (ownAttributeDataProvider.IsDefined (typeof (NonInheritableAttribute), true), Is.False);
+      Assert.That(ownAttributeDataProvider.IsDefined(typeof (InheritableAttribute), true), Is.True);
+      Assert.That(ownAttributeDataProvider.IsDefined(typeof (NonInheritableAttribute), true), Is.False);
     }
 
     [Inheritable, NonInheritable]

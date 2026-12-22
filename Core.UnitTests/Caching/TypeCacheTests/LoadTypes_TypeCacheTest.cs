@@ -41,31 +41,31 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     [SetUp]
     public void SetUp ()
     {
-      _typeAssemblerMock = new Mock<ITypeAssembler> (MockBehavior.Strict);
-      _assemblyContextPoolMock = new Mock<IAssemblyContextPool> (MockBehavior.Strict);
+      _typeAssemblerMock = new Mock<ITypeAssembler>(MockBehavior.Strict);
+      _assemblyContextPoolMock = new Mock<IAssemblyContextPool>(MockBehavior.Strict);
 
-      _cache = new TypeCache (_typeAssemblerMock.Object, _assemblyContextPoolMock.Object);
+      _cache = new TypeCache(_typeAssemblerMock.Object, _assemblyContextPoolMock.Object);
 
-      _assembledTypes = (IDictionary<AssembledTypeID, Lazy<Type>>) PrivateInvoke.GetNonPublicField (_cache, "_assembledTypes");
-      _additionalTypes = (IDictionary<object, Lazy<Type>>) PrivateInvoke.GetNonPublicField (_cache, "_additionalTypes");
+      _assembledTypes = (IDictionary<AssembledTypeID, Lazy<Type>>) PrivateInvoke.GetNonPublicField(_cache, "_assembledTypes");
+      _additionalTypes = (IDictionary<object, Lazy<Type>>) PrivateInvoke.GetNonPublicField(_cache, "_additionalTypes");
     }
 
     [Test]
     public void LoadTypes_PopulatesAssembledTypeCache ()
     {
       var assembledType = typeof (AssembledType);
-      _typeAssemblerMock.Setup (mock => mock.IsAssembledType (assembledType)).Returns (true).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.IsAssembledType(assembledType)).Returns(true).Verifiable();
 
       var assembledTypeID = AssembledTypeIDObjectMother.Create();
-      _typeAssemblerMock.Setup (mock => mock.ExtractTypeID (assembledType)).Returns (assembledTypeID).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.ExtractTypeID(assembledType)).Returns(assembledTypeID).Verifiable();
 
-      _assemblyContextPoolMock.Setup (stub => stub.DequeueAll()).Returns (new[] { CreateAssemblyContext() });
-      _assemblyContextPoolMock.Setup (stub => stub.Enqueue (It.IsAny<AssemblyContext>()));
+      _assemblyContextPoolMock.Setup(stub => stub.DequeueAll()).Returns(new[] { CreateAssemblyContext() });
+      _assemblyContextPoolMock.Setup(stub => stub.Enqueue(It.IsAny<AssemblyContext>()));
 
-      _cache.LoadTypes (new[] { assembledType });
+      _cache.LoadTypes(new[] { assembledType });
 
-      Assert.That (_assembledTypes[assembledTypeID].IsValueCreated, Is.False);
-      Assert.That (_assembledTypes[assembledTypeID].Value, Is.SameAs (assembledType));
+      Assert.That(_assembledTypes[assembledTypeID].IsValueCreated, Is.False);
+      Assert.That(_assembledTypes[assembledTypeID].Value, Is.SameAs(assembledType));
 
       _typeAssemblerMock.Verify();
     }
@@ -74,18 +74,18 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     public void LoadTypes_PopulatesAdditionalTypeCache ()
     {
       var additionalGeneratedType = ReflectionObjectMother.GetSomeOtherType();
-      _typeAssemblerMock.Setup (mock => mock.IsAssembledType (additionalGeneratedType)).Returns (false).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.IsAssembledType(additionalGeneratedType)).Returns(false).Verifiable();
 
       object additionalTypeID = new object();
-      _typeAssemblerMock.Setup (mock => mock.GetAdditionalTypeID (additionalGeneratedType)).Returns (additionalTypeID).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.GetAdditionalTypeID(additionalGeneratedType)).Returns(additionalTypeID).Verifiable();
 
-      _assemblyContextPoolMock.Setup (stub => stub.DequeueAll()).Returns (new[] { CreateAssemblyContext() });
-      _assemblyContextPoolMock.Setup (stub => stub.Enqueue (It.IsAny<AssemblyContext>()));
+      _assemblyContextPoolMock.Setup(stub => stub.DequeueAll()).Returns(new[] { CreateAssemblyContext() });
+      _assemblyContextPoolMock.Setup(stub => stub.Enqueue(It.IsAny<AssemblyContext>()));
 
-      _cache.LoadTypes (new[] { additionalGeneratedType });
+      _cache.LoadTypes(new[] { additionalGeneratedType });
 
-      Assert.That (_additionalTypes[additionalTypeID].IsValueCreated, Is.False);
-      Assert.That (_additionalTypes[additionalTypeID].Value, Is.SameAs (additionalGeneratedType));
+      Assert.That(_additionalTypes[additionalTypeID].IsValueCreated, Is.False);
+      Assert.That(_additionalTypes[additionalTypeID].Value, Is.SameAs(additionalGeneratedType));
 
       _typeAssemblerMock.Verify();
     }
@@ -94,17 +94,17 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     public void LoadTypes_SkipsAdditionalTypesWithoutID ()
     {
       var additionalGeneratedType = ReflectionObjectMother.GetSomeOtherType();
-      _typeAssemblerMock.Setup (mock => mock.IsAssembledType (additionalGeneratedType)).Returns (false).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.IsAssembledType(additionalGeneratedType)).Returns(false).Verifiable();
 
       object additionalTypeID = new object();
-      _typeAssemblerMock.Setup (mock => mock.GetAdditionalTypeID (additionalGeneratedType)).Returns (null).Verifiable();
+      _typeAssemblerMock.Setup(mock => mock.GetAdditionalTypeID(additionalGeneratedType)).Returns(null).Verifiable();
 
-      _assemblyContextPoolMock.Setup (stub => stub.DequeueAll()).Returns (new[] { CreateAssemblyContext() });
-      _assemblyContextPoolMock.Setup (stub => stub.Enqueue (It.IsAny<AssemblyContext>()));
+      _assemblyContextPoolMock.Setup(stub => stub.DequeueAll()).Returns(new[] { CreateAssemblyContext() });
+      _assemblyContextPoolMock.Setup(stub => stub.Enqueue(It.IsAny<AssemblyContext>()));
 
-      _cache.LoadTypes (new[] { additionalGeneratedType });
+      _cache.LoadTypes(new[] { additionalGeneratedType });
 
-      Assert.That (_additionalTypes.ContainsKey (additionalTypeID), Is.False);
+      Assert.That(_additionalTypes.ContainsKey(additionalTypeID), Is.False);
 
       _typeAssemblerMock.Verify();
     }
@@ -113,25 +113,25 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     public void LoadTypes_DequeuesAllAssemblyContextDuringLoad ()
     {
       var assembledType = typeof (AssembledType);
-      _typeAssemblerMock.Setup (stub => stub.IsAssembledType (assembledType)).Returns (true);
+      _typeAssemblerMock.Setup(stub => stub.IsAssembledType(assembledType)).Returns(true);
 
       var assembledTypeID = AssembledTypeIDObjectMother.Create();
-      _typeAssemblerMock.Setup (stub => stub.ExtractTypeID (assembledType)).Returns (assembledTypeID);
+      _typeAssemblerMock.Setup(stub => stub.ExtractTypeID(assembledType)).Returns(assembledTypeID);
 
       var additionalGeneratedType = ReflectionObjectMother.GetSomeOtherType();
-      _typeAssemblerMock.Setup (stub => stub.IsAssembledType (additionalGeneratedType)).Returns (false);
+      _typeAssemblerMock.Setup(stub => stub.IsAssembledType(additionalGeneratedType)).Returns(false);
 
       object additionalTypeID = new object();
-      _typeAssemblerMock.Setup (stub => stub.GetAdditionalTypeID (additionalGeneratedType)).Returns (additionalTypeID);
+      _typeAssemblerMock.Setup(stub => stub.GetAdditionalTypeID(additionalGeneratedType)).Returns(additionalTypeID);
 
       var assemblyContexts = new[] { CreateAssemblyContext(), CreateAssemblyContext() };
 
       var isDequeued0 = false;
       var isDequeued1 = false;
       _assemblyContextPoolMock
-          .Setup (mock => mock.DequeueAll())
-          .Returns (assemblyContexts)
-          .Callback (
+          .Setup(mock => mock.DequeueAll())
+          .Returns(assemblyContexts)
+          .Callback(
               () =>
               {
                 isDequeued0 = true;
@@ -140,29 +140,29 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
           .Verifiable();
 
       _assemblyContextPoolMock
-          .Setup (mock => mock.Enqueue (assemblyContexts[0]))
-          .Callback (
+          .Setup(mock => mock.Enqueue(assemblyContexts[0]))
+          .Callback(
               (AssemblyContext _) =>
               {
-                Assert.That (isDequeued0, Is.True);
+                Assert.That(isDequeued0, Is.True);
                 isDequeued0 = false;
               })
           .Verifiable();
 
       _assemblyContextPoolMock
-          .Setup (mock => mock.Enqueue (assemblyContexts[1]))
-          .Callback (
+          .Setup(mock => mock.Enqueue(assemblyContexts[1]))
+          .Callback(
               (AssemblyContext _) =>
               {
-                Assert.That (isDequeued0, Is.False);
-                Assert.That (isDequeued1, Is.True);
+                Assert.That(isDequeued0, Is.False);
+                Assert.That(isDequeued1, Is.True);
                 isDequeued1 = false;
-                Assert.That (_assembledTypes.ContainsKey (assembledTypeID), Is.True);
-                Assert.That (_additionalTypes.ContainsKey (additionalTypeID), Is.True);
+                Assert.That(_assembledTypes.ContainsKey(assembledTypeID), Is.True);
+                Assert.That(_additionalTypes.ContainsKey(additionalTypeID), Is.True);
               })
           .Verifiable();
 
-      _cache.LoadTypes (new[] { assembledType, additionalGeneratedType });
+      _cache.LoadTypes(new[] { assembledType, additionalGeneratedType });
 
       _assemblyContextPoolMock.Verify();
     }
@@ -171,28 +171,28 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     public void LoadTypes_AndExceptionDuringLoad_ReturnsAssemblyContextToPool ()
     {
       var assembledType = typeof (AssembledType);
-      _typeAssemblerMock.Setup (stub => stub.IsAssembledType (assembledType)).Returns (true);
+      _typeAssemblerMock.Setup(stub => stub.IsAssembledType(assembledType)).Returns(true);
 
       var expectedException = new Exception();
-      _typeAssemblerMock.Setup (stub => stub.ExtractTypeID (assembledType)).Throws (expectedException);
+      _typeAssemblerMock.Setup(stub => stub.ExtractTypeID(assembledType)).Throws(expectedException);
 
       var assemblyContexts = new[] { CreateAssemblyContext(), CreateAssemblyContext() };
 
-      _assemblyContextPoolMock.Setup (mock => mock.DequeueAll()).Returns (assemblyContexts).Verifiable();
-      _assemblyContextPoolMock.Setup (mock => mock.Enqueue (assemblyContexts[0])).Verifiable();
-      _assemblyContextPoolMock.Setup (mock => mock.Enqueue (assemblyContexts[1])).Verifiable();
+      _assemblyContextPoolMock.Setup(mock => mock.DequeueAll()).Returns(assemblyContexts).Verifiable();
+      _assemblyContextPoolMock.Setup(mock => mock.Enqueue(assemblyContexts[0])).Verifiable();
+      _assemblyContextPoolMock.Setup(mock => mock.Enqueue(assemblyContexts[1])).Verifiable();
 
-      var aggregateException = Assert.Throws<AggregateException> (() => _cache.LoadTypes (new[] { assembledType }));
-      Assert.That (aggregateException.InnerExceptions, Is.EquivalentTo (new[] { expectedException }));
+      var aggregateException = Assert.Throws<AggregateException>(() => _cache.LoadTypes(new[] { assembledType }));
+      Assert.That(aggregateException.InnerExceptions, Is.EquivalentTo(new[] { expectedException }));
 
       _assemblyContextPoolMock.Verify();
     }
 
     private AssemblyContext CreateAssemblyContext ()
     {
-      return new AssemblyContext (
-          new Mock<IMutableTypeBatchCodeGenerator> (MockBehavior.Strict).Object,
-          new Mock<IGeneratedCodeFlusher> (MockBehavior.Strict).Object);
+      return new AssemblyContext(
+          new Mock<IMutableTypeBatchCodeGenerator>(MockBehavior.Strict).Object,
+          new Mock<IGeneratedCodeFlusher>(MockBehavior.Strict).Object);
     }
 
     private class AssembledType {}

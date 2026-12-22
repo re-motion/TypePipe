@@ -32,8 +32,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
 
     public MethodOverrideFactory (IRelatedMethodFinder relatedMethodFinder, IMethodFactory methodFactory)
     {
-      ArgumentUtility.CheckNotNull (nameof(relatedMethodFinder), relatedMethodFinder);
-      ArgumentUtility.CheckNotNull (nameof(methodFactory), methodFactory);
+      ArgumentUtility.CheckNotNull(nameof(relatedMethodFinder), relatedMethodFinder);
+      ArgumentUtility.CheckNotNull(nameof(methodFactory), methodFactory);
 
       _relatedMethodFinder = relatedMethodFinder;
       _methodFactory = methodFactory;
@@ -42,32 +42,32 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
     public MutableMethodInfo CreateExplicitOverride (
         MutableType declaringType, MethodInfo overriddenMethodBaseDefinition, Func<MethodBodyCreationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNull (nameof(overriddenMethodBaseDefinition), overriddenMethodBaseDefinition);
-      ArgumentUtility.CheckNotNull (nameof(bodyProvider), bodyProvider);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNull(nameof(overriddenMethodBaseDefinition), overriddenMethodBaseDefinition);
+      ArgumentUtility.CheckNotNull(nameof(bodyProvider), bodyProvider);
 
-      return PrivateCreateExplicitOverrideAllowAbstract (declaringType, overriddenMethodBaseDefinition, bodyProvider);
+      return PrivateCreateExplicitOverrideAllowAbstract(declaringType, overriddenMethodBaseDefinition, bodyProvider);
     }
 
     public MutableMethodInfo GetOrCreateOverride (MutableType declaringType, MethodInfo overriddenMethod, out bool isNewlyCreated)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNull (nameof(overriddenMethod), overriddenMethod);
-      Assertion.IsNotNull (overriddenMethod.DeclaringType);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNull(nameof(overriddenMethod), overriddenMethod);
+      Assertion.IsNotNull(overriddenMethod.DeclaringType);
 
       if (!overriddenMethod.IsVirtual)
-        throw new ArgumentException ("Only virtual methods can be overridden.", nameof(overriddenMethod));
+        throw new ArgumentException("Only virtual methods can be overridden.", nameof(overriddenMethod));
 
-      CheckIsNotMethodInstantiation (overriddenMethod, "overriddenMethod");
+      CheckIsNotMethodInstantiation(overriddenMethod, "overriddenMethod");
 
-      if (!declaringType.IsSubclassOf (overriddenMethod.DeclaringType))
+      if (!declaringType.IsSubclassOf(overriddenMethod.DeclaringType))
       {
-        var message = string.Format ("Method is declared by type '{0}' outside of the proxy base class hierarchy.", overriddenMethod.DeclaringType.Name);
-        throw new ArgumentException (message, nameof(overriddenMethod));
+        var message = string.Format("Method is declared by type '{0}' outside of the proxy base class hierarchy.", overriddenMethod.DeclaringType.Name);
+        throw new ArgumentException(message, nameof(overriddenMethod));
       }
 
-      var baseDefinition = MethodBaseDefinitionCache.GetBaseDefinition (overriddenMethod);
-      var existingMutableOverride = _relatedMethodFinder.GetOverride (baseDefinition, declaringType.AddedMethods);
+      var baseDefinition = MethodBaseDefinitionCache.GetBaseDefinition(overriddenMethod);
+      var existingMutableOverride = _relatedMethodFinder.GetOverride(baseDefinition, declaringType.AddedMethods);
       if (existingMutableOverride != null)
       {
         isNewlyCreated = false;
@@ -75,67 +75,67 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
       }
       isNewlyCreated = true;
 
-      var baseMethod = _relatedMethodFinder.GetMostDerivedOverride (baseDefinition, declaringType.BaseType);
-      var bodyProvider = CreateBodyProvider (baseMethod);
+      var baseMethod = _relatedMethodFinder.GetMostDerivedOverride(baseDefinition, declaringType.BaseType);
+      var bodyProvider = CreateBodyProvider(baseMethod);
 
-      var needsExplicitOverride = _relatedMethodFinder.IsShadowed (baseDefinition, declaringType.GetAllMethods());
+      var needsExplicitOverride = _relatedMethodFinder.IsShadowed(baseDefinition, declaringType.GetAllMethods());
       if (needsExplicitOverride)
-        return PrivateCreateExplicitOverrideAllowAbstract (declaringType, baseDefinition, bodyProvider);
+        return PrivateCreateExplicitOverrideAllowAbstract(declaringType, baseDefinition, bodyProvider);
 
-      var attributes = MethodOverrideUtility.GetAttributesForImplicitOverride (baseMethod);
-      return CreateMethod (declaringType, baseMethod, baseMethod.Name, attributes, bodyProvider);
+      var attributes = MethodOverrideUtility.GetAttributesForImplicitOverride(baseMethod);
+      return CreateMethod(declaringType, baseMethod, baseMethod.Name, attributes, bodyProvider);
     }
 
     public MutableMethodInfo GetOrCreateImplementation (MutableType declaringType, MethodInfo interfaceMethod, out bool isNewlyCreated)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNull (nameof(interfaceMethod), interfaceMethod);
-      Assertion.IsNotNull (interfaceMethod.DeclaringType);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNull(nameof(interfaceMethod), interfaceMethod);
+      Assertion.IsNotNull(interfaceMethod.DeclaringType);
 
       if (!interfaceMethod.DeclaringType.IsInterface)
-        throw new ArgumentException ("The specified method is not an interface method.", nameof(interfaceMethod));
+        throw new ArgumentException("The specified method is not an interface method.", nameof(interfaceMethod));
 
-      CheckIsNotMethodInstantiation (interfaceMethod, "interfaceMethod");
+      CheckIsNotMethodInstantiation(interfaceMethod, "interfaceMethod");
 
       // ReSharper disable PossibleUnintendedReferenceComparison
-      if (!interfaceMethod.DeclaringType.IsTypePipeAssignableFrom (declaringType))
+      if (!interfaceMethod.DeclaringType.IsTypePipeAssignableFrom(declaringType))
       // ReSharper restore PossibleUnintendedReferenceComparison
       {
-        Assertion.IsNotNull (interfaceMethod.DeclaringType);
-        var message = string.Format (
+        Assertion.IsNotNull(interfaceMethod.DeclaringType);
+        var message = string.Format(
             "Method is declared by an interface that is not implemented by the proxy: '{0}'.", interfaceMethod.DeclaringType.Name);
-        throw new ArgumentException (message, nameof(interfaceMethod));
+        throw new ArgumentException(message, nameof(interfaceMethod));
       }
 
-      var baseImplementation = GetOrCreateImplementationMethod (declaringType, interfaceMethod, out isNewlyCreated);
+      var baseImplementation = GetOrCreateImplementationMethod(declaringType, interfaceMethod, out isNewlyCreated);
       if (baseImplementation is MutableMethodInfo)
         return (MutableMethodInfo) baseImplementation;
 
-      Assertion.IsTrue (baseImplementation.IsVirtual, "It is not possible to get an interface implementation that is not virtual (in verifiable code).");
+      Assertion.IsTrue(baseImplementation.IsVirtual, "It is not possible to get an interface implementation that is not virtual (in verifiable code).");
 
       // Re-implement if final.
       if (baseImplementation.IsFinal)
       {
-        if (!SubclassFilterUtility.IsVisibleFromSubclass (baseImplementation))
+        if (!SubclassFilterUtility.IsVisibleFromSubclass(baseImplementation))
         {
-          Assertion.IsNotNull (baseImplementation.DeclaringType);
-          var message = string.Format (
+          Assertion.IsNotNull(baseImplementation.DeclaringType);
+          var message = string.Format(
               "Cannot re-implement interface method '{0}' because its base implementation on '{1}' is not accessible.",
               interfaceMethod.Name,
               baseImplementation.DeclaringType.Name);
-          throw new NotSupportedException (message);
+          throw new NotSupportedException(message);
         }
 
-        declaringType.AddInterface (interfaceMethod.DeclaringType, throwIfAlreadyImplemented: false);
+        declaringType.AddInterface(interfaceMethod.DeclaringType, throwIfAlreadyImplemented: false);
 
-        var attributes = interfaceMethod.Attributes.Unset (MethodAttributes.Abstract);
-        Func<MethodBodyCreationContext, Expression> bodyProvider = ctx => ctx.DelegateToBase (baseImplementation);
+        var attributes = interfaceMethod.Attributes.Unset(MethodAttributes.Abstract);
+        Func<MethodBodyCreationContext, Expression> bodyProvider = ctx => ctx.DelegateToBase(baseImplementation);
 
         isNewlyCreated = true;
-        return CreateMethod (declaringType, interfaceMethod, interfaceMethod.Name, attributes, bodyProvider);
+        return CreateMethod(declaringType, interfaceMethod, interfaceMethod.Name, attributes, bodyProvider);
       }
 
-      return GetOrCreateOverride (declaringType, baseImplementation, out isNewlyCreated);
+      return GetOrCreateOverride(declaringType, baseImplementation, out isNewlyCreated);
     }
 
     private Func<MethodBodyCreationContext, Expression> CreateBodyProvider (MethodInfo baseMethod)
@@ -143,29 +143,29 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
       if (baseMethod.IsAbstract)
         return null;
 
-      return ctx => ctx.DelegateToBase (baseMethod);
+      return ctx => ctx.DelegateToBase(baseMethod);
     }
 
     private MutableMethodInfo PrivateCreateExplicitOverrideAllowAbstract (
         MutableType declaringType, MethodInfo overriddenMethodBaseDefinition, Func<MethodBodyCreationContext, Expression> bodyProviderOrNull)
     {
-      Assertion.IsTrue (bodyProviderOrNull != null || overriddenMethodBaseDefinition.IsAbstract);
+      Assertion.IsTrue(bodyProviderOrNull != null || overriddenMethodBaseDefinition.IsAbstract);
 
-      var name = MethodOverrideUtility.GetNameForExplicitOverride (overriddenMethodBaseDefinition);
-      var attributes = MethodOverrideUtility.GetAttributesForExplicitOverride (overriddenMethodBaseDefinition);
+      var name = MethodOverrideUtility.GetNameForExplicitOverride(overriddenMethodBaseDefinition);
+      var attributes = MethodOverrideUtility.GetAttributesForExplicitOverride(overriddenMethodBaseDefinition);
       if (bodyProviderOrNull != null)
-        attributes = attributes.Unset (MethodAttributes.Abstract);
+        attributes = attributes.Unset(MethodAttributes.Abstract);
 
-      var method = CreateMethod (declaringType, overriddenMethodBaseDefinition, name, attributes, bodyProviderOrNull);
-      method.AddExplicitBaseDefinition (overriddenMethodBaseDefinition);
+      var method = CreateMethod(declaringType, overriddenMethodBaseDefinition, name, attributes, bodyProviderOrNull);
+      method.AddExplicitBaseDefinition(overriddenMethodBaseDefinition);
 
       return method;
     }
 
     private MethodInfo GetOrCreateImplementationMethod (MutableType declaringType, MethodInfo ifcMethod, out bool isNewlyCreated)
     {
-      var interfaceMap = declaringType.GetInterfaceMap (ifcMethod.DeclaringType, allowPartialInterfaceMapping: true);
-      var index = Array.IndexOf (interfaceMap.InterfaceMethods, ifcMethod);
+      var interfaceMap = declaringType.GetInterfaceMap(ifcMethod.DeclaringType, allowPartialInterfaceMapping: true);
+      var index = Array.IndexOf(interfaceMap.InterfaceMethods, ifcMethod);
       var implementation = interfaceMap.TargetMethods[index];
 
       if (implementation != null)
@@ -177,15 +177,15 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
 
       try
       {
-        return CreateMethod (declaringType, ifcMethod, ifcMethod.Name, ifcMethod.Attributes, bodyProvider: null);
+        return CreateMethod(declaringType, ifcMethod, ifcMethod.Name, ifcMethod.Attributes, bodyProvider: null);
       }
       catch (InvalidOperationException)
       {
-        var message = string.Format (
+        var message = string.Format(
             "Interface method '{0}' cannot be implemented because a method with equal name and signature already exists. "
             + "Use AddExplicitOverride to create an explicit implementation.",
             ifcMethod.Name);
-        throw new InvalidOperationException (message);
+        throw new InvalidOperationException(message);
       }
     }
 
@@ -196,16 +196,16 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
         MethodAttributes attributes,
         Func<MethodBodyCreationContext, Expression> bodyProvider)
     {
-      var md = MethodDeclaration.CreateEquivalent (template);
-      return _methodFactory.CreateMethod (
+      var md = MethodDeclaration.CreateEquivalent(template);
+      return _methodFactory.CreateMethod(
           declaringType, name, attributes, md.GenericParameters, md.ReturnTypeProvider, md.ParameterProvider, bodyProvider);
     }
 
     private static void CheckIsNotMethodInstantiation (MethodInfo method, string parameterName)
     {
-      if (method.IsGenericMethodInstantiation ())
+      if (method.IsGenericMethodInstantiation())
       {
-        throw new ArgumentException (
+        throw new ArgumentException(
             "The specified method must be either a non-generic method or a generic method definition; it cannot be a method instantiation.",
             parameterName);
       }

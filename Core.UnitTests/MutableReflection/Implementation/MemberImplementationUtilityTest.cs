@@ -27,12 +27,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void GetNameForExplicitImplementation ()
     {
-      var member = NormalizingMemberInfoFromExpressionUtility.GetMember ((NestedType o) => o.Property);
+      var member = NormalizingMemberInfoFromExpressionUtility.GetMember((NestedType o) => o.Property);
 
-      var result = MemberImplementationUtility.GetNameForExplicitImplementation (member);
+      var result = MemberImplementationUtility.GetNameForExplicitImplementation(member);
 
-      Assert.That (
-          result, Is.EqualTo ("Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberImplementationUtilityTest.NestedType.Property"));
+      Assert.That(
+          result, Is.EqualTo("Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberImplementationUtilityTest.NestedType.Property"));
     }
 
     public class NestedType

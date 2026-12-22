@@ -33,14 +33,14 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
 
     public override Expression Accept (ICodeGenerationExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
-      return visitor.VisitBox (this);
+      return visitor.VisitBox(this);
     }
 
     protected override UnaryExpressionBase CreateSimiliar (Expression operand)
     {
-      return new BoxAndCastExpression (operand, Type);
+      return new BoxAndCastExpression(operand, Type);
     }
   }
 }

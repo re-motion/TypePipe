@@ -37,10 +37,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [SetUp]
     public void SetUp ()
     {
-      _innerMock = new Mock<IGenericTypeParameterBuilder> (MockBehavior.Strict);
-      _operandProvider = new Mock<IEmittableOperandProvider> (MockBehavior.Strict);
+      _innerMock = new Mock<IGenericTypeParameterBuilder>(MockBehavior.Strict);
+      _operandProvider = new Mock<IEmittableOperandProvider>(MockBehavior.Strict);
 
-      _decorator = new GenericTypeParameterBuilderDecorator (_innerMock.Object, _operandProvider.Object);
+      _decorator = new GenericTypeParameterBuilderDecorator(_innerMock.Object, _operandProvider.Object);
     }
 
     [Test]
@@ -48,10 +48,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     {
       var baseTypeConstraint = ReflectionObjectMother.GetSomeType();
       var emittableBaseTypeConstraint = ReflectionObjectMother.GetSomeOtherType();
-      _operandProvider.Setup (mock => mock.GetEmittableType (baseTypeConstraint)).Returns (emittableBaseTypeConstraint);
-      _innerMock.Setup (mock => mock.SetBaseTypeConstraint (emittableBaseTypeConstraint)).Verifiable();
+      _operandProvider.Setup(mock => mock.GetEmittableType(baseTypeConstraint)).Returns(emittableBaseTypeConstraint);
+      _innerMock.Setup(mock => mock.SetBaseTypeConstraint(emittableBaseTypeConstraint)).Verifiable();
 
-      _decorator.SetBaseTypeConstraint (baseTypeConstraint);
+      _decorator.SetBaseTypeConstraint(baseTypeConstraint);
 
       _operandProvider.Verify();
       _innerMock.Verify();
@@ -62,10 +62,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     {
       var interfaceConstraint = ReflectionObjectMother.GetSomeInterfaceType();
       var emittableInterfaceConstraint = ReflectionObjectMother.GetSomeOtherInterfaceType();
-      _operandProvider.Setup (mock => mock.GetEmittableType (interfaceConstraint)).Returns (emittableInterfaceConstraint).Verifiable();
-      _innerMock.Setup (mock => mock.SetInterfaceConstraints (new[] { emittableInterfaceConstraint })).Verifiable();
+      _operandProvider.Setup(mock => mock.GetEmittableType(interfaceConstraint)).Returns(emittableInterfaceConstraint).Verifiable();
+      _innerMock.Setup(mock => mock.SetInterfaceConstraints(new[] { emittableInterfaceConstraint })).Verifiable();
 
-      _decorator.SetInterfaceConstraints (new[] { interfaceConstraint });
+      _decorator.SetInterfaceConstraints(new[] { interfaceConstraint });
 
       _operandProvider.Verify();
       _innerMock.Verify();
@@ -77,10 +77,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
       var emittableOperandProvider = new Mock<IEmittableOperandProvider>();
       var genericParameter = MutableGenericParameterObjectMother.Create();
 
-      var helper = new DecoratorTestHelper<IGenericTypeParameterBuilder> (_decorator, _innerMock);
+      var helper = new DecoratorTestHelper<IGenericTypeParameterBuilder>(_decorator, _innerMock);
 
-      helper.CheckDelegation (d => d.RegisterWith (emittableOperandProvider.Object, genericParameter));
-      helper.CheckDelegation (d => d.SetGenericParameterAttributes ((GenericParameterAttributes) 7));
+      helper.CheckDelegation(d => d.RegisterWith(emittableOperandProvider.Object, genericParameter));
+      helper.CheckDelegation(d => d.SetGenericParameterAttributes((GenericParameterAttributes) 7));
     }
   }
 }

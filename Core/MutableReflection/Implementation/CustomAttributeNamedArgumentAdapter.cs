@@ -38,9 +38,9 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       else if (customAttributeNamedArgument.MemberInfo is PropertyInfo)
         _memberType = ((PropertyInfo) customAttributeNamedArgument.MemberInfo).PropertyType;
       else
-        throw new InvalidOperationException ( "customAttributeNamedArgument.MemberInfo can only be FieldInfo or PropertyInfo.");
+        throw new InvalidOperationException( "customAttributeNamedArgument.MemberInfo can only be FieldInfo or PropertyInfo.");
 
-      _value = CustomAttributeTypedArgumentUtility.Unwrap (customAttributeNamedArgument.TypedValue);
+      _value = CustomAttributeTypedArgumentUtility.Unwrap(customAttributeNamedArgument.TypedValue);
     }
 
     public MemberInfo MemberInfo

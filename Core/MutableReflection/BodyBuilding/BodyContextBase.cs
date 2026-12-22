@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
 
     protected BodyContextBase (MutableType declaringType, bool isStatic)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
 
       _declaringType = declaringType;
       _isStatic = isStatic;
@@ -51,9 +51,9 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       get
       {
         if (IsStatic)
-          throw new InvalidOperationException ("Static methods cannot use 'This'.");
+          throw new InvalidOperationException("Static methods cannot use 'This'.");
 
-        return new ThisExpression (_declaringType);
+        return new ThisExpression(_declaringType);
       }
     }
 
@@ -64,89 +64,89 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
 
     public MethodCallExpression CallBase (MethodInfo baseMethod, params Expression[] arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(baseMethod), baseMethod);
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(baseMethod), baseMethod);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return CallBase (baseMethod, (IEnumerable<Expression>) arguments);
+      return CallBase(baseMethod, (IEnumerable<Expression>) arguments);
     }
 
     public MethodCallExpression CallBase (MethodInfo baseMethod, IEnumerable<Expression> arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(baseMethod), baseMethod);
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(baseMethod), baseMethod);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
       EnsureNotStatic();
-      CheckNotStatic (baseMethod);
-      CheckNotAbstract (baseMethod);
-      CheckNoGenericMethodDefinition (baseMethod);
-      CheckVisibility (baseMethod);
+      CheckNotStatic(baseMethod);
+      CheckNotAbstract(baseMethod);
+      CheckNoGenericMethodDefinition(baseMethod);
+      CheckVisibility(baseMethod);
       // TODO: Check if really base call!
 
-      return Expression.Call (This, NonVirtualCallMethodInfoAdapter.Adapt (baseMethod), arguments);
+      return Expression.Call(This, NonVirtualCallMethodInfoAdapter.Adapt(baseMethod), arguments);
     }
 
     public Expression CopyMethodBody (MutableMethodInfo otherMethod, params Expression[] arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(otherMethod), otherMethod);
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(otherMethod), otherMethod);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return CopyMethodBody (otherMethod, (IEnumerable<Expression>) arguments);
+      return CopyMethodBody(otherMethod, (IEnumerable<Expression>) arguments);
     }
 
     public Expression CopyMethodBody (MutableMethodInfo otherMethod, IEnumerable<Expression> arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(otherMethod), otherMethod);
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(otherMethod), otherMethod);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
       // ReSharper disable PossibleUnintendedReferenceComparison
       if (otherMethod.DeclaringType != _declaringType)
       // ReSharper restore PossibleUnintendedReferenceComparison
       {
-        var message = string.Format ("The specified method is declared by a different type '{0}'.", otherMethod.DeclaringType);
-        throw new ArgumentException (message, nameof(otherMethod));
+        var message = string.Format("The specified method is declared by a different type '{0}'.", otherMethod.DeclaringType);
+        throw new ArgumentException(message, nameof(otherMethod));
       }
 
       if (IsStatic && !otherMethod.IsStatic)
-        throw new ArgumentException ("The body of an instance method cannot be copied into a static method.", nameof(otherMethod));
+        throw new ArgumentException("The body of an instance method cannot be copied into a static method.", nameof(otherMethod));
 
-      return BodyContextUtility.ReplaceParameters (otherMethod.ParameterExpressions, otherMethod.Body, arguments);
+      return BodyContextUtility.ReplaceParameters(otherMethod.ParameterExpressions, otherMethod.Body, arguments);
     }
 
     private void EnsureNotStatic ()
     {
       if (IsStatic)
-        throw new InvalidOperationException ("Cannot perform base call from static method.");
+        throw new InvalidOperationException("Cannot perform base call from static method.");
     }
 
     private void CheckNotStatic (MethodInfo baseMethod)
     {
       if (baseMethod.IsStatic)
-        throw new ArgumentException ("Cannot perform base call for static method.", nameof(baseMethod));
+        throw new ArgumentException("Cannot perform base call for static method.", nameof(baseMethod));
     }
 
     private void CheckNotAbstract (MethodInfo baseMethod)
     {
       if (baseMethod.IsAbstract)
-        throw new ArgumentException ("Cannot perform base call on abstract method.", nameof(baseMethod));
+        throw new ArgumentException("Cannot perform base call on abstract method.", nameof(baseMethod));
     }
 
     private void CheckNoGenericMethodDefinition (MethodInfo baseMethod)
     {
       if (baseMethod.IsGenericMethodDefinition)
       {
-        var message = string.Format (
+        var message = string.Format(
             "Cannot perform base call on generic method definition. Construct a method instantiation with MethodInfoExtensions.MakeTypePipeGenericMethod.");
-        throw new ArgumentException (message, nameof(baseMethod));
+        throw new ArgumentException(message, nameof(baseMethod));
       }
     }
 
     private void CheckVisibility (MethodInfo baseMethod)
     {
-      if (!SubclassFilterUtility.IsVisibleFromSubclass (baseMethod))
+      if (!SubclassFilterUtility.IsVisibleFromSubclass(baseMethod))
       {
-        Assertion.IsNotNull (baseMethod.DeclaringType);
-        var message = string.Format ("Base method '{0}.{1}' is not accessible from proxy type.", baseMethod.DeclaringType.Name, baseMethod.Name);
-        throw new MemberAccessException (message);
+        Assertion.IsNotNull(baseMethod.DeclaringType);
+        var message = string.Format("Base method '{0}.{1}' is not accessible from proxy type.", baseMethod.DeclaringType.Name, baseMethod.Name);
+        throw new MemberAccessException(message);
       }
     }
   }

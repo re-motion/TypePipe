@@ -30,13 +30,13 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
       var factory = new OffsetTrackingILGeneratorFactory();
       var realILGenerator = ILGeneratorObjectMother.Create();
       
-      var result = factory.CreateAdaptedILGenerator (realILGenerator);
+      var result = factory.CreateAdaptedILGenerator(realILGenerator);
 
-      Assert.That (result, Is.TypeOf<OffsetTrackingILGeneratorAdapter>());
+      Assert.That(result, Is.TypeOf<OffsetTrackingILGeneratorAdapter>());
 
-      var offsetTrackingILGenerator = PrivateInvoke.GetNonPublicProperty (result, "ILGenerator");
-      var innermostILGenerator = PrivateInvoke.GetNonPublicField (offsetTrackingILGenerator, "_ilg");
-      Assert.That (innermostILGenerator, Is.SameAs (realILGenerator));
+      var offsetTrackingILGenerator = PrivateInvoke.GetNonPublicProperty(result, "ILGenerator");
+      var innermostILGenerator = PrivateInvoke.GetNonPublicField(offsetTrackingILGenerator, "_ilg");
+      Assert.That(innermostILGenerator, Is.SameAs(realILGenerator));
     }
   }
 }

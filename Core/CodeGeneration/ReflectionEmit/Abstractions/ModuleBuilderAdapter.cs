@@ -40,21 +40,21 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     }
 
     public ModuleBuilderAdapter (ModuleBuilder moduleBuilder)
-        : base (ArgumentUtility.CheckNotNull (nameof(moduleBuilder), moduleBuilder).SetCustomAttribute)
+        : base (ArgumentUtility.CheckNotNull(nameof(moduleBuilder), moduleBuilder).SetCustomAttribute)
     {
-      Assertion.IsTrue (moduleBuilder.Assembly is AssemblyBuilder);
+      Assertion.IsTrue(moduleBuilder.Assembly is AssemblyBuilder);
 
       _moduleBuilder = moduleBuilder;
-      _assemblyBuilder = new AssemblyBuilderAdapter (((AssemblyBuilder) moduleBuilder.Assembly), moduleBuilder);
+      _assemblyBuilder = new AssemblyBuilderAdapter(((AssemblyBuilder) moduleBuilder.Assembly), moduleBuilder);
     }
 
     [CLSCompliant (false)]
     public ITypeBuilder DefineType (string name, TypeAttributes attr)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
 
-      var typeBuilder = _moduleBuilder.DefineType (name, attr);
-      return new TypeBuilderAdapter (typeBuilder);
+      var typeBuilder = _moduleBuilder.DefineType(name, attr);
+      return new TypeBuilderAdapter(typeBuilder);
     }
   }
 }

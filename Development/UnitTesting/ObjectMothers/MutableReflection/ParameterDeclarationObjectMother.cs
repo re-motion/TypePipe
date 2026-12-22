@@ -29,12 +29,12 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     {
       type = type ?? typeof (UnspecifiedType);
 
-      return new ParameterDeclaration (type, name, attributes);
+      return new ParameterDeclaration(type, name, attributes);
     }
 
     public static ParameterDeclaration[] CreateMultiple (int count)
     {
-      return Enumerable.Range (1, count).Select (i => Create (name: "p" + i)).ToArray();
+      return Enumerable.Range(1, count).Select(i => Create(name: "p" + i)).ToArray();
     }
   }
 }

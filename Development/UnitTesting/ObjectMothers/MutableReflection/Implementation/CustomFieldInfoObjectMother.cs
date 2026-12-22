@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       type = type ?? ReflectionObjectMother.GetSomeType();
       customAttributes = customAttributes ?? new ICustomAttributeData[0];
 
-      return new TestableCustomFieldInfo (declaringType, name, type, attributes) { CustomAttributeDatas = customAttributes };
+      return new TestableCustomFieldInfo(declaringType, name, type, attributes) { CustomAttributeDatas = customAttributes };
     }
   }
 }

@@ -41,8 +41,8 @@ namespace Remotion.FunctionalProgramming
     public static TSource First<TSource, TException> (this IEnumerable<TSource> source, Func<TException> createEmptySequenceException)
         where TException: Exception
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
-      ArgumentUtility.CheckNotNull (nameof(createEmptySequenceException), createEmptySequenceException);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(createEmptySequenceException), createEmptySequenceException);
 
       using (IEnumerator<TSource> enumerator = source.GetEnumerator())
       {
@@ -69,13 +69,13 @@ namespace Remotion.FunctionalProgramming
         this IEnumerable<TSource> source, Func<TSource, bool> predicate, Func<TException> createNoMatchingElementException)
         where TException: Exception
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
-      ArgumentUtility.CheckNotNull (nameof(predicate), predicate);
-      ArgumentUtility.CheckNotNull (nameof(createNoMatchingElementException), createNoMatchingElementException);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(predicate), predicate);
+      ArgumentUtility.CheckNotNull(nameof(createNoMatchingElementException), createNoMatchingElementException);
 
       foreach (TSource current in source)
       {
-        if (predicate (current))
+        if (predicate(current))
           return current;
       }
 
@@ -97,15 +97,15 @@ namespace Remotion.FunctionalProgramming
     public static TSource Single<TSource, TException> (this IEnumerable<TSource> source, Func<TException> createEmptySequenceException)
         where TException: Exception
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
-      ArgumentUtility.CheckNotNull (nameof(createEmptySequenceException), createEmptySequenceException);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(createEmptySequenceException), createEmptySequenceException);
 
       TSource result = default (TSource);
       bool isElementFound = false;
       foreach (TSource current in source)
       {
         if (isElementFound)
-          throw new InvalidOperationException ("Sequence contains more than one element.");
+          throw new InvalidOperationException("Sequence contains more than one element.");
 
         isElementFound = true;
         result = current;
@@ -134,18 +134,18 @@ namespace Remotion.FunctionalProgramming
         this IEnumerable<TSource> source, Func<TSource, bool> predicate, Func<TException> createNoMatchingElementException)
         where TException: Exception
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
-      ArgumentUtility.CheckNotNull (nameof(predicate), predicate);
-      ArgumentUtility.CheckNotNull (nameof(createNoMatchingElementException), createNoMatchingElementException);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(predicate), predicate);
+      ArgumentUtility.CheckNotNull(nameof(createNoMatchingElementException), createNoMatchingElementException);
 
       TSource result = default (TSource);
       bool isElementFound = false;
       foreach (TSource current in source)
       {
-        if (predicate (current))
+        if (predicate(current))
         {
           if (isElementFound)
-            throw new InvalidOperationException ("Sequence contains more than one matching element.");
+            throw new InvalidOperationException("Sequence contains more than one matching element.");
 
           isElementFound = true;
           result = current;
@@ -171,10 +171,10 @@ namespace Remotion.FunctionalProgramming
     /// </returns>
     public static IEnumerable<TSource> CreateSequence<TSource> (this TSource source, Func<TSource, TSource> nextElementSelector, Func<TSource, bool> predicate)
     {
-      ArgumentUtility.CheckNotNull (nameof(nextElementSelector), nextElementSelector);
-      ArgumentUtility.CheckNotNull (nameof(predicate), predicate);
+      ArgumentUtility.CheckNotNull(nameof(nextElementSelector), nextElementSelector);
+      ArgumentUtility.CheckNotNull(nameof(predicate), predicate);
 
-      for (TSource current = source; predicate (current); current = nextElementSelector (current))
+      for (TSource current = source; predicate(current); current = nextElementSelector(current))
         yield return current;
     }
 
@@ -192,9 +192,9 @@ namespace Remotion.FunctionalProgramming
     public static IEnumerable<TSource> CreateSequence<TSource> (this TSource source, Func<TSource, TSource> nextElementSelector)
         where TSource : class
     {
-      ArgumentUtility.CheckNotNull (nameof(nextElementSelector), nextElementSelector);
+      ArgumentUtility.CheckNotNull(nameof(nextElementSelector), nextElementSelector);
 
-      return CreateSequence (source, nextElementSelector, e => e != null);
+      return CreateSequence(source, nextElementSelector, e => e != null);
     }
 
     /// <summary>
@@ -221,7 +221,7 @@ namespace Remotion.FunctionalProgramming
         where TSource : class
         where TException : Exception
     {
-      return CreateSequenceWithCycleCheck (source, nextElementSelector, e => e != null, EqualityComparer<TSource>.Default, createCycleFoundException);
+      return CreateSequenceWithCycleCheck(source, nextElementSelector, e => e != null, EqualityComparer<TSource>.Default, createCycleFoundException);
     }
 
     /// <summary>
@@ -252,21 +252,21 @@ namespace Remotion.FunctionalProgramming
         Func<TSource, TException> createCycleFoundException)
         where TException : Exception
     {
-      ArgumentUtility.CheckNotNull (nameof(nextElementSelector), nextElementSelector);
-      ArgumentUtility.CheckNotNull (nameof(predicate), predicate);
-      ArgumentUtility.CheckNotNull (nameof(createCycleFoundException), createCycleFoundException);
+      ArgumentUtility.CheckNotNull(nameof(nextElementSelector), nextElementSelector);
+      ArgumentUtility.CheckNotNull(nameof(predicate), predicate);
+      ArgumentUtility.CheckNotNull(nameof(createCycleFoundException), createCycleFoundException);
 
-      var chainMembers = new HashSet<TSource> (equalityComparer);
+      var chainMembers = new HashSet<TSource>(equalityComparer);
       Func<TSource, TSource> nextElementSelectorWithCycleCheck = element =>
       {
-        if (chainMembers.Contains (element))
-          throw createCycleFoundException (element);
-        chainMembers.Add (element);
+        if (chainMembers.Contains(element))
+          throw createCycleFoundException(element);
+        chainMembers.Add(element);
 
-        return nextElementSelector (element);
+        return nextElementSelector(element);
       };
 
-      return CreateSequence (source, nextElementSelectorWithCycleCheck, predicate);
+      return CreateSequence(source, nextElementSelectorWithCycleCheck, predicate);
     }
 
     /// <summary>
@@ -282,10 +282,10 @@ namespace Remotion.FunctionalProgramming
     /// <exception cref="ArgumentNullException">One of the sequences is <see langword="null" />.</exception>
     public static bool SetEquals<T> (this IEnumerable<T> sequence1, IEnumerable<T> sequence2)
     {
-      ArgumentUtility.CheckNotNull (nameof(sequence1), sequence1);
-      ArgumentUtility.CheckNotNull (nameof(sequence2), sequence2);
+      ArgumentUtility.CheckNotNull(nameof(sequence1), sequence1);
+      ArgumentUtility.CheckNotNull(nameof(sequence2), sequence2);
 
-      return new HashSet<T> (sequence1).SetEquals (sequence2);
+      return new HashSet<T>(sequence1).SetEquals(sequence2);
     }
 
     /// <summary>
@@ -304,10 +304,10 @@ namespace Remotion.FunctionalProgramming
     /// </remarks>
     public static IEnumerable<Tuple<T1, T2>> Zip<T1, T2> (this IEnumerable<T1> first, IEnumerable<T2> second)
     {
-      ArgumentUtility.CheckNotNull (nameof(first), first);
-      ArgumentUtility.CheckNotNull (nameof(second), second);
+      ArgumentUtility.CheckNotNull(nameof(first), first);
+      ArgumentUtility.CheckNotNull(nameof(second), second);
 
-      return first.Zip (second, Tuple.Create);
+      return first.Zip(second, Tuple.Create);
     }
 
     /// <summary>
@@ -324,8 +324,8 @@ namespace Remotion.FunctionalProgramming
     /// </remarks>
     public static IEnumerable<T> Interleave<T> (this IEnumerable<T> first, IEnumerable<T> second)
     {
-      using (var enumerator1 = first.GetEnumerator ())
-      using (var enumerator2 = second.GetEnumerator ())
+      using (var enumerator1 = first.GetEnumerator())
+      using (var enumerator2 = second.GetEnumerator())
       {
         bool firstHasMore;
         bool secondHasMore;
@@ -351,7 +351,7 @@ namespace Remotion.FunctionalProgramming
     /// as <paramref name="source"/>.</returns>
     public static ICollection<T> ConvertToCollection<T> (this IEnumerable<T> source)
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
 
       var collection = source as ICollection<T>;
       if (collection != null)
@@ -372,9 +372,9 @@ namespace Remotion.FunctionalProgramming
     /// </returns>
     public static IEnumerable<T> Concat<T> (this IEnumerable<T> source, T item)
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
 
-      return source.Concat (EnumerableUtility.Singleton (item));
+      return source.Concat(EnumerableUtility.Singleton(item));
     }
 
     /// <summary>
@@ -389,8 +389,8 @@ namespace Remotion.FunctionalProgramming
     public static TSource SingleOrDefault<TSource, TException> (this IEnumerable<TSource> source, Func<TException> createMultipleElementsException)
         where TException : Exception
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
-      ArgumentUtility.CheckNotNull (nameof(createMultipleElementsException), createMultipleElementsException);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(createMultipleElementsException), createMultipleElementsException);
 
       using (var enumerator = source.GetEnumerator())
       {
@@ -419,11 +419,11 @@ namespace Remotion.FunctionalProgramming
         this IEnumerable<TSource> source, Func<TSource, bool> predicate, Func<TException> createMultipleMatchingElementsException)
         where TException : Exception
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
-      ArgumentUtility.CheckNotNull (nameof(predicate), predicate);
-      ArgumentUtility.CheckNotNull (nameof(createMultipleMatchingElementsException), createMultipleMatchingElementsException);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(predicate), predicate);
+      ArgumentUtility.CheckNotNull(nameof(createMultipleMatchingElementsException), createMultipleMatchingElementsException);
       
-      return SingleOrDefault (source.Where (predicate), createMultipleMatchingElementsException);
+      return SingleOrDefault(source.Where(predicate), createMultipleMatchingElementsException);
     }
 
     /// <summary>
@@ -440,12 +440,12 @@ namespace Remotion.FunctionalProgramming
     /// </remarks>
     public static IEnumerable<T> ApplySideEffect<T> (this IEnumerable<T> source, Action<T> sideEffect)
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
-      ArgumentUtility.CheckNotNull (nameof(sideEffect), sideEffect);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(sideEffect), sideEffect);
 
       foreach (var item in source)
       {
-        sideEffect (item);
+        sideEffect(item);
         yield return item;
       }
     }

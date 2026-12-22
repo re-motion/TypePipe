@@ -29,10 +29,10 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
   /// </summary>
   public class CodeGenerationContext
   {
-    private readonly IDictionary<MutableMethodInfo, IMethodBuilder> _methodBuilders = new Dictionary<MutableMethodInfo, IMethodBuilder> ();
-    private readonly DeferredActionManager _postDeclarationsActionManager = new DeferredActionManager ();
+    private readonly IDictionary<MutableMethodInfo, IMethodBuilder> _methodBuilders = new Dictionary<MutableMethodInfo, IMethodBuilder>();
+    private readonly DeferredActionManager _postDeclarationsActionManager = new DeferredActionManager();
     private readonly IDictionary<MethodInfo, MethodInfo> _trampolineMethods =
-        new Dictionary<MethodInfo, MethodInfo> (MemberInfoEqualityComparer<MethodInfo>.Instance);
+        new Dictionary<MethodInfo, MethodInfo>(MemberInfoEqualityComparer<MethodInfo>.Instance);
 
     private readonly MutableType _mutableType;
     private readonly ITypeBuilder _typeBuilder;
@@ -43,9 +43,9 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     public CodeGenerationContext (
         MutableType mutableType, ITypeBuilder typeBuilder, DebugInfoGenerator debugInfoGeneratorOrNull, IEmittableOperandProvider emittableOperandProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(mutableType), mutableType);
-      ArgumentUtility.CheckNotNull (nameof(typeBuilder), typeBuilder);
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(mutableType), mutableType);
+      ArgumentUtility.CheckNotNull(nameof(typeBuilder), typeBuilder);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
 
       _mutableType = mutableType;
       _typeBuilder = typeBuilder;

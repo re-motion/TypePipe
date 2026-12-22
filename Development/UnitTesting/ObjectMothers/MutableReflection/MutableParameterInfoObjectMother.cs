@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       member = member ?? ReflectionObjectMother.GetSomeMember();
       type = type ?? ReflectionObjectMother.GetSomeType();
 
-      return new MutableParameterInfo (member, position, name, type, attributes);
+      return new MutableParameterInfo(member, position, name, type, attributes);
     }
   }
 }

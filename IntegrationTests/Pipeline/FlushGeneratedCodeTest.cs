@@ -37,17 +37,17 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     public void Standard ()
     {
       var pipeline = CreatePipeline();
-      var assembledType1 = RequestType (pipeline, typeof (RequestedType));
+      var assembledType1 = RequestType(pipeline, typeof (RequestedType));
       var path1 = Flush();
 
-      var assembledType2 = RequestType (pipeline, typeof (OtherRequestedType));
+      var assembledType2 = RequestType(pipeline, typeof (OtherRequestedType));
       var path2 = Flush();
 
-      Assert.That (path1, Is.Not.EqualTo (path2));
-      Assert.That (assembledType1.FullName, Is.Not.EqualTo (assembledType2.FullName));
+      Assert.That(path1, Is.Not.EqualTo(path2));
+      Assert.That(assembledType1.FullName, Is.Not.EqualTo(assembledType2.FullName));
 
-      CheckSavedAssembly (pipeline.ParticipantConfigurationID, path1, assembledType1.FullName);
-      CheckSavedAssembly (pipeline.ParticipantConfigurationID, path2, assembledType2.FullName);
+      CheckSavedAssembly(pipeline.ParticipantConfigurationID, path1, assembledType1.FullName);
+      CheckSavedAssembly(pipeline.ParticipantConfigurationID, path2, assembledType2.FullName);
     }
 
     [Test]
@@ -56,12 +56,12 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       var pipeline = CreatePipeline();
       var codeManager = pipeline.CodeManager;
 
-      Assert.That (codeManager.FlushCodeToDisk(), Is.Empty);
+      Assert.That(codeManager.FlushCodeToDisk(), Is.Empty);
 
-      RequestTypeAndFlush (pipeline, typeof (RequestedType));
-      RequestType (pipeline, typeof (RequestedType));
+      RequestTypeAndFlush(pipeline, typeof (RequestedType));
+      RequestType(pipeline, typeof (RequestedType));
 
-      Assert.That (codeManager.FlushCodeToDisk(), Is.Empty);
+      Assert.That(codeManager.FlushCodeToDisk(), Is.Empty);
     }
 
     [Test]
@@ -69,19 +69,19 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       var pipeline = CreatePipeline();
 
-      var attributeCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new ObsoleteAttribute ("message"));
-      var assemblyAttribute = new CustomAttributeDeclaration (attributeCtor, new object[] { "abc" });
+      var attributeCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new ObsoleteAttribute("message"));
+      var assemblyAttribute = new CustomAttributeDeclaration(attributeCtor, new object[] { "abc" });
 
-      var path = RequestTypeAndFlush (pipeline, assemblyAttributes: new[] { assemblyAttribute });
+      var path = RequestTypeAndFlush(pipeline, assemblyAttributes: new[] { assemblyAttribute });
 
-      var assembly = AssemblyLoader.LoadWithoutLocking (path);
-      var attributes = assembly.GetCustomAttributes (inherit: true);
-      Assert.That (attributes, Has.Length.GreaterThan (1));
+      var assembly = AssemblyLoader.LoadWithoutLocking(path);
+      var attributes = assembly.GetCustomAttributes(inherit: true);
+      Assert.That(attributes, Has.Length.GreaterThan(1));
 
       var typePipeAttribute = attributes.OfType<TypePipeAssemblyAttribute>().Single();
       var obsoleteAttribute = attributes.OfType<ObsoleteAttribute>().Single();
-      Assert.That (typePipeAttribute.ParticipantConfigurationID, Is.EqualTo (pipeline.ParticipantConfigurationID));
-      Assert.That (obsoleteAttribute.Message, Is.EqualTo ("abc"));
+      Assert.That(typePipeAttribute.ParticipantConfigurationID, Is.EqualTo(pipeline.ParticipantConfigurationID));
+      Assert.That(obsoleteAttribute.Message, Is.EqualTo("abc"));
     }
 
     [Test]
@@ -89,17 +89,17 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       // Get code generator directly to avoid having assembly name and directory set by the integration test setup.
       var settings = PipelineSettings.Defaults;
-      Assert.That (settings.AssemblyDirectory, Is.Null); // Current directory.
-      Assert.That (settings.AssemblyNamePattern, Is.EqualTo (@"TypePipe_GeneratedAssembly_{counter}"));
+      Assert.That(settings.AssemblyDirectory, Is.Null); // Current directory.
+      Assert.That(settings.AssemblyNamePattern, Is.EqualTo(@"TypePipe_GeneratedAssembly_{counter}"));
 
-      var pipeline = CreatePipelineExactAssemblyLocation ("standard", settings, CreateParticipant());
+      var pipeline = CreatePipelineExactAssemblyLocation("standard", settings, CreateParticipant());
 
-      var path = RequestTypeAndFlush (pipeline, skipPeVerification: true);
+      var path = RequestTypeAndFlush(pipeline, skipPeVerification: true);
 
-      var counter = (int) PrivateInvoke.GetNonPublicStaticField (typeof (ReflectionEmitCodeGenerator), "s_counter");
-      var filename = string.Format ("TypePipe_GeneratedAssembly_{0}.dll", counter);
-      var expectedPath = Path.Combine (Environment.CurrentDirectory, filename);
-      Assert.That (path, Is.EqualTo (expectedPath));
+      var counter = (int) PrivateInvoke.GetNonPublicStaticField(typeof (ReflectionEmitCodeGenerator), "s_counter");
+      var filename = string.Format("TypePipe_GeneratedAssembly_{0}.dll", counter);
+      var expectedPath = Path.Combine(Environment.CurrentDirectory, filename);
+      Assert.That(path, Is.EqualTo(expectedPath));
     }
 
     [Test]
@@ -107,92 +107,92 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       var directory = Path.GetTempPath();
       var settings = PipelineSettings.New()
-          .SetAssemblyDirectory (directory)
-          .SetAssemblyNamePattern ("Abc")
+          .SetAssemblyDirectory(directory)
+          .SetAssemblyNamePattern("Abc")
           .Build();
-      Assert.That (settings.AssemblyDirectory, Is.EqualTo (directory));
-      Assert.That (settings.AssemblyNamePattern, Is.EqualTo ("Abc"));
+      Assert.That(settings.AssemblyDirectory, Is.EqualTo(directory));
+      Assert.That(settings.AssemblyNamePattern, Is.EqualTo("Abc"));
 
-      var pipeline = CreatePipelineExactAssemblyLocation ("standard", settings, CreateParticipant());
+      var pipeline = CreatePipelineExactAssemblyLocation("standard", settings, CreateParticipant());
 
       // The assembly will be saved in a directory that lacks the needed references for peverify.
-      var path = RequestTypeAndFlush (pipeline, skipPeVerification: true);
+      var path = RequestTypeAndFlush(pipeline, skipPeVerification: true);
 
-      Assert.That (path, Is.EqualTo (Path.Combine (directory, "Abc.dll")));
-      Assert.That (File.Exists (path), Is.True);
+      Assert.That(path, Is.EqualTo(Path.Combine(directory, "Abc.dll")));
+      Assert.That(File.Exists(path), Is.True);
     }
 
     [Test]
     public void CustomNamePatternWithoutCounter_OverwritesPreviousAssembly ()
     {
       var settings = PipelineSettings.New()
-          .SetAssemblyDirectory (TestContext.CurrentContext.TestDirectory)
-          .SetAssemblyNamePattern ("xxx")
+          .SetAssemblyDirectory(TestContext.CurrentContext.TestDirectory)
+          .SetAssemblyNamePattern("xxx")
           .Build();
 
-      var pipeline = CreatePipelineExactAssemblyLocation ("standard", settings, CreateParticipant());
+      var pipeline = CreatePipelineExactAssemblyLocation("standard", settings, CreateParticipant());
 
-      var assemblyPath1 = RequestTypeAndFlush (pipeline, typeof (RequestedType));
-      var assemblyPath2 = RequestTypeAndFlush (pipeline, typeof (OtherRequestedType));
+      var assemblyPath1 = RequestTypeAndFlush(pipeline, typeof (RequestedType));
+      var assemblyPath2 = RequestTypeAndFlush(pipeline, typeof (OtherRequestedType));
 
-      Assert.That (assemblyPath1, Is.EqualTo (assemblyPath2));
+      Assert.That(assemblyPath1, Is.EqualTo(assemblyPath2));
     }
 
     [Test]
     public void CustomNamePatternIncludingCounter_ProducesUniqueAssemblyNames ()
     {
       var settings = PipelineSettings.New()
-          .SetAssemblyDirectory (TestContext.CurrentContext.TestDirectory)
-          .SetAssemblyNamePattern ("xxx_{counter}")
+          .SetAssemblyDirectory(TestContext.CurrentContext.TestDirectory)
+          .SetAssemblyNamePattern("xxx_{counter}")
           .Build();
 
-      var pipeline = CreatePipelineExactAssemblyLocation ("standard", settings, CreateParticipant());
+      var pipeline = CreatePipelineExactAssemblyLocation("standard", settings, CreateParticipant());
 
-      var assemblyPath1 = RequestTypeAndFlush (pipeline, typeof (RequestedType));
-      var assemblyPath2 = RequestTypeAndFlush (pipeline, typeof (OtherRequestedType));
+      var assemblyPath1 = RequestTypeAndFlush(pipeline, typeof (RequestedType));
+      var assemblyPath2 = RequestTypeAndFlush(pipeline, typeof (OtherRequestedType));
 
-      Assert.That (assemblyPath1, Is.Not.EqualTo (assemblyPath2));
+      Assert.That(assemblyPath1, Is.Not.EqualTo(assemblyPath2));
     }
 
     private Type RequestType (IPipeline pipeline, Type requestedType = null)
     {
       requestedType = requestedType ?? typeof (RequestedType);
-      return pipeline.ReflectionService.GetAssembledType (requestedType);
+      return pipeline.ReflectionService.GetAssembledType(requestedType);
     }
 
     private string RequestTypeAndFlush (
         IPipeline pipeline, Type requestedType = null, CustomAttributeDeclaration[] assemblyAttributes = null, bool skipPeVerification = false)
     {
-      RequestType (pipeline, requestedType);
-      return Flush (assemblyAttributes, skipPeVerification);
+      RequestType(pipeline, requestedType);
+      return Flush(assemblyAttributes, skipPeVerification);
     }
 
     private string Flush (CustomAttributeDeclaration[] assemblyAttributes = null, bool skipPeVerification = false)
     {
-      var assemblyPaths = base.Flush (assemblyAttributes, skipPeVerification: skipPeVerification);
-      Assert.That (assemblyPaths, Has.Length.EqualTo (1));
+      var assemblyPaths = base.Flush(assemblyAttributes, skipPeVerification: skipPeVerification);
+      Assert.That(assemblyPaths, Has.Length.EqualTo(1));
 
       var assemblyPath = assemblyPaths.Single();
 
-      Assert.That (File.Exists (assemblyPath), Is.True);
-      Assert.That (File.Exists (Path.ChangeExtension (assemblyPath, "pdb")), Is.True);
+      Assert.That(File.Exists(assemblyPath), Is.True);
+      Assert.That(File.Exists(Path.ChangeExtension(assemblyPath, "pdb")), Is.True);
 
       return assemblyPath;
     }
 
     private void CheckSavedAssembly (string participantConfigurationID, string assemblyPath, string assembledTypeFullName)
     {
-      Assert.That (File.Exists (assemblyPath), Is.True);
+      Assert.That(File.Exists(assemblyPath), Is.True);
 
-      var assembly = AssemblyLoader.LoadWithoutLocking (assemblyPath);
+      var assembly = AssemblyLoader.LoadWithoutLocking(assemblyPath);
       var typePipeAssemblyAttribute = 
-          (TypePipeAssemblyAttribute) assembly.GetCustomAttributes (typeof (TypePipeAssemblyAttribute), false).SingleOrDefault();
-      Assert.That (typePipeAssemblyAttribute, Is.Not.Null);
-      Assert.That (typePipeAssemblyAttribute.ParticipantConfigurationID, Is.EqualTo (participantConfigurationID));
+          (TypePipeAssemblyAttribute) assembly.GetCustomAttributes(typeof (TypePipeAssemblyAttribute), false).SingleOrDefault();
+      Assert.That(typePipeAssemblyAttribute, Is.Not.Null);
+      Assert.That(typePipeAssemblyAttribute.ParticipantConfigurationID, Is.EqualTo(participantConfigurationID));
 
-      var typeNames = assembly.GetExportedTypes().Select (t => t.FullName);
+      var typeNames = assembly.GetExportedTypes().Select(t => t.FullName);
 
-      Assert.That (typeNames, Is.EqualTo (new[] { assembledTypeFullName }));
+      Assert.That(typeNames, Is.EqualTo(new[] { assembledTypeFullName }));
     }
 
     public class RequestedType { }

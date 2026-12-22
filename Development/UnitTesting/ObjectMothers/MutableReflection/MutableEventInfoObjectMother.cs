@@ -34,10 +34,10 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         MutableMethodInfo removeMethod = null,
         MutableMethodInfo raiseMethod = null)
     {
-      Assertion.IsTrue (addMethod != null && removeMethod != null);
+      Assertion.IsTrue(addMethod != null && removeMethod != null);
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
 
-      return new MutableEventInfo (declaringType, name, attributes, addMethod, removeMethod, raiseMethod);
+      return new MutableEventInfo(declaringType, name, attributes, addMethod, removeMethod, raiseMethod);
     }
 
     public static MutableEventInfo CreateWithAccessors (
@@ -48,24 +48,24 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         bool createRaiseMethod = false)
     {
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
-      handlerType = handlerType ?? typeof (Func<,>).MakeGenericType (ReflectionObjectMother.GetSomeType(), ReflectionObjectMother.GetSomeOtherType());
-      Assertion.IsTrue (handlerType.IsSubclassOf (typeof (Delegate)));
+      handlerType = handlerType ?? typeof (Func<,>).MakeGenericType(ReflectionObjectMother.GetSomeType(), ReflectionObjectMother.GetSomeOtherType());
+      Assertion.IsTrue(handlerType.IsSubclassOf(typeof (Delegate)));
 
-      var invokeMethod = handlerType.GetMethod ("Invoke", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-      var raiseParameterTypes = invokeMethod.GetParameters().Select (p => p.ParameterType).ToArray();
+      var invokeMethod = handlerType.GetMethod("Invoke", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+      var raiseParameterTypes = invokeMethod.GetParameters().Select(p => p.ParameterType).ToArray();
       var addRemoveParameterTypes = new[] { handlerType };
 
-      var addMethod = CreateMethod (declaringType, "Adder", addRemoveParameterTypes);
-      var removeMethod = CreateMethod (declaringType, "Remover", addRemoveParameterTypes);
-      var raiseMethod = createRaiseMethod ? CreateMethod (declaringType, "Raiser", raiseParameterTypes, invokeMethod.ReturnType) : null;
+      var addMethod = CreateMethod(declaringType, "Adder", addRemoveParameterTypes);
+      var removeMethod = CreateMethod(declaringType, "Remover", addRemoveParameterTypes);
+      var raiseMethod = createRaiseMethod ? CreateMethod(declaringType, "Raiser", raiseParameterTypes, invokeMethod.ReturnType) : null;
 
-      return new MutableEventInfo (declaringType, name, attributes, addMethod, removeMethod, raiseMethod);
+      return new MutableEventInfo(declaringType, name, attributes, addMethod, removeMethod, raiseMethod);
     }
 
     private static MutableMethodInfo CreateMethod (MutableType declaringType, string name, Type[] parameterTypes, Type returnType = null)
     {
-      var parameters = parameterTypes.Select ((t, i) => ParameterDeclarationObjectMother.Create (t, i.ToString (CultureInfo.InvariantCulture)));
-      return MutableMethodInfoObjectMother.Create (declaringType, name, returnType: returnType, parameters: parameters);
+      var parameters = parameterTypes.Select((t, i) => ParameterDeclarationObjectMother.Create(t, i.ToString(CultureInfo.InvariantCulture)));
+      return MutableMethodInfoObjectMother.Create(declaringType, name, returnType: returnType, parameters: parameters);
     }
   }
 }

@@ -29,113 +29,113 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void ShadowMethod_NonVirtual ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var shadowedMethod = typeof (DomainType).GetMethod ("OverridableMethod");
-            var mutableMethodInfo = AddEquivalentMethod (
+            var shadowedMethod = typeof (DomainType).GetMethod("OverridableMethod");
+            var mutableMethodInfo = AddEquivalentMethod(
                 proxyType, 
                 shadowedMethod,
                 MethodAttributes.Public,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  Assert.That (
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  Assert.That(
                       () => ctx.BaseMethod,
-                      Throws.TypeOf<NotSupportedException>().With.Message.EqualTo ("This method does not override another method."));
+                      Throws.TypeOf<NotSupportedException>().With.Message.EqualTo("This method does not override another method."));
 
-                  return ExpressionHelper.StringConcat (
-                      Expression.Call (ctx.This, shadowedMethod, ctx.Parameters.Cast<Expression>()), Expression.Constant (" shadowed"));
+                  return ExpressionHelper.StringConcat(
+                      Expression.Call(ctx.This, shadowedMethod, ctx.Parameters.Cast<Expression>()), Expression.Constant(" shadowed"));
                 });
-            Assert.That (mutableMethodInfo.BaseMethod, Is.Null);
-            Assert.That (mutableMethodInfo.GetBaseDefinition(), Is.SameAs (mutableMethodInfo));
+            Assert.That(mutableMethodInfo.BaseMethod, Is.Null);
+            Assert.That(mutableMethodInfo.GetBaseDefinition(), Is.SameAs(mutableMethodInfo));
 
-            Assert.That (
-                proxyType.GetMethods ().Where (mi => mi.Name == "OverridableMethod"),
-                Is.EquivalentTo (new[] { mutableMethodInfo, typeof (DomainType).GetMethod ("OverridableMethod") }));
+            Assert.That(
+                proxyType.GetMethods().Where(mi => mi.Name == "OverridableMethod"),
+                Is.EquivalentTo(new[] { mutableMethodInfo, typeof (DomainType).GetMethod("OverridableMethod") }));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      var method = GetDeclaredMethod (type, "OverridableMethod");
+      var instance = (DomainType) Activator.CreateInstance(type);
+      var method = GetDeclaredMethod(type, "OverridableMethod");
 
-      Assert.That (method.GetBaseDefinition(), Is.SameAs (method));
+      Assert.That(method.GetBaseDefinition(), Is.SameAs(method));
 
-      var result = method.Invoke (instance, null);
-      Assert.That (result, Is.EqualTo ("DomainType shadowed"));
-      Assert.That (instance.OverridableMethod(), Is.EqualTo ("DomainType"));
+      var result = method.Invoke(instance, null);
+      Assert.That(result, Is.EqualTo("DomainType shadowed"));
+      Assert.That(instance.OverridableMethod(), Is.EqualTo("DomainType"));
     }
 
     [Test]
     public void ShadowMethod_VirtualAndNewSlot ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var shadowedMethod = typeof (DomainType).GetMethod ("OverridableMethod");
-            var mutableMethodInfo = AddEquivalentMethod (
+            var shadowedMethod = typeof (DomainType).GetMethod("OverridableMethod");
+            var mutableMethodInfo = AddEquivalentMethod(
                 proxyType,
                 shadowedMethod,
                 MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.NewSlot,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
+                  Assert.That(ctx.HasBaseMethod, Is.False);
 
-                  return ExpressionHelper.StringConcat (
-                      Expression.Call (ctx.This, shadowedMethod, ctx.Parameters.Cast<Expression>()), Expression.Constant (" shadowed"));
+                  return ExpressionHelper.StringConcat(
+                      Expression.Call(ctx.This, shadowedMethod, ctx.Parameters.Cast<Expression>()), Expression.Constant(" shadowed"));
                 });
-            Assert.That (mutableMethodInfo.BaseMethod, Is.Null);
-            Assert.That (mutableMethodInfo.GetBaseDefinition(), Is.SameAs (mutableMethodInfo));
+            Assert.That(mutableMethodInfo.BaseMethod, Is.Null);
+            Assert.That(mutableMethodInfo.GetBaseDefinition(), Is.SameAs(mutableMethodInfo));
 
-            Assert.That (
-                proxyType.GetMethods().Where (mi => mi.Name == "OverridableMethod"),
-                Is.EquivalentTo (new[] { mutableMethodInfo, typeof (DomainType).GetMethod ("OverridableMethod") }));
+            Assert.That(
+                proxyType.GetMethods().Where(mi => mi.Name == "OverridableMethod"),
+                Is.EquivalentTo(new[] { mutableMethodInfo, typeof (DomainType).GetMethod("OverridableMethod") }));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      var method = GetDeclaredMethod (type, "OverridableMethod");
+      var instance = (DomainType) Activator.CreateInstance(type);
+      var method = GetDeclaredMethod(type, "OverridableMethod");
 
-      Assert.That (method.GetBaseDefinition(), Is.SameAs (method));
+      Assert.That(method.GetBaseDefinition(), Is.SameAs(method));
 
-      var result = method.Invoke (instance, null);
-      Assert.That (result, Is.EqualTo ("DomainType shadowed"));
-      Assert.That (instance.OverridableMethod (), Is.EqualTo ("DomainType"));
+      var result = method.Invoke(instance, null);
+      Assert.That(result, Is.EqualTo("DomainType shadowed"));
+      Assert.That(instance.OverridableMethod(), Is.EqualTo("DomainType"));
     }
 
     [Test]
     public void ShadowGenericMethod_VirtualAndNewSlot ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var shadowedMethod = typeof (DomainType).GetMethod ("OverridableGenericMethod");
-            var mutableMethod = AddEquivalentMethod (
+            var shadowedMethod = typeof (DomainType).GetMethod("OverridableGenericMethod");
+            var mutableMethod = AddEquivalentMethod(
                 proxyType,
                 shadowedMethod,
                 MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.NewSlot,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  var methodInstantiation = shadowedMethod.MakeTypePipeGenericMethod (ctx.GenericParameters.ToArray());
-                  return ExpressionHelper.StringConcat (
-                      Expression.Call (ctx.This, methodInstantiation, ctx.Parameters.Cast<Expression>()), Expression.Constant (" shadowed"));
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  var methodInstantiation = shadowedMethod.MakeTypePipeGenericMethod(ctx.GenericParameters.ToArray());
+                  return ExpressionHelper.StringConcat(
+                      Expression.Call(ctx.This, methodInstantiation, ctx.Parameters.Cast<Expression>()), Expression.Constant(" shadowed"));
                 });
-            Assert.That (mutableMethod.BaseMethod, Is.Null);
-            Assert.That (mutableMethod.GetBaseDefinition(), Is.SameAs (mutableMethod));
+            Assert.That(mutableMethod.BaseMethod, Is.Null);
+            Assert.That(mutableMethod.GetBaseDefinition(), Is.SameAs(mutableMethod));
 
-            Assert.That (
-                proxyType.GetMethods().Where (mi => mi.Name == "OverridableGenericMethod"),
-                Is.EquivalentTo (new[] { mutableMethod, typeof (DomainType).GetMethod ("OverridableGenericMethod") }));
+            Assert.That(
+                proxyType.GetMethods().Where(mi => mi.Name == "OverridableGenericMethod"),
+                Is.EquivalentTo(new[] { mutableMethod, typeof (DomainType).GetMethod("OverridableGenericMethod") }));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      var genericMethod = GetDeclaredMethod (type, "OverridableGenericMethod");
+      var instance = (DomainType) Activator.CreateInstance(type);
+      var genericMethod = GetDeclaredMethod(type, "OverridableGenericMethod");
 
-      Assert.That (genericMethod.GetBaseDefinition(), Is.SameAs (genericMethod));
+      Assert.That(genericMethod.GetBaseDefinition(), Is.SameAs(genericMethod));
 
-      var method = genericMethod.MakeGenericMethod (typeof (string));
-      var result = method.Invoke (instance, null);
-      Assert.That (result, Is.EqualTo ("DomainType String shadowed"));
-      Assert.That (instance.OverridableMethod(), Is.EqualTo ("DomainType"));
+      var method = genericMethod.MakeGenericMethod(typeof (string));
+      var result = method.Invoke(instance, null);
+      Assert.That(result, Is.EqualTo("DomainType String shadowed"));
+      Assert.That(instance.OverridableMethod(), Is.EqualTo("DomainType"));
     }
 
     public class DomainType

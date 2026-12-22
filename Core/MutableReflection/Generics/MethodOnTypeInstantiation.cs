@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
   {
     private static MethodInfo GetGenericMethodDefinition (MethodInfo method)
     {
-      return method.IsGenericMethodInstantiation () ? method.GetGenericMethodDefinition () : null;
+      return method.IsGenericMethodInstantiation() ? method.GetGenericMethodDefinition() : null;
     }
 
     private readonly MethodInfo _method;
@@ -40,15 +40,15 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     public MethodOnTypeInstantiation (TypeInstantiation declaringType, MethodInfo method)
         : base (
             declaringType,
-            ArgumentUtility.CheckNotNull (nameof(method), method).Name,
+            ArgumentUtility.CheckNotNull(nameof(method), method).Name,
             method.Attributes,
             GetGenericMethodDefinition(method),
             method.GetGenericArguments())
       // TODO 5450: also wrap generic parameter constraints.
     {
       _method = method;
-      _returnParameter = new MemberParameterOnInstantiation (this, method.ReturnParameter);
-      _parameters = method.GetParameters().Select (p => new MemberParameterOnInstantiation (this, p)).Cast<ParameterInfo>().ToList().AsReadOnly();
+      _returnParameter = new MemberParameterOnInstantiation(this, method.ReturnParameter);
+      _parameters = method.GetParameters().Select(p => new MemberParameterOnInstantiation(this, p)).Cast<ParameterInfo>().ToList().AsReadOnly();
     }
 
     public MethodInfo MethodOnGenericType
@@ -63,7 +63,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (_method);
+      return TypePipeCustomAttributeData.GetCustomAttributes(_method);
     }
     
     public override ParameterInfo[] GetParameters ()

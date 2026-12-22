@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.Development
 
     public AssemblyTrackingCodeManager (ICodeManager codeManager)
     {
-      ArgumentUtility.CheckNotNull (nameof(codeManager), codeManager);
+      ArgumentUtility.CheckNotNull(nameof(codeManager), codeManager);
 
       _codeManager = codeManager;
     }
@@ -60,10 +60,10 @@ namespace Remotion.TypePipe.Development
 
     public void AddSavedAssembly (string assemblyPath)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(assemblyPath), assemblyPath);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(assemblyPath), assemblyPath);
       lock (_lockObject)
       {
-        _savedAssemblies.Add (assemblyPath);
+        _savedAssemblies.Add(assemblyPath);
       }
     }
 
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.Development
       lock (_lockObject)
       {
         foreach (var assemblyPath in _savedAssemblies)
-          PEVerifier.CreateDefault().VerifyPEFile (assemblyPath);
+          PEVerifier.CreateDefault().VerifyPEFile(assemblyPath);
       }
     }
 
@@ -82,8 +82,8 @@ namespace Remotion.TypePipe.Development
       {
         foreach (var assemblyPath in _savedAssemblies)
         {
-          FileUtility.DeleteAndWaitForCompletion (assemblyPath);
-          FileUtility.DeleteAndWaitForCompletion (Path.ChangeExtension (assemblyPath, "pdb"));
+          FileUtility.DeleteAndWaitForCompletion(assemblyPath);
+          FileUtility.DeleteAndWaitForCompletion(Path.ChangeExtension(assemblyPath, "pdb"));
         }
 
         _savedAssemblies.Clear();
@@ -92,13 +92,13 @@ namespace Remotion.TypePipe.Development
 
     public string[] FlushCodeToDisk (params CustomAttributeDeclaration[] assemblyAttributes)
     {
-      ArgumentUtility.CheckNotNull (nameof(assemblyAttributes), assemblyAttributes);
+      ArgumentUtility.CheckNotNull(nameof(assemblyAttributes), assemblyAttributes);
 
       lock (_lockObject)
       {
-        var assemblyPaths = _codeManager.FlushCodeToDisk (assemblyAttributes);
+        var assemblyPaths = _codeManager.FlushCodeToDisk(assemblyAttributes);
 
-        _savedAssemblies.AddRange (assemblyPaths);
+        _savedAssemblies.AddRange(assemblyPaths);
 
         return assemblyPaths;
       }
@@ -106,11 +106,11 @@ namespace Remotion.TypePipe.Development
 
     public void LoadFlushedCode (Assembly assembly)
     {
-      ArgumentUtility.CheckNotNull (nameof(assembly), assembly);
+      ArgumentUtility.CheckNotNull(nameof(assembly), assembly);
 
       lock (_lockObject)
       {
-        _codeManager.LoadFlushedCode (assembly);
+        _codeManager.LoadFlushedCode(assembly);
       }
     }
   }

@@ -33,13 +33,13 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         IMemberSelector memberSelector = null)
     {
       genericTypeDefinition = genericTypeDefinition ?? typeof (MyGenericType<>);
-      typeArguments = typeArguments ?? genericTypeDefinition.GetGenericArguments().Select (a => ReflectionObjectMother.GetSomeType());
-      var instantiationInfo = new TypeInstantiationInfo (genericTypeDefinition, typeArguments);
+      typeArguments = typeArguments ?? genericTypeDefinition.GetGenericArguments().Select(a => ReflectionObjectMother.GetSomeType());
+      var instantiationInfo = new TypeInstantiationInfo(genericTypeDefinition, typeArguments);
       instantiationContext = instantiationContext ?? new TypeInstantiationContext();
-      memberSelector = memberSelector ?? new MemberSelector (new BindingFlagsEvaluator());
+      memberSelector = memberSelector ?? new MemberSelector(new BindingFlagsEvaluator());
 
-      var typeInstantiation = new TypeInstantiation (instantiationInfo, instantiationContext);
-      typeInstantiation.SetMemberSelector (memberSelector);
+      var typeInstantiation = new TypeInstantiation(instantiationInfo, instantiationContext);
+      typeInstantiation.SetMemberSelector(memberSelector);
 
       return typeInstantiation;
 

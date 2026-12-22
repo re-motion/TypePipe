@@ -29,19 +29,19 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     [Test]
     public void Initialize_WithEmtpyList_ThrowsArgumentException ()
     {
-      Assert.That (
-          () => new AssemblyContextPool (Enumerable.Empty<AssemblyContext>()),
+      Assert.That(
+          () => new AssemblyContextPool(Enumerable.Empty<AssemblyContext>()),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("The AssemblyContextPool cannot be initialized with an empty list.", "assemblyContexts"));
+              .With.ArgumentExceptionMessageEqualTo("The AssemblyContextPool cannot be initialized with an empty list.", "assemblyContexts"));
     }
 
     [Test]
     public void DequeueAll_WithSingleThread_AndNoDequeuedAssemblyContexts_ReturnsAllRegisteredAssemblyContexts ()
     {
       var expectedAssemblyContexts = new[] { CreateAssemblyContext(), CreateAssemblyContext() };
-      var assemblyContextPool = new AssemblyContextPool (expectedAssemblyContexts);
+      var assemblyContextPool = new AssemblyContextPool(expectedAssemblyContexts);
 
-      Assert.That (assemblyContextPool.DequeueAll(), Is.EquivalentTo (expectedAssemblyContexts));
+      Assert.That(assemblyContextPool.DequeueAll(), Is.EquivalentTo(expectedAssemblyContexts));
     }
 
     [Test]
@@ -49,10 +49,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     {
       var expectedAssemblyContext1 = CreateAssemblyContext();
       var expectedAssemblyContext2 = CreateAssemblyContext();
-      var assemblyContextPool = new AssemblyContextPool (new[] { expectedAssemblyContext1, expectedAssemblyContext2 });
+      var assemblyContextPool = new AssemblyContextPool(new[] { expectedAssemblyContext1, expectedAssemblyContext2 });
 
-      Assert.That (assemblyContextPool.Dequeue(), Is.EqualTo (expectedAssemblyContext2));
-      Assert.That (assemblyContextPool.Dequeue(), Is.EqualTo (expectedAssemblyContext1));
+      Assert.That(assemblyContextPool.Dequeue(), Is.EqualTo(expectedAssemblyContext2));
+      Assert.That(assemblyContextPool.Dequeue(), Is.EqualTo(expectedAssemblyContext1));
     }
 
     [Test]
@@ -60,22 +60,22 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     {
       var expectedAssemblyContext1 = CreateAssemblyContext();
       var expectedAssemblyContext2 = CreateAssemblyContext();
-      var assemblyContextPool = new AssemblyContextPool (new[] { expectedAssemblyContext1, expectedAssemblyContext2 });
+      var assemblyContextPool = new AssemblyContextPool(new[] { expectedAssemblyContext1, expectedAssemblyContext2 });
 
-      Assert.That (assemblyContextPool.Dequeue(), Is.EqualTo (expectedAssemblyContext2));
-      assemblyContextPool.Enqueue (expectedAssemblyContext2);
-      Assert.That (assemblyContextPool.Dequeue(), Is.EqualTo (expectedAssemblyContext2));
-      Assert.That (assemblyContextPool.Dequeue(), Is.EqualTo (expectedAssemblyContext1));
+      Assert.That(assemblyContextPool.Dequeue(), Is.EqualTo(expectedAssemblyContext2));
+      assemblyContextPool.Enqueue(expectedAssemblyContext2);
+      Assert.That(assemblyContextPool.Dequeue(), Is.EqualTo(expectedAssemblyContext2));
+      Assert.That(assemblyContextPool.Dequeue(), Is.EqualTo(expectedAssemblyContext1));
     }
 
     [Test]
     public void Enqueue_AfterDequeue_WithSingleThread_Succeeds ()
     {
-      var assemblyContextPool = new AssemblyContextPool (new[] { CreateAssemblyContext(), CreateAssemblyContext() });
+      var assemblyContextPool = new AssemblyContextPool(new[] { CreateAssemblyContext(), CreateAssemblyContext() });
 
       var dequeuedAssemblyContext = assemblyContextPool.Dequeue();
 
-      Assert.That (() => assemblyContextPool.Enqueue (dequeuedAssemblyContext), Throws.Nothing);
+      Assert.That(() => assemblyContextPool.Enqueue(dequeuedAssemblyContext), Throws.Nothing);
     }
 
     [Test]
@@ -83,41 +83,41 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     {
       var expectedAssemblyContext1 = CreateAssemblyContext();
       var expectedAssemblyContext2 = CreateAssemblyContext();
-      var assemblyContextPool = new AssemblyContextPool (new[] { expectedAssemblyContext1, expectedAssemblyContext2 });
+      var assemblyContextPool = new AssemblyContextPool(new[] { expectedAssemblyContext1, expectedAssemblyContext2 });
 
       assemblyContextPool.DequeueAll();
 
-      Assert.That (() => assemblyContextPool.Enqueue (expectedAssemblyContext1), Throws.Nothing);
-      Assert.That (() => assemblyContextPool.Enqueue (expectedAssemblyContext2), Throws.Nothing);
+      Assert.That(() => assemblyContextPool.Enqueue(expectedAssemblyContext1), Throws.Nothing);
+      Assert.That(() => assemblyContextPool.Enqueue(expectedAssemblyContext2), Throws.Nothing);
     }
 
     [Test]
     public void Enqueue_WithUnknownAssemblyContext_ThrowsInvalidOperationException ()
     {
       var expectedAssemblyContexts = new[] { CreateAssemblyContext(), CreateAssemblyContext() };
-      var assemblyContextPool = new AssemblyContextPool (expectedAssemblyContexts);
+      var assemblyContextPool = new AssemblyContextPool(expectedAssemblyContexts);
 
-      Assert.That (
-          () => assemblyContextPool.Enqueue (CreateAssemblyContext()),
-          Throws.InvalidOperationException.With.Message.EqualTo ("The provided AssemblyContext is not registered with this AssemblyContextPool."));
+      Assert.That(
+          () => assemblyContextPool.Enqueue(CreateAssemblyContext()),
+          Throws.InvalidOperationException.With.Message.EqualTo("The provided AssemblyContext is not registered with this AssemblyContextPool."));
     }
 
     [Test]
     public void Enqueue_WithSingleThread_WithAssemblyContextAlreadyEnqueued_ThrowsInvalidOperationException ()
     {
       var expectedAssemblyContexts = new[] { CreateAssemblyContext(), CreateAssemblyContext() };
-      var assemblyContextPool = new AssemblyContextPool (expectedAssemblyContexts);
+      var assemblyContextPool = new AssemblyContextPool(expectedAssemblyContexts);
 
-      Assert.That (
-          () => assemblyContextPool.Enqueue (expectedAssemblyContexts[0]),
-          Throws.InvalidOperationException.With.Message.EqualTo ("The provided AssemblyContext is already enqueued in this AssemblyContextPool."));
+      Assert.That(
+          () => assemblyContextPool.Enqueue(expectedAssemblyContexts[0]),
+          Throws.InvalidOperationException.With.Message.EqualTo("The provided AssemblyContext is already enqueued in this AssemblyContextPool."));
     }
 
     private AssemblyContext CreateAssemblyContext ()
     {
-      return new AssemblyContext (
-          new Mock<IMutableTypeBatchCodeGenerator> (MockBehavior.Strict).Object,
-          new Mock<IGeneratedCodeFlusher> (MockBehavior.Strict).Object);
+      return new AssemblyContext(
+          new Mock<IMutableTypeBatchCodeGenerator>(MockBehavior.Strict).Object,
+          new Mock<IGeneratedCodeFlusher>(MockBehavior.Strict).Object);
     }
   }
 }

@@ -33,11 +33,11 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.CodeGeneration
         IParticipantState state = null)
     {
       requestedType = requestedType ?? typeof (UnspecifiedRequestedType);
-      proxyType = proxyType ?? MutableTypeObjectMother.Create (requestedType);
+      proxyType = proxyType ?? MutableTypeObjectMother.Create(requestedType);
       mutableTypeFactory = mutableTypeFactory ?? new MutableTypeFactory();
       state = state ?? new ParticipantState();
 
-      return new ProxyTypeAssemblyContext (mutableTypeFactory, participantConfigurationID, state, requestedType, proxyType);
+      return new ProxyTypeAssemblyContext(mutableTypeFactory, participantConfigurationID, state, requestedType, proxyType);
     }
 
     public class UnspecifiedRequestedType {}

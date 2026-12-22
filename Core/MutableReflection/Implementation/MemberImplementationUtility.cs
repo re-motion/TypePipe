@@ -27,9 +27,9 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public static string GetNameForExplicitImplementation (MemberInfo baseOrInterfaceMember)
     {
-      ArgumentUtility.CheckNotNull (nameof(baseOrInterfaceMember), baseOrInterfaceMember);
+      ArgumentUtility.CheckNotNull(nameof(baseOrInterfaceMember), baseOrInterfaceMember);
 
-      return baseOrInterfaceMember.DeclaringType.FullName.Replace ('+', '.') + "." + baseOrInterfaceMember.Name;
+      return baseOrInterfaceMember.DeclaringType.FullName.Replace('+', '.') + "." + baseOrInterfaceMember.Name;
     }
   }
 }

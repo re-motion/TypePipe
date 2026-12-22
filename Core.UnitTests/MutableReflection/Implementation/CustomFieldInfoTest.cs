@@ -40,37 +40,37 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       _declaringType = CustomTypeObjectMother.Create();
       _name = "abc";
-      _type = ReflectionObjectMother.GetSomeType ();
+      _type = ReflectionObjectMother.GetSomeType();
       _attributes = (FieldAttributes) 7;
 
-      _field = new TestableCustomFieldInfo (_declaringType, _name, _type, _attributes);
+      _field = new TestableCustomFieldInfo(_declaringType, _name, _type, _attributes);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_field.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_field.Name, Is.EqualTo (_name));
-      Assert.That (_field.FieldType, Is.SameAs (_type));
-      Assert.That (_field.Attributes, Is.EqualTo (_attributes));
+      Assert.That(_field.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_field.Name, Is.EqualTo(_name));
+      Assert.That(_field.FieldType, Is.SameAs(_type));
+      Assert.That(_field.Attributes, Is.EqualTo(_attributes));
     }
 
     [Test]
     public void CustomAttributeMethods ()
     {
-      _field.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create (typeof (ObsoleteAttribute)) };
+      _field.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute)) };
 
-      Assert.That (_field.GetCustomAttributes (false).Select (a => a.GetType ()), Is.EqualTo (new[] { typeof (ObsoleteAttribute) }));
-      Assert.That (_field.GetCustomAttributes (typeof (NonSerializedAttribute), false), Is.Empty);
+      Assert.That(_field.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_field.GetCustomAttributes(typeof (NonSerializedAttribute), false), Is.Empty);
 
-      Assert.That (_field.IsDefined (typeof (ObsoleteAttribute), false), Is.True);
-      Assert.That (_field.IsDefined (typeof (NonSerializedAttribute), false), Is.False);
+      Assert.That(_field.IsDefined(typeof (ObsoleteAttribute), false), Is.True);
+      Assert.That(_field.IsDefined(typeof (NonSerializedAttribute), false), Is.False);
     }
 
     [Test]
     public new void ToString ()
     {
-      Assert.That (_field.ToString(), Is.EqualTo (_type.Name + " abc"));
+      Assert.That(_field.ToString(), Is.EqualTo(_type.Name + " abc"));
     }
 
     [Test]
@@ -82,17 +82,17 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var fieldName = _field.Name;
       var expected = "TestableCustomField = \"" + fieldTypeName + " " + fieldName + "\", DeclaringType = \"" + declaringTypeName + "\"";
 
-      Assert.That (_field.ToDebugString(), Is.EqualTo (expected));
+      Assert.That(_field.ToDebugString(), Is.EqualTo(expected));
     }
 
     [Test]
     public void UnsupportedMembers ()
     {
-      UnsupportedMemberTestHelper.CheckProperty (() => _field.FieldHandle, "FieldHandle");
-      UnsupportedMemberTestHelper.CheckProperty (() => _field.ReflectedType, "ReflectedType");
+      UnsupportedMemberTestHelper.CheckProperty(() => _field.FieldHandle, "FieldHandle");
+      UnsupportedMemberTestHelper.CheckProperty(() => _field.ReflectedType, "ReflectedType");
 
-      UnsupportedMemberTestHelper.CheckMethod (() => _field.GetValue (null), "GetValue");
-      UnsupportedMemberTestHelper.CheckMethod (() => _field.SetValue (null, null), "SetValue");
+      UnsupportedMemberTestHelper.CheckMethod(() => _field.GetValue(null), "GetValue");
+      UnsupportedMemberTestHelper.CheckMethod(() => _field.SetValue(null, null), "SetValue");
     }
   }
 }

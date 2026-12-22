@@ -47,20 +47,20 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       MemberInfo member = MethodBase.GetCurrentMethod();
 
-      var result = _retriever.GetCustomAttributeData (member).ToArray();
+      var result = _retriever.GetCustomAttributeData(member).ToArray();
 
-      CheckContainsAttribute (result, typeof (AbcAttribute), "member");
-      CheckContainsAttribute (result, typeof (TestAttribute));
+      CheckContainsAttribute(result, typeof (AbcAttribute), "member");
+      CheckContainsAttribute(result, typeof (TestAttribute));
     }
 
     [Test]
     public void GetCustomAttributeData_Parameter ()
     {
-      var parameter = NormalizingMemberInfoFromExpressionUtility.GetMethod (() => MethodWithParameter (7)).GetParameters().Single();
+      var parameter = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => MethodWithParameter(7)).GetParameters().Single();
 
-      var result = _retriever.GetCustomAttributeData (parameter);
+      var result = _retriever.GetCustomAttributeData(parameter);
 
-      CheckContainsAttribute (result, typeof (AbcAttribute), "parameter");
+      CheckContainsAttribute(result, typeof (AbcAttribute), "parameter");
     }
 
     [Test]
@@ -68,10 +68,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var assembly = GetType().Assembly;
 
-      var result = _retriever.GetCustomAttributeData (assembly).ToArray();
+      var result = _retriever.GetCustomAttributeData(assembly).ToArray();
 
-      CheckContainsAttribute (result, typeof (AbcAttribute), "assembly");
-      CheckContainsAttribute (result, typeof (AssemblyTitleAttribute), "Remotion TypePipe Library Unit Tests");
+      CheckContainsAttribute(result, typeof (AbcAttribute), "assembly");
+      CheckContainsAttribute(result, typeof (AssemblyTitleAttribute), "Remotion TypePipe Library Unit Tests");
     }
 
     [Test]
@@ -79,15 +79,15 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var module = GetType().Module;
 
-      var result = _retriever.GetCustomAttributeData (module);
+      var result = _retriever.GetCustomAttributeData(module);
 
-      CheckContainsAttribute (result, typeof (AbcAttribute), "module");
+      CheckContainsAttribute(result, typeof (AbcAttribute), "module");
     }
 
     private void CheckContainsAttribute (IEnumerable<ICustomAttributeData> attributes, Type attributeType, params object[] constructorArgs)
     {
-      var matchinAttributes = attributes.Count (a => a.Type == attributeType && a.ConstructorArguments.SequenceEqual (constructorArgs));
-      Assert.That (matchinAttributes, Is.EqualTo (1), "Wrong number of matching attributes.");
+      var matchinAttributes = attributes.Count(a => a.Type == attributeType && a.ConstructorArguments.SequenceEqual(constructorArgs));
+      Assert.That(matchinAttributes, Is.EqualTo(1), "Wrong number of matching attributes.");
     }
 
     void MethodWithParameter ([Abc ("parameter")] int i) { Dev.Null = i; }

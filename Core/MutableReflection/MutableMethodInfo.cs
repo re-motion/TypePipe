@@ -60,20 +60,20 @@ namespace Remotion.TypePipe.MutableReflection
             null,
             genericParameters.Cast<Type>())
     {
-      ArgumentUtility.CheckNotNull (nameof(returnType), returnType);
-      ArgumentUtility.CheckNotNull (nameof(parameters), parameters);
-      Assertion.IsTrue (baseMethod == null || (baseMethod.IsVirtual && attributes.IsSet (MethodAttributes.Virtual)));
-      Assertion.IsTrue (body != null || attributes.IsSet (MethodAttributes.Abstract));
-      Assertion.IsTrue (body == null || returnType.IsTypePipeAssignableFrom (body.Type));
+      ArgumentUtility.CheckNotNull(nameof(returnType), returnType);
+      ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
+      Assertion.IsTrue(baseMethod == null || (baseMethod.IsVirtual && attributes.IsSet(MethodAttributes.Virtual)));
+      Assertion.IsTrue(body != null || attributes.IsSet(MethodAttributes.Abstract));
+      Assertion.IsTrue(body == null || returnType.IsTypePipeAssignableFrom(body.Type));
 
       foreach (var genericParameter in genericParameters)
-        genericParameter.InitializeDeclaringMember (this);
+        genericParameter.InitializeDeclaringMember(this);
 
       var paras = parameters.ToList();
       _genericParameters = genericParameters.ToList().AsReadOnly();
-      _returnParameter = new MutableParameterInfo (this, -1, null, returnType, ParameterAttributes.None);
-      _parameters = paras.Select ((p, i) => new MutableParameterInfo (this, i, p.Name, p.Type, p.Attributes)).ToList().AsReadOnly();
-      _parameterExpressions = paras.Select (p => p.Expression).ToList().AsReadOnly();
+      _returnParameter = new MutableParameterInfo(this, -1, null, returnType, ParameterAttributes.None);
+      _parameters = paras.Select((p, i) => new MutableParameterInfo(this, i, p.Name, p.Type, p.Attributes)).ToList().AsReadOnly();
+      _parameterExpressions = paras.Select(p => p.Expression).ToList().AsReadOnly();
       _baseMethod = baseMethod;
       _body = body;
     }
@@ -121,7 +121,7 @@ namespace Remotion.TypePipe.MutableReflection
       get
       {
         if (_body != null)
-          return base.Attributes.Unset (MethodAttributes.Abstract);
+          return base.Attributes.Unset(MethodAttributes.Abstract);
 
         return base.Attributes;
       }
@@ -142,7 +142,7 @@ namespace Remotion.TypePipe.MutableReflection
       get
       {
         if (IsAbstract)
-          throw new InvalidOperationException ("An abstract method has no body.");
+          throw new InvalidOperationException("An abstract method has no body.");
 
         return _body;
       }
@@ -163,7 +163,7 @@ namespace Remotion.TypePipe.MutableReflection
 
     public override MethodInfo GetBaseDefinition ()
     {
-      return _baseMethod != null ? MethodBaseDefinitionCache.GetBaseDefinition (_baseMethod) : this;
+      return _baseMethod != null ? MethodBaseDefinitionCache.GetBaseDefinition(_baseMethod) : this;
     }
 
     /// <summary>
@@ -176,60 +176,60 @@ namespace Remotion.TypePipe.MutableReflection
     /// </remarks>
     public void AddExplicitBaseDefinition (MethodInfo overriddenMethodBaseDefinition)
     {
-      ArgumentUtility.CheckNotNull (nameof(overriddenMethodBaseDefinition), overriddenMethodBaseDefinition);
+      ArgumentUtility.CheckNotNull(nameof(overriddenMethodBaseDefinition), overriddenMethodBaseDefinition);
 
       if (!IsVirtual)
       {
         // TODO 4695: Adapt message
-        var message = string.Format ("Cannot add an explicit base definition to the non-virtual method '{0}'.", Name);
-        throw new NotSupportedException (message);
+        var message = string.Format("Cannot add an explicit base definition to the non-virtual method '{0}'.", Name);
+        throw new NotSupportedException(message);
       }
 
       if (!overriddenMethodBaseDefinition.IsVirtual || overriddenMethodBaseDefinition.IsFinal)
-        throw new ArgumentException ("Method must be virtual and non-final.", nameof(overriddenMethodBaseDefinition));
+        throw new ArgumentException("Method must be virtual and non-final.", nameof(overriddenMethodBaseDefinition));
 
-      if (!MethodSignature.AreEqual (this, overriddenMethodBaseDefinition))
-        throw new ArgumentException ("Method signatures must be equal.", nameof(overriddenMethodBaseDefinition));
+      if (!MethodSignature.AreEqual(this, overriddenMethodBaseDefinition))
+        throw new ArgumentException("Method signatures must be equal.", nameof(overriddenMethodBaseDefinition));
 
-      if (!overriddenMethodBaseDefinition.DeclaringType.IsTypePipeAssignableFrom (DeclaringType))
-        throw new ArgumentException ("The overridden method must be from the same type hierarchy.", nameof(overriddenMethodBaseDefinition));
+      if (!overriddenMethodBaseDefinition.DeclaringType.IsTypePipeAssignableFrom(DeclaringType))
+        throw new ArgumentException("The overridden method must be from the same type hierarchy.", nameof(overriddenMethodBaseDefinition));
 
-      if (MethodBaseDefinitionCache.GetBaseDefinition (overriddenMethodBaseDefinition) != overriddenMethodBaseDefinition)
+      if (MethodBaseDefinitionCache.GetBaseDefinition(overriddenMethodBaseDefinition) != overriddenMethodBaseDefinition)
       {
-        throw new ArgumentException (
+        throw new ArgumentException(
             "The given method must be a root method definition. (Use GetBaseDefinition to get a root method.)",
             nameof(overriddenMethodBaseDefinition));
       }
 
       // TODO: check all mutable methods not just the current one
-      if (_addedExplicitBaseDefinitions.Contains (overriddenMethodBaseDefinition))
-        throw new InvalidOperationException ("The given method has already been added to the list of explicit base definitions.");
+      if (_addedExplicitBaseDefinitions.Contains(overriddenMethodBaseDefinition))
+        throw new InvalidOperationException("The given method has already been added to the list of explicit base definitions.");
 
-      _addedExplicitBaseDefinitions.Add (overriddenMethodBaseDefinition);
+      _addedExplicitBaseDefinitions.Add(overriddenMethodBaseDefinition);
       if (ExplicitBaseDefinitionAdded != null)
-        ExplicitBaseDefinitionAdded (this, new ExplicitBaseDefinitionsAddedEventArgs (overriddenMethodBaseDefinition));
+        ExplicitBaseDefinitionAdded(this, new ExplicitBaseDefinitionsAddedEventArgs(overriddenMethodBaseDefinition));
     }
 
     public void SetBody (Func<MethodBodyModificationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(bodyProvider), bodyProvider);
+      ArgumentUtility.CheckNotNull(nameof(bodyProvider), bodyProvider);
 
-      var context = new MethodBodyModificationContext (
+      var context = new MethodBodyModificationContext(
           MutableDeclaringType, IsStatic, _parameterExpressions, _genericParameters.Cast<Type>(), ReturnType, _baseMethod, _body);
-      var newBody = BodyProviderUtility.GetTypedBody (ReturnType, bodyProvider, context);
+      var newBody = BodyProviderUtility.GetTypedBody(ReturnType, bodyProvider, context);
 
       var oldBody = _body;
       _body = newBody;
 
       if (BodyChanged != null)
-        BodyChanged (this, new BodyChangedEventArgs (oldBody, _body));
+        BodyChanged(this, new BodyChangedEventArgs(oldBody, _body));
     }
 
     public void AddCustomAttribute (CustomAttributeDeclaration customAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttribute), customAttribute);
+      ArgumentUtility.CheckNotNull(nameof(customAttribute), customAttribute);
 
-      _customAttributeContainer.AddCustomAttribute (customAttribute);
+      _customAttributeContainer.AddCustomAttribute(customAttribute);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()

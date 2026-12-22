@@ -30,12 +30,12 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
   {
     public static PropertySignature Create (PropertyInfo propertyInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(propertyInfo), propertyInfo);
+      ArgumentUtility.CheckNotNull(nameof(propertyInfo), propertyInfo);
 
       var propertyType = propertyInfo.PropertyType;
-      var indexParameterTypes = propertyInfo.GetIndexParameters ().Select (p => p.ParameterType);
+      var indexParameterTypes = propertyInfo.GetIndexParameters().Select(p => p.ParameterType);
 
-      return new PropertySignature (propertyType, indexParameterTypes);
+      return new PropertySignature(propertyType, indexParameterTypes);
     }
 
     private readonly Type _propertyType;
@@ -43,8 +43,8 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
 
     public PropertySignature (Type propertyType, IEnumerable<Type> indexParameterTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(propertyType), propertyType);
-      ArgumentUtility.CheckNotNull (nameof(indexParameterTypes), indexParameterTypes);
+      ArgumentUtility.CheckNotNull(nameof(propertyType), propertyType);
+      ArgumentUtility.CheckNotNull(nameof(indexParameterTypes), indexParameterTypes);
 
       _propertyType = propertyType;
       _indexParameterTypes = indexParameterTypes.ToList().AsReadOnly();
@@ -62,33 +62,33 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
 
     public override string ToString ()
     {
-      return string.Format ("{0}({1})", PropertyType, string.Join (",", IndexParameterTypes));
+      return string.Format("{0}({1})", PropertyType, string.Join(",", IndexParameterTypes));
     }
 
     public virtual bool Equals (PropertySignature other)
     {
-      return !ReferenceEquals (other, null)
+      return !ReferenceEquals(other, null)
           && PropertyType == other.PropertyType
-          && IndexParameterTypes.SequenceEqual (other.IndexParameterTypes);
+          && IndexParameterTypes.SequenceEqual(other.IndexParameterTypes);
     }
 
     public sealed override bool Equals (object obj)
     {
-      if (obj == null || obj.GetType () != GetType ())
+      if (obj == null || obj.GetType() != GetType())
         return false;
 
       var other = (PropertySignature) obj;
-      return Equals (other);
+      return Equals(other);
     }
 
     bool IEquatable<IMemberSignature>.Equals (IMemberSignature other)
     {
-      return Equals (other);
+      return Equals(other);
     }
 
     public override int GetHashCode ()
     {
-      return PropertyType.GetHashCode() ^ EqualityUtility.GetRotatedHashCode (IndexParameterTypes);
+      return PropertyType.GetHashCode() ^ EqualityUtility.GetRotatedHashCode(IndexParameterTypes);
     }
   }
 }

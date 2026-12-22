@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.MutableReflection
 
     public ExplicitBaseDefinitionsAddedEventArgs (MethodInfo addedExplicitBaseDefinition)
     {
-      ArgumentUtility.CheckNotNull (nameof(addedExplicitBaseDefinition), addedExplicitBaseDefinition);
+      ArgumentUtility.CheckNotNull(nameof(addedExplicitBaseDefinition), addedExplicitBaseDefinition);
 
       _addedExplicitBaseDefinition = addedExplicitBaseDefinition;
     }

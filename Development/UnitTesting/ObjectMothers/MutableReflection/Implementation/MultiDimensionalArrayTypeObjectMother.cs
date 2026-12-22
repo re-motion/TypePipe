@@ -23,9 +23,9 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
   {
     public static MultiDimensionalArrayType Create (CustomType elementType = null, int rank = 2)
     {
-      elementType = elementType ?? CustomTypeObjectMother.Create (name: "UnspecifiedType");
+      elementType = elementType ?? CustomTypeObjectMother.Create(name: "UnspecifiedType");
 
-      return new MultiDimensionalArrayType (elementType, rank);
+      return new MultiDimensionalArrayType(elementType, rank);
     }
   }
 }

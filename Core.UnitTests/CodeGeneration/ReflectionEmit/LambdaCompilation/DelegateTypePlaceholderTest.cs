@@ -39,21 +39,21 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
       _returnType = ReflectionObjectMother.GetSomeType();
       _parameterType = ReflectionObjectMother.GetSomeOtherType();
 
-      _type = new DelegateTypePlaceholder (_returnType, new[] { _parameterType }.AsOneTime());
+      _type = new DelegateTypePlaceholder(_returnType, new[] { _parameterType }.AsOneTime());
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_type.BaseType, Is.SameAs (typeof (MulticastDelegate)));
-      Assert.That (_type.Name, Is.EqualTo ("DelegateTypePlaceholder"));
-      Assert.That (_type.Namespace, Is.Null);
-      Assert.That (_type.Attributes, Is.EqualTo (TypeAttributes.Public | TypeAttributes.Sealed));
-      Assert.That (_type.IsGenericType, Is.False);
-      Assert.That (_type.GetGenericArguments(), Is.Empty);
+      Assert.That(_type.BaseType, Is.SameAs(typeof (MulticastDelegate)));
+      Assert.That(_type.Name, Is.EqualTo("DelegateTypePlaceholder"));
+      Assert.That(_type.Namespace, Is.Null);
+      Assert.That(_type.Attributes, Is.EqualTo(TypeAttributes.Public | TypeAttributes.Sealed));
+      Assert.That(_type.IsGenericType, Is.False);
+      Assert.That(_type.GetGenericArguments(), Is.Empty);
 
-      Assert.That (_type.ReturnType, Is.SameAs (_returnType));
-      Assert.That (_type.ParameterTypes, Is.EqualTo (new[] { _parameterType }));
+      Assert.That(_type.ReturnType, Is.SameAs(_returnType));
+      Assert.That(_type.ParameterTypes, Is.EqualTo(new[] { _parameterType }));
     }
 
     [Test]
@@ -61,24 +61,24 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
     {
       var result = _type.GetAllMethods().ToList();
 
-      Assert.That (result, Has.Count.EqualTo (1));
+      Assert.That(result, Has.Count.EqualTo(1));
       var invokeMethod = result.Single();
-      Assert.That (invokeMethod.Name, Is.EqualTo ("Invoke"));
-      Assert.That (invokeMethod.Attributes, Is.EqualTo (MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.NewSlot | MethodAttributes.HideBySig));
-      Assert.That (invokeMethod.ReturnType, Is.SameAs (_returnType));
-      Assert.That (invokeMethod.GetParameters().Single().ParameterType, Is.SameAs (_parameterType));
+      Assert.That(invokeMethod.Name, Is.EqualTo("Invoke"));
+      Assert.That(invokeMethod.Attributes, Is.EqualTo(MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.NewSlot | MethodAttributes.HideBySig));
+      Assert.That(invokeMethod.ReturnType, Is.SameAs(_returnType));
+      Assert.That(invokeMethod.GetParameters().Single().ParameterType, Is.SameAs(_parameterType));
     }
 
     [Test]
     public void UnsupportedMembers ()
     {
-      UnsupportedMemberTestHelper.CheckMethod (() => _type.GetCustomAttributeData(), "GetCustomAttributeData");
-      UnsupportedMemberTestHelper.CheckMethod (() => _type.GetAllNestedTypes(), "GetAllNestedTypes");
-      UnsupportedMemberTestHelper.CheckMethod (() => _type.GetAllInterfaces(), "GetAllInterfaces");
-      UnsupportedMemberTestHelper.CheckMethod (() => _type.GetAllFields(), "GetAllFields");
-      UnsupportedMemberTestHelper.CheckMethod (() => _type.GetAllConstructors(), "GetAllConstructors");
-      UnsupportedMemberTestHelper.CheckMethod (() => _type.GetAllProperties(), "GetAllProperties");
-      UnsupportedMemberTestHelper.CheckMethod (() => _type.GetAllEvents(), "GetAllEvents");
+      UnsupportedMemberTestHelper.CheckMethod(() => _type.GetCustomAttributeData(), "GetCustomAttributeData");
+      UnsupportedMemberTestHelper.CheckMethod(() => _type.GetAllNestedTypes(), "GetAllNestedTypes");
+      UnsupportedMemberTestHelper.CheckMethod(() => _type.GetAllInterfaces(), "GetAllInterfaces");
+      UnsupportedMemberTestHelper.CheckMethod(() => _type.GetAllFields(), "GetAllFields");
+      UnsupportedMemberTestHelper.CheckMethod(() => _type.GetAllConstructors(), "GetAllConstructors");
+      UnsupportedMemberTestHelper.CheckMethod(() => _type.GetAllProperties(), "GetAllProperties");
+      UnsupportedMemberTestHelper.CheckMethod(() => _type.GetAllEvents(), "GetAllEvents");
     }
   }
 }

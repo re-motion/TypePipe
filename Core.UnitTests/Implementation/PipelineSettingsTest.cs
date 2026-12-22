@@ -26,31 +26,31 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void Initialization ()
     {
-      var settings = new PipelineSettings (true, "keyFile", "assemblyDirectory", "assemblyName{counter}suffix", 2);
-      Assert.That (settings.ForceStrongNaming, Is.True);
-      Assert.That (settings.KeyFilePath, Is.EqualTo ("keyFile"));
-      Assert.That (settings.AssemblyDirectory, Is.EqualTo ("assemblyDirectory"));
-      Assert.That (settings.AssemblyNamePattern, Is.EqualTo ("assemblyName{counter}suffix"));
-      Assert.That (settings.DegreeOfParallelism, Is.EqualTo (2));
+      var settings = new PipelineSettings(true, "keyFile", "assemblyDirectory", "assemblyName{counter}suffix", 2);
+      Assert.That(settings.ForceStrongNaming, Is.True);
+      Assert.That(settings.KeyFilePath, Is.EqualTo("keyFile"));
+      Assert.That(settings.AssemblyDirectory, Is.EqualTo("assemblyDirectory"));
+      Assert.That(settings.AssemblyNamePattern, Is.EqualTo("assemblyName{counter}suffix"));
+      Assert.That(settings.DegreeOfParallelism, Is.EqualTo(2));
     }
 
     [Test]
     public void Initialization_WithDegreeOfParallelism_LessThanOne_ThrowsArgumentOutOfRangeException ()
     {
-      Assert.That (
-          () => new PipelineSettings (false, null, null, "assemblyName", 0),
+      Assert.That(
+          () => new PipelineSettings(false, null, null, "assemblyName", 0),
           Throws.TypeOf<ArgumentOutOfRangeException>()
-              .With.ArgumentOutOfRangeExceptionMessageEqualTo (
+              .With.ArgumentOutOfRangeExceptionMessageEqualTo(
                   "The degree of parallelism must be greater than 0.", "degreeOfParallelism", 0));
     }
 
     [Test]
     public void Initialization_WithDegreeOfParallelism_GreaterThanOneAndAssemblyNamePatternDoesNotContainCounter_ThrowsArgumentException ()
     {
-      Assert.That (
-          () => new PipelineSettings (false, null, null, "assemblyName", 2),
+      Assert.That(
+          () => new PipelineSettings(false, null, null, "assemblyName", 2),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "When a degree of parallelism greater than 1 is specified, the '{counter}' placeholder must be included in the assembly name pattern.",
                   "assemblyNamePattern"));
     }
@@ -58,58 +58,58 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void Build_FromExisting_CopiesValues ()
     {
-      var settings = new PipelineSettings (true, "keyFile", "assemblyDirectory", "assemblyName_{counter}", 2);
-      var newSettings = PipelineSettings.From (settings).Build();
-      Assert.That (newSettings.ForceStrongNaming, Is.True);
-      Assert.That (newSettings.KeyFilePath, Is.EqualTo ("keyFile"));
-      Assert.That (newSettings.AssemblyDirectory, Is.EqualTo ("assemblyDirectory"));
-      Assert.That (newSettings.AssemblyNamePattern, Is.EqualTo ("assemblyName_{counter}"));
-      Assert.That (newSettings.DegreeOfParallelism, Is.EqualTo (2));
+      var settings = new PipelineSettings(true, "keyFile", "assemblyDirectory", "assemblyName_{counter}", 2);
+      var newSettings = PipelineSettings.From(settings).Build();
+      Assert.That(newSettings.ForceStrongNaming, Is.True);
+      Assert.That(newSettings.KeyFilePath, Is.EqualTo("keyFile"));
+      Assert.That(newSettings.AssemblyDirectory, Is.EqualTo("assemblyDirectory"));
+      Assert.That(newSettings.AssemblyNamePattern, Is.EqualTo("assemblyName_{counter}"));
+      Assert.That(newSettings.DegreeOfParallelism, Is.EqualTo(2));
     }
 
     [Test]
     public void Build_SetForceStrongNaming ()
     {
-      var settings = PipelineSettings.New().SetForceStrongNaming (true).Build();
-      Assert.That (settings.ForceStrongNaming, Is.True);
+      var settings = PipelineSettings.New().SetForceStrongNaming(true).Build();
+      Assert.That(settings.ForceStrongNaming, Is.True);
     }
 
     [Test]
     public void Build_SetKeyFilePath ()
     {
-      var settings = PipelineSettings.New().SetKeyFilePath ("set_value").Build();
-      Assert.That (settings.KeyFilePath, Is.EqualTo ("set_value"));
+      var settings = PipelineSettings.New().SetKeyFilePath("set_value").Build();
+      Assert.That(settings.KeyFilePath, Is.EqualTo("set_value"));
     }
 
     [Test]
     public void Build_SetAssemblyDirectory ()
     {
-      var settings = PipelineSettings.New().SetAssemblyDirectory ("set_value").Build();
-      Assert.That (settings.AssemblyDirectory, Is.EqualTo ("set_value"));
+      var settings = PipelineSettings.New().SetAssemblyDirectory("set_value").Build();
+      Assert.That(settings.AssemblyDirectory, Is.EqualTo("set_value"));
     }
 
     [Test]
     public void AssemblyNamePatternBuild_SetKeyFilePath ()
     {
-      var settings = PipelineSettings.New().SetAssemblyNamePattern ("set_value").Build();
-      Assert.That (settings.AssemblyNamePattern, Is.EqualTo ("set_value"));
+      var settings = PipelineSettings.New().SetAssemblyNamePattern("set_value").Build();
+      Assert.That(settings.AssemblyNamePattern, Is.EqualTo("set_value"));
     }
 
     [Test]
     public void Build_SetDegreeOfParallelism ()
     {
-      var settings = PipelineSettings.New().SetDegreeOfParallelism (3).Build();
-      Assert.That (settings.DegreeOfParallelism, Is.EqualTo (3));
+      var settings = PipelineSettings.New().SetDegreeOfParallelism(3).Build();
+      Assert.That(settings.DegreeOfParallelism, Is.EqualTo(3));
     }
 
     [Test]
     public void Build_SetDegreeOfParallelism_LessThanOne_ThrowsArgumentOutOfRangeException ()
     {
       var builder = PipelineSettings.New();
-      Assert.That (
-          () => builder.SetDegreeOfParallelism (0),
+      Assert.That(
+          () => builder.SetDegreeOfParallelism(0),
           Throws.TypeOf<ArgumentOutOfRangeException>()
-              .With.ArgumentOutOfRangeExceptionMessageEqualTo ("The degree of parallelism must be greater than 0.", "value", 0));
+              .With.ArgumentOutOfRangeExceptionMessageEqualTo("The degree of parallelism must be greater than 0.", "value", 0));
     }
   }
 }

@@ -34,43 +34,43 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
     private const string c_typeIDFieldName = "__typeID";
 
     private static readonly ConstructorInfo s_assembledTypeIDConstructor =
-        MemberInfoFromExpressionUtility.GetConstructor (() => new AssembledTypeID (typeof (object), new object[0]));
+        MemberInfoFromExpressionUtility.GetConstructor(() => new AssembledTypeID(typeof (object), new object[0]));
 
     private readonly IReadOnlyList<ITypeIdentifierProvider> _identifierProviders;
     private readonly IReadOnlyDictionary<IParticipant, int> _identifierProviderIndexes;
 
     public AssembledTypeIdentifierProvider (IEnumerable<IParticipant> participants)
     {
-      ArgumentUtility.CheckNotNull (nameof(participants), participants);
+      ArgumentUtility.CheckNotNull(nameof(participants), participants);
 
       var providersWithIndex = participants
-          .Select (p => new { Participant = p, IdentifierProvider = p.PartialTypeIdentifierProvider })
-          .Where (t => t.IdentifierProvider != null)
-          .Select ((t, i) => new { t.Participant, t.IdentifierProvider, Index = i }).ToList();
+          .Select(p => new { Participant = p, IdentifierProvider = p.PartialTypeIdentifierProvider })
+          .Where(t => t.IdentifierProvider != null)
+          .Select((t, i) => new { t.Participant, t.IdentifierProvider, Index = i }).ToList();
 
-      _identifierProviders = providersWithIndex.Select (t => t.IdentifierProvider).ToArray(); // Array for performance reasons.
-      _identifierProviderIndexes = providersWithIndex.ToDictionary (t => t.Participant, t => t.Index);
+      _identifierProviders = providersWithIndex.Select(t => t.IdentifierProvider).ToArray(); // Array for performance reasons.
+      _identifierProviderIndexes = providersWithIndex.ToDictionary(t => t.Participant, t => t.Index);
     }
 
     public AssembledTypeID ComputeTypeID (Type requestedType)
     {
-      ArgumentUtility.DebugCheckNotNull (nameof(requestedType), requestedType);
+      ArgumentUtility.DebugCheckNotNull(nameof(requestedType), requestedType);
 
       var parts = new object[_identifierProviders.Count];
 
       // No LINQ for performance reasons.
       for (int i = 0; i < _identifierProviders.Count; i++)
-        parts[i] = _identifierProviders[i].GetID (requestedType);
+        parts[i] = _identifierProviders[i].GetID(requestedType);
 
-      return new AssembledTypeID (requestedType, parts);
+      return new AssembledTypeID(requestedType, parts);
     }
 
     public object GetPart (AssembledTypeID typeID, IParticipant participant)
     {
-      ArgumentUtility.CheckNotNull (nameof(participant), participant);
+      ArgumentUtility.CheckNotNull(nameof(participant), participant);
 
       int index;
-      if (_identifierProviderIndexes.TryGetValue (participant, out index))
+      if (_identifierProviderIndexes.TryGetValue(participant, out index))
         return typeID.Parts[index];
 
       return null;
@@ -78,25 +78,25 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
 
     public void AddTypeID (MutableType proxyType, AssembledTypeID typeID)
     {
-      ArgumentUtility.CheckNotNull (nameof(proxyType), proxyType);
-      ArgumentUtility.CheckNotNull (nameof(typeID), typeID);
+      ArgumentUtility.CheckNotNull(nameof(proxyType), proxyType);
+      ArgumentUtility.CheckNotNull(nameof(typeID), typeID);
 
-      var typeIDField = proxyType.AddField (c_typeIDFieldName, FieldAttributes.Private | FieldAttributes.Static, typeof (AssembledTypeID));
-      var typeIDExpression = CreateNewTypeIDExpression (
-          s_assembledTypeIDConstructor, typeID.RequestedType, typeID.Parts, typeof (object), (p, id) => p.GetExpression (id), "GetExpression");
-      var typeIDFieldInitialization = Expression.Assign (Expression.Field (null, typeIDField), typeIDExpression);
+      var typeIDField = proxyType.AddField(c_typeIDFieldName, FieldAttributes.Private | FieldAttributes.Static, typeof (AssembledTypeID));
+      var typeIDExpression = CreateNewTypeIDExpression(
+          s_assembledTypeIDConstructor, typeID.RequestedType, typeID.Parts, typeof (object), (p, id) => p.GetExpression(id), "GetExpression");
+      var typeIDFieldInitialization = Expression.Assign(Expression.Field(null, typeIDField), typeIDExpression);
 
-      proxyType.AddTypeInitialization (typeIDFieldInitialization);
+      proxyType.AddTypeInitialization(typeIDFieldInitialization);
     }
 
     public AssembledTypeID ExtractTypeID (Type assembledType)
     {
-      ArgumentUtility.CheckNotNull (nameof(assembledType), assembledType);
+      ArgumentUtility.CheckNotNull(nameof(assembledType), assembledType);
 
-      var typeIDField = assembledType.GetField (c_typeIDFieldName, BindingFlags.NonPublic | BindingFlags.Static);
-      Assertion.IsNotNull (typeIDField);
+      var typeIDField = assembledType.GetField(c_typeIDFieldName, BindingFlags.NonPublic | BindingFlags.Static);
+      Assertion.IsNotNull(typeIDField);
 
-      return (AssembledTypeID) typeIDField.GetValue (null);
+      return (AssembledTypeID) typeIDField.GetValue(null);
     }
 
     private Expression CreateNewTypeIDExpression (
@@ -107,27 +107,27 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
         Func<ITypeIdentifierProvider, object, Expression> expressionProvider,
         string methodName)
     {
-      var requestedTypeExpression = Expression.Constant (requestedTypeValue);
-      var parts = idParts.Select ((idPart, i) => GetNonNullExpressionForID (expressionProvider, i, idPart, idPartType, methodName));
-      var partsArray = Expression.NewArrayInit (idPartType, parts);
+      var requestedTypeExpression = Expression.Constant(requestedTypeValue);
+      var parts = idParts.Select((idPart, i) => GetNonNullExpressionForID(expressionProvider, i, idPart, idPartType, methodName));
+      var partsArray = Expression.NewArrayInit(idPartType, parts);
 
-      return Expression.New (constructor, requestedTypeExpression, partsArray);
+      return Expression.New(constructor, requestedTypeExpression, partsArray);
     }
 
     private Expression GetNonNullExpressionForID (
         Func<ITypeIdentifierProvider, object, Expression> expressionProvider, int index, object idPart, Type idPartType, string methodName)
     {
       if (idPart == null)
-        return Expression.Constant (null, idPartType);
+        return Expression.Constant(null, idPartType);
 
-      var flatValue = expressionProvider (_identifierProviders[index], idPart);
+      var flatValue = expressionProvider(_identifierProviders[index], idPart);
       if (flatValue == null)
-        return Expression.Constant (null, idPartType);
+        return Expression.Constant(null, idPartType);
 
-      if (!idPartType.IsTypePipeAssignableFrom (flatValue.Type))
+      if (!idPartType.IsTypePipeAssignableFrom(flatValue.Type))
       {
-        var message = string.Format ("The expression returned from '{0}' must build an serializable instance of '{1}'.", methodName, idPartType.Name);
-        throw new InvalidOperationException (message);
+        var message = string.Format("The expression returned from '{0}' must build an serializable instance of '{1}'.", methodName, idPartType.Name);
+        throw new InvalidOperationException(message);
       }
 
       return flatValue;
