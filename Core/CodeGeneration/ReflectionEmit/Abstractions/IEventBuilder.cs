@@ -22,7 +22,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   /// <summary>
   /// Defines an interface for <see cref="EventBuilder"/>.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IEventBuilder : ICustomAttributeTargetBuilder
   {
     void SetAddOnMethod (IMethodBuilder addMethodBuilder);

@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   /// implementation. Note that the equality members <see cref="object.Equals(object)"/> and <see cref="object.GetHashCode"/> are implemented for
   /// reference equality.
   /// </summary>
-  [DebuggerDisplay ("{ToDebugString(),nq}")]
+  [DebuggerDisplay("{ToDebugString(),nq}")]
   public abstract class CustomPropertyInfo : PropertyInfo, ICustomAttributeDataProvider
   {
     private readonly CustomType _declaringType;

@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
   /// <summary>
   /// Defines an interface for <see cref="IILGenerator"/>.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IILGenerator
   {
     int ILOffset { get; }

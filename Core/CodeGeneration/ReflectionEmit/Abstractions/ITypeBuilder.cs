@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   /// <summary>
   /// Defines an interface for <see cref="TypeBuilder"/>.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface ITypeBuilder : ICustomAttributeTargetBuilder
   {
     void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableType type);

@@ -27,14 +27,14 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly EventBuilder _eventBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public EventBuilderAdapter (EventBuilder eventBuilder)
         : base(ArgumentUtility.CheckNotNull(nameof(eventBuilder), eventBuilder).SetCustomAttribute)
     {
       _eventBuilder = eventBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetAddOnMethod (IMethodBuilder addMethodBuilder)
     {
       var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(addMethodBuilder), addMethodBuilder);
@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       _eventBuilder.SetAddOnMethod(adapter.AdaptedMethodBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetRemoveOnMethod (IMethodBuilder removeMethodBuilder)
     {
       var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(removeMethodBuilder), removeMethodBuilder);
@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       _eventBuilder.SetRemoveOnMethod(adapter.AdaptedMethodBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetRaiseMethod (IMethodBuilder raiseMethodBuilder)
     {
       var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(raiseMethodBuilder), raiseMethodBuilder);

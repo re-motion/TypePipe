@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
   public class CustomAttributeNamedArgumentAdapterTest
   {
     [Test]
-    [Domain (Property = "named arg")]
+    [Domain(Property = "named arg")]
     public void Initialization_Simple ()
     {
       var namedArgument = CustomAttributeNamedArgument(MethodBase.GetCurrentMethod());
@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     }
 
     [Test]
-    [Domain (Field = new object[] { "s", 7, null, typeof(double), MyEnum.B, new[] { 4, 5 } })]
+    [Domain(Field = new object[] { "s", 7, null, typeof(double), MyEnum.B, new[] { 4, 5 } })]
     public void Initialization_Complex ()
     {
       var namedArgument = CustomAttributeNamedArgument(MethodBase.GetCurrentMethod());

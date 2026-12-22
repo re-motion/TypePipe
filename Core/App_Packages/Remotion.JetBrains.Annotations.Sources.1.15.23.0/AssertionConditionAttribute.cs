@@ -53,7 +53,7 @@ namespace JetBrains.Annotations
   /// The mandatory argument of the attribute is the assertion type.
   /// </summary>
   /// <seealso cref="AssertionConditionType"/>
-  [AttributeUsage (AttributeTargets.Parameter, AllowMultiple = false, Inherited = true)]
+  [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false, Inherited = true)]
   sealed partial class AssertionConditionAttribute : Attribute
   {
     private readonly AssertionConditionType myConditionType;

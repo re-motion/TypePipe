@@ -24,7 +24,7 @@ using Remotion.Development.UnitTesting.IO;
 namespace Remotion.TypePipe.IntegrationTests.Pipeline
 {
   [TestFixture]
-  [CancelAfter (1000)] // Set timeout for all tests.
+  [CancelAfter(1000)] // Set timeout for all tests.
   public class ConcurrencyTest_WithMultipleGenerationThreads : IntegrationTestBase
   {
     private Mutex _blockingMutexA;
@@ -127,7 +127,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
     [Test]
 #if !FEATURE_ASSEMBLYBUILDER_SAVE
-    [Ignore ("CodeManager.FlushCodeToDisk() is not supported.")]
+    [Ignore("CodeManager.FlushCodeToDisk() is not supported.")]
 #endif
     public void LoadFlushedCodeInParallel_GetTypeIDForAssembledTypeBlocks ()
     {
@@ -160,7 +160,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
     [Test]
 #if !FEATURE_ASSEMBLYBUILDER_SAVE
-    [Ignore ("CodeManager.FlushCodeToDisk() is not supported.")]
+    [Ignore("CodeManager.FlushCodeToDisk() is not supported.")]
 #endif
     public void CodeManagerAPIs_FlushIsBlockedUntilAllCodeGenerationIsComplete ()
     {

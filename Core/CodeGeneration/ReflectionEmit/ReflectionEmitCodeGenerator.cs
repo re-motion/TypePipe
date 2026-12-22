@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     private readonly string _assemblyNamePattern;
     private ModuleContext _moduleContext;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ReflectionEmitCodeGenerator (
         IModuleBuilderFactory moduleBuilderFactory,
         bool forceStrongNaming,
@@ -111,7 +111,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
                  : emittableOperandProvider;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ITypeBuilder DefineType (string name, TypeAttributes attributes, IEmittableOperandProvider emittableOperandProvider)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);

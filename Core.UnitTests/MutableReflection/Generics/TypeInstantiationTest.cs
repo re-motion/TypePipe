@@ -338,7 +338,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       public TOuter OuterField;
 
-      [Abc ("generic type def")]
+      [Abc("generic type def")]
       public class GenericType<T> : BaseType<T>, IMyInterface<T>
       {
         public T Field;

@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.CodeGeneration
     private readonly IDependentTypeSorter _dependentTypeSorter;
     private readonly IMutableTypeCodeGeneratorFactory _mutableTypeCodeGeneratorFactory;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public MutableTypeBatchCodeGenerator (IDependentTypeSorter dependentTypeSorter, IMutableTypeCodeGeneratorFactory mutableTypeCodeGeneratorFactory)
     {
       ArgumentUtility.CheckNotNull(nameof(dependentTypeSorter), dependentTypeSorter);

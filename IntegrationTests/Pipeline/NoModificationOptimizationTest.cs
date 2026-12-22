@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     }
 
     [Test]
-    [Ignore ("TODO 5735")]
+    [Ignore("TODO 5735")]
     public void AbstractType_WithoutAbstractMethods_IsAssembledAsNonAbstract ()
     {
       var assembledType = _pipeline.ReflectionService.GetAssembledType(typeof(RequestedAbstractType));

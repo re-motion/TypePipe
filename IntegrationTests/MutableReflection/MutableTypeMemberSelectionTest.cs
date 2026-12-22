@@ -147,7 +147,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     }
 
     [Test]
-    [Ignore ("TODO 4836")]
+    [Ignore("TODO 4836")]
     public void GetConstructor_BindingFlagsAndTypesAndCallingConvention_NonMatchingCallingConvention ()
     {
       var negativeResultDueToCallingConvention = _mutableType.GetConstructor(
@@ -389,7 +389,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     }
 
     [Test]
-    [Ignore ("TODO 4836")]
+    [Ignore("TODO 4836")]
     public void GetMethod_NameAndBindingFlagsAndTypesAndCallingConvention_NonMatchingCallingConvention ()
     {
       var negativeResultDueToCallingConvention = _mutableType.GetMethod(

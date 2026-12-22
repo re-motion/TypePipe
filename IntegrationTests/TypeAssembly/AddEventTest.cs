@@ -189,7 +189,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       public bool AddCalled;
       public bool RemoveCalled;
 
-      [Abc ("base")]
+      [Abc("base")]
       public virtual event Func<int, string> ExistingEvent
       {
         add { Dev.Null = value; AddCalled = true; }
@@ -198,7 +198,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       public virtual string DummyRaiseMethod (int arg) { Dev.Null = arg; return ""; }
     }
 
-    [AttributeUsage (AttributeTargets.Event, Inherited = true, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.Event, Inherited = true, AllowMultiple = true)]
     public class AbcAttribute : Attribute
     {
       public AbcAttribute (string arg) { Arg = arg; }

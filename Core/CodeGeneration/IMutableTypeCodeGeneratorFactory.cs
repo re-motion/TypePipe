@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.CodeGeneration
   /// Defines an interface for classes creating instances of <see cref="IMutableTypeCodeGenerator"/>.
   /// </summary>
   /// <threadsafety static="true" instance="false"/>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IMutableTypeCodeGeneratorFactory
   {
     IEnumerable<IMutableTypeCodeGenerator> CreateGenerators (IEnumerable<MutableType> mutableTypes);

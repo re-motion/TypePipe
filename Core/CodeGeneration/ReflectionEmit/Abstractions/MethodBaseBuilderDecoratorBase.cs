@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly IMethodBaseBuilder _methodBaseBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected MethodBaseBuilderDecoratorBase (IMethodBaseBuilder methodBaseBuilder, IEmittableOperandProvider emittableOperandProvider)
         : base(methodBaseBuilder, emittableOperandProvider)
     {
@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new ParameterBuilderDecorator(parameterBuilder, EmittableOperandProvider);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetBody (LambdaExpression body, IILGeneratorFactory ilGeneratorFactory, DebugInfoGenerator debugInfoGeneratorOrNull)
     {
       ArgumentUtility.CheckNotNull(nameof(body), body);

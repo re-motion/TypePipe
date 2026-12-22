@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
   public class CustomAttributeDataAdapterTest
   {
     [Test]
-    [Domain (null)]
+    [Domain(null)]
     public void Type ()
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());
@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (null)]
+    [Domain(null)]
     public void Constructor ()
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());
@@ -48,7 +48,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (typeof(string), 7, "abc")]
+    [Domain(typeof(string), 7, "abc")]
     public void ConstructorArguments_Simple ()
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());
@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (new object[] { "s", 7, null, typeof(double), MyEnum.B, new[] { 4, 5 } })]
+    [Domain(new object[] { "s", 7, null, typeof(double), MyEnum.B, new[] { 4, 5 } })]
     public void ConstructorArguments_Complex ()
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());
@@ -66,7 +66,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (null, Property = "prop", Field = typeof(double))]
+    [Domain(null, Property = "prop", Field = typeof(double))]
     public void NamedArguments ()
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());
@@ -83,7 +83,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (new object[] { 1, new[] { 2, 3 } }, Field = new object[] { new[] { 4 }, 5, 6 })]
+    [Domain(new object[] { 1, new[] { 2, 3 } }, Field = new object[] { new[] { 4 }, 5, 6 })]
     public void PropertiesCreateNewInstances ()
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());

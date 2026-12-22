@@ -31,14 +31,14 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly ITypeBuilder _typeBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public TypeBuilderDecorator (ITypeBuilder typeBuilder, IEmittableOperandProvider emittableOperandProvider)
         : base(typeBuilder, emittableOperandProvider)
     {
       _typeBuilder = typeBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ITypeBuilder DecoratedTypeBuilder
     {
       get { return _typeBuilder; }
@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       _typeBuilder.AddInterfaceImplementation(emittableInterfaceType);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ITypeBuilder DefineNestedType (string name, TypeAttributes attributes)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
@@ -89,7 +89,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new FieldBuilderDecorator(fieldBuilder, EmittableOperandProvider);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IConstructorBuilder DefineConstructor (MethodAttributes attributes, CallingConventions callingConvention, Type[] parameterTypes)
     {
       ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
@@ -100,7 +100,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new ConstructorBuilderDecorator(constructorBuilder, EmittableOperandProvider);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IMethodBuilder DefineMethod (string name, MethodAttributes attributes)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
@@ -119,7 +119,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       _typeBuilder.DefineMethodOverride(emittableMethodInfoBody, emittableMethodInfoDeclaration);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IPropertyBuilder DefineProperty (
         string name, PropertyAttributes attributes, CallingConventions callingConvention, Type returnType, Type[] parameterTypes)
     {
@@ -134,7 +134,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new PropertyBuilderDecorator(propertyBuilder, EmittableOperandProvider);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IEventBuilder DefineEvent (string name, EventAttributes attributes, Type eventtype)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);

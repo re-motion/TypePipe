@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   /// Note that the equality members <see cref="Equals(object)"/>, <see cref="Equals(System.Type)"/> and <see cref="GetHashCode"/> are implemented for
   /// reference equality.
   /// </summary>
-  [DebuggerDisplay ("{ToDebugString(),nq}")]
+  [DebuggerDisplay("{ToDebugString(),nq}")]
   public abstract class CustomType : Type, ICustomAttributeDataProvider
   {
     private readonly IMemberSelector _memberSelector = new MemberSelector(new BindingFlagsEvaluator());

@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       _typeBuilder.AddInterfaceImplementation(interfaceType);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ITypeBuilder DefineNestedType (string name, TypeAttributes attributes)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
@@ -66,7 +66,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new TypeBuilderAdapter(typeBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IFieldBuilder DefineField (string name, Type type, FieldAttributes attributes)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
@@ -76,7 +76,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new FieldBuilderAdapter(fieldBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IConstructorBuilder DefineConstructor (MethodAttributes attributes, CallingConventions callingConvention, Type[] parameterTypes)
     {
       ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new ConstructorBuilderAdapter(constructorBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IMethodBuilder DefineMethod (string name, MethodAttributes attributes)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
@@ -102,7 +102,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       _typeBuilder.DefineMethodOverride(methodInfoBody, methodInfoDeclaration);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IPropertyBuilder DefineProperty (
         string name, PropertyAttributes attributes, CallingConventions callingConvention, Type returnType, Type[] parameterTypes)
     {
@@ -125,7 +125,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new PropertyBuilderAdapter(propertyBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IEventBuilder DefineEvent (string name, EventAttributes attributes, Type eventtype)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);

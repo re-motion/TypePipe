@@ -230,11 +230,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     {
       [UsedImplicitly] public string PublicField;
 
-      [Abc ("base")]
+      [Abc("base")]
       public virtual string ExistingProperty { get; set; }
     }
 
-    [AttributeUsage (AttributeTargets.Property, Inherited = true, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.Property, Inherited = true, AllowMultiple = true)]
     public class AbcAttribute : Attribute
     {
       public AbcAttribute (string arg) { Arg = arg; }

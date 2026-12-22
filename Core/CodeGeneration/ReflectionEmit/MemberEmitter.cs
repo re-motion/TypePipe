@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       get { return _expressionPreparer; }
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IILGeneratorFactory ILGeneratorFactory
     {
       get { return _ilGeneratorFactory; }

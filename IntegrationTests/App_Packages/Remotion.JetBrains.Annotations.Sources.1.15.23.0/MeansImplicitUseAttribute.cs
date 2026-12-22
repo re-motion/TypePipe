@@ -50,7 +50,7 @@ namespace JetBrains.Annotations
   /// <summary>
   /// Should be used on attributes and causes ReSharper to not mark symbols marked with such attributes as unused (as well as by other usage inspections)
   /// </summary>
-  [AttributeUsage (AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
+  [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
   sealed partial class MeansImplicitUseAttribute : Attribute
   {
     public MeansImplicitUseAttribute ()

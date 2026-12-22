@@ -84,7 +84,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new ParameterBuilderAdapter(parameterBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetBody (LambdaExpression body, IILGeneratorFactory ilGeneratorFactory, DebugInfoGenerator debugInfoGeneratorOrNull)
     {
       ArgumentUtility.CheckNotNull(nameof(body), body);

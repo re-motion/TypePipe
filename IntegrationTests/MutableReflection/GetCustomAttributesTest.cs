@@ -217,7 +217,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     }
 
     [Inheritable, NonInheritable]
-    [InheritableAllowMultiple ("base1"), NonInheritableAllowMultiple ("base2")]
+    [InheritableAllowMultiple("base1"), NonInheritableAllowMultiple("base2")]
     public class DomainType
     {
       [Inheritable, NonInheritable]
@@ -231,22 +231,22 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       public virtual event EventHandler Event { [Inheritable, NonInheritable] add { } [Inheritable, NonInheritable] remove { } }
       // ReSharper restore ValueParameterNotUsed
 
-      [InheritableAllowMultiple ("base1"), NonInheritableAllowMultiple ("base2")]
+      [InheritableAllowMultiple("base1"), NonInheritableAllowMultiple("base2")]
       public virtual void AllowMultipleMethod () { }
 
-      [InheritableAllowMultiple ("base1"), NonInheritableAllowMultiple ("base2")]
+      [InheritableAllowMultiple("base1"), NonInheritableAllowMultiple("base2")]
       public virtual string AllowMultipleProperty
       {
-        [InheritableAllowMultiple ("base1"), NonInheritableAllowMultiple ("base2")] get;
-        [InheritableAllowMultiple ("base1"), NonInheritableAllowMultiple ("base2")] set;
+        [InheritableAllowMultiple("base1"), NonInheritableAllowMultiple("base2")] get;
+        [InheritableAllowMultiple("base1"), NonInheritableAllowMultiple("base2")] set;
       }
 
       // ReSharper disable ValueParameterNotUsed
-      [InheritableAllowMultiple ("base1"), NonInheritableAllowMultiple ("base2")]
+      [InheritableAllowMultiple("base1"), NonInheritableAllowMultiple("base2")]
       public virtual event EventHandler AllowMultipleEvent
       {
-        [InheritableAllowMultiple ("base1"), NonInheritableAllowMultiple ("base2")] add { }
-        [InheritableAllowMultiple ("base1"), NonInheritableAllowMultiple ("base2")] remove { }
+        [InheritableAllowMultiple("base1"), NonInheritableAllowMultiple("base2")] add { }
+        [InheritableAllowMultiple("base1"), NonInheritableAllowMultiple("base2")] remove { }
       }
       // ReSharper restore ValueParameterNotUsed
     }
@@ -274,13 +274,13 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     interface IDerivedAttributeInterface { }
     public class UnrelatedAttribute : Attribute { }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = true)]
+    [AttributeUsage(AttributeTargets.All, Inherited = true)]
     public  class InheritableAttribute : Attribute { }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = false)]
+    [AttributeUsage(AttributeTargets.All, Inherited = false)]
     public class NonInheritableAttribute : Attribute { }
 
-    [AttributeUsage (AttributeTargets.All, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public abstract class AllowMultipleBaseAttribute : Attribute
     {
       protected AllowMultipleBaseAttribute (string arg) { CtorArg = arg; }
@@ -288,13 +288,13 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       public string CtorArg { get; private set; }
     }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = true, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.All, Inherited = true, AllowMultiple = true)]
     public class InheritableAllowMultipleAttribute : AllowMultipleBaseAttribute
     {
       public InheritableAllowMultipleAttribute (string arg) : base(arg) { }
     }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = false, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.All, Inherited = false, AllowMultiple = true)]
     public class NonInheritableAllowMultipleAttribute : AllowMultipleBaseAttribute
     {
       public NonInheritableAllowMultipleAttribute (string arg) : base(arg) { }

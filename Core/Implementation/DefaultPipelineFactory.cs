@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.Implementation
     /// Combines the interfaces <see cref="IReflectionEmitCodeGenerator"/> and <see cref="IGeneratedCodeFlusher"/> 
     /// to be used as return type of the factory method.
     /// </summary>
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected interface IReflectionEmitCodeGeneratorAndGeneratedCodeFlusher : IReflectionEmitCodeGenerator, IGeneratedCodeFlusher
     {
     }
@@ -120,7 +120,7 @@ namespace Remotion.TypePipe.Implementation
       return new ReflectionService(typeAssembler, typeCache, constructorCallCache, reverseTypeCache);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual ITypeCache NewTypeCache (ITypeAssembler typeAssembler, IAssemblyContextPool assemblyContextPool)
     {
       return new TypeCache(typeAssembler, assemblyContextPool);
@@ -165,7 +165,7 @@ namespace Remotion.TypePipe.Implementation
       return new TypeAssembler(participantConfigurationID, participants, mutableTypeFactory);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual IMutableTypeCodeGeneratorFactory NewMutableTypeCodeGeneratorFactory (IReflectionEmitCodeGenerator reflectionEmitCodeGenerator)
     {
       var memberEmitterFactory = NewMemberEmitterFactory();
@@ -174,7 +174,7 @@ namespace Remotion.TypePipe.Implementation
       return new MutableTypeCodeGeneratorFactory(memberEmitterFactory, reflectionEmitCodeGenerator, initializationBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual IMutableTypeBatchCodeGenerator NewMutableTypeBatchCodeGenerator (IReflectionEmitCodeGenerator reflectionEmitCodeGenerator)
     {
       var dependentTypeSorter = NewDependentTypeSorter();
@@ -183,7 +183,7 @@ namespace Remotion.TypePipe.Implementation
       return new MutableTypeBatchCodeGenerator(dependentTypeSorter, mutableTypeCodeGeneratorFactory);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual IReflectionEmitCodeGeneratorAndGeneratedCodeFlusher NewReflectionEmitCodeGenerator (
         string participantConfigurationID,
         bool forceStrongNaming,
@@ -224,7 +224,7 @@ namespace Remotion.TypePipe.Implementation
       return new InitializationBuilder();
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual IModuleBuilderFactory NewModuleBuilderFactory (string participantConfigurationID)
     {
       return new ModuleBuilderFactory(participantConfigurationID);

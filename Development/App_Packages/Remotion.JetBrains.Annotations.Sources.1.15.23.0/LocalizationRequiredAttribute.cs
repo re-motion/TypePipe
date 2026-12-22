@@ -50,7 +50,7 @@ namespace JetBrains.Annotations
   /// <summary>
   /// Indicates that marked element should be localized or not.
   /// </summary>
-  [AttributeUsage (AttributeTargets.All, AllowMultiple = false, Inherited = true)]
+  [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = true)]
   sealed partial class LocalizationRequiredAttribute : Attribute
   {
     /// <summary>

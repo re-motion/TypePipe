@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
   public class CustomAttributeTypedArgumentUtilityTest
   {
     [Test]
-    [Domain ("simple")]
+    [Domain("simple")]
     public void Unwrap_Simple ()
     {
       var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (MyEnum.C)]
+    [Domain(MyEnum.C)]
     public void Unwrap_Enum ()
     {
       var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (new[] { 1, 2, 3 })]
+    [Domain(new[] { 1, 2, 3 })]
     public void Unwrap_Array ()
     {
       var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof(int), new[] { 4, 5 } })]
+    [Domain(new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof(int), new[] { 4, 5 } })]
     public void Unwrap_Recursive ()
     {
       var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
@@ -76,7 +76,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (null)]
+    [Domain(null)]
     public void Unwrap_Null ()
     {
       var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
@@ -87,7 +87,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (new[] { "1", "2", null })]
+    [Domain(new[] { "1", "2", null })]
     public void Unwrap_RecursiveNull ()
     {
       var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());

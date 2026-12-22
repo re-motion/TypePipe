@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(instance.TypeConstant(), Is.SameAs(type));
     }
 
-    [Explicit ("FieldInfo inside Expression.Constant is not supported by the DLR.")]
+    [Explicit("FieldInfo inside Expression.Constant is not supported by the DLR.")]
     [Test]
     public void FieldConstant ()
     {

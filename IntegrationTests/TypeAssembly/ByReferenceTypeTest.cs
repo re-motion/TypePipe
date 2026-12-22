@@ -88,7 +88,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(ifcOut, Is.Null);
     }
 
-    [Ignore ("TODO 5497")]
+    [Ignore("TODO 5497")]
     [Test]
     public void GenericParameterByRefType_NoBoxing ()
     {

@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     private int _state;
     private CodeGenerationContext _context;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public MutableTypeCodeGenerator (
         MutableType mutableType,
         IMutableNestedTypeCodeGeneratorFactory nestedTypeCodeGeneratorFactory,
@@ -127,7 +127,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       return _context.TypeBuilder.CreateType();
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual ITypeBuilder DefineType (IReflectionEmitCodeGenerator codeGenerator, IEmittableOperandProvider emittableOperandProvider)
     {
       return codeGenerator.DefineType(_mutableType.FullName, _mutableType.Attributes, emittableOperandProvider);

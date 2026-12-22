@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.IntegrationTests.StrongNaming
 {
   [TestFixture]
 #if !FEATURE_STRONGNAMESIGNING
-  [Ignore ("Strong name signing is not supported.")]
+  [Ignore("Strong name signing is not supported.")]
 #endif
   public class StrongNamingTest : IntegrationTestBase
   {

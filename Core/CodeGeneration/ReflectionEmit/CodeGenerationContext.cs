@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     private readonly DebugInfoGenerator _debugInfoGenerator;
     private readonly IEmittableOperandProvider _emittableOperandProvider;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public CodeGenerationContext (
         MutableType mutableType, ITypeBuilder typeBuilder, DebugInfoGenerator debugInfoGeneratorOrNull, IEmittableOperandProvider emittableOperandProvider)
     {
@@ -58,13 +58,13 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       get { return _mutableType; }
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ITypeBuilder TypeBuilder
     {
       get { return _typeBuilder; }
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IDictionary<MutableMethodInfo, IMethodBuilder> MethodBuilders
     {
       get { return _methodBuilders; }

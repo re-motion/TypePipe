@@ -61,10 +61,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       Assert.That(() => _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof(MultipleAttribute))), Throws.Nothing);
     }
 
-    [AttributeUsage (AttributeTargets.All, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = false)]
     public class SingleAttribute : Attribute { }
 
-    [AttributeUsage (AttributeTargets.All, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public class MultipleAttribute : Attribute { }
   }
 }

@@ -23,7 +23,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
   /// <summary>
   /// Defines an interface for classes creating instances of <see cref="IMutableTypeCodeGenerator"/> for nested types.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IMutableNestedTypeCodeGeneratorFactory
   {
     IMutableTypeCodeGenerator Create (ITypeBuilder enclosingTypeBuilder, MutableType nestedType);

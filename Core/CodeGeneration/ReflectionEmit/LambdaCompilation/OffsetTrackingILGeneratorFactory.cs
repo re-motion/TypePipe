@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
   /// <summary>
   /// Creates an instance of <see cref="OffsetTrackingILGenerator"/>, adapted to implement <see cref="IILGenerator"/>.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public class OffsetTrackingILGeneratorFactory : IILGeneratorFactory
   {
     public IILGenerator CreateAdaptedILGenerator (ILGenerator realILGenerator)

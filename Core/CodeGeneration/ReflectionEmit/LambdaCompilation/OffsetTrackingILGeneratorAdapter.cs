@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
       get { return _ilGenerator.ILOffset; }
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IILGeneratorFactory GetFactory ()
     {
       return new OffsetTrackingILGeneratorFactory();
@@ -132,7 +132,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
       _ilGenerator.Emit(opcode, arg);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void Emit (OpCode opcode, sbyte arg)
     {
       _ilGenerator.Emit(opcode, arg);

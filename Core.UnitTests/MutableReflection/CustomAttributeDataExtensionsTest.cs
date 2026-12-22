@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     }
 
     [Test]
-    [Abc ("internal ctor")]
+    [Abc("internal ctor")]
     public void CreateInstance_InternalCtor ()
     {
       var customAttributeData = TypePipeCustomAttributeData.GetCustomAttributes(MethodBase.GetCurrentMethod())

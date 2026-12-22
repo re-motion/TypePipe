@@ -106,10 +106,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       [Inheritable, NonInheritable]
       public virtual event EventHandler Event;
 
-      [InheritableAllowMultiple ("base"), InheritableNonMultiple ("base")]
+      [InheritableAllowMultiple("base"), InheritableNonMultiple("base")]
       public virtual void AttributesOnBaseAndDerived () { }
 
-      [InheritableAllowMultiple ("base"), InheritableNonMultiple ("base")]
+      [InheritableAllowMultiple("base"), InheritableNonMultiple("base")]
       public virtual void AttributesOnBaseOnly () { }
     }
 
@@ -122,24 +122,24 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       [Inheritable, NonInheritable]
       public void MethodOnDomainType () { }
 
-      [InheritableAllowMultiple ("derived"), InheritableNonMultiple ("derived")]
+      [InheritableAllowMultiple("derived"), InheritableNonMultiple("derived")]
       public override void AttributesOnBaseAndDerived () { }
       public override void AttributesOnBaseOnly () { }
     }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = true)]
+    [AttributeUsage(AttributeTargets.All, Inherited = true)]
     public class InheritableAttribute : Attribute { }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = false)]
+    [AttributeUsage(AttributeTargets.All, Inherited = false)]
     public class NonInheritableAttribute : Attribute { }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = true, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.All, Inherited = true, AllowMultiple = true)]
     public class InheritableAllowMultipleAttribute : Attribute
     {
       public InheritableAllowMultipleAttribute (string arg) { Dev.Null = arg; }
     }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = true, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.All, Inherited = true, AllowMultiple = false)]
     public class InheritableNonMultipleAttribute : Attribute
     {
       public InheritableNonMultipleAttribute (string arg) { Dev.Null = arg; }

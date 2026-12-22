@@ -471,7 +471,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [TestCaseSource ("GetBinderTestCases")]
+    [TestCaseSource("GetBinderTestCases")]
     public void GetConstructorImpl (Binder inputBinder, Binder expectedBinder)
     {
       Assert.That(_customType.Constructors, Is.Not.Null.And.Not.Empty);
@@ -493,7 +493,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [TestCaseSource ("GetBinderTestCases")]
+    [TestCaseSource("GetBinderTestCases")]
     public void GetMethodImpl (Binder inputBinder, Binder expectedBinder)
     {
       Assert.That(_customType.Methods, Is.Not.Null.And.Not.Empty);
@@ -517,7 +517,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [TestCaseSource ("GetBinderTestCases")]
+    [TestCaseSource("GetBinderTestCases")]
     public void GetPropertyImpl (Binder inputBinder, Binder expectedBinder)
     {
       Assert.That(_customType.Properties, Is.Not.Null.And.Not.Empty);

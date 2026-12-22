@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     private readonly IMemberEmitter _memberEmitter;
     private readonly IInitializationBuilder _initializationBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public MutableNestedTypeCodeGeneratorFactory (
         IReflectionEmitCodeGenerator reflectionEmitCodeGenerator,
         IEmittableOperandProvider emittableOperandProvider,
@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       _initializationBuilder = initializationBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IMutableTypeCodeGenerator Create (ITypeBuilder enclosingTypeBuilder, MutableType nestedType)
     {
       ArgumentUtility.CheckNotNull(nameof(enclosingTypeBuilder), enclosingTypeBuilder);

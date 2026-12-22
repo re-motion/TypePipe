@@ -48,7 +48,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       _assemblyBuilder = new AssemblyBuilderAdapter(((AssemblyBuilder)moduleBuilder.Assembly), moduleBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ITypeBuilder DefineType (string name, TypeAttributes attr)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);

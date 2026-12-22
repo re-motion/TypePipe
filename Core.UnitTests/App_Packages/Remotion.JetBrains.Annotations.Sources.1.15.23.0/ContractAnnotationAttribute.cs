@@ -73,7 +73,7 @@ namespace JetBrains.Annotations
   /// <item>[ContractAnnotation("s:null=>false; =>true,result:notnull; =>false, result:null")] public bool TryParse(string s, out Person result)</item>
   /// </list>
   /// </examples>
-  [AttributeUsage (AttributeTargets.Method, AllowMultiple = true, Inherited = true)]
+  [AttributeUsage(AttributeTargets.Method, AllowMultiple = true, Inherited = true)]
   sealed partial class ContractAnnotationAttribute : Attribute
   {
     public ContractAnnotationAttribute ([NotNull] string fdt)

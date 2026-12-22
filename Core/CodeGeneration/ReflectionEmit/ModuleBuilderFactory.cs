@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       _participantConfigurationID = participantConfigurationID;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IModuleBuilder CreateModuleBuilder (string assemblyName, string assemblyDirectoryOrNull, bool strongNamed, string keyFilePathOrNull)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(assemblyName), assemblyName);

@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     private readonly IReflectionEmitCodeGenerator _codeGenerator;
     private readonly IInitializationBuilder _initializationBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public MutableTypeCodeGeneratorFactory (
         IMemberEmitterFactory memberEmitterFactory,
         IReflectionEmitCodeGenerator codeGenerator,
@@ -47,7 +47,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       _initializationBuilder = initializationBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IEnumerable<IMutableTypeCodeGenerator> CreateGenerators (IEnumerable<MutableType> mutableTypes)
     {
       ArgumentUtility.CheckNotNull(nameof(mutableTypes), mutableTypes);

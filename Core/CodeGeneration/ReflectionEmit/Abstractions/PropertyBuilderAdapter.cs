@@ -27,14 +27,14 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly PropertyBuilder _propertyBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public PropertyBuilderAdapter (PropertyBuilder propertyBuilder)
         : base(ArgumentUtility.CheckNotNull(nameof(propertyBuilder), propertyBuilder).SetCustomAttribute)
     {
       _propertyBuilder = propertyBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetGetMethod (IMethodBuilder getMethodBuilder)
     {
       var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(getMethodBuilder), getMethodBuilder);
@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       _propertyBuilder.SetGetMethod(adapter.AdaptedMethodBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetSetMethod (IMethodBuilder setMethodBuilder)
     {
       var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(setMethodBuilder), setMethodBuilder);

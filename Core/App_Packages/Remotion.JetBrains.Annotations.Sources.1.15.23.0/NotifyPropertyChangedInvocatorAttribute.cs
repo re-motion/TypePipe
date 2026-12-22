@@ -50,7 +50,7 @@ namespace JetBrains.Annotations
   /// <summary>
   /// Indicates that the function is used to notify class type property value is changed.
   /// </summary>
-  [AttributeUsage (AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
+  [AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
   sealed partial class NotifyPropertyChangedInvocatorAttribute : Attribute
   {
     public NotifyPropertyChangedInvocatorAttribute () { }

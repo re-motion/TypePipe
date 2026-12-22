@@ -29,14 +29,14 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly IConstructorBuilder _constructorBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ConstructorBuilderDecorator (IConstructorBuilder constructorBuilder, IEmittableOperandProvider emittableOperandProvider)
         : base(constructorBuilder, emittableOperandProvider)
     {
       _constructorBuilder = constructorBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IConstructorBuilder DecoratedConstructorBuilder
     {
       get { return _constructorBuilder; }

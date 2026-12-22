@@ -25,8 +25,8 @@ using Remotion.TypePipe.MutableReflection;
 using Remotion.TypePipe.MutableReflection.Implementation;
 using Remotion.TypePipe.UnitTests.MutableReflection.Implementation;
 
-[assembly: CustomAttributeDataRetrieverTest.Abc ("assembly")]
-[module: CustomAttributeDataRetrieverTest.Abc ("module")]
+[assembly: CustomAttributeDataRetrieverTest.Abc("assembly")]
+[module: CustomAttributeDataRetrieverTest.Abc("module")]
 
 namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 {
@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Abc ("member")]
+    [Abc("member")]
     public void GetCustomAttributeData_Member ()
     {
       MemberInfo member = MethodBase.GetCurrentMethod();
@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       Assert.That(matchinAttributes, Is.EqualTo(1), "Wrong number of matching attributes.");
     }
 
-    void MethodWithParameter ([Abc ("parameter")] int i) { Dev.Null = i; }
+    void MethodWithParameter ([Abc("parameter")] int i) { Dev.Null = i; }
 
     public class AbcAttribute : Attribute
     {

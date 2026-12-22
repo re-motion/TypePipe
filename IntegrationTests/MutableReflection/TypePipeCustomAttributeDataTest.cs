@@ -25,8 +25,8 @@ using Remotion.TypePipe.Dlr.Ast;
 using Remotion.TypePipe.IntegrationTests.MutableReflection;
 using Remotion.TypePipe.MutableReflection;
 
-[assembly: TypePipeCustomAttributeDataTest.Abc ("assembly")]
-[module: TypePipeCustomAttributeDataTest.Abc ("module")]
+[assembly: TypePipeCustomAttributeDataTest.Abc("assembly")]
+[module: TypePipeCustomAttributeDataTest.Abc("module")]
 
 namespace Remotion.TypePipe.IntegrationTests.MutableReflection
 {
@@ -155,7 +155,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     }
 
     [Test]
-    [Multiple ("3"), Multiple ("1"), Multiple ("2")]
+    [Multiple("3"), Multiple("1"), Multiple("2")]
     public void MultipleAttributes ()
     {
       var result = GetCustomAttributeData(MethodBase.GetCurrentMethod());
@@ -164,7 +164,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     }
 
     [Test]
-    [NamedArguments (NamedArgument3 = "3", NamedArgument1 = "1", NamedArgument2 = "2")]
+    [NamedArguments(NamedArgument3 = "3", NamedArgument1 = "1", NamedArgument2 = "2")]
     public void NamedArguments ()
     {
       var result = GetCustomAttributeData(MethodBase.GetCurrentMethod());
@@ -173,7 +173,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     }
 
     [Test]
-    [MultipleCtors ("other ctor"), MultipleCtors]
+    [MultipleCtors("other ctor"), MultipleCtors]
     public void CorrectCtor ()
     {
       var defaultCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new MultipleCtorsAttribute());
@@ -188,7 +188,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     }
 
     [Test]
-    [ComplexArguments (new[] { 1, 2, 3 }, new[] { typeof(double), typeof(string) }, new object[] { "s", 7, null, typeof(int), new[] { 4, 5 } })]
+    [ComplexArguments(new[] { 1, 2, 3 }, new[] { typeof(double), typeof(string) }, new object[] { "s", 7, null, typeof(int), new[] { 4, 5 } })]
     public void WithComplexArguments ()
     {
       var result = GetCustomAttributeData(MethodBase.GetCurrentMethod());
@@ -228,47 +228,47 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       return TypePipeCustomAttributeData.GetCustomAttributes(member).Where(a => a.Type != typeof(TestAttribute));
     }
 
-    [Abc ("class")]
+    [Abc("class")]
     public class DomainType
     {
-      [Abc ("type initializer")]
+      [Abc("type initializer")]
       static DomainType () { }
 
-      [Abc ("field")]
+      [Abc("field")]
       public string Field;
 
-      [Abc ("constructor")]
+      [Abc("constructor")]
       public DomainType () { }
 
-      [Abc ("method")]
-      [return: Abc ("return value")]
-      public virtual void Method ([Abc ("parameter")] int p) { Dev.Null = p; }
+      [Abc("method")]
+      [return: Abc("return value")]
+      public virtual void Method ([Abc("parameter")] int p) { Dev.Null = p; }
 
-      [Abc ("property")]
+      [Abc("property")]
       public string Property
       {
-        [Abc ("getter")]
-        [return: Abc ("getter return value")]
+        [Abc("getter")]
+        [return: Abc("getter return value")]
         get { return Field; }
 
-        [Abc ("setter")]
-        [param: Abc ("setter value parameter")]
+        [Abc("setter")]
+        [param: Abc("setter value parameter")]
         set { Field = value; }
       }
 
-      [Abc ("event")]
+      [Abc("event")]
       public event Action<string> Action
       {
-        [Abc ("event adder")]
-        [param: Abc ("event adder parameter")]
+        [Abc("event adder")]
+        [param: Abc("event adder parameter")]
         add { throw new NotImplementedException(); }
 
-        [Abc ("event remover")]
-        [param: Abc ("event remover parameter")]
+        [Abc("event remover")]
+        [param: Abc("event remover parameter")]
         remove { throw new NotImplementedException(); }
       }
 
-      [Abc ("nested type")]
+      [Abc("nested type")]
       public class NestedType {}
 
 // ReSharper disable UnusedTypeParameter
@@ -286,7 +286,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       public string ConstructorArgument { get; set; }
     }
 
-    [AttributeUsage (AttributeTargets.All, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public class MultipleAttribute : Attribute
     {
       public MultipleAttribute (string constructorArgument)
@@ -304,7 +304,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       public string NamedArgument3 { get; set; }
     }
 
-    [AttributeUsage (AttributeTargets.All, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public class MultipleCtorsAttribute : Attribute
     {
       public MultipleCtorsAttribute () { }

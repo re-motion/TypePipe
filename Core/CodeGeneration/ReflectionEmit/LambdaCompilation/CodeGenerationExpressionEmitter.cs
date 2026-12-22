@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
     private readonly IILGenerator _ilGenerator;
     private readonly Action<Expression> _childExpressionEmitter;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public CodeGenerationExpressionEmitter (IILGenerator ilGenerator, Action<Expression> childExpressionEmitter)
     {
       ArgumentUtility.CheckNotNull(nameof(ilGenerator), ilGenerator);

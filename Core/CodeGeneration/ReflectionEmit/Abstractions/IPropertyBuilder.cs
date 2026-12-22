@@ -22,7 +22,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   /// <summary>
   /// Defines an interface for <see cref="PropertyBuilder"/>.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IPropertyBuilder : ICustomAttributeTargetBuilder
   {
     void SetGetMethod (IMethodBuilder getMethodBuilder);
