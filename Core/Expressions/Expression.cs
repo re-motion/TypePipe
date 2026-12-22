@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.Dlr.Ast
     {
       ArgumentUtility.CheckNotNull(nameof(constantValues), constantValues);
 
-      var elementType = typeof (T);
+      var elementType = typeof(T);
       var constantElements = constantValues.Select(value => Expression.Constant(value, elementType));
 
       return Expression.NewArrayInit(elementType, constantElements.Cast<Expression>());

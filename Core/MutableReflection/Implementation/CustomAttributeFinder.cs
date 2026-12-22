@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     {
       ArgumentUtility.CheckNotNull(nameof(customAttributeDataProvider), customAttributeDataProvider);
 
-      return GetCustomAttributes(customAttributeDataProvider, typeof (object), inherit);
+      return GetCustomAttributes(customAttributeDataProvider, typeof(object), inherit);
     }
 
     public static object[] GetCustomAttributes (ICustomAttributeDataProvider customAttributeDataProvider, Type attributeType, bool inherit)

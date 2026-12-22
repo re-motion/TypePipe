@@ -92,8 +92,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void SelectFields_DeclaredOnly ()
     {
-      var declaringType1 = typeof (string);
-      var declaringType2 = typeof (int);
+      var declaringType1 = typeof(string);
+      var declaringType2 = typeof(int);
       var candidates = new[] { CreateFieldStub(declaringType: declaringType1), CreateFieldStub(declaringType: declaringType2) };
       var bindingFlags = (BindingFlags) 1 | BindingFlags.DeclaredOnly;
 
@@ -131,8 +131,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void SelectMethods_DeclaredOnly ()
     {
-      var declaringType1 = typeof (string);
-      var declaringType2 = typeof (int);
+      var declaringType1 = typeof(string);
+      var declaringType2 = typeof(int);
       var candidates = new[] { CreateMethodStub(declaringType: declaringType1), CreateMethodStub(declaringType: declaringType2) };
       var bindingFlags = (BindingFlags) 1 | BindingFlags.DeclaredOnly;
 
@@ -174,8 +174,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void SelectProperties_DeclaredOnly ()
     {
-      var declaringType1 = typeof (string);
-      var declaringType2 = typeof (int);
+      var declaringType1 = typeof(string);
+      var declaringType2 = typeof(int);
       var consideredAccessor = CreateMethodStub();
       var candidates =
           new[]
@@ -217,8 +217,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void SelectEvents_DeclaredOnly ()
     {
-      var declaringType1 = typeof (string);
-      var declaringType2 = typeof (int);
+      var declaringType1 = typeof(string);
+      var declaringType2 = typeof(int);
       var consideredAdder = CreateMethodStub();
       var candidates = new[]
                        { CreateEventStub(declaringType: declaringType1), CreateEventStub(declaringType: declaringType2, adder: consideredAdder) };
@@ -310,7 +310,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
               CreateMethodStub("Method1", MethodAttributes.Public)
           };
       var bindingFlags = (BindingFlags) 1;
-      var typesOrNull = new[] { typeof (int), typeof (string) };
+      var typesOrNull = new[] { typeof(int), typeof(string) };
       var modifiersOrNull = new[] { new ParameterModifier(2) };
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(methods[0].Attributes, bindingFlags)).Returns(false).Verifiable();
@@ -335,7 +335,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var constructors = new[] { CreateConstructorStub(MethodAttributes.Assembly), CreateConstructorStub(MethodAttributes.Family) };
       var bindingFlags = (BindingFlags) 1;
-      var typesOrNull = new[] { typeof (int), typeof (string) };
+      var typesOrNull = new[] { typeof(int), typeof(string) };
       var modifiersOrNull = new[] { new ParameterModifier(2) };
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(constructors[0].Attributes, bindingFlags)).Returns(false).Verifiable();
@@ -361,7 +361,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var methods = new[] { CreateMethodStub("Method1"), CreateMethodStub("wrong name") };
       var binderStub = new Mock<Binder>();
       var bindingFlags = (BindingFlags) 1;
-      var typesOrNull = new[] { typeof (int), typeof (string) };
+      var typesOrNull = new[] { typeof(int), typeof(string) };
       var modifiersOrNull = new[] { new ParameterModifier(2) };
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(methods[0].Attributes, bindingFlags)).Returns(false).Verifiable();
@@ -467,7 +467,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var properties = new[] { CreatePropertyStub("Property2"), CreatePropertyStub("Property1") };
       var propertyType = ReflectionObjectMother.GetSomeType();
-      var indexerTypes = new[] { typeof (int), typeof (string) };
+      var indexerTypes = new[] { typeof(int), typeof(string) };
       var modifiers = new[] { new ParameterModifier(2) };
       var bindingFlags = (BindingFlags) 1;
 

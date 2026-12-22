@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
           typeArguments: Type.EmptyTypes)
                     {
                         NestedTypes = new[] { ReflectionObjectMother.GetSomeType() },
-                        Interfaces = new[] { typeof (IDisposable) },
+                        Interfaces = new[] { typeof(IDisposable) },
                         Fields = new[] { ReflectionObjectMother.GetSomeField() },
                         Constructors = new[] { ReflectionObjectMother.GetSomeConstructor() },
                         Methods = new[] { ReflectionObjectMother.GetSomeMethod() },
@@ -77,7 +77,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _customType.SetMemberSelector(_memberSelectorMock.Object);
 
       _typeArgument = ReflectionObjectMother.GetSomeType();
-      _genericTypeUnderlyingDefinition = typeof (IList<>);
+      _genericTypeUnderlyingDefinition = typeof(IList<>);
       _genericType = CustomTypeObjectMother.Create(
           name: "GenericType`1", genericTypeDefinition: _genericTypeUnderlyingDefinition, typeArguments: new[] { _typeArgument });
 
@@ -188,7 +188,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void FullName_NestedType ()
     {
-      var enclosingType = CustomTypeObjectMother.Create(declaringType: typeof (object), name: "EnclosingType");
+      var enclosingType = CustomTypeObjectMother.Create(declaringType: typeof(object), name: "EnclosingType");
       _customType.CallSetDeclaringType(enclosingType);
       Assert.That(_customType.FullName, Is.EqualTo("MyNamespace.Object+EnclosingType+TypeName"));
     }
@@ -284,13 +284,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void CustomAttributeMethods ()
     {
-      _customType.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute)) };
+      _customType.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute)) };
 
-      Assert.That(_customType.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof (ObsoleteAttribute) }));
-      Assert.That(_customType.GetCustomAttributes(typeof (NonSerializedAttribute), false), Is.Empty);
+      Assert.That(_customType.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof(ObsoleteAttribute) }));
+      Assert.That(_customType.GetCustomAttributes(typeof(NonSerializedAttribute), false), Is.Empty);
 
-      Assert.That(_customType.IsDefined(typeof (ObsoleteAttribute), false), Is.True);
-      Assert.That(_customType.IsDefined(typeof (NonSerializedAttribute), false), Is.False);
+      Assert.That(_customType.IsDefined(typeof(ObsoleteAttribute), false), Is.True);
+      Assert.That(_customType.IsDefined(typeof(NonSerializedAttribute), false), Is.False);
     }
 
     [Test]
@@ -349,7 +349,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var result = _customType.GetInterface("IDisposable", false);
 
-      Assert.That(result, Is.SameAs(typeof (IDisposable)));
+      Assert.That(result, Is.SameAs(typeof(IDisposable)));
     }
 
     [Test]
@@ -357,13 +357,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var result = _customType.GetInterface("idisposable", true);
 
-      Assert.That(result, Is.SameAs(typeof (IDisposable)));
+      Assert.That(result, Is.SameAs(typeof(IDisposable)));
     }
 
     [Test]
     public void GetInterface_IgnoreCase_Ambiguous ()
     {
-      _customType.Interfaces = new[] { typeof (IDisposable), typeof (Idisposable) };
+      _customType.Interfaces = new[] { typeof(IDisposable), typeof(Idisposable) };
       Assert.That(
           () => Dev.Null = _customType.GetInterface("IDisposable", true),
           Throws.InstanceOf<AmbiguousMatchException>()

@@ -58,7 +58,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 ctx =>
                 {
                   var newVector = Expression.Variable(vectorType, "newVector");
-                  var index = Expression.Variable(typeof (int), "i");
+                  var index = Expression.Variable(typeof(int), "i");
                   var breakLabel = Expression.Label();
 
                   return Expression.Block(
@@ -104,10 +104,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 "Method",
                 MethodAttributes.Public | MethodAttributes.Static,
                 multiDimensionalArrayType,
-                new[] { new ParameterDeclaration(typeof (int), "l1"), new ParameterDeclaration(typeof (int), "l2") },
+                new[] { new ParameterDeclaration(typeof(int), "l1"), new ParameterDeclaration(typeof(int), "l2") },
                 ctx =>
                 {
-                  var array = Expression.Call(createArray, Expression.Constant(elementType, typeof (Type)), ctx.Parameters[0], ctx.Parameters[1]);
+                  var array = Expression.Call(createArray, Expression.Constant(elementType, typeof(Type)), ctx.Parameters[0], ctx.Parameters[1]);
                   return Expression.Convert(array, multiDimensionalArrayType);
                 });
           });
@@ -140,7 +140,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 "Method",
                 MethodAttributes.Public | MethodAttributes.Static,
                 vectorVectorType,
-                new[] { new ParameterDeclaration(typeof (int), "l1"), new ParameterDeclaration(typeof (int), "l2") },
+                new[] { new ParameterDeclaration(typeof(int), "l1"), new ParameterDeclaration(typeof(int), "l2") },
                 ctx =>
                 Expression.NewArrayInit(
                     vectorType,
@@ -174,10 +174,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var refVector = instance.CreateGenericVector<string>();
 
       var valueArrayType = valueVector.GetType();
-      Assert.That(valueArrayType.GetElementType(), Is.SameAs(typeof (int)));
+      Assert.That(valueArrayType.GetElementType(), Is.SameAs(typeof(int)));
       Assert.That(valueArrayType.GetArrayRank(), Is.EqualTo(1));
       Assert.That(valueVector.Length, Is.EqualTo(7));
-      Assert.That(refVector.GetType().GetElementType(), Is.SameAs(typeof (string)));
+      Assert.That(refVector.GetType().GetElementType(), Is.SameAs(typeof(string)));
     }
 
     [Test]
@@ -217,7 +217,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                   return Expression.Block(
                       new[] { array },
                       Expression.Assign(array, ctx.PreviousBody),
-                      Expression.Call(typeof (Array), "Reverse", Type.EmptyTypes, array),
+                      Expression.Call(typeof(Array), "Reverse", Type.EmptyTypes, array),
                       array);
                 });
           });

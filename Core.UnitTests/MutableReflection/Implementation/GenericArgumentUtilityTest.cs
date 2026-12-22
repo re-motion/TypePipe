@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void ValidateGenericArguments_WrongNumberOfTypeArguments ()
     {
       Assert.That(
-          () => CallValidateGenericArguments(typeof (Dictionary<,>), typeof (int)),
+          () => CallValidateGenericArguments(typeof(Dictionary<,>), typeof(int)),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "The generic definition 'xxx' has 2 generic parameter(s), but 1 generic argument(s) were provided. "
@@ -41,50 +41,50 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void ValidateGenericArguments_GenericParameterConstraints ()
     {
-      var staticType = typeof (TypeExtensions);
-      var typeWithPublicDefaultCtor = typeof (object);
-      var typeWithoutDefaultCtor = typeof (string);
-      var typeWithoutPublicDefaultCtor = typeof (TypeWithNonPublicDefaultCtor);
-      var classType = typeof (string);
-      var valueType = typeof (int);
-      var nullableValueType = typeof (int?);
-      var disposableType = typeof (Stream);
+      var staticType = typeof(TypeExtensions);
+      var typeWithPublicDefaultCtor = typeof(object);
+      var typeWithoutDefaultCtor = typeof(string);
+      var typeWithoutPublicDefaultCtor = typeof(TypeWithNonPublicDefaultCtor);
+      var classType = typeof(string);
+      var valueType = typeof(int);
+      var nullableValueType = typeof(int?);
+      var disposableType = typeof(Stream);
 
-      Assert.That(() => typeof (GenericType<>).MakeGenericType(staticType), Throws.Nothing, "Assert original reflection behavior.");
-      Assert.That(() => CallValidateGenericArguments(typeof (GenericType<>), staticType), Throws.Nothing);
+      Assert.That(() => typeof(GenericType<>).MakeGenericType(staticType), Throws.Nothing, "Assert original reflection behavior.");
+      Assert.That(() => CallValidateGenericArguments(typeof(GenericType<>), staticType), Throws.Nothing);
 
       CallAndCheckValidateGenericArguments(
-          typeof (NewConstraint<>),
+          typeof(NewConstraint<>),
           typeWithPublicDefaultCtor,
           typeWithoutDefaultCtor,
           "Generic argument 'String' at position 0 on 'xxx' violates a constraint of type parameter 'TNew'.");
       CallAndCheckValidateGenericArguments(
-          typeof (NewConstraint<>),
+          typeof(NewConstraint<>),
           typeWithPublicDefaultCtor,
           typeWithoutPublicDefaultCtor,
           "Generic argument 'TypeWithNonPublicDefaultCtor' at position 0 on 'xxx' violates a constraint of type parameter 'TNew'.");
       CallAndCheckValidateGenericArguments(
-          typeof (ClassConstraint<>),
+          typeof(ClassConstraint<>),
           classType,
           valueType,
           "Generic argument 'Int32' at position 0 on 'xxx' violates a constraint of type parameter 'TClass'.");
       CallAndCheckValidateGenericArguments(
-          typeof (StructConstraint<>),
+          typeof(StructConstraint<>),
           valueType,
           classType,
           "Generic argument 'String' at position 0 on 'xxx' violates a constraint of type parameter 'TStruct'.");
       CallAndCheckValidateGenericArguments(
-          typeof (StructConstraint<>),
+          typeof(StructConstraint<>),
           valueType,
           nullableValueType,
           "Generic argument 'Nullable`1' at position 0 on 'xxx' violates a constraint of type parameter 'TStruct'.");
       CallAndCheckValidateGenericArguments(
-          typeof (BaseTypeConstraint<>),
-          typeof (TypeExtensionsTest),
+          typeof(BaseTypeConstraint<>),
+          typeof(TypeExtensionsTest),
           classType,
           "Generic argument 'String' at position 0 on 'xxx' violates a constraint of type parameter 'T'.");
       CallAndCheckValidateGenericArguments(
-          typeof (InterfaceConstraint<>),
+          typeof(InterfaceConstraint<>),
           disposableType,
           classType,
           "Generic argument 'String' at position 0 on 'xxx' violates a constraint of type parameter 'T'.");
@@ -94,11 +94,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void ValidateGenericArguments_SelfReferencingGenericParameterConstraints ()
     {
       // TODO: Fully implement and remove GenericArgumentUtility.SkipValidation
-      Assert.That(() => CallValidateGenericArguments(typeof (DependentConstraint<,>), typeof (object), typeof (string)), Throws.Nothing);
+      Assert.That(() => CallValidateGenericArguments(typeof(DependentConstraint<,>), typeof(object), typeof(string)), Throws.Nothing);
       // Only throws (correct) exception because all participating types are runtime types.
       //Assert.That (() => CallValidateGenericArguments (typeof (DependentConstraint<,>), typeof (string), typeof (object)), Throws.ArgumentException);
 
-      Assert.That(() => CallValidateGenericArguments(typeof (DependentRecursiveConstraint<,>), typeof (int), typeof (IComparable<int>)), Throws.Nothing);
+      Assert.That(() => CallValidateGenericArguments(typeof(DependentRecursiveConstraint<,>), typeof(int), typeof(IComparable<int>)), Throws.Nothing);
       // Only throws (correct) exception because all participating types are runtime types.
       //Assert.That (() => CallValidateGenericArguments (typeof (DependentRecursiveConstraint<,>), typeof (int), typeof (IComparable<string>)), Throws.ArgumentException);
     }

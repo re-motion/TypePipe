@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly ConstructorBuilder _constructorBuilder;
 
     public ConstructorBuilderAdapter (ConstructorBuilder constructorBuilder)
-        : base (ArgumentUtility.CheckNotNull(nameof(constructorBuilder), constructorBuilder).SetCustomAttribute)
+        : base(ArgumentUtility.CheckNotNull(nameof(constructorBuilder), constructorBuilder).SetCustomAttribute)
     {
       _constructorBuilder = constructorBuilder;
     }
@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       ArgumentUtility.CheckNotNull(nameof(body), body);
       ArgumentUtility.CheckNotNull(nameof(ilGeneratorFactory), ilGeneratorFactory);
 
-      if (body.ReturnType != typeof (void))
+      if (body.ReturnType != typeof(void))
         throw new ArgumentException("Body must be of void type.", nameof(body));
 
       var builderForLambdaCompiler = new ConstructorBuilderForLambdaCompiler(_constructorBuilder, ilGeneratorFactory);

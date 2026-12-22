@@ -48,8 +48,8 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         bool createRaiseMethod = false)
     {
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
-      handlerType = handlerType ?? typeof (Func<,>).MakeGenericType(ReflectionObjectMother.GetSomeType(), ReflectionObjectMother.GetSomeOtherType());
-      Assertion.IsTrue(handlerType.IsSubclassOf(typeof (Delegate)));
+      handlerType = handlerType ?? typeof(Func<,>).MakeGenericType(ReflectionObjectMother.GetSomeType(), ReflectionObjectMother.GetSomeOtherType());
+      Assertion.IsTrue(handlerType.IsSubclassOf(typeof(Delegate)));
 
       var invokeMethod = handlerType.GetMethod("Invoke", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
       var raiseParameterTypes = invokeMethod.GetParameters().Select(p => p.ParameterType).ToArray();

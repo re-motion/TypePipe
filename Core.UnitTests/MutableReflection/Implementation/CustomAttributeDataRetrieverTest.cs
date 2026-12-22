@@ -49,8 +49,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       var result = _retriever.GetCustomAttributeData(member).ToArray();
 
-      CheckContainsAttribute(result, typeof (AbcAttribute), "member");
-      CheckContainsAttribute(result, typeof (TestAttribute));
+      CheckContainsAttribute(result, typeof(AbcAttribute), "member");
+      CheckContainsAttribute(result, typeof(TestAttribute));
     }
 
     [Test]
@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       var result = _retriever.GetCustomAttributeData(parameter);
 
-      CheckContainsAttribute(result, typeof (AbcAttribute), "parameter");
+      CheckContainsAttribute(result, typeof(AbcAttribute), "parameter");
     }
 
     [Test]
@@ -70,8 +70,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       var result = _retriever.GetCustomAttributeData(assembly).ToArray();
 
-      CheckContainsAttribute(result, typeof (AbcAttribute), "assembly");
-      CheckContainsAttribute(result, typeof (AssemblyTitleAttribute), "Remotion TypePipe Library Unit Tests");
+      CheckContainsAttribute(result, typeof(AbcAttribute), "assembly");
+      CheckContainsAttribute(result, typeof(AssemblyTitleAttribute), "Remotion TypePipe Library Unit Tests");
     }
 
     [Test]
@@ -81,7 +81,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       var result = _retriever.GetCustomAttributeData(module);
 
-      CheckContainsAttribute(result, typeof (AbcAttribute), "module");
+      CheckContainsAttribute(result, typeof(AbcAttribute), "module");
     }
 
     private void CheckContainsAttribute (IEnumerable<ICustomAttributeData> attributes, Type attributeType, params object[] constructorArgs)

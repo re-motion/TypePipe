@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     public GenericTypeParameterBuilderDecorator (
         IGenericTypeParameterBuilder genericTypeParameterBuilder, IEmittableOperandProvider emittableOperandProvider)
-        : base (genericTypeParameterBuilder, emittableOperandProvider)
+        : base(genericTypeParameterBuilder, emittableOperandProvider)
     {
       _genericTypeParameterBuilder = genericTypeParameterBuilder;
     }

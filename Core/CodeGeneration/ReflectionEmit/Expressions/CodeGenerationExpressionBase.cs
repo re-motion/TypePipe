@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
   public abstract class CodeGenerationExpressionBase : PrimitiveTypePipeExpressionBase, ICodeGenerationExpression
   {
     protected CodeGenerationExpressionBase (Type type)
-        : base (type)
+        : base(type)
     {
     }
 

@@ -51,14 +51,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void AddCustomAttribute_AlreadyPresent ()
     {
-      _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof (SingleAttribute)));
-      _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof (MultipleAttribute)));
+      _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof(SingleAttribute)));
+      _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof(MultipleAttribute)));
 
       Assert.That(
-          () => _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof (SingleAttribute))),
+          () => _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof(SingleAttribute))),
           Throws.InvalidOperationException.With.Message.EqualTo(
               "Attribute of type 'SingleAttribute' (with AllowMultiple = false) is already present."));
-      Assert.That(() => _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof (MultipleAttribute))), Throws.Nothing);
+      Assert.That(() => _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof(MultipleAttribute))), Throws.Nothing);
     }
 
     [AttributeUsage (AttributeTargets.All, AllowMultiple = false)]

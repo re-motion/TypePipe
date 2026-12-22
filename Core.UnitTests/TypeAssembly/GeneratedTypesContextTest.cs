@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly
     public void SetUp ()
     {
       _mutableType = MutableTypeObjectMother.Create();
-      _generatedType = typeof (GeneratedType);
+      _generatedType = typeof(GeneratedType);
 
       _context = new GeneratedTypesContext(new[] { new KeyValuePair<MutableType, Type>(_mutableType, _generatedType) });
     }

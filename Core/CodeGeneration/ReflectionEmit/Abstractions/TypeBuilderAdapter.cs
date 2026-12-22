@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly TypeBuilder _typeBuilder;
 
     public TypeBuilderAdapter (TypeBuilder typeBuilder)
-        : base (ArgumentUtility.CheckNotNull(nameof(typeBuilder), typeBuilder).SetCustomAttribute)
+        : base(ArgumentUtility.CheckNotNull(nameof(typeBuilder), typeBuilder).SetCustomAttribute)
     {
       _typeBuilder = typeBuilder;
     }

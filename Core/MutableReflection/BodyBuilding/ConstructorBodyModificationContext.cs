@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
 
     public ConstructorBodyModificationContext (
         MutableType declaringType, bool isStatic, IEnumerable<ParameterExpression> parameterExpressions, Expression previousBody)
-        : base (declaringType, isStatic, parameterExpressions)
+        : base(declaringType, isStatic, parameterExpressions)
     {
       ArgumentUtility.CheckNotNull(nameof(previousBody), previousBody);
 

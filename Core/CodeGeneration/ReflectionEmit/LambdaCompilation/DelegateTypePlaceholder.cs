@@ -37,12 +37,12 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
     private readonly IReadOnlyCollection<MethodInfo> _methods;
 
     public DelegateTypePlaceholder (Type returnType, IEnumerable<Type> parameterTypes)
-        : base ("DelegateTypePlaceholder", null, c_delegateTypeAttributes, null, EmptyTypes)
+        : base("DelegateTypePlaceholder", null, c_delegateTypeAttributes, null, EmptyTypes)
     {
       ArgumentUtility.CheckNotNull(nameof(returnType), returnType);
       ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
 
-      SetBaseType(typeof (MulticastDelegate));
+      SetBaseType(typeof(MulticastDelegate));
 
       _returnType = returnType;
       _parameterTypes = parameterTypes.ToList().AsReadOnly();

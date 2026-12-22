@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     {
       _declaringType = MutableTypeObjectMother.Create();
       _isStatic = BooleanObjectMother.GetRandomBoolean();
-      _parameters = new List<ParameterExpression> { Expression.Parameter(typeof (int)), Expression.Parameter(typeof (object)) };
+      _parameters = new List<ParameterExpression> { Expression.Parameter(typeof(int)), Expression.Parameter(typeof(object)) };
       _previousBody = Expression.Block(_parameters[0], _parameters[1]);
 
       _context = new ConstructorBodyModificationContext(_declaringType, _isStatic, _parameters, _previousBody);

@@ -227,7 +227,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
 
     private UnboxExpression BoxThenUnbox (Expression operand, Type toType)
     {
-      return new UnboxExpression(new BoxAndCastExpression(operand, typeof (object)), toType);
+      return new UnboxExpression(new BoxAndCastExpression(operand, typeof(object)), toType);
     }
   }
 }

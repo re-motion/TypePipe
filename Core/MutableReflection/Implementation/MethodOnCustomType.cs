@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
         IEnumerable<Type> typeArguments,
         Type returnType,
         IEnumerable<ParameterDeclaration> parameters)
-        : base (declaringType, name, attributes, null, typeArguments)
+        : base(declaringType, name, attributes, null, typeArguments)
     {
       ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
       ArgumentUtility.CheckNotNull(nameof(returnType), returnType);

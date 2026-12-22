@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     {
       _declaringType = MutableTypeObjectMother.Create();
       _isStatic = BooleanObjectMother.GetRandomBoolean();
-      _parameters = new[] { Expression.Parameter(typeof (string)) };
+      _parameters = new[] { Expression.Parameter(typeof(string)) };
       _genericParameters = new[] { ReflectionObjectMother.GetSomeGenericParameter() };
       _returnType = ReflectionObjectMother.GetSomeType();
       _baseMethod = ReflectionObjectMother.GetSomeMethod();
@@ -92,7 +92,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     public void DelegateTo_Instance_WithParameters ()
     {
       var context = MethodBodyContextBaseObjectMother.Create(parameterExpressions: _parameters);
-      var instance = Expression.Default(typeof (object));
+      var instance = Expression.Default(typeof(object));
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((object o) => o.Equals(null));
 
       var result = context.DelegateTo(instance, method);
@@ -117,7 +117,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void DelegateToBase ()
     {
-      var declaringType = MutableTypeObjectMother.Create(typeof (BaseType));
+      var declaringType = MutableTypeObjectMother.Create(typeof(BaseType));
       var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition((BaseType o) => o.BaseMethod<Dev.T>(null));
       var parameters = new[] { Expression.Parameter(_genericParameters[0]) };
       var context = MethodBodyContextBaseObjectMother.Create(

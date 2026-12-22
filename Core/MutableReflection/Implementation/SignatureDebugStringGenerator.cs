@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public static string GetConstructorSignature (ConstructorInfo constructor)
     {
-      return GetSignatureString(typeof (void), constructor.Name, Type.EmptyTypes, constructor.GetParameters());
+      return GetSignatureString(typeof(void), constructor.Name, Type.EmptyTypes, constructor.GetParameters());
     }
 
     public static string GetMethodSignature (MethodInfo method)

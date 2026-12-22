@@ -26,7 +26,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   public class ParameterBuilderDecorator : BuilderDecoratorBase, IParameterBuilder
   {
     public ParameterBuilderDecorator (IParameterBuilder parameterBuilder, IEmittableOperandProvider emittableOperandProvider)
-        : base (parameterBuilder, emittableOperandProvider)
+        : base(parameterBuilder, emittableOperandProvider)
     {
     }
   }

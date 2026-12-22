@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
           Is.EqualTo("Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MethodOverrideUtilityTest.IDomainInterface.InterfaceMethod"));
 
       // Make sure that the explicit override naming scheme is equivalent to the naming scheme of explicit implementations in C#.
-      Assert.That(typeof (DomainType).GetMethod(result, BindingFlags.NonPublic | BindingFlags.Instance), Is.Not.Null);
+      Assert.That(typeof(DomainType).GetMethod(result, BindingFlags.NonPublic | BindingFlags.Instance), Is.Not.Null);
     }
 
     [Test]

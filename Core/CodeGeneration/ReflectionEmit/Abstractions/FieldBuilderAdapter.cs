@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly FieldBuilder _fieldBuilder;
 
     public FieldBuilderAdapter (FieldBuilder fieldBuilder)
-        : base (ArgumentUtility.CheckNotNull(nameof(fieldBuilder), fieldBuilder).SetCustomAttribute)
+        : base(ArgumentUtility.CheckNotNull(nameof(fieldBuilder), fieldBuilder).SetCustomAttribute)
     {
       _fieldBuilder = fieldBuilder;
     }

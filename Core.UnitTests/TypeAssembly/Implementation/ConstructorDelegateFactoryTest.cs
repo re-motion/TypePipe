@@ -44,12 +44,12 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     public void CreateConstructorCall ()
     {
       var requestedType = ReflectionObjectMother.GetSomeType();
-      var delegateType = typeof (Func<string, int, DomainType>);
+      var delegateType = typeof(Func<string, int, DomainType>);
       var allowNonPublic = BooleanObjectMother.GetRandomBoolean();
       var assembledType = ReflectionObjectMother.GetSomeOtherType();
 
       _constructorFinderMock
-          .Setup(mock => mock.GetConstructor(requestedType, new[] { typeof (string), typeof (int) }, allowNonPublic, assembledType))
+          .Setup(mock => mock.GetConstructor(requestedType, new[] { typeof(string), typeof(int) }, allowNonPublic, assembledType))
           .Returns(NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainType("", 7)))
           .Verifiable();
 
@@ -64,12 +64,12 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     public void CreateConstructorCall_ValueType ()
     {
       var requestedType = ReflectionObjectMother.GetSomeType();
-      var delegateType = typeof (Func<string, int, DomainValueType>);
+      var delegateType = typeof(Func<string, int, DomainValueType>);
       var allowNonPublic = BooleanObjectMother.GetRandomBoolean();
       var assembledType = ReflectionObjectMother.GetSomeOtherType();
 
       _constructorFinderMock
-          .Setup(mock => mock.GetConstructor(requestedType, new[] { typeof (string), typeof (int) }, allowNonPublic, assembledType))
+          .Setup(mock => mock.GetConstructor(requestedType, new[] { typeof(string), typeof(int) }, allowNonPublic, assembledType))
           .Returns(NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainValueType("", 7)))
           .Verifiable();
 
@@ -84,12 +84,12 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     public void CreateConstructorCall_ValueType_Boxing ()
     {
       var requestedType = ReflectionObjectMother.GetSomeType();
-      var delegateType = typeof (Func<string, int, object>);
+      var delegateType = typeof(Func<string, int, object>);
       var allowNonPublic = BooleanObjectMother.GetRandomBoolean();
       var assembledType = ReflectionObjectMother.GetSomeOtherType();
 
       _constructorFinderMock
-          .Setup(mock => mock.GetConstructor(requestedType, new[] { typeof (string), typeof (int) }, allowNonPublic, assembledType))
+          .Setup(mock => mock.GetConstructor(requestedType, new[] { typeof(string), typeof(int) }, allowNonPublic, assembledType))
           .Returns(NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainValueType("", 7)))
           .Verifiable();
 

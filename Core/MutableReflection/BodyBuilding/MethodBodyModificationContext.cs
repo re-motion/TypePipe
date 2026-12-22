@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
         Type returnType,
         MethodInfo baseMethod,
         Expression previousBody)
-        : base (declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod)
+        : base(declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod)
     {
       // Previous body is null for abstract methods.
 

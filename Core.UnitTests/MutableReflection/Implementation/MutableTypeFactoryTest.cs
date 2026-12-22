@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       _factory = new MutableTypeFactory();
 
-      _domainType = typeof (DomainType);
+      _domainType = typeof(DomainType);
     }
 
     [Test]
@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void CreateType_NamespaceCanBeNull ()
     {
-      var result = _factory.CreateType("Name", null, TypeAttributes.Class, typeof (object), null);
+      var result = _factory.CreateType("Name", null, TypeAttributes.Class, typeof(object), null);
 
       Assert.That(result.Namespace, Is.Null);
     }
@@ -76,7 +76,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void CreateType_DeclaringTypeCanBeNull ()
     {
-      var result = _factory.CreateType("Name", "ns", TypeAttributes.Class, typeof (object), declaringType: null);
+      var result = _factory.CreateType("Name", "ns", TypeAttributes.Class, typeof(object), declaringType: null);
 
       Assert.That(result.DeclaringType, Is.Null);
     }
@@ -95,7 +95,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void CreateType_BaseType_MustBeNullForInterfaces ()
     {
       Assert.That(
-          () => _factory.CreateType("Name", "ns", TypeAttributes.Interface, typeof (object), null),
+          () => _factory.CreateType("Name", "ns", TypeAttributes.Interface, typeof(object), null),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Base type must be null for interfaces. Type: 'System.Object'", "baseType"));
@@ -104,26 +104,26 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void CreateType_SpecialBaseType ()
     {
-      CheckCreateType(typeof (Enum));
-      CheckCreateType(typeof (Delegate));
-      CheckCreateType(typeof (MulticastDelegate));
-      CheckCreateType(typeof (ValueType));
-      CheckCreateType(typeof (List<int>));
+      CheckCreateType(typeof(Enum));
+      CheckCreateType(typeof(Delegate));
+      CheckCreateType(typeof(MulticastDelegate));
+      CheckCreateType(typeof(ValueType));
+      CheckCreateType(typeof(List<int>));
     }
 
     [Test]
     public void CreateType_ThrowsIfBaseTypeCannotBeSubclassed ()
     {
-      CheckThrowsForInvalidBaseType(typeof (string));
-      CheckThrowsForInvalidBaseType(typeof (int));
-      CheckThrowsForInvalidBaseType(typeof (IDisposable));
-      CheckThrowsForInvalidBaseType(typeof (ExpressionType));
-      CheckThrowsForInvalidBaseType(typeof (List<>));
-      CheckThrowsForInvalidBaseType(typeof (List<>).GetGenericArguments().Single());
-      CheckThrowsForInvalidBaseType(typeof (int).MakeArrayType());
-      CheckThrowsForInvalidBaseType(typeof (int).MakeByRefType());
-      CheckThrowsForInvalidBaseType(typeof (int).MakePointerType());
-      CheckThrowsForInvalidBaseType(typeof (TypeWithoutAccessibleConstructor));
+      CheckThrowsForInvalidBaseType(typeof(string));
+      CheckThrowsForInvalidBaseType(typeof(int));
+      CheckThrowsForInvalidBaseType(typeof(IDisposable));
+      CheckThrowsForInvalidBaseType(typeof(ExpressionType));
+      CheckThrowsForInvalidBaseType(typeof(List<>));
+      CheckThrowsForInvalidBaseType(typeof(List<>).GetGenericArguments().Single());
+      CheckThrowsForInvalidBaseType(typeof(int).MakeArrayType());
+      CheckThrowsForInvalidBaseType(typeof(int).MakeByRefType());
+      CheckThrowsForInvalidBaseType(typeof(int).MakePointerType());
+      CheckThrowsForInvalidBaseType(typeof(TypeWithoutAccessibleConstructor));
     }
 
     [Test]
@@ -172,7 +172,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       Assert.That(ctor.IsHideBySig, Is.True);
 
       var parameter = ctor.GetParameters().Single();
-      CustomParameterInfoTest.CheckParameter(parameter, ctor, 0, "i", typeof (int).MakeByRefType(), ParameterAttributes.Out);
+      CustomParameterInfoTest.CheckParameter(parameter, ctor, 0, "i", typeof(int).MakeByRefType(), ParameterAttributes.Out);
 
       var baseCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainType(out Dev<int>.Dummy));
       var expectedBody = Expression.Call(

@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     private readonly Lazy<IReadOnlyCollection<EventInfo>> _events;
 
     public TypeInstantiation (TypeInstantiationInfo instantiationInfo, TypeInstantiationContext instantiationContext)
-        : base (
+        : base(
             ArgumentUtility.CheckNotNull(nameof(instantiationInfo), instantiationInfo).GenericTypeDefinition.Name,
             instantiationInfo.GenericTypeDefinition.Namespace,
             instantiationInfo.GenericTypeDefinition.Attributes,

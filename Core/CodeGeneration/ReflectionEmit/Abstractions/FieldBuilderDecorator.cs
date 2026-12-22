@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly IFieldBuilder _fieldBuilder;
 
     public FieldBuilderDecorator (IFieldBuilder fieldBuilder, IEmittableOperandProvider emittableOperandProvider)
-        : base (fieldBuilder, emittableOperandProvider)
+        : base(fieldBuilder, emittableOperandProvider)
     {
       _fieldBuilder = fieldBuilder;
     }

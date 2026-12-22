@@ -37,12 +37,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       var member = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainAttribute obj) => obj.Property);
       Assert.That(result.MemberInfo, Is.EqualTo(member));
-      Assert.That(result.MemberType, Is.EqualTo(typeof (string)));
+      Assert.That(result.MemberType, Is.EqualTo(typeof(string)));
       Assert.That(result.Value, Is.EqualTo("named arg"));
     }
 
     [Test]
-    [Domain (Field = new object[] { "s", 7, null, typeof (double), MyEnum.B, new[] { 4, 5 } })]
+    [Domain (Field = new object[] { "s", 7, null, typeof(double), MyEnum.B, new[] { 4, 5 } })]
     public void Initialization_Complex ()
     {
       var namedArgument = CustomAttributeNamedArgument(MethodBase.GetCurrentMethod());
@@ -51,14 +51,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       var member = NormalizingMemberInfoFromExpressionUtility.GetField((DomainAttribute obj) => obj.Field);
       Assert.That(result.MemberInfo, Is.EqualTo(member));
-      Assert.That(result.MemberType, Is.EqualTo(typeof (object)));
-      Assert.That(result.Value, Is.EqualTo(new object[] { "s", 7, null, typeof (double), MyEnum.B, new[] { 4, 5 } }));
+      Assert.That(result.MemberType, Is.EqualTo(typeof(object)));
+      Assert.That(result.Value, Is.EqualTo(new object[] { "s", 7, null, typeof(double), MyEnum.B, new[] { 4, 5 } }));
     }
 
     private static CustomAttributeNamedArgument CustomAttributeNamedArgument (MethodBase testMethod)
     {
       return CustomAttributeData.GetCustomAttributes(testMethod)
-          .Single(a => a.Constructor.DeclaringType == typeof (DomainAttribute))
+          .Single(a => a.Constructor.DeclaringType == typeof(DomainAttribute))
           .NamedArguments.Single();
     }
 

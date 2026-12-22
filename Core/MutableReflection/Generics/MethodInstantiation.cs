@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     private readonly Dictionary<Type, Type> _parametersToArguments;
 
     public MethodInstantiation (MethodInstantiationInfo instantiationInfo)
-        : base (
+        : base(
             ArgumentUtility.CheckNotNull(nameof(instantiationInfo), instantiationInfo).GenericMethodDefinition.DeclaringType,
             instantiationInfo.GenericMethodDefinition.Name,
             instantiationInfo.GenericMethodDefinition.Attributes,

@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       ArgumentUtility.CheckNotNull(nameof(type), type);
-      Assertion.IsTrue(type != typeof (void));
+      Assertion.IsTrue(type != typeof(void));
 
       _declaringType = declaringType;
       _name = name;

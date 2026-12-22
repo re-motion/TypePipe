@@ -40,7 +40,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     public void SetUp ()
     {
       _nonVirtualInstanceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => Method(7, null));
-      _delegateType = typeof (Func<int, object, string>);
+      _delegateType = typeof(Func<int, object, string>);
       _target = ExpressionTreeObjectMother.GetSomeExpression(_nonVirtualInstanceMethod.DeclaringType);
 
       _expression = new NewDelegateExpression(_delegateType, _target, _nonVirtualInstanceMethod);
@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     {
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => StaticMethod());
 
-      var expression = new NewDelegateExpression(typeof (Action), null, method);
+      var expression = new NewDelegateExpression(typeof(Action), null, method);
 
       Assert.That(expression.Target, Is.Null);
     }
@@ -68,15 +68,15 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     public void Initialization_DelegateTypeIsSubclassOfMulticastDelegate ()
     {
       Assert.That(
-          () => new NewDelegateExpression(typeof (string), _target, _nonVirtualInstanceMethod),
+          () => new NewDelegateExpression(typeof(string), _target, _nonVirtualInstanceMethod),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "Delegate type must be subclass of 'System.MulticastDelegate'.", "delegateType"));
       Assert.That(
-          () => new NewDelegateExpression(typeof (Delegate), _target, _nonVirtualInstanceMethod),
+          () => new NewDelegateExpression(typeof(Delegate), _target, _nonVirtualInstanceMethod),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "Delegate type must be subclass of 'System.MulticastDelegate'.", "delegateType"));
       Assert.That(
-          () => new NewDelegateExpression(typeof (MulticastDelegate), _target, _nonVirtualInstanceMethod),
+          () => new NewDelegateExpression(typeof(MulticastDelegate), _target, _nonVirtualInstanceMethod),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "Delegate type must be subclass of 'System.MulticastDelegate'.", "delegateType"));
     }
@@ -86,7 +86,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     {
       var method = ReflectionObjectMother.GetSomeInstanceMethod();
       Assert.That(
-          () => new NewDelegateExpression(typeof (Action), null, method),
+          () => new NewDelegateExpression(typeof(Action), null, method),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Instance method requires target.", "target"));
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
       var method = ReflectionObjectMother.GetSomeStaticMethod();
       var target = ExpressionTreeObjectMother.GetSomeExpression(method.DeclaringType);
       Assert.That(
-          () => new NewDelegateExpression(typeof (Action), target, method),
+          () => new NewDelegateExpression(typeof(Action), target, method),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Static method must not have target.", "target"));
@@ -107,27 +107,27 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     [Test]
     public void Initialization_MethodDeclaringTypeIsAssignableFromTargetType ()
     {
-      var target = ExpressionTreeObjectMother.GetSomeExpression(typeof (DomainType));
+      var target = ExpressionTreeObjectMother.GetSomeExpression(typeof(DomainType));
 
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
       var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((BaseType obj) => obj.Method());
       var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDomainInterface obj) => obj.Method());
       var unrelatedMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((UnrelatedType obj) => obj.Method());
 
-      Assert.That(() => new NewDelegateExpression(typeof (Action), target, method), Throws.Nothing);
-      Assert.That(() => new NewDelegateExpression(typeof (Action), target, baseMethod), Throws.Nothing);
-      Assert.That(() => new NewDelegateExpression(typeof (Action), target, interfaceMethod), Throws.Nothing);
+      Assert.That(() => new NewDelegateExpression(typeof(Action), target, method), Throws.Nothing);
+      Assert.That(() => new NewDelegateExpression(typeof(Action), target, baseMethod), Throws.Nothing);
+      Assert.That(() => new NewDelegateExpression(typeof(Action), target, interfaceMethod), Throws.Nothing);
 
       Assert.That(
-          () => new NewDelegateExpression(typeof (Action), target, unrelatedMethod),
+          () => new NewDelegateExpression(typeof(Action), target, unrelatedMethod),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo("Method is not declared on type hierarchy of target.", "method"));
     }
 
     [Test]
     public void Initialization_MethodSignatureMustMatchDelegateType ()
     {
-      var delegateType = typeof (Action<string>);
-      var target = ExpressionTreeObjectMother.GetSomeExpression(typeof (DomainType));
+      var delegateType = typeof(Action<string>);
+      var target = ExpressionTreeObjectMother.GetSomeExpression(typeof(DomainType));
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
       Assert.That(
           () => new NewDelegateExpression(delegateType, target, method),

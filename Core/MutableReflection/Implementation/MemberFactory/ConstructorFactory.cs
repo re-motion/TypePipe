@@ -47,13 +47,13 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
       if (isStatic && paras.Count != 0)
         throw new ArgumentException("A type initializer (static constructor) cannot have parameters.", nameof(parameters));
 
-      var signature = new MethodSignature(typeof (void), paras.Select(p => p.Type), 0);
+      var signature = new MethodSignature(typeof(void), paras.Select(p => p.Type), 0);
       if (declaringType.AddedConstructors.Any(ctor => ctor.IsStatic == isStatic && MethodSignature.Create(ctor).Equals(signature)))
         throw new InvalidOperationException("Constructor with equal signature already exists.");
 
       var parameterExpressions = paras.Select(p => p.Expression);
       var context = new ConstructorBodyCreationContext(declaringType, isStatic, parameterExpressions);
-      var body = BodyProviderUtility.GetTypedBody(typeof (void), bodyProvider, context);
+      var body = BodyProviderUtility.GetTypedBody(typeof(void), bodyProvider, context);
 
       var attr = attributes.Set(MethodAttributes.SpecialName | MethodAttributes.RTSpecialName);
       return new MutableConstructorInfo(declaringType, attr, paras, body);

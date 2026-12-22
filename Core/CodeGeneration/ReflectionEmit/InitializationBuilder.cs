@@ -49,9 +49,9 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       if (initialization.Expressions.Count == 0)
         return null;
 
-      mutableType.AddInterface(typeof (IInitializableObject));
+      mutableType.AddInterface(typeof(IInitializableObject));
 
-      var counter = mutableType.AddField("<tp>_ctorRunCounter", FieldAttributes.Private, typeof (int));
+      var counter = mutableType.AddField("<tp>_ctorRunCounter", FieldAttributes.Private, typeof(int));
 
       var initializationMethod = mutableType.AddExplicitOverride(s_interfaceMethod, ctx => CreateInitializationBody(ctx, initialization));
 
@@ -63,7 +63,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       var replacements = new Dictionary<Expression, Expression> { { initialization.Semantics, ctx.Parameters[0] } };
       var initializations = initialization.Expressions.Select(e => e.Replace(replacements));
 
-      return Expression.Block(typeof (void), initializations);
+      return Expression.Block(typeof(void), initializations);
     }
 
     public void WireConstructorWithInitialization (

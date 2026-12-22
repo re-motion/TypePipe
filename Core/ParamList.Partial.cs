@@ -64,7 +64,7 @@ namespace Remotion.TypePipe
     {
       ArgumentUtility.CheckNotNull(nameof(parameterValues), parameterValues);
 
-      var parameterTypes = Array.ConvertAll(parameterValues, p => p != null ? p.GetType() : typeof (object));
+      var parameterTypes = Array.ConvertAll(parameterValues, p => p != null ? p.GetType() : typeof(object));
       return CreateDynamic(parameterTypes, parameterValues);
     }
 

@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => ToString());
       Assert.That(
-          () => method.MakeTypePipeGenericMethod(typeof (int)),
+          () => method.MakeTypePipeGenericMethod(typeof(int)),
           Throws.InvalidOperationException
               .With.Message.EqualTo(
                   "'ToString' is not a generic method definition. MakeTypePipeGenericMethod may only be called on a method for which"
@@ -80,7 +80,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       var method = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => Method<Dev.T, Dev.T>());
       Assert.That(
-          () => method.MakeTypePipeGenericMethod(typeof (int)),
+          () => method.MakeTypePipeGenericMethod(typeof(int)),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "The generic definition 'Method' has 2 generic parameter(s), but 1 generic argument(s) were provided. "

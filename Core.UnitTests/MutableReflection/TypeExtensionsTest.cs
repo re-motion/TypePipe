@@ -42,8 +42,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void IsGenericTypeInstantiation ()
     {
       var nonGenericType = ReflectionObjectMother.GetSomeNonGenericType();
-      var genericTypeDefinition = typeof (List<>);
-      var typeInstantiation = typeof (List<string>);
+      var genericTypeDefinition = typeof(List<>);
+      var typeInstantiation = typeof(List<string>);
 
       Assert.That(nonGenericType.IsGenericTypeInstantiation(), Is.False);
       Assert.That(genericTypeDefinition.IsGenericTypeInstantiation(), Is.False);
@@ -53,9 +53,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void IsAssignableFromFast_NoCustomTypes ()
     {
-      Assert.That(typeof (string).IsTypePipeAssignableFrom(typeof (string)), Is.True);
-      Assert.That(typeof (object).IsTypePipeAssignableFrom(typeof (string)), Is.True);
-      Assert.That(typeof (string).IsTypePipeAssignableFrom(typeof (object)), Is.False);
+      Assert.That(typeof(string).IsTypePipeAssignableFrom(typeof(string)), Is.True);
+      Assert.That(typeof(object).IsTypePipeAssignableFrom(typeof(string)), Is.True);
+      Assert.That(typeof(string).IsTypePipeAssignableFrom(typeof(object)), Is.False);
     }
 
     [Test]
@@ -65,20 +65,20 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       Assert.That(customType.IsTypePipeAssignableFrom(customType), Is.True);
       Assert.That(customType.IsTypePipeAssignableFrom(customType.BaseType), Is.False);
-      Assert.That(customType.IsTypePipeAssignableFrom(typeof (object)), Is.False);
+      Assert.That(customType.IsTypePipeAssignableFrom(typeof(object)), Is.False);
     }
 
     [Test]
     public void IsAssignableFromFast_CustomType_OnRightSide ()
     {
-      var customType = CustomTypeObjectMother.Create(baseType: typeof (List<int>), interfaces: new[] { typeof (IDisposable) });
+      var customType = CustomTypeObjectMother.Create(baseType: typeof(List<int>), interfaces: new[] { typeof(IDisposable) });
 
       Assert.That(customType.IsTypePipeAssignableFrom(customType), Is.True);
 
-      Assert.That(typeof (List<int>).IsTypePipeAssignableFrom(customType), Is.True);
-      Assert.That(typeof (object).IsTypePipeAssignableFrom(customType), Is.True);
+      Assert.That(typeof(List<int>).IsTypePipeAssignableFrom(customType), Is.True);
+      Assert.That(typeof(object).IsTypePipeAssignableFrom(customType), Is.True);
 
-      Assert.That(typeof (IDisposable).IsTypePipeAssignableFrom(customType), Is.True);
+      Assert.That(typeof(IDisposable).IsTypePipeAssignableFrom(customType), Is.True);
 
       var unrelatedType = ReflectionObjectMother.GetSomeType();
       Assert.That(unrelatedType.IsTypePipeAssignableFrom(customType), Is.False);
@@ -99,10 +99,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void IsAssignableFromFast_TypeInstantiations ()
     {
-      var genericTypeDefinition = typeof (List<>);
-      var instantiation1 = TypeInstantiationObjectMother.Create(genericTypeDefinition, new[] { typeof (int) });
-      var instantiation2 = TypeInstantiationObjectMother.Create(genericTypeDefinition, new[] { typeof (double) });
-      var instantiation3 = TypeInstantiationObjectMother.Create(genericTypeDefinition, new[] { typeof (int) });
+      var genericTypeDefinition = typeof(List<>);
+      var instantiation1 = TypeInstantiationObjectMother.Create(genericTypeDefinition, new[] { typeof(int) });
+      var instantiation2 = TypeInstantiationObjectMother.Create(genericTypeDefinition, new[] { typeof(double) });
+      var instantiation3 = TypeInstantiationObjectMother.Create(genericTypeDefinition, new[] { typeof(int) });
 
       Assert.That(instantiation1.IsTypePipeAssignableFrom(instantiation2), Is.False);
       Assert.That(instantiation1.IsTypePipeAssignableFrom(instantiation3), Is.True);
@@ -111,19 +111,19 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void IsAssignableFromFast_GenericParameterConstraints ()
     {
-      var genericParameter1 = MutableGenericParameterObjectMother.Create(constraints: new[] { typeof (IDisposable) });
-      var genericParameter2 = MutableGenericParameterObjectMother.Create(constraints: new[] { typeof (TypeExtensionsTest) });
-      var genericParameter3 = MutableGenericParameterObjectMother.Create(constraints: new[] { typeof (IDisposable) });
+      var genericParameter1 = MutableGenericParameterObjectMother.Create(constraints: new[] { typeof(IDisposable) });
+      var genericParameter2 = MutableGenericParameterObjectMother.Create(constraints: new[] { typeof(TypeExtensionsTest) });
+      var genericParameter3 = MutableGenericParameterObjectMother.Create(constraints: new[] { typeof(IDisposable) });
 
-      Assert.That(typeof (object).IsTypePipeAssignableFrom(genericParameter1), Is.True);
-      Assert.That(typeof (TypeExtensionsTest).IsTypePipeAssignableFrom(genericParameter1), Is.False);
-      Assert.That(typeof (TypeExtensionsTest).IsTypePipeAssignableFrom(genericParameter2), Is.True);
+      Assert.That(typeof(object).IsTypePipeAssignableFrom(genericParameter1), Is.True);
+      Assert.That(typeof(TypeExtensionsTest).IsTypePipeAssignableFrom(genericParameter1), Is.False);
+      Assert.That(typeof(TypeExtensionsTest).IsTypePipeAssignableFrom(genericParameter2), Is.True);
 
-      Assert.That(typeof (IDisposable).IsTypePipeAssignableFrom(genericParameter1), Is.True);
-      Assert.That(typeof (IDisposable).IsTypePipeAssignableFrom(genericParameter2), Is.False);
+      Assert.That(typeof(IDisposable).IsTypePipeAssignableFrom(genericParameter1), Is.True);
+      Assert.That(typeof(IDisposable).IsTypePipeAssignableFrom(genericParameter2), Is.False);
 
-      Assert.That(genericParameter1.IsTypePipeAssignableFrom(typeof (object)), Is.False);
-      Assert.That(genericParameter1.IsTypePipeAssignableFrom(typeof (IDisposable)), Is.False);
+      Assert.That(genericParameter1.IsTypePipeAssignableFrom(typeof(object)), Is.False);
+      Assert.That(genericParameter1.IsTypePipeAssignableFrom(typeof(IDisposable)), Is.False);
       Assert.That(genericParameter1.IsTypePipeAssignableFrom(genericParameter1), Is.True);
       Assert.That(genericParameter1.IsTypePipeAssignableFrom(genericParameter2), Is.False);
       Assert.That(genericParameter1.IsTypePipeAssignableFrom(genericParameter3), Is.False);
@@ -132,7 +132,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void IsAssignableFromFast_NullFromType ()
     {
-      Assert.That(typeof (object).IsTypePipeAssignableFrom(null), Is.False);
+      Assert.That(typeof(object).IsTypePipeAssignableFrom(null), Is.False);
     }
 
     [Test]
@@ -148,7 +148,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void MakeTypePipeGenericType_MakesGenericTypeWithCustomTypeArgument ()
     {
-      var genericTypeDefinition = typeof (Dictionary<,>);
+      var genericTypeDefinition = typeof(Dictionary<,>);
       var runtimeType = ReflectionObjectMother.GetSomeType();
       var customType = CustomTypeObjectMother.Create();
 
@@ -163,7 +163,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void MakeTypePipeGenericType_NoGenericTypeDefinition ()
     {
       Assert.That(
-          () => typeof (int).MakeTypePipeGenericType(typeof (int)),
+          () => typeof(int).MakeTypePipeGenericType(typeof(int)),
           Throws.InvalidOperationException
               .With.Message.EqualTo(
                   "'Int32' is not a generic type definition. MakeTypePipeGenericType may only be called on a type for which Type.IsGenericTypeDefinition is true."));
@@ -173,7 +173,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void MakeTypePipeGenericType_UsesGenericArgumentUtilityToValidateGenericArguments ()
     {
       Assert.That(
-          () => typeof (Dictionary<,>).MakeTypePipeGenericType(typeof (int)),
+          () => typeof(Dictionary<,>).MakeTypePipeGenericType(typeof(int)),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "The generic definition 'Dictionary`2' has 2 generic parameter(s), but 1 generic argument(s) were provided. "

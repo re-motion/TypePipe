@@ -155,7 +155,7 @@ namespace Remotion.FunctionalProgramming
     /// </returns>
     public override string ToString ()
     {
-      return string.Format("{0} ({1})", (HasValue ? "Value: " + _value : "Nothing"), typeof (T).Name);
+      return string.Format("{0} ({1})", (HasValue ? "Value: " + _value : "Nothing"), typeof(T).Name);
     }
 
     /// <summary>
@@ -164,7 +164,7 @@ namespace Remotion.FunctionalProgramming
     /// <returns>The value held by this instance, or the default value of <typeparamref name="T"/> if this instance does not have a value.</returns>
     public T ValueOrDefault ()
     {
-      return ValueOrDefault(default (T));
+      return ValueOrDefault(default(T));
     }
 
     /// <summary>

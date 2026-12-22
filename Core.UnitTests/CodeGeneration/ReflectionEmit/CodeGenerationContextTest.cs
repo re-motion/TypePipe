@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public void TrampolineMethods_MemberInfoEqualityComparer ()
     {
       var method1 = NormalizingMemberInfoFromExpressionUtility.GetMethod((object obj) => obj.ToString());
-      var method2 = typeof (CodeGenerationContextTest).GetMethod("ToString");
+      var method2 = typeof(CodeGenerationContextTest).GetMethod("ToString");
       Assert.That(method1, Is.Not.SameAs(method2));
 
       _context.TrampolineMethods.Add(method1, null);

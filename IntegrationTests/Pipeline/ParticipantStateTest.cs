@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       var participant1 = CreateParticipant(ctx =>
       {
-        if (ctx.RequestedType == typeof (RequestedType1))
+        if (ctx.RequestedType == typeof(RequestedType1))
         {
           Assert.That(ctx.ParticipantState.GetState("key"), Is.Null);
           ctx.ParticipantState.AddState("key", 7);
@@ -73,7 +73,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       var hasFlushed = false;
       var participant = CreateParticipant(ctx =>
       {
-        if (ctx.RequestedType == typeof (RequestedType1))
+        if (ctx.RequestedType == typeof(RequestedType1))
         {
           Assert.That(hasFlushed, Is.False);
           Assert.That(ctx.ParticipantState.GetState("key"), Is.Null);
@@ -99,7 +99,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
     private void PreGenerateAssembly ()
     {
-      var participant = CreateParticipant(ctx => ctx.CreateAdditionalType(new object(), "AdditionalType", "MyNs", TypeAttributes.Class, typeof (object)));
+      var participant = CreateParticipant(ctx => ctx.CreateAdditionalType(new object(), "AdditionalType", "MyNs", TypeAttributes.Class, typeof(object)));
       var pipeline = CreatePipeline(c_participantConfigurationID, participant);
       pipeline.Create<RequestedType1>(); // Trigger generation of types.
       var assemblyPath = Flush().Single();

@@ -142,7 +142,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var customAttribute = CustomAttributeDeclarationObjectMother.Create();
       _mutableType.AddCustomAttribute(customAttribute);
 
-      var @interface = typeof (IDisposable);
+      var @interface = typeof(IDisposable);
       _mutableType.AddInterface(@interface);
 
       var field = _mutableType.AddField();

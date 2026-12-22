@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.Expressions
 
     public static NewDelegateExpression GetSomeNewDelegateExpression ()
     {
-      var delegateType = typeof (Func<int, object, string>);
+      var delegateType = typeof(Func<int, object, string>);
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.DomainMethod(7, null));
       var target = GetSomeExpression(method.DeclaringType);
       return new NewDelegateExpression(delegateType, target, method);

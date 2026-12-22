@@ -36,10 +36,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var field = proxyType.AddField("_field", FieldAttributes.Private, typeof (string));
+            var field = proxyType.AddField("_field", FieldAttributes.Private, typeof(string));
             proxyType.AddProperty(
                 "Property",
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 MethodAttributes.Public, 
                 getBodyProvider: ctx => Expression.Field(ctx.This, field),
@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           {
             var prop = proxyType.AddProperty(
                 "Property",
-                typeof (int),
+                typeof(int),
                 ParameterDeclaration.None,
                 accessorAttributes: accessorAttributes,
                 getBodyProvider: ctx => Expression.Constant(7),
@@ -89,8 +89,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType =>
           {
             proxyType.AddProperty(
-                "ReadOnly", typeof (int), ParameterDeclaration.None, MethodAttributes.Public, ctx => Expression.Default(typeof (int)), null);
-            proxyType.AddProperty("WriteOnly", typeof (int), ParameterDeclaration.None, MethodAttributes.Public, null, ctx => Expression.Empty());
+                "ReadOnly", typeof(int), ParameterDeclaration.None, MethodAttributes.Public, ctx => Expression.Default(typeof(int)), null);
+            proxyType.AddProperty("WriteOnly", typeof(int), ParameterDeclaration.None, MethodAttributes.Public, null, ctx => Expression.Empty());
           });
 
       var readOnlyProperty = type.GetProperty("ReadOnly");
@@ -111,18 +111,18 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var field = NormalizingMemberInfoFromExpressionUtility.GetField((DomainType o) => o.PublicField);
             proxyType.AddProperty(
                 "Property",
-                typeof (string),
-                new[] { new ParameterDeclaration(typeof (string), "index0"), new ParameterDeclaration(typeof (string), "index1") },
+                typeof(string),
+                new[] { new ParameterDeclaration(typeof(string), "index0"), new ParameterDeclaration(typeof(string), "index1") },
                 MethodAttributes.Public,
                 getBodyProvider: ctx =>
                 {
-                  Assert.That(ctx.ReturnType, Is.SameAs(typeof (string)));
+                  Assert.That(ctx.ReturnType, Is.SameAs(typeof(string)));
                   Assert.That(ctx.Parameters.Count, Is.EqualTo(2));
                   return ExpressionHelper.StringConcat(ctx.Parameters[0], ctx.Parameters[1]);
                 },
                 setBodyProvider: ctx =>
                 {
-                  Assert.That(ctx.ReturnType, Is.SameAs(typeof (void)));
+                  Assert.That(ctx.ReturnType, Is.SameAs(typeof(void)));
                   Assert.That(ctx.Parameters.Count, Is.EqualTo(3));
                   var value = ExpressionHelper.StringConcat(ExpressionHelper.StringConcat(ctx.Parameters[0], ctx.Parameters[1]), ctx.Parameters[2]);
                   return Expression.Assign(Expression.Field(ctx.This, field), value);
@@ -174,7 +174,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           {
             var attributes = MethodAttributes.Private | MethodAttributes.Static;
             var getMethod = proxyType.AddMethod(
-                "StaticGetMethod", attributes, typeof (int), ParameterDeclaration.None, ctx => Expression.Constant(7));
+                "StaticGetMethod", attributes, typeof(int), ParameterDeclaration.None, ctx => Expression.Constant(7));
             proxyType.AddProperty("StaticProperty", PropertyAttributes.SpecialName, getMethod, null);
           });
 
@@ -198,8 +198,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var setMethod = proxyType.AddMethod(
                 "InstanceSetMethod",
                 MethodAttributes.Public,
-                typeof (void),
-                new[] { new ParameterDeclaration(typeof (string), "value") },
+                typeof(void),
+                new[] { new ParameterDeclaration(typeof(string), "value") },
                 ctx => Expression.Assign(Expression.Field(ctx.This, field), ctx.Parameters[0]));
             proxyType.AddProperty("InstanceProperty", PropertyAttributes.None, getMethod: null, setMethod: setMethod);
           });

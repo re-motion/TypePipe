@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       // Getter stays null.
       // Setters stays null, but if both are null then create a getter.
       if (getMethod == null && setMethod == null)
-        getMethod = CustomMethodInfoObjectMother.Create(returnParameter: CustomParameterInfoObjectMother.Create(position: -1, type: typeof (int)));
+        getMethod = CustomMethodInfoObjectMother.Create(returnParameter: CustomParameterInfoObjectMother.Create(position: -1, type: typeof(int)));
       indexParameters = indexParameters ?? new ParameterInfo[0];
 
       return new TestableCustomPropertyInfo(declaringType, name, attributes, getMethod, setMethod)

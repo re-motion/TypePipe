@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       ArgumentUtility.CheckNotNull(nameof(mask), mask);
       ArgumentUtility.CheckNotNull(nameof(flags), flags);
 
-      Assertion.DebugAssert(attributes.GetType() == typeof (T));
+      Assertion.DebugAssert(attributes.GetType() == typeof(T));
 
       var attributesAsInt = (int) (object) attributes;
       var maskAsInt = (int) (object) mask;
@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       ArgumentUtility.CheckNotNull(nameof(attributes), attributes);
       ArgumentUtility.CheckNotNull(nameof(flags), flags);
 
-      Assertion.DebugAssert(attributes.GetType() == typeof (T));
+      Assertion.DebugAssert(attributes.GetType() == typeof(T));
 
       return (T) (object) ((int) (object) attributes | (int) (object) flags);
     }
@@ -77,7 +77,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       ArgumentUtility.CheckNotNull(nameof(attributes), attributes);
       ArgumentUtility.CheckNotNull(nameof(flags), flags);
 
-      Assertion.DebugAssert(attributes.GetType() == typeof (T));
+      Assertion.DebugAssert(attributes.GetType() == typeof(T));
 
       return (T) (object) ((int) (object) attributes & ~(int) (object) flags);
     }

@@ -40,10 +40,10 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       var blockingParticipant = CreateParticipant(
           (id, ctx) =>
           {
-            if (ctx.RequestedType == typeof (DomainTypeCausingParticipantToBlock))
+            if (ctx.RequestedType == typeof(DomainTypeCausingParticipantToBlock))
               _blockingMutex.WaitOne();
           },
-          additionalTypeFunc: (additionalTypeID, ctx) => typeof (OtherDomainType));
+          additionalTypeFunc: (additionalTypeID, ctx) => typeof(OtherDomainType));
 
       var settings = PipelineSettings.New().SetDegreeOfParallelism(1).Build();
       _pipeline = CreatePipelineWithIntegrationTestAssemblyLocation("ConcurrencyTest_WithSingleGenerationThread", settings, blockingParticipant);
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       // Although code is generated in [t], which is blocked by the mutex, we can create instances of and retrieve already generated types.
       _pipeline.Create<DomainType>();
-      _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
+      _pipeline.ReflectionService.GetAssembledType(typeof(DomainType));
 
       _blockingMutex.ReleaseMutex();
       WaitUntilCompleted(t);
@@ -111,11 +111,11 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     public void ReflectionServiceAPIs_CannotRunWhileCodeIsGenerated ()
     {
       // Populate cache.
-      var cachedAssembledType = _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
+      var cachedAssembledType = _pipeline.ReflectionService.GetAssembledType(typeof(DomainType));
       var cachedAssembledTypeID = _pipeline.ReflectionService.GetTypeIDForAssembledType(cachedAssembledType);
-      var otherCachedAssembledType = _pipeline.ReflectionService.GetAssembledType(typeof (OtherDomainType));
+      var otherCachedAssembledType = _pipeline.ReflectionService.GetAssembledType(typeof(OtherDomainType));
 
-      var newRequestedType = typeof (object);
+      var newRequestedType = typeof(object);
       var newAssembledTypeID = new AssembledTypeID(newRequestedType, new object[0]);
 
       var t1 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainTypeCausingParticipantToBlock>());
@@ -124,9 +124,9 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       var t4 = StartAndWaitUntilBlocked(() => _pipeline.ReflectionService.GetAdditionalType("additional type id"));
 
       // Operations that only return cached results are not blocked.
-      Assert.That(_pipeline.ReflectionService.GetTypeIDForRequestedType(typeof (DomainType)), Is.EqualTo(cachedAssembledTypeID));
+      Assert.That(_pipeline.ReflectionService.GetTypeIDForRequestedType(typeof(DomainType)), Is.EqualTo(cachedAssembledTypeID));
       Assert.That(_pipeline.ReflectionService.GetTypeIDForAssembledType(cachedAssembledType), Is.EqualTo(cachedAssembledTypeID));
-      Assert.That(_pipeline.ReflectionService.GetAssembledType(typeof (DomainType)), Is.SameAs(cachedAssembledType));
+      Assert.That(_pipeline.ReflectionService.GetAssembledType(typeof(DomainType)), Is.SameAs(cachedAssembledType));
       Assert.That(_pipeline.ReflectionService.GetAssembledType(cachedAssembledTypeID), Is.SameAs(cachedAssembledType));
       Assert.That(_pipeline.ReflectionService.InstantiateAssembledType(cachedAssembledTypeID, ParamList.Empty, false), Is.Not.Null);
       Assert.That(_pipeline.ReflectionService.InstantiateAssembledType(otherCachedAssembledType, ParamList.Empty, false), Is.Not.Null);

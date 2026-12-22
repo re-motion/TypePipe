@@ -273,7 +273,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var genericParameter = method.GetGenericArguments().Single();
       Assert.That(genericParameter.Name, Is.EqualTo("TPar"));
       Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.None));
-      Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EqualTo(new[] { typeof (object) }), "Why object and not empty?");
+      Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EqualTo(new[] { typeof(object) }), "Why object and not empty?");
 
       var instance = (DomainType) Activator.CreateInstance(type);
       Assert.That(instance.GenericMethod("doesn't matter"), Is.EqualTo("DomainType String made mutable"));
@@ -282,7 +282,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void BaseMethod_GenericMethodWithConstraints ()
     {
-      var baseMethod = typeof (DomainType).GetMethod("GenericMethodWithConstraints");
+      var baseMethod = typeof(DomainType).GetMethod("GenericMethodWithConstraints");
 
       var type = AssembleType<DomainType>(
           proxyType =>
@@ -292,7 +292,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var mutableGenericParameter = mutableMethod.MutableGenericParameters.Single();
             Assert.That(
                 mutableGenericParameter.GetGenericParameterConstraints(),
-                Is.EqualTo(new[] { typeof (IConstrainingInterface<>).MakeTypePipeGenericType(mutableGenericParameter) }));
+                Is.EqualTo(new[] { typeof(IConstrainingInterface<>).MakeTypePipeGenericType(mutableGenericParameter) }));
             Assert.That(mutableGenericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
           });
 
@@ -300,7 +300,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var genericParameter = method.GetGenericArguments().Single();
       Assert.That(
           genericParameter.GetGenericParameterConstraints(),
-          Is.EquivalentTo(new[] { typeof (object), typeof (IConstrainingInterface<>).MakeGenericType(genericParameter) }));
+          Is.EquivalentTo(new[] { typeof(object), typeof(IConstrainingInterface<>).MakeGenericType(genericParameter) }));
       Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
 
       var instance = (DomainType) Activator.CreateInstance(type);

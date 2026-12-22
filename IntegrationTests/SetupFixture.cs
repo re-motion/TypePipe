@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.IntegrationTests
       Directory.CreateDirectory(s_generatedFileDirectory);
 
       CopyModuleToOutputDirectory(GetType().Assembly.ManifestModule);
-      CopyModuleToOutputDirectory(typeof (Closure).Assembly.ManifestModule);
+      CopyModuleToOutputDirectory(typeof(Closure).Assembly.ManifestModule);
     }
 
     private void CopyModuleToOutputDirectory (Module copiedModule)

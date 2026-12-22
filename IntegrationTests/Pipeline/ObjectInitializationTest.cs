@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void GetAssembledType_CallWiredCtor ()
     {
-      var type = _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
+      var type = _pipeline.ReflectionService.GetAssembledType(typeof(DomainType));
       var instance = (DomainType) Activator.CreateInstance(type);
 
       Assert.That(instance.String, Is.EqualTo("construction"));
@@ -63,7 +63,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void GetAssembledType_PrepareAssembledTypeInstance ()
     {
-      var type = _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
+      var type = _pipeline.ReflectionService.GetAssembledType(typeof(DomainType));
 #if NETFRAMEWORK
       var instance = (DomainType) FormatterServices.GetUninitializedObject(type);
 #else

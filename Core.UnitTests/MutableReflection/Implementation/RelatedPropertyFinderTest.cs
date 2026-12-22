@@ -90,22 +90,22 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void GetBaseProperty_NoGetter ()
     {
-      var property = typeof (DomainType).GetProperty("OnlySetterOverridingProperty");
+      var property = typeof(DomainType).GetProperty("OnlySetterOverridingProperty");
 
       var result = _finder.GetBaseProperty(property);
 
-      var expected = typeof (BaseType).GetProperty("OnlySetterOverridingProperty");
+      var expected = typeof(BaseType).GetProperty("OnlySetterOverridingProperty");
       Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GetBaseProperty_NoGetter_NonPublicSetter ()
     {
-      var property = typeof (DomainType).GetProperty("OnlyNonPublicSetterOverridingProperty", BindingFlags.NonPublic | BindingFlags.Instance);
+      var property = typeof(DomainType).GetProperty("OnlyNonPublicSetterOverridingProperty", BindingFlags.NonPublic | BindingFlags.Instance);
 
       var result = _finder.GetBaseProperty(property);
 
-      var expected = typeof (BaseType).GetProperty("OnlyNonPublicSetterOverridingProperty", BindingFlags.NonPublic | BindingFlags.Instance);
+      var expected = typeof(BaseType).GetProperty("OnlyNonPublicSetterOverridingProperty", BindingFlags.NonPublic | BindingFlags.Instance);
       Assert.That(result, Is.EqualTo(expected));
     }
 

@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
           new NamedArgumentDeclaration(property, 7),
           new NamedArgumentDeclaration(field, "value"));
 
-      Assert.That(declaration.Type, Is.SameAs(typeof (DomainAttribute)));
+      Assert.That(declaration.Type, Is.SameAs(typeof(DomainAttribute)));
       Assert.That(declaration.Constructor, Is.SameAs(constructor));
       Assert.That(declaration.ConstructorArguments, Is.EqualTo(new[] {7}));
       var actualNamedArguments = declaration.NamedArguments.Select(na => new { na.MemberInfo, na.Value });
@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void Initialization_MemberDeclaringTypesAreAssignable ()
     {
       var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute());
-      var property = typeof (DomainAttribute).GetProperty("Property");
+      var property = typeof(DomainAttribute).GetProperty("Property");
 
       new CustomAttributeDeclaration(constructor, new object[0], new NamedArgumentDeclaration(property, 7));
     }
@@ -99,7 +99,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_TypeInitializer ()
     {
-      var constructor = typeof (DomainAttribute).GetConstructor(BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
+      var constructor = typeof(DomainAttribute).GetConstructor(BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
       Assert.That(
           () => new CustomAttributeDeclaration(constructor, new object[0]),
           Throws.ArgumentException

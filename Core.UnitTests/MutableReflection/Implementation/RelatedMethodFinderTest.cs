@@ -39,8 +39,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       _finder = new RelatedMethodFinder();
 
-      _methodSignature = new MethodSignature(typeof (void), Type.EmptyTypes, 0);
-      _typeToStartSearch = typeof (DomainType);
+      _methodSignature = new MethodSignature(typeof(void), Type.EmptyTypes, 0);
+      _typeToStartSearch = typeof(DomainType);
     }
 
     [Test]
@@ -64,7 +64,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void GetMostDerivedVirtualMethod_DerivedTypeMethod_NonMatchingSignature ()
     {
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.DerivedTypeMethod());
-      var signature = new MethodSignature(typeof (int), Type.EmptyTypes, 0);
+      var signature = new MethodSignature(typeof(int), Type.EmptyTypes, 0);
       Assert.That(signature, Is.Not.EqualTo(MethodSignature.Create(method)));
 
       var result = _finder.GetMostDerivedVirtualMethod(method.Name, signature, _typeToStartSearch);
@@ -77,7 +77,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var result = _finder.GetMostDerivedVirtualMethod("ProtectedDerivedTypeMethod", _methodSignature, _typeToStartSearch);
 
-      var expected = typeof (DomainType).GetMethod("ProtectedDerivedTypeMethod", BindingFlags.NonPublic | BindingFlags.Instance);
+      var expected = typeof(DomainType).GetMethod("ProtectedDerivedTypeMethod", BindingFlags.NonPublic | BindingFlags.Instance);
       Assert.That(expected, Is.Not.Null);
       Assert.That(expected.IsPublic, Is.False);
 
@@ -201,7 +201,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.VirtualMethodShadowingBaseMethod());
       Assert.That(method.IsVirtual, Is.True);
       Assert.That(method.Attributes.IsSet(MethodAttributes.NewSlot) , Is.True);
-      Assert.That(typeof (DomainTypeBase).GetMethod("VirtualMethodShadowingBaseMethod", Type.EmptyTypes), Is.Not.Null);
+      Assert.That(typeof(DomainTypeBase).GetMethod("VirtualMethodShadowingBaseMethod", Type.EmptyTypes), Is.Not.Null);
 
       var result = _finder.GetBaseMethod(method);
 
@@ -244,7 +244,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_BaseTypeMethod ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBase obj) => obj.BaseTypeMethod());
-      var shadowingCandidates = GetDeclaredMethods(typeof (DomainType));
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));
 
       var result = _finder.IsShadowed(baseDefinition, shadowingCandidates);
 
@@ -255,7 +255,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_BaseTypeMethod_NotShadowedByItself ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBase obj) => obj.BaseTypeMethod());
-      var shadowingCandidates = GetDeclaredMethods(typeof (DomainTypeBase));
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainTypeBase));
 
       var result = _finder.IsShadowed(baseDefinition, shadowingCandidates);
 
@@ -266,7 +266,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_OverridingMethod ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBase obj) => obj.OverridingMethod());
-      var shadowingCandidates = GetDeclaredMethods(typeof (DomainType));      
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));      
 
       var result = _finder.IsShadowed(baseDefinition, shadowingCandidates);
 
@@ -277,7 +277,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_VirtualMethodShadowingBaseMethod ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBase obj) => obj.VirtualMethodShadowingBaseMethod());
-      var shadowingCandidates = GetDeclaredMethods(typeof (DomainType));
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));
 
       var result = _finder.IsShadowed(baseDefinition, shadowingCandidates);
 
@@ -288,7 +288,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_NonVirtualMethodShadowingBaseMethod ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBase obj) => obj.NonVirtualMethodShadowingBaseMethod());
-      var shadowingCandidates = GetDeclaredMethods(typeof (DomainType));
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));
 
       var result = _finder.IsShadowed(baseDefinition, shadowingCandidates);
 
@@ -299,7 +299,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_ShadowingOverridenMethod ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBaseBase obj) => obj.ShadowingOverridenMethod());
-      var shadowingCandidates = GetDeclaredMethods(typeof (DomainType));
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));
 
       var result = _finder.IsShadowed(baseDefinition, shadowingCandidates);
 
@@ -310,7 +310,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_OverridingShadowingMethod ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBaseBase obj) => obj.OverridingShadowingMethod());
-      var shadowingCandidates = GetDeclaredMethods(typeof (DomainType));
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));
 
       var result = _finder.IsShadowed(baseDefinition, shadowingCandidates);
 
@@ -321,7 +321,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_VirtualMethodShadowingBaseMethod_NonMatchingSignature ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBase obj) => obj.VirtualMethodShadowingBaseMethod(7));
-      var shadowingCandidates = GetDeclaredMethods(typeof (DomainType));
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));
 
       var result = _finder.IsShadowed(baseDefinition, shadowingCandidates);
 
@@ -332,7 +332,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_UnrelatedMethod ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((UnrelatedType obj) => obj.UnrelatedMethod());
-      var shadowingCandidates = GetDeclaredMethods(typeof (DomainType));
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));
 
       var unrelatedMethod = shadowingCandidates.Single(m => m.Name == "UnrelatedMethod");
       Assert.That(MethodSignature.AreEqual(baseDefinition, unrelatedMethod), Is.True);
@@ -357,7 +357,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void GetOverride_AddedExplicitBaseDefinition ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.UnrelatedMethod());
-      var candidate = MutableMethodInfoObjectMother.Create(MutableTypeObjectMother.Create(baseType: typeof (DomainType)), attributes: MethodAttributes.Virtual);
+      var candidate = MutableMethodInfoObjectMother.Create(MutableTypeObjectMother.Create(baseType: typeof(DomainType)), attributes: MethodAttributes.Virtual);
       Assert.That(_finder.GetOverride(baseDefinition, new[] { candidate }), Is.Null);
       candidate.AddExplicitBaseDefinition(baseDefinition);
 

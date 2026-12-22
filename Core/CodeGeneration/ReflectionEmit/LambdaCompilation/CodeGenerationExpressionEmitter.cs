@@ -64,7 +64,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
     {
       ArgumentUtility.CheckNotNull(nameof(node), node);
 
-      var constructorInfo = node.Type.GetConstructor(new[] { typeof (object), typeof (IntPtr) });
+      var constructorInfo = node.Type.GetConstructor(new[] { typeof(object), typeof(IntPtr) });
 
       if (node.Method.IsStatic)
         _ilGenerator.Emit(OpCodes.Ldnull);

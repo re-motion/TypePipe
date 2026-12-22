@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.MutableReflection
 
     private void CheckConstructor (ConstructorInfo constructor)
     {
-      if (!typeof (Attribute).IsTypePipeAssignableFrom(constructor.DeclaringType))
+      if (!typeof(Attribute).IsTypePipeAssignableFrom(constructor.DeclaringType))
       {
         var message = string.Format("Type '{0}' does not derive from '{1}'.", constructor.DeclaringType.FullName, typeof(Attribute).FullName);
         throw new ArgumentException(message, nameof(constructor));

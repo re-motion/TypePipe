@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     [CLSCompliant (false)]
     public MethodBuilderDecorator (IMethodBuilder methodBuilder, IEmittableOperandProvider emittableOperandProvider)
-        : base (methodBuilder, emittableOperandProvider)
+        : base(methodBuilder, emittableOperandProvider)
     {
       _methodBuilder = methodBuilder;
     }

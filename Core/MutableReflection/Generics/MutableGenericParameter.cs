@@ -43,14 +43,14 @@ namespace Remotion.TypePipe.MutableReflection.Generics
         string name,
         string @namespace,
         GenericParameterAttributes genericParameterAttributes)
-        : base (name, @namespace, attributes: TypeAttributes.Public, genericTypeDefinition: null, typeArguments: EmptyTypes)
+        : base(name, @namespace, attributes: TypeAttributes.Public, genericTypeDefinition: null, typeArguments: EmptyTypes)
     {
       Assertion.IsTrue(position >= 0);
 
       _position = position;
       _genericParameterAttributes = genericParameterAttributes;
 
-      var baseType = genericParameterAttributes.IsSet(GenericParameterAttributes.NotNullableValueTypeConstraint) ? typeof (ValueType) : typeof (object);
+      var baseType = genericParameterAttributes.IsSet(GenericParameterAttributes.NotNullableValueTypeConstraint) ? typeof(ValueType) : typeof(object);
       SetBaseType(baseType);
     }
 
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
       var cons = constraints.ToList().AsReadOnly();
 
-      if (cons.Any(c => c.IsValueType || c == typeof (ValueType)))
+      if (cons.Any(c => c.IsValueType || c == typeof(ValueType)))
         throw new ArgumentException("A generic parameter cannot be constrained by a value type.", nameof(constraints));
 
       var baseTypes = cons.Where(c => c.IsClass && !c.IsGenericParameter).ToList();

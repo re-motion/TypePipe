@@ -37,9 +37,9 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     [SetUp]
     public void SetUp ()
     {
-      _genericTypeDefinition = typeof (GenericType<,>);
-      _typeArg1 = MutableTypeObjectMother.Create(typeof (object));
-      _typeArg2 = MutableTypeObjectMother.Create(typeof (MakeTypePipeGenericTypeTest));
+      _genericTypeDefinition = typeof(GenericType<,>);
+      _typeArg1 = MutableTypeObjectMother.Create(typeof(object));
+      _typeArg2 = MutableTypeObjectMother.Create(typeof(MakeTypePipeGenericTypeTest));
 
       _instantiation = _genericTypeDefinition.MakeTypePipeGenericType(_typeArg1, _typeArg2);
     }
@@ -64,7 +64,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     [Test]
     public void BaseType ()
     {
-      var genericBaseType = typeof (GenericBase<>);
+      var genericBaseType = typeof(GenericBase<>);
       var baseType = _instantiation.BaseType;
 
       Assertion.IsNotNull(baseType);
@@ -77,7 +77,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     [Test]
     public void Interfaces ()
     {
-      var genericIfc = typeof (IMyInterface<>);
+      var genericIfc = typeof(IMyInterface<>);
       var ifc = _instantiation.GetInterfaces().Single();
 
       Assert.That(ifc.Name, Is.EqualTo("IMyInterface`1"));
@@ -154,7 +154,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       Assert.That(evt, Is.TypeOf<EventOnTypeInstantiation>());
       Assert.That(evt.As<EventOnTypeInstantiation>().EventOnGenericType, Is.EqualTo(genericEvt));
       var evtType = evt.EventHandlerType;
-      Assert.That(evtType.GetGenericTypeDefinition(), Is.SameAs(typeof (Func<>)));
+      Assert.That(evtType.GetGenericTypeDefinition(), Is.SameAs(typeof(Func<>)));
       Assert.That(evtType.GetGenericArguments(), Is.EqualTo(new[] { _typeArg1 }));
 
       Assert.That(adder, Is.TypeOf<MethodOnTypeInstantiation>());
@@ -186,7 +186,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       var func = enumerable.GetGenericArguments().Single();
       Assert.That(func.Name, Is.EqualTo("Func`2"));
       var typeArgs = func.GetGenericArguments();
-      Assert.That(typeArgs, Is.EqualTo(new[] { typeof (int), typeof (string) }));
+      Assert.That(typeArgs, Is.EqualTo(new[] { typeof(int), typeof(string) }));
     }
 
     [Test]
@@ -205,7 +205,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       public T1 Field = default(T1);
 #pragma warning restore 169
       public GenericType (T1 t1, T2 t2) { }
-      public T1 Method (T2 t) { return default (T1); }
+      public T1 Method (T2 t) { return default(T1); }
       public T1 Property { get; set; }
       public event Func<T1> Event;
 

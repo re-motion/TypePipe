@@ -33,9 +33,9 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType => proxyType.AddMethod(
               "NewMethod",
               MethodAttributes.Public | MethodAttributes.Static,
-              typeof (Type),
+              typeof(Type),
               ParameterDeclaration.None,
-              ctx => Expression.Constant(proxyType, typeof (Type))));
+              ctx => Expression.Constant(proxyType, typeof(Type))));
 
       var result = type.InvokeMember("NewMethod", BindingFlags.InvokeMethod | BindingFlags.Public | BindingFlags.Static, null, null, null);
 
@@ -48,14 +48,14 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var addedField = proxyType.AddField("_newField", FieldAttributes.Private, typeof (string));
+            var addedField = proxyType.AddField("_newField", FieldAttributes.Private, typeof(string));
             var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
             var addedMethod = proxyType.GetOrAddOverride(baseMethod);
 
             proxyType.AddMethod(
                 "NewMethod",
                 MethodAttributes.Public,
-                typeof (void),
+                typeof(void),
                 ParameterDeclaration.None,
                 // Without reflection method calls it would like this.
                 // ctx => Expression.Assign (Expression.Field (ctx.This, newMutableField), Expression.Call (ctx.This, existingMutableMethod))
@@ -64,8 +64,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                     // TODO 4907
                     // TODO: ctx.GetMutableFieldReference (newMutableField),
                     Expression.Call(
-                        Expression.Constant(addedField.DeclaringType, typeof (Type)),
-                        typeof (Type).GetMethod("GetField", new[] { typeof (string), typeof (BindingFlags) }),
+                        Expression.Constant(addedField.DeclaringType, typeof(Type)),
+                        typeof(Type).GetMethod("GetField", new[] { typeof(string), typeof(BindingFlags) }),
                         Expression.Constant(addedField.Name),
                         Expression.Constant(BindingFlags.Instance | BindingFlags.NonPublic)),
                     //Expression.Constant (newMutableField),
@@ -75,11 +75,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                     Expression.Call(
                         // 4907
                         // TODO: ctx.GetMutableMethodReference (existingMutableMethod),
-                        Expression.Constant(addedMethod, typeof (MethodInfo)),
+                        Expression.Constant(addedMethod, typeof(MethodInfo)),
                         "Invoke",
                         Type.EmptyTypes,
                         ctx.This,
-                        Expression.Constant(null, typeof (object[])))
+                        Expression.Constant(null, typeof(object[])))
                     )
                 );
           });

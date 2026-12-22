@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
         IParticipantState participantState,
         Type requestedType,
         MutableType proxyType)
-        : base (mutableTypeFactory, participantConfigurationID, participantState)
+        : base(mutableTypeFactory, participantConfigurationID, participantState)
     {
       ArgumentUtility.CheckNotNull(nameof(requestedType), requestedType);
       ArgumentUtility.CheckNotNull(nameof(proxyType), proxyType);

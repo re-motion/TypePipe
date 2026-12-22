@@ -82,7 +82,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 "GenericMethod",
                 MethodAttributes.Public,
                 new[] { new GenericParameterDeclaration("T") },
-                ctx => typeof (IEnumerable<>).MakeTypePipeGenericType(ctx.GenericParameters[0]),
+                ctx => typeof(IEnumerable<>).MakeTypePipeGenericType(ctx.GenericParameters[0]),
                 ctx => ParameterDeclaration.None,
                 ctx => Expression.Call(genericMethodDefinition.MakeTypePipeGenericMethod(ctx.GenericParameters[0])));
 

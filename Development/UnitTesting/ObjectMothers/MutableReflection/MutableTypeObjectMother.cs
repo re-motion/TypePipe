@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         IMutableMemberFactory mutableMemberFactory = null,
         bool copyCtorsFromBase = false)
     {
-      baseType = baseType ?? typeof (UnspecifiedType);
+      baseType = baseType ?? typeof(UnspecifiedType);
       // Declaring type stays null.
 
       memberSelector = memberSelector ?? new MemberSelector(new BindingFlagsEvaluator());

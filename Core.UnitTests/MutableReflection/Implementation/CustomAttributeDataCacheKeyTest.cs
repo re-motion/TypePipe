@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void IsStruct_ForPerformance ()
     {
-      Assert.That(typeof (CustomAttributeDataCacheKey).IsValueType, Is.True);
+      Assert.That(typeof(CustomAttributeDataCacheKey).IsValueType, Is.True);
     }
 
     [Test]

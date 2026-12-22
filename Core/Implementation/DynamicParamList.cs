@@ -28,52 +28,52 @@ namespace Remotion.TypePipe.Implementation
   {
     private static readonly Type[] s_funcTypes =
     {
-        typeof (Func<>),
-        typeof (Func<,>),
-        typeof (Func<,,>),
-        typeof (Func<,,,>),
-        typeof (Func<,,,,>),
-        typeof (Func<,,,,,>),
-        typeof (Func<,,,,,,>),
-        typeof (Func<,,,,,,,>),
-        typeof (Func<,,,,,,,,>),
-        typeof (Func<,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,,,,,,,,,>),
-        typeof (Func<,,,,,,,,,,,,,,,,,,,,>)
+        typeof(Func<>),
+        typeof(Func<,>),
+        typeof(Func<,,>),
+        typeof(Func<,,,>),
+        typeof(Func<,,,,>),
+        typeof(Func<,,,,,>),
+        typeof(Func<,,,,,,>),
+        typeof(Func<,,,,,,,>),
+        typeof(Func<,,,,,,,,>),
+        typeof(Func<,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,,,,,,,,,>),
+        typeof(Func<,,,,,,,,,,,,,,,,,,,,>)
     };
 
     private static readonly Type[] s_actionTypes =
     {
-        typeof (Action),
-        typeof (Action<>),
-        typeof (Action<,>),
-        typeof (Action<,,>),
-        typeof (Action<,,,>),
-        typeof (Action<,,,,>),
-        typeof (Action<,,,,,>),
-        typeof (Action<,,,,,,>),
-        typeof (Action<,,,,,,,>),
-        typeof (Action<,,,,,,,,>),
-        typeof (Action<,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,,,,,,,,,>),
-        typeof (Action<,,,,,,,,,,,,,,,,,,,>)
+        typeof(Action),
+        typeof(Action<>),
+        typeof(Action<,>),
+        typeof(Action<,,>),
+        typeof(Action<,,,>),
+        typeof(Action<,,,,>),
+        typeof(Action<,,,,,>),
+        typeof(Action<,,,,,,>),
+        typeof(Action<,,,,,,,>),
+        typeof(Action<,,,,,,,,>),
+        typeof(Action<,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,,,,,,,,,>),
+        typeof(Action<,,,,,,,,,,,,,,,,,,,>)
     };
 
     static DynamicParamList ()
@@ -111,7 +111,7 @@ namespace Remotion.TypePipe.Implementation
 
         var typeArguments = new Type[_parameterTypes.Length + 1];
         _parameterTypes.CopyTo(typeArguments, 0);
-        typeArguments[_parameterTypes.Length] = typeof (object);
+        typeArguments[_parameterTypes.Length] = typeof(object);
 
         var openType = s_funcTypes[_parameterTypes.Length];
 
@@ -133,7 +133,7 @@ namespace Remotion.TypePipe.Implementation
         }
 
         if (_parameterTypes.Length == 0)
-          return typeof (Action);
+          return typeof(Action);
 
         var openType = s_actionTypes[_parameterTypes.Length];
         return openType.MakeGenericType(_parameterTypes);

@@ -34,12 +34,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<object>); }
+      get { return typeof(Func<object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action); }
+      get { return typeof(Action); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -102,12 +102,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, object>); }
+      get { return typeof(Func<A1, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1>); }
+      get { return typeof(Action<A1>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -146,7 +146,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1) };
+      return new Type[] { typeof(A1) };
     }
 
     public override object[] GetParameterValues ()
@@ -172,12 +172,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, object>); }
+      get { return typeof(Func<A1, A2, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2>); }
+      get { return typeof(Action<A1, A2>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -216,7 +216,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2) };
+      return new Type[] { typeof(A1), typeof(A2) };
     }
 
     public override object[] GetParameterValues ()
@@ -244,12 +244,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, object>); }
+      get { return typeof(Func<A1, A2, A3, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3>); }
+      get { return typeof(Action<A1, A2, A3>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -288,7 +288,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3) };
     }
 
     public override object[] GetParameterValues ()
@@ -318,12 +318,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4>); }
+      get { return typeof(Action<A1, A2, A3, A4>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -362,7 +362,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4) };
     }
 
     public override object[] GetParameterValues ()
@@ -394,12 +394,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -438,7 +438,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5) };
     }
 
     public override object[] GetParameterValues ()
@@ -472,12 +472,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -516,7 +516,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6) };
     }
 
     public override object[] GetParameterValues ()
@@ -552,12 +552,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -596,7 +596,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7) };
     }
 
     public override object[] GetParameterValues ()
@@ -634,12 +634,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -678,7 +678,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8) };
     }
 
     public override object[] GetParameterValues ()
@@ -718,12 +718,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -762,7 +762,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9) };
     }
 
     public override object[] GetParameterValues ()
@@ -804,12 +804,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -848,7 +848,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10) };
     }
 
     public override object[] GetParameterValues ()
@@ -892,12 +892,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -936,7 +936,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11) };
     }
 
     public override object[] GetParameterValues ()
@@ -982,12 +982,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -1026,7 +1026,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11), typeof (A12) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11), typeof(A12) };
     }
 
     public override object[] GetParameterValues ()
@@ -1074,12 +1074,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -1118,7 +1118,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11), typeof (A12), typeof (A13) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11), typeof(A12), typeof(A13) };
     }
 
     public override object[] GetParameterValues ()
@@ -1168,12 +1168,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -1212,7 +1212,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11), typeof (A12), typeof (A13), typeof (A14) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11), typeof(A12), typeof(A13), typeof(A14) };
     }
 
     public override object[] GetParameterValues ()
@@ -1264,12 +1264,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -1308,7 +1308,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11), typeof (A12), typeof (A13), typeof (A14), typeof (A15) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11), typeof(A12), typeof(A13), typeof(A14), typeof(A15) };
     }
 
     public override object[] GetParameterValues ()
@@ -1362,12 +1362,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -1406,7 +1406,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11), typeof (A12), typeof (A13), typeof (A14), typeof (A15), typeof (A16) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11), typeof(A12), typeof(A13), typeof(A14), typeof(A15), typeof(A16) };
     }
 
     public override object[] GetParameterValues ()
@@ -1462,12 +1462,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -1506,7 +1506,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11), typeof (A12), typeof (A13), typeof (A14), typeof (A15), typeof (A16), typeof (A17) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11), typeof(A12), typeof(A13), typeof(A14), typeof(A15), typeof(A16), typeof(A17) };
     }
 
     public override object[] GetParameterValues ()
@@ -1564,12 +1564,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -1608,7 +1608,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11), typeof (A12), typeof (A13), typeof (A14), typeof (A15), typeof (A16), typeof (A17), typeof (A18) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11), typeof(A12), typeof(A13), typeof(A14), typeof(A15), typeof(A16), typeof(A17), typeof(A18) };
     }
 
     public override object[] GetParameterValues ()
@@ -1668,12 +1668,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -1712,7 +1712,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11), typeof (A12), typeof (A13), typeof (A14), typeof (A15), typeof (A16), typeof (A17), typeof (A18), typeof (A19) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11), typeof(A12), typeof(A13), typeof(A14), typeof(A15), typeof(A16), typeof(A17), typeof(A18), typeof(A19) };
     }
 
     public override object[] GetParameterValues ()
@@ -1774,12 +1774,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type FuncType
     {
-      get { return typeof (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, object>); }
+      get { return typeof(Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, object>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20>); }
+      get { return typeof(Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -1818,7 +1818,7 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { typeof (A1), typeof (A2), typeof (A3), typeof (A4), typeof (A5), typeof (A6), typeof (A7), typeof (A8), typeof (A9), typeof (A10), typeof (A11), typeof (A12), typeof (A13), typeof (A14), typeof (A15), typeof (A16), typeof (A17), typeof (A18), typeof (A19), typeof (A20) };
+      return new Type[] { typeof(A1), typeof(A2), typeof(A3), typeof(A4), typeof(A5), typeof(A6), typeof(A7), typeof(A8), typeof(A9), typeof(A10), typeof(A11), typeof(A12), typeof(A13), typeof(A14), typeof(A15), typeof(A16), typeof(A17), typeof(A18), typeof(A19), typeof(A20) };
     }
 
     public override object[] GetParameterValues ()

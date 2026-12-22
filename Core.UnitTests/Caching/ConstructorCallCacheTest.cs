@@ -22,7 +22,7 @@ namespace Remotion.TypePipe.UnitTests.Caching
 
     private IDictionary<ConstructionKey, Delegate> _constructorCalls;
 
-    private readonly Type _assembledType = typeof (AssembledType);
+    private readonly Type _assembledType = typeof(AssembledType);
     private readonly Delegate _generatedCtorCall = new Func<int>(() => 7);
     private Type _delegateType;
     private bool _allowNonPublic;

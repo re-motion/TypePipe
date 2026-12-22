@@ -59,11 +59,11 @@ namespace Remotion.TypePipe.UnitTests.StrongNaming
     [Test]
     public void IsStrongNamed_Generic ()
     {
-      var type = typeof (IList<Lazy<IParticipant>>);
+      var type = typeof(IList<Lazy<IParticipant>>);
       var fakeResult = BooleanObjectMother.GetRandomBoolean();
-      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeof (IList<>).Assembly)).Returns(true).Verifiable();
-      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeof (Lazy<>).Assembly)).Returns(true).Verifiable();
-      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeof (IParticipant).Assembly)).Returns(fakeResult).Verifiable();
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeof(IList<>).Assembly)).Returns(true).Verifiable();
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeof(Lazy<>).Assembly)).Returns(true).Verifiable();
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeof(IParticipant).Assembly)).Returns(fakeResult).Verifiable();
 
       var result = _analyzer.IsStrongNamed(type);
 
@@ -74,7 +74,7 @@ namespace Remotion.TypePipe.UnitTests.StrongNaming
     [Test]
     public void IsStrongNamed_CacheUsesReferenceEquality ()
     {
-      var type = typeof (object);
+      var type = typeof(object);
       var proxyType = MutableTypeObjectMother.Create(baseType: type, memberSelector: null);
       _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(type.Assembly)).Returns(true).Verifiable();
       _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(proxyType.Assembly)).Returns(true).Verifiable();

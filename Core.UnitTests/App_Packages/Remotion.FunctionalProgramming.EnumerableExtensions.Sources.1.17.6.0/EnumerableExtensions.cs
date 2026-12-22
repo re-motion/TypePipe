@@ -100,7 +100,7 @@ namespace Remotion.FunctionalProgramming
       ArgumentUtility.CheckNotNull(nameof(source), source);
       ArgumentUtility.CheckNotNull(nameof(createEmptySequenceException), createEmptySequenceException);
 
-      TSource result = default (TSource);
+      TSource result = default(TSource);
       bool isElementFound = false;
       foreach (TSource current in source)
       {
@@ -138,7 +138,7 @@ namespace Remotion.FunctionalProgramming
       ArgumentUtility.CheckNotNull(nameof(predicate), predicate);
       ArgumentUtility.CheckNotNull(nameof(createNoMatchingElementException), createNoMatchingElementException);
 
-      TSource result = default (TSource);
+      TSource result = default(TSource);
       bool isElementFound = false;
       foreach (TSource current in source)
       {
@@ -395,7 +395,7 @@ namespace Remotion.FunctionalProgramming
       using (var enumerator = source.GetEnumerator())
       {
         if (!enumerator.MoveNext())
-          return default (TSource);
+          return default(TSource);
 
         var element = enumerator.Current;
         if (enumerator.MoveNext())

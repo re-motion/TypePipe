@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void InitializationSemantics ()
     {
-      Assert.That(_initialization.Semantics.Type, Is.SameAs(typeof (InitializationSemantics)));
+      Assert.That(_initialization.Semantics.Type, Is.SameAs(typeof(InitializationSemantics)));
       Assert.That(_initialization.Semantics.Name, Is.EqualTo("initializationSemantics"));
     }
 

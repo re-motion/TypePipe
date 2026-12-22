@@ -35,8 +35,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       var participant = CreateParticipant(
           ctx =>
           {
-            if (ctx.RequestedType == typeof (RequestedType1))
-              ctx.CreateAdditionalType(new object(), "AdditionalType", "MyNs", TypeAttributes.Class, typeof (object));
+            if (ctx.RequestedType == typeof(RequestedType1))
+              ctx.CreateAdditionalType(new object(), "AdditionalType", "MyNs", TypeAttributes.Class, typeof(object));
           });
 
       _pipeline = CreatePipeline(participant);
@@ -46,18 +46,18 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void ServiceMethods ()
     {
-      var assembledType1 = _reflectionService.GetAssembledType(typeof (RequestedType1));
+      var assembledType1 = _reflectionService.GetAssembledType(typeof(RequestedType1));
       var assembledType2 = _pipeline.Create<RequestedType2>().GetType();
       var otherGeneratedType = assembledType1.Assembly.GetType("MyNs.AdditionalType");
-      var unrelatedType = typeof (Random);
+      var unrelatedType = typeof(Random);
 
       Assert.That(_reflectionService.IsAssembledType(assembledType1), Is.True);
       Assert.That(_reflectionService.IsAssembledType(assembledType2), Is.True);
       Assert.That(_reflectionService.IsAssembledType(otherGeneratedType), Is.False);
       Assert.That(_reflectionService.IsAssembledType(unrelatedType), Is.False);
 
-      Assert.That(_reflectionService.GetRequestedType(assembledType1), Is.SameAs(typeof (RequestedType1)));
-      Assert.That(_reflectionService.GetRequestedType(assembledType2), Is.SameAs(typeof (RequestedType2)));
+      Assert.That(_reflectionService.GetRequestedType(assembledType1), Is.SameAs(typeof(RequestedType1)));
+      Assert.That(_reflectionService.GetRequestedType(assembledType2), Is.SameAs(typeof(RequestedType2)));
 
       var message1 = "The argument type 'AdditionalType' is not an assembled type.";
       var message2 = "The argument type 'Random' is not an assembled type.";
@@ -68,9 +68,9 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void GetAssembledType_ViaTypeIDForRequestedType ()
     {
-      var assembledType = _reflectionService.GetAssembledType(typeof (RequestedType1));
-      var typeID = _reflectionService.GetTypeIDForRequestedType(typeof (RequestedType1));
-      Assert.That(typeID.RequestedType, Is.SameAs(typeof (RequestedType1)));
+      var assembledType = _reflectionService.GetAssembledType(typeof(RequestedType1));
+      var typeID = _reflectionService.GetTypeIDForRequestedType(typeof(RequestedType1));
+      Assert.That(typeID.RequestedType, Is.SameAs(typeof(RequestedType1)));
 
       var type1 = _reflectionService.GetAssembledType(typeID);
       var type2 = _reflectionService.InstantiateAssembledType(typeID, ParamList.Empty, false).GetType();
@@ -82,9 +82,9 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void GetAssembledType_ViaTypeIDForAssembledType ()
     {
-      var assembledType = _reflectionService.GetAssembledType(typeof (RequestedType1));
+      var assembledType = _reflectionService.GetAssembledType(typeof(RequestedType1));
       var typeID = _reflectionService.GetTypeIDForAssembledType(assembledType);
-      Assert.That(typeID.RequestedType, Is.SameAs(typeof (RequestedType1)));
+      Assert.That(typeID.RequestedType, Is.SameAs(typeof(RequestedType1)));
 
       var type1 = _reflectionService.GetAssembledType(typeID);
       var type2 = _reflectionService.InstantiateAssembledType(typeID, ParamList.Empty, false).GetType();
@@ -100,9 +100,9 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       var equivalentReflectionService =  pipelineFactory.Create(_pipeline.ParticipantConfigurationID, new ModifyingParticipant()).ReflectionService;
       var otherReflectionService =  pipelineFactory.Create("other id", new ModifyingParticipant()).ReflectionService;
 
-      var assembledType1 = _reflectionService.GetAssembledType(typeof (RequestedType1));
-      var assembledType2 = equivalentReflectionService.GetAssembledType(typeof (RequestedType1));
-      var assembledType3 = otherReflectionService.GetAssembledType(typeof (RequestedType1));
+      var assembledType1 = _reflectionService.GetAssembledType(typeof(RequestedType1));
+      var assembledType2 = equivalentReflectionService.GetAssembledType(typeof(RequestedType1));
+      var assembledType3 = otherReflectionService.GetAssembledType(typeof(RequestedType1));
 
       var instance1 = _reflectionService.InstantiateAssembledType(assembledType1, ParamList.Empty, false);
       var instance2 = _reflectionService.InstantiateAssembledType(assembledType2, ParamList.Empty, false);

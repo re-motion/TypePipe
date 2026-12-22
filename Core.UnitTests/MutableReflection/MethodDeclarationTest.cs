@@ -42,15 +42,15 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
           context,
           "TRet",
           GenericParameterAttributes.DefaultConstructorConstraint,
-          expectedConstraints: new[] { typeof (IDisposable) });
+          expectedConstraints: new[] { typeof(IDisposable) });
       GenericParameterDeclarationTest.CheckGenericParameter(
           decl.GenericParameters[1],
           context,
           "TArg",
           GenericParameterAttributes.None,
-          typeof (List<>).MakeGenericType(context.GenericParameters[1]),
+          typeof(List<>).MakeGenericType(context.GenericParameters[1]),
           context.GenericParameters[0],
-          typeof (IList<>).MakeGenericType(context.GenericParameters[1]));
+          typeof(IList<>).MakeGenericType(context.GenericParameters[1]));
       GenericParameterDeclarationTest.CheckGenericParameter(
           decl.GenericParameters[2],
           context,
@@ -62,7 +62,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       var parameters = decl.ParameterProvider(context).ToList();
       Assert.That(parameters, Has.Count.EqualTo(2));
-      ParameterDeclarationTest.CheckParameter(parameters[0], typeof (int).MakeByRefType(), "i", ParameterAttributes.Out);
+      ParameterDeclarationTest.CheckParameter(parameters[0], typeof(int).MakeByRefType(), "i", ParameterAttributes.Out);
       ParameterDeclarationTest.CheckParameter(parameters[1], context.GenericParameters[1], "t", ParameterAttributes.None);
     }
 
@@ -83,7 +83,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
         where TValue : struct
     {
       i = 7;
-      return default (TRet);
+      return default(TRet);
     }
   }
 }

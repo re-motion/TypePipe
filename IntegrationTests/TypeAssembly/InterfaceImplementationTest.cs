@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            proxyType.AddInterface(typeof (IAddedInterface));
+            proxyType.AddInterface(typeof(IAddedInterface));
             var method = proxyType.GetOrAddImplementation(interfaceMethod);
             method.SetBody(
                 ctx =>
@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            proxyType.AddInterface(typeof (IAddedInterfaceWithGenericMethod));
+            proxyType.AddInterface(typeof(IAddedInterfaceWithGenericMethod));
             var mutableMethod = proxyType.GetOrAddImplementation(interfaceMethod);
 
             Assert.That(mutableMethod.BaseMethod, Is.Null);
@@ -69,7 +69,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var mutableGenericParameter = mutableMethod.MutableGenericParameters.Single();
             Assert.That(mutableGenericParameter.Name, Is.EqualTo("TPar"));
             Assert.That(mutableGenericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
-            Assert.That(mutableGenericParameter.GetGenericParameterConstraints(), Is.EqualTo(new[] { typeof (IDisposable) }));
+            Assert.That(mutableGenericParameter.GetGenericParameterConstraints(), Is.EqualTo(new[] { typeof(IDisposable) }));
 
             mutableMethod.SetBody(
                 ctx =>
@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(method.GetBaseDefinition(), Is.SameAs(method));
       Assert.That(method.IsGenericMethodDefinition, Is.True);
       var genericParameter = method.GetGenericArguments().Single();
-      Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EquivalentTo(new[] { typeof (object), typeof (IDisposable) }));
+      Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EquivalentTo(new[] { typeof(object), typeof(IDisposable) }));
       Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
 
       var instance = (IAddedInterfaceWithGenericMethod) Activator.CreateInstance(type);
@@ -102,10 +102,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType =>
           {
             proxyType.AddMethod(
-                "NonPublicCandidate", MethodAttributes.Assembly | MethodAttributes.Virtual, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty());
-            proxyType.AddMethod("NonVirtualCandidate", MethodAttributes.Public, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty());
+                "NonPublicCandidate", MethodAttributes.Assembly | MethodAttributes.Virtual, typeof(void), ParameterDeclaration.None, ctx => Expression.Empty());
+            proxyType.AddMethod("NonVirtualCandidate", MethodAttributes.Public, typeof(void), ParameterDeclaration.None, ctx => Expression.Empty());
 
-            proxyType.AddInterface(typeof (IInvalidCandidates));
+            proxyType.AddInterface(typeof(IInvalidCandidates));
 
             var messageFormat = "Interface method '{0}' cannot be implemented because a method with equal name and signature already exists. "
                                 + "Use AddExplicitOverride to create an explicit implementation.";
@@ -251,7 +251,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     public class DomainTypeBase : IBaseInterface
     {
       public virtual string BaseMethod () { return "DomainTypeBase.BaseMethod"; }
-      public virtual string GenericBaseMethod<T> () { return "DomainType.GenericBaseMethod " + typeof (T).Name; }
+      public virtual string GenericBaseMethod<T> () { return "DomainType.GenericBaseMethod " + typeof(T).Name; }
       public virtual string ShadowedBaseMethod () { return "DomainTypeBase.ShadowedBaseMethod"; }
 
       void IBaseInterface.ExplicitlyImplemented () { }
@@ -260,7 +260,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     public class DomainType : DomainTypeBase, IDomainInterface
     {
       public virtual string Method () { return "DomainType.Method"; }
-      public virtual string GenericMethod<T> () { return "DomainType.GenericMethod " + typeof (T).Name; }
+      public virtual string GenericMethod<T> () { return "DomainType.GenericMethod " + typeof(T).Name; }
 
       void IDomainInterface.ExplicitlyImplemented () { }
 

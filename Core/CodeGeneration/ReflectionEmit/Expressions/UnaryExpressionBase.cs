@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
     private readonly Expression _operand;
 
     protected UnaryExpressionBase (Expression operand, Type type)
-        : base (type)
+        : base(type)
     {
       ArgumentUtility.CheckNotNull(nameof(operand), operand);
 

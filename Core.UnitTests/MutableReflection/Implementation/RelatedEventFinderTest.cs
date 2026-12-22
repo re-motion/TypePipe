@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void GetBaseEvent_NoBaseMethod ()
     {
-      var @event = typeof (BaseBaseType).GetEvent("OverridingEvent");
+      var @event = typeof(BaseBaseType).GetEvent("OverridingEvent");
 
       var result = _finder.GetBaseEvent(@event);
 
@@ -46,18 +46,18 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void GetBaseEvent_Overridden ()
     {
-      var @event = typeof (DomainType).GetEvent("OverridingEvent");
+      var @event = typeof(DomainType).GetEvent("OverridingEvent");
 
       var result = _finder.GetBaseEvent(@event);
 
-      var expected = typeof (BaseType).GetEvent("OverridingEvent");
+      var expected = typeof(BaseType).GetEvent("OverridingEvent");
       Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GetBaseEvent_Shadowed ()
     {
-      var @event = typeof (DomainType).GetEvent("ShadowingEvent");
+      var @event = typeof(DomainType).GetEvent("ShadowingEvent");
 
       var result = _finder.GetBaseEvent(@event);
 
@@ -67,22 +67,22 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void GetBaseEvent_SkippingMiddleClass ()
     {
-      var @event = typeof (DomainType).GetEvent("OverridingEventSkippingMiddleClass");
+      var @event = typeof(DomainType).GetEvent("OverridingEventSkippingMiddleClass");
 
       var result = _finder.GetBaseEvent(@event);
 
-      var expected = typeof (BaseBaseType).GetEvent("OverridingEventSkippingMiddleClass");
+      var expected = typeof(BaseBaseType).GetEvent("OverridingEventSkippingMiddleClass");
       Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GetBaseEvent_NonPublic ()
     {
-      var @event = typeof (DomainType).GetEvent("NonPublicOverridingEvent", BindingFlags.Instance | BindingFlags.NonPublic);
+      var @event = typeof(DomainType).GetEvent("NonPublicOverridingEvent", BindingFlags.Instance | BindingFlags.NonPublic);
 
       var result = _finder.GetBaseEvent(@event);
 
-      var expected = typeof (BaseType).GetEvent("NonPublicOverridingEvent", BindingFlags.Instance | BindingFlags.NonPublic);
+      var expected = typeof(BaseType).GetEvent("NonPublicOverridingEvent", BindingFlags.Instance | BindingFlags.NonPublic);
       Assert.That(result, Is.EqualTo(expected));
     }
 

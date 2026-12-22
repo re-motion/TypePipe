@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.MutableReflection
         MutableMethodInfo addMethod,
         MutableMethodInfo removeMethod,
         MutableMethodInfo raiseMethod)
-        : base (declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
+        : base(declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
     {
     }
 

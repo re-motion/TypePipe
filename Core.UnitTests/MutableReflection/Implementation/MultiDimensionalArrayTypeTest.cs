@@ -53,8 +53,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var expectedInterfaces =
           new[]
           {
-              typeof (ICloneable), typeof (IList), typeof (ICollection), typeof (IEnumerable), typeof (IStructuralComparable),
-              typeof (IStructuralEquatable)
+              typeof(ICloneable), typeof(IList), typeof(ICollection), typeof(IEnumerable), typeof(IStructuralComparable),
+              typeof(IStructuralEquatable)
           };
 
       var result = _type.GetInterfaces();

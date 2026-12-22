@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
 
       _parameter = new MutableGenericParameter(_position, _name, _namespace, _genericParameterAttributes);
 
-      _baseTypeConstraint = typeof (DomainType);
+      _baseTypeConstraint = typeof(DomainType);
       _interfaceConstraint = ReflectionObjectMother.GetSomeInterfaceType();
 
       _constrainedParameter = MutableGenericParameterObjectMother.Create(constraints: new[] { _baseTypeConstraint, _interfaceConstraint }.AsOneTime());
@@ -74,7 +74,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
       Assert.That(_parameter.Attributes, Is.EqualTo(TypeAttributes.AutoLayout | TypeAttributes.AnsiClass | TypeAttributes.Class | TypeAttributes.Public));
       Assert.That(_parameter.IsGenericType, Is.False);
       Assert.That(_parameter.GenericParameterAttributes, Is.EqualTo(_genericParameterAttributes));
-      Assert.That(_parameter.BaseType, Is.SameAs(typeof (object)));
+      Assert.That(_parameter.BaseType, Is.SameAs(typeof(object)));
       Assert.That(_parameter.GetInterfaces(), Is.Empty);
     }
 
@@ -82,7 +82,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     public void Initialization_ValueType ()
     {
       var parameter = MutableGenericParameterObjectMother.Create(genericParameterAttributes: GenericParameterAttributes.NotNullableValueTypeConstraint);
-      Assert.That(parameter.BaseType, Is.SameAs(typeof (ValueType)));
+      Assert.That(parameter.BaseType, Is.SameAs(typeof(ValueType)));
     }
 
     [Test]
@@ -131,14 +131,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [Test]
     public void SetGenericParameterConstraints_BaseAndInterfaceConstraints ()
     {
-      Assert.That(_parameter.BaseType, Is.SameAs(typeof (object)));
+      Assert.That(_parameter.BaseType, Is.SameAs(typeof(object)));
       Assert.That(_parameter.GetInterfaces(), Is.Empty);
       Assert.That(_parameter.GetGenericParameterConstraints(), Is.Empty);
 
       _parameter.SetGenericParameterConstraints(new[] { _baseTypeConstraint, _interfaceConstraint }.AsOneTime());
 
       Assert.That(_parameter.BaseType, Is.SameAs(_baseTypeConstraint));
-      Assert.That(_parameter.GetInterfaces(), Is.EqualTo(new[] { _interfaceConstraint, typeof (IDomainInterface) }));
+      Assert.That(_parameter.GetInterfaces(), Is.EqualTo(new[] { _interfaceConstraint, typeof(IDomainInterface) }));
       Assert.That(_parameter.GetGenericParameterConstraints(), Is.EqualTo(new[] { _baseTypeConstraint, _interfaceConstraint }));
     }
 
@@ -147,7 +147,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       _parameter.SetGenericParameterConstraints(Type.EmptyTypes);
 
-      Assert.That(_parameter.BaseType, Is.SameAs(typeof (object)));
+      Assert.That(_parameter.BaseType, Is.SameAs(typeof(object)));
     }
 
     [Test]
@@ -158,7 +158,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
 
       _parameter.SetGenericParameterConstraints(new[] { genericParameter });
 
-      Assert.That(_parameter.BaseType, Is.SameAs(typeof (object)));
+      Assert.That(_parameter.BaseType, Is.SameAs(typeof(object)));
     }
 
     [Test]
@@ -170,7 +170,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
           () => _parameter.SetGenericParameterConstraints(new[] { ReflectionObjectMother.GetSomeValueType() }),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
       Assert.That(
-          () => _parameter.SetGenericParameterConstraints(new[] { typeof (ValueType) }),
+          () => _parameter.SetGenericParameterConstraints(new[] { typeof(ValueType) }),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
     }
 
@@ -199,11 +199,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute));
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute));
       _parameter.AddCustomAttribute(declaration);
 
       Assert.That(_parameter.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
-      Assert.That(_parameter.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_parameter.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof(ObsoleteAttribute) }));
     }
 
     [Test]
@@ -211,16 +211,16 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       Assert.That(_constrainedParameter.GetGenericParameterConstraints(), Contains.Item(_baseTypeConstraint));
 
-      Assert.That(_constrainedParameter.GetAllInterfaces(), Is.EqualTo(new[] { _interfaceConstraint, typeof (IDomainInterface) }));
+      Assert.That(_constrainedParameter.GetAllInterfaces(), Is.EqualTo(new[] { _interfaceConstraint, typeof(IDomainInterface) }));
     }
 
     [Test]
     public void GetAllInterfaces_Distinct ()
     {
-      Assert.That(_baseTypeConstraint.GetInterfaces(), Contains.Item(typeof (IDomainInterface)));
-      _parameter.SetGenericParameterConstraints(new[] { _baseTypeConstraint, typeof (IDomainInterface) });
+      Assert.That(_baseTypeConstraint.GetInterfaces(), Contains.Item(typeof(IDomainInterface)));
+      _parameter.SetGenericParameterConstraints(new[] { _baseTypeConstraint, typeof(IDomainInterface) });
 
-      Assert.That(_parameter.GetAllInterfaces(), Is.EqualTo(new[] { typeof (IDomainInterface) }));
+      Assert.That(_parameter.GetAllInterfaces(), Is.EqualTo(new[] { typeof(IDomainInterface) }));
     }
 
     [Test]
@@ -230,13 +230,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
 
       var field = NormalizingMemberInfoFromExpressionUtility.GetField((DomainType obj) => obj.Field);
       Assert.That(result, Has.Member(field));
-      Assert.That(result, Is.EquivalentTo(typeof (DomainType).GetFields(c_allMembers)));
+      Assert.That(result, Is.EquivalentTo(typeof(DomainType).GetFields(c_allMembers)));
     }
 
     [Test]
     public void GetAllConstructors ()
     {
-      Assert.That(typeof (DomainType).GetConstructors(), Is.Not.Empty);
+      Assert.That(typeof(DomainType).GetConstructors(), Is.Not.Empty);
 
       Assert.That(_constrainedParameter.GetAllConstructors(), Is.Empty);
     }
@@ -259,7 +259,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
 
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
       Assert.That(result, Has.Member(method));
-      Assert.That(result, Is.EquivalentTo(typeof (DomainType).GetMethods(c_allMembers)));
+      Assert.That(result, Is.EquivalentTo(typeof(DomainType).GetMethods(c_allMembers)));
     }
 
     [Test]
@@ -276,7 +276,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       var result = _constrainedParameter.GetAllEvents();
 
-      var event_ = typeof (DomainType).GetEvent("Event");
+      var event_ = typeof(DomainType).GetEvent("Event");
       Assert.That(result, Is.EqualTo(new[] { event_ }));
     }
 

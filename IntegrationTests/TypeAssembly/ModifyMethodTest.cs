@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var mutableMethod = proxyType.GetOrAddOverride(typeof (DomainType).GetMethod("PublicVirtualMethod"));
+            var mutableMethod = proxyType.GetOrAddOverride(typeof(DomainType).GetMethod("PublicVirtualMethod"));
             mutableMethod.SetBody(ctx => ctx.InvokePreviousBodyWithArguments(Expression.Multiply(Expression.Constant(2), ctx.Parameters[0])));
           });
 
@@ -50,11 +50,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var mutableMethod = proxyType.GetOrAddOverride(typeof (DomainType).GetMethod("MethodWithOutAndRefParameters"));
+            var mutableMethod = proxyType.GetOrAddOverride(typeof(DomainType).GetMethod("MethodWithOutAndRefParameters"));
             mutableMethod.SetBody(
                 ctx =>
                 {
-                  var tempLocal = Expression.Variable(typeof (int), "temp");
+                  var tempLocal = Expression.Variable(typeof(int), "temp");
                   return Expression.Block(
                       new[] { tempLocal },
                       Expression.Assign(tempLocal, Expression.Multiply(ctx.Parameters[0], Expression.Constant(3))),
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var method = typeof (DomainType).GetMethod("ProtectedVirtualMethod", BindingFlags.NonPublic | BindingFlags.Instance);
+            var method = typeof(DomainType).GetMethod("ProtectedVirtualMethod", BindingFlags.NonPublic | BindingFlags.Instance);
             var mutableMethod = proxyType.GetOrAddOverride(method);
             mutableMethod.SetBody(
                 ctx => ExpressionHelper.StringConcat(Expression.Constant("hello "), Expression.Call(ctx.PreviousBody, "ToString", null)));
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType => proxyType.AddMethod(
               "AddedMethod",
               MethodAttributes.Public | MethodAttributes.Virtual,
-              typeof (int),
+              typeof(int),
               ParameterDeclaration.None,
               ctx => Expression.Constant(7)),
           proxyType =>
@@ -122,7 +122,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType => proxyType.AddMethod(
               "AddedMethod",
               MethodAttributes.Public,
-              typeof (int),
+              typeof(int),
               ParameterDeclaration.None,
               ctx => Expression.Constant(7)),
           proxyType =>
@@ -145,7 +145,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
         proxyType =>
         {
-          var mutableMethod = proxyType.GetOrAddOverride(typeof (DomainType).GetMethod("PublicVirtualMethod"));
+          var mutableMethod = proxyType.GetOrAddOverride(typeof(DomainType).GetMethod("PublicVirtualMethod"));
           mutableMethod.SetBody(ctx => ctx.InvokePreviousBodyWithArguments(Expression.Multiply(Expression.Constant(2), ctx.Parameters[0])));
         });
 
@@ -192,12 +192,12 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var mutableMethod = proxyType.GetOrAddOverride(typeof (DomainType).GetMethod("PublicVirtualMethod"));
+            var mutableMethod = proxyType.GetOrAddOverride(typeof(DomainType).GetMethod("PublicVirtualMethod"));
             mutableMethod.SetBody(ctx => ctx.InvokePreviousBodyWithArguments(Expression.Multiply(Expression.Constant(2), ctx.Parameters[0])));
           },
           proxyType =>
           {
-            var mutableMethod = proxyType.GetOrAddOverride(typeof (DomainType).GetMethod("PublicVirtualMethod"));
+            var mutableMethod = proxyType.GetOrAddOverride(typeof(DomainType).GetMethod("PublicVirtualMethod"));
             mutableMethod.SetBody(ctx => ctx.InvokePreviousBodyWithArguments(Expression.Add(Expression.Constant(2), ctx.Parameters[0])));
           });
 
@@ -213,11 +213,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var originalMethod = typeof (DomainType).GetMethod("PublicVirtualMethod");
+            var originalMethod = typeof(DomainType).GetMethod("PublicVirtualMethod");
             proxyType.AddMethod(
                 "AddedMethod",
                 MethodAttributes.Public,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx => Expression.Call(ctx.This, originalMethod, Expression.Constant(7)));
 

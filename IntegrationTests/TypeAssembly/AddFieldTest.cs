@@ -29,31 +29,31 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void PrivateInstance ()
     {
-      Assert.That(GetAllFieldNames(typeof (OriginalType)), Is.EquivalentTo(new[] { "OriginalField" }));
+      Assert.That(GetAllFieldNames(typeof(OriginalType)), Is.EquivalentTo(new[] { "OriginalField" }));
 
-      var type = AssembleType<OriginalType>(proxyType => proxyType.AddField("_privateInstanceField", FieldAttributes.Private, typeof (string)));
+      var type = AssembleType<OriginalType>(proxyType => proxyType.AddField("_privateInstanceField", FieldAttributes.Private, typeof(string)));
 
       Assert.That(GetAllFieldNames(type), Is.EquivalentTo(new[] { "OriginalField", "_privateInstanceField" }));
 
       var fieldInfo = type.GetField("_privateInstanceField", BindingFlags.Instance | BindingFlags.NonPublic);
       Assert.That(fieldInfo, Is.Not.Null);
-      Assert.That(fieldInfo.FieldType, Is.EqualTo(typeof (string)));
+      Assert.That(fieldInfo.FieldType, Is.EqualTo(typeof(string)));
       Assert.That(fieldInfo.Attributes, Is.EqualTo(FieldAttributes.Private));
     }
 
     [Test]
     public void PublicStatic_FieldAttributes ()
     {
-      Assert.That(GetAllFieldNames(typeof (OriginalType)), Is.EquivalentTo(new[] { "OriginalField" }));
+      Assert.That(GetAllFieldNames(typeof(OriginalType)), Is.EquivalentTo(new[] { "OriginalField" }));
 
       var fieldAttributes = FieldAttributes.Public | FieldAttributes.Static;
-      var type = AssembleType<OriginalType>(proxyType => proxyType.AddField("PublicStaticField", fieldAttributes, typeof (int)));
+      var type = AssembleType<OriginalType>(proxyType => proxyType.AddField("PublicStaticField", fieldAttributes, typeof(int)));
 
       Assert.That(GetAllFieldNames(type), Is.EquivalentTo(new[] { "OriginalField", "PublicStaticField" }));
 
       var fieldInfo = type.GetField("PublicStaticField");
       Assert.That(fieldInfo, Is.Not.Null);
-      Assert.That(fieldInfo.FieldType, Is.EqualTo(typeof (int)));
+      Assert.That(fieldInfo.FieldType, Is.EqualTo(typeof(int)));
       Assert.That(fieldInfo.Attributes, Is.EqualTo(fieldAttributes));
     }
 
@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     public void ShadowingField ()
     {
       var nonPublicInstanceFlags = BindingFlags.NonPublic | BindingFlags.Instance;
-      var existingField = typeof (OriginalType).GetField("OriginalField", nonPublicInstanceFlags);
+      var existingField = typeof(OriginalType).GetField("OriginalField", nonPublicInstanceFlags);
       Assert.That(existingField, Is.Not.Null);
 
       var type = AssembleType<DerivedType>(proxyType => 
@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
         Assert.That(
             proxyType.GetFields(nonPublicInstanceFlags),
-            Is.EquivalentTo(new[] { addedField, typeof (DerivedType).GetField("OriginalField", nonPublicInstanceFlags) }));
+            Is.EquivalentTo(new[] { addedField, typeof(DerivedType).GetField("OriginalField", nonPublicInstanceFlags) }));
       });
 
       Assert.That(GetAllFieldNames(type), Is.EquivalentTo(new[] { "OriginalField", "OriginalField" }));
@@ -82,11 +82,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<OriginalType>(
           proxyType =>
           {
-            var mutableFieldInfo = proxyType.AddField("_fieldWithCustomAttributes", FieldAttributes.Private, typeof (int));
+            var mutableFieldInfo = proxyType.AddField("_fieldWithCustomAttributes", FieldAttributes.Private, typeof(int));
 
-            var attributeCtor = typeof (AddedAttribute).GetConstructor(new[] { typeof (string) });
-            var namedProperty = typeof (AddedAttribute).GetProperty("NamedPropertyArg");
-            var namedField = typeof (AddedAttribute).GetField("NamedFieldArg");
+            var attributeCtor = typeof(AddedAttribute).GetConstructor(new[] { typeof(string) });
+            var namedProperty = typeof(AddedAttribute).GetProperty("NamedPropertyArg");
+            var namedField = typeof(AddedAttribute).GetField("NamedFieldArg");
             var customAttributeDeclaration = new CustomAttributeDeclaration(
                 attributeCtor,
                 new object[] { "ctorArg" },
@@ -111,10 +111,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<OriginalType>(
           proxyType =>
           {
-            var fieldInfo = proxyType.AddField("_privateInstanceField", FieldAttributes.Private, typeof (string));
+            var fieldInfo = proxyType.AddField("_privateInstanceField", FieldAttributes.Private, typeof(string));
             proxyType.AddConstructor(
                 MethodAttributes.Public,
-                new[] { new ParameterDeclaration(typeof (string), "arg") },
+                new[] { new ParameterDeclaration(typeof(string), "arg") },
                 ctx =>
                 Expression.Block(ctx.CallThisConstructor(), Expression.Assign(Expression.Field(ctx.This, fieldInfo), ctx.Parameters[0]))
                 );
@@ -123,7 +123,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType.AddMethod(
               "MethodUsingField",
               MethodAttributes.Public,
-              typeof (string),
+              typeof(string),
               ParameterDeclaration.None,
               ctx => Expression.Field(ctx.This, proxyType.GetField("_privateInstanceField", BindingFlags.Instance | BindingFlags.NonPublic))));
 

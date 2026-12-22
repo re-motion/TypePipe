@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var assembly = AppDomain.CurrentDomain.GetAssemblies().SingleOrDefault(a => a.GetName().Name == assemblyName);
       Assert.That(assembly, Is.Not.Null);
       var typePipeAssemblyAttribute =
-          (TypePipeAssemblyAttribute) assembly.GetCustomAttributes(typeof (TypePipeAssemblyAttribute), false).SingleOrDefault();
+          (TypePipeAssemblyAttribute) assembly.GetCustomAttributes(typeof(TypePipeAssemblyAttribute), false).SingleOrDefault();
       Assert.That(typePipeAssemblyAttribute, Is.Not.Null);
       Assert.That(typePipeAssemblyAttribute.ParticipantConfigurationID, Is.EqualTo(c_participantID));
     }

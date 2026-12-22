@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void InstantiatesRequestedType ()
     {
-      var requestedType = typeof (RequestedType);
+      var requestedType = typeof(RequestedType);
       var instance = _pipeline.Create(requestedType, ParamList.Create("string"));
 
       Assert.That(instance.GetType(), Is.SameAs(requestedType));
@@ -43,7 +43,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void ReturnsRequestedType ()
     {
-      var requestedType = typeof (RequestedType);
+      var requestedType = typeof(RequestedType);
       var assembledType = _pipeline.ReflectionService.GetAssembledType(requestedType);
 
       Assert.That(assembledType, Is.SameAs(requestedType));
@@ -53,9 +53,9 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Ignore ("TODO 5735")]
     public void AbstractType_WithoutAbstractMethods_IsAssembledAsNonAbstract ()
     {
-      var assembledType = _pipeline.ReflectionService.GetAssembledType(typeof (RequestedAbstractType));
+      var assembledType = _pipeline.ReflectionService.GetAssembledType(typeof(RequestedAbstractType));
 
-      Assert.That(assembledType, Is.Not.SameAs(typeof (RequestedAbstractType)));
+      Assert.That(assembledType, Is.Not.SameAs(typeof(RequestedAbstractType)));
       Assert.That(assembledType.IsAbstract, Is.False);
     }
 

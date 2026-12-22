@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.MutableReflection
     private readonly CustomAttributeContainer _customAttributeContainer = new CustomAttributeContainer();
 
     public MutableFieldInfo (MutableType declaringType, string name, Type type, FieldAttributes attributes)
-        : base (declaringType, name, type, attributes)
+        : base(declaringType, name, type, attributes)
     {
     }
 

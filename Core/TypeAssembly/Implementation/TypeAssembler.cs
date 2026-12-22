@@ -73,7 +73,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
     {
       ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      return type.IsDefined(typeof (AssembledTypeAttribute), inherit: false);
+      return type.IsDefined(typeof(AssembledTypeAttribute), inherit: false);
     }
 
     public Type GetRequestedType (Type assembledType)

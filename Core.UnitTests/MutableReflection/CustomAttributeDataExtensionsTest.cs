@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void CreateInstance_InternalCtor ()
     {
       var customAttributeData = TypePipeCustomAttributeData.GetCustomAttributes(MethodBase.GetCurrentMethod())
-          .Single(a => a.Type == typeof (AbcAttribute));
+          .Single(a => a.Type == typeof(AbcAttribute));
       Assert.That(customAttributeData.Constructor.IsAssembly, Is.True);
 
       var instance = (AbcAttribute) customAttributeData.CreateInstance();
@@ -84,8 +84,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void CreateInstance_ComplexArguments ()
     {
-      var ctorArg = new object[] { "x", 7, typeof (int), new[] { MyEnum.C, MyEnum.A } };
-      var namedArg = new object[] { "z", 8, new[] { 1, 2, 3 }, new[] { typeof (double), typeof (string) }, MyEnum.B };
+      var ctorArg = new object[] { "x", 7, typeof(int), new[] { MyEnum.C, MyEnum.A } };
+      var namedArg = new object[] { "z", 8, new[] { 1, 2, 3 }, new[] { typeof(double), typeof(string) }, MyEnum.B };
       var declaration = new CustomAttributeDeclaration(
           _ctorWithArgs, new object[] { ctorArg }, new NamedArgumentDeclaration(_property, namedArg));
 

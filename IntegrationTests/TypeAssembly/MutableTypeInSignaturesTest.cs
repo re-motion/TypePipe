@@ -39,20 +39,20 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType =>
           {
             proxyType.AddCustomAttribute(CreateAttribute(proxyType));
-            proxyType.AddField("Field", FieldAttributes.Public, typeof (int)).AddCustomAttribute(CreateAttribute(proxyType));
+            proxyType.AddField("Field", FieldAttributes.Public, typeof(int)).AddCustomAttribute(CreateAttribute(proxyType));
             var ctor = proxyType.AddConstructor(
-                MethodAttributes.Public, new[] { new ParameterDeclaration(typeof (int), "p") }, ctx => ctx.CallThisConstructor());
+                MethodAttributes.Public, new[] { new ParameterDeclaration(typeof(int), "p") }, ctx => ctx.CallThisConstructor());
             ctor.AddCustomAttribute(CreateAttribute(proxyType));
             ctor.MutableParameters.Single().AddCustomAttribute(CreateAttribute(proxyType));
-            proxyType.AddMethod("Method", MethodAttributes.Public, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty())
+            proxyType.AddMethod("Method", MethodAttributes.Public, typeof(void), ParameterDeclaration.None, ctx => Expression.Empty())
                      .AddCustomAttribute(CreateAttribute(proxyType));
-            proxyType.AddProperty("Property", typeof (int), ParameterDeclaration.None, MethodAttributes.Public, ctx => Expression.Constant(7), null)
+            proxyType.AddProperty("Property", typeof(int), ParameterDeclaration.None, MethodAttributes.Public, ctx => Expression.Constant(7), null)
                      .AddCustomAttribute(CreateAttribute(proxyType));
-            proxyType.AddEvent("Event", typeof (Action), MethodAttributes.Public, ctx => Expression.Empty(), ctx => Expression.Empty())
+            proxyType.AddEvent("Event", typeof(Action), MethodAttributes.Public, ctx => Expression.Empty(), ctx => Expression.Empty())
                      .AddCustomAttribute(CreateAttribute(proxyType));
           });
 
-      var constructor = type.GetConstructor(new[] { typeof (int) });
+      var constructor = type.GetConstructor(new[] { typeof(int) });
       Assertion.IsNotNull(constructor);
 
       CheckCustomAttribute(type, type);
@@ -71,7 +71,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           p => p.AddMethod(
               "Method",
               MethodAttributes.Public,
-              typeof (void),
+              typeof(void),
               ParameterDeclaration.None,
               ctx =>
               {
@@ -127,7 +127,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             proxyType.AddMethod(
                 "Method",
                 MethodAttributes.Public,
-                typeof (void),
+                typeof(void),
                 new[] { new ParameterDeclaration(byRefType, "ref"), new ParameterDeclaration(byRefType, "out", ParameterAttributes.Out) },
                 ctx => Expression.Empty());
           });
@@ -147,13 +147,13 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var instantiation = typeof (List<>).MakeTypePipeGenericType(proxyType);
+            var instantiation = typeof(List<>).MakeTypePipeGenericType(proxyType);
             proxyType.AddMethod(
                 "Method", MethodAttributes.Public, instantiation, ParameterDeclaration.None, ctx => Expression.Default(instantiation));
           });
 
       var method = type.GetMethod("Method");
-      var expectedType = typeof (List<>).MakeGenericType(type);
+      var expectedType = typeof(List<>).MakeGenericType(type);
       Assert.That(method.ReturnType, Is.SameAs(expectedType));
     }
 
@@ -163,14 +163,14 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var funcType = typeof (Func<>).MakeTypePipeGenericType(proxyType);
-            var enumerableType = typeof (IEnumerable<>).MakeTypePipeGenericType(funcType);
+            var funcType = typeof(Func<>).MakeTypePipeGenericType(proxyType);
+            var enumerableType = typeof(IEnumerable<>).MakeTypePipeGenericType(funcType);
             proxyType.AddMethod(
                 "Method", MethodAttributes.Public, enumerableType, ParameterDeclaration.None, ctx => Expression.Default(enumerableType));
           });
 
       var method = type.GetMethod("Method");
-      var expectedType = typeof (IEnumerable<>).MakeGenericType(typeof (Func<>).MakeGenericType(type));
+      var expectedType = typeof(IEnumerable<>).MakeGenericType(typeof(Func<>).MakeGenericType(type));
       Assert.That(method.ReturnType, Is.SameAs(expectedType));
     }
 
@@ -182,7 +182,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       AppDomain.CurrentDomain.AssemblyResolve += resolver;
       try
       {
-        var attribute = (AbcAttribute) customAttributeProvider.GetCustomAttributes(typeof (AbcAttribute), false).Single();
+        var attribute = (AbcAttribute) customAttributeProvider.GetCustomAttributes(typeof(AbcAttribute), false).Single();
         Assert.That(attribute.Type, Is.SameAs(expectedType));
       }
       finally

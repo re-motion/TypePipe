@@ -72,9 +72,9 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
     [Test]
     public void VisitNewDelegate ()
     {
-      var delegateType = typeof (Action);
+      var delegateType = typeof(Action);
       var delegateCtor = delegateType.GetConstructors().Single();
-      var targetExpression = ExpressionTreeObjectMother.GetSomeExpression(typeof (DomainType));
+      var targetExpression = ExpressionTreeObjectMother.GetSomeExpression(typeof(DomainType));
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
       var expression = new NewDelegateExpression(delegateType, targetExpression, method);
 
@@ -92,7 +92,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
     [Test]
     public void VisitNewDelegate_Static ()
     {
-      var delegateType = typeof (Action);
+      var delegateType = typeof(Action);
       var delegateCtor = delegateType.GetConstructors().Single();
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => DomainType.StaticMethod());
       var expression = new NewDelegateExpression(delegateType, null, method);
@@ -109,10 +109,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
     [Test]
     public void VisitNewDelegate_Virtual ()
     {
-      var delegateType = typeof (Action);
+      var delegateType = typeof(Action);
       var delegateCtor = delegateType.GetConstructors().Single();
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((BaseType obj) => obj.VirtualMethod());
-      var targetExpression = ExpressionTreeObjectMother.GetSomeExpression(typeof (DomainType));
+      var targetExpression = ExpressionTreeObjectMother.GetSomeExpression(typeof(DomainType));
       var expression = new NewDelegateExpression(delegateType, targetExpression, method);
 
       _childExpressionEmitterMock.Setup(mock => mock.EmitChildExpression(expression.Target)).Verifiable();

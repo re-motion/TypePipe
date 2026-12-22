@@ -115,7 +115,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   Func<MethodBodyCreationContext, Expression> bodyProvider) =>
               {
                 var returnType = returnTypeProvider(null);
-                Assert.That(returnType, Is.SameAs(typeof (void)));
+                Assert.That(returnType, Is.SameAs(typeof(void)));
 
                 var parameters = parameterProvider(null).ToList();
                 Assert.That(parameters.Select(p => p.Type), Is.EqualTo(setterParameters.Select(p => p.Type)));
@@ -164,7 +164,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateProperty_Providers_WriteOnly ()
     {
       var type = ReflectionObjectMother.GetSomeType();
-      Func<MethodBodyCreationContext, Expression> setBodyProvider = ctx => ExpressionTreeObjectMother.GetSomeExpression(typeof (void));
+      Func<MethodBodyCreationContext, Expression> setBodyProvider = ctx => ExpressionTreeObjectMother.GetSomeExpression(typeof(void));
       var fakeSetMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(type) });
       _methodFactoryMock
           .Setup(
@@ -203,7 +203,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       Assert.That(
           () => _factory.CreateProperty(
-          _mutableType, "Property", typeof (int), ParameterDeclaration.None, 0, getBodyProvider: null, setBodyProvider: null),
+          _mutableType, "Property", typeof(int), ParameterDeclaration.None, 0, getBodyProvider: null, setBodyProvider: null),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo("At least one accessor body provider must be specified.", "getBodyProvider"));
     }
@@ -215,14 +215,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
 
       Func<MethodBodyCreationContext, Expression> setBodyProvider = ctx => Expression.Empty();
       var indexParameters = ParameterDeclarationObjectMother.CreateMultiple(2);
-      var property = _mutableType.AddProperty("Property", typeof (int), indexParameters, setBodyProvider: setBodyProvider);
+      var property = _mutableType.AddProperty("Property", typeof(int), indexParameters, setBodyProvider: setBodyProvider);
 
       Assert.That(
           () => factory.CreateProperty(_mutableType, "OtherName", property.PropertyType, indexParameters, 0, null, setBodyProvider),
           Throws.Nothing);
 
       Assert.That(
-          () => factory.CreateProperty(_mutableType, property.Name, typeof (string), indexParameters, 0, null, setBodyProvider),
+          () => factory.CreateProperty(_mutableType, property.Name, typeof(string), indexParameters, 0, null, setBodyProvider),
           Throws.Nothing);
 
       Assert.That(
@@ -304,7 +304,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateProperty_Accessors_ThrowsForVoidGetMethod ()
     {
-      var getMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType, returnType: typeof (void));
+      var getMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType, returnType: typeof(void));
       Assert.That(
           () => _factory.CreateProperty(_mutableType, "Property", 0, getMethod, null),
           Throws.ArgumentException
@@ -315,7 +315,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateProperty_Accessors_ThrowsForNonVoidSetMethod ()
     {
-      var setMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType, returnType: typeof (int));
+      var setMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType, returnType: typeof(int));
       Assert.That(
           () => _factory.CreateProperty(_mutableType, "Property", 0, null, setMethod),
           Throws.ArgumentException
@@ -326,9 +326,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateProperty_Accessors_ThrowsForDifferentIndexParameters ()
     {
-      var indexParameters = new[] { ParameterDeclarationObjectMother.Create(typeof (int)) };
-      var valueParameter = ParameterDeclarationObjectMother.Create(typeof (string));
-      var nonMatchingSetParameters = new[] { ParameterDeclarationObjectMother.Create(typeof (long)), valueParameter };
+      var indexParameters = new[] { ParameterDeclarationObjectMother.Create(typeof(int)) };
+      var valueParameter = ParameterDeclarationObjectMother.Create(typeof(string));
+      var nonMatchingSetParameters = new[] { ParameterDeclarationObjectMother.Create(typeof(long)), valueParameter };
       var getMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType, returnType: valueParameter.Type, parameters: indexParameters);
       var setMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType, parameters: nonMatchingSetParameters);
       Assert.That(
@@ -362,12 +362,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     private MutablePropertyInfo CreateProperty (MutableType mutableType, MethodAttributes accessorAttributes)
     {
       return _factory.CreateProperty(
-          mutableType, "dummy", typeof (int), ParameterDeclaration.None, accessorAttributes, ctx => Expression.Constant(7), null);
+          mutableType, "dummy", typeof(int), ParameterDeclaration.None, accessorAttributes, ctx => Expression.Constant(7), null);
     }
 
     private MutablePropertyInfo CreateProperty (MutableType mutableType, PropertyAttributes attributes)
     {
-      var getMethod = MutableMethodInfoObjectMother.Create(returnType: typeof (int));
+      var getMethod = MutableMethodInfoObjectMother.Create(returnType: typeof(int));
       return _factory.CreateProperty(mutableType, "dummy", attributes, getMethod, null);
     }
   }

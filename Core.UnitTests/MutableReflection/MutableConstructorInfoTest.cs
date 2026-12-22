@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var declaringType = MutableTypeObjectMother.Create();
       var attributes = (MethodAttributes) 7 | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
       var parameters = ParameterDeclarationObjectMother.CreateMultiple(2);
-      var body = ExpressionTreeObjectMother.GetSomeExpression(typeof (void));
+      var body = ExpressionTreeObjectMother.GetSomeExpression(typeof(void));
 
       var ctor = new MutableConstructorInfo(declaringType, attributes, parameters.AsOneTime(), body);
 
@@ -71,7 +71,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void SetBody ()
     {
-      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression(typeof (object));
+      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression(typeof(object));
       Func<ConstructorBodyModificationContext, Expression> bodyProvider = context =>
       {
         Assert.That(_constructor.ParameterExpressions, Is.Not.Empty);
@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       _constructor.SetBody(bodyProvider);
 
-      var expectedBody = Expression.Block(typeof (void), fakeBody);
+      var expectedBody = Expression.Block(typeof(void), fakeBody);
       ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, _constructor.Body);
     }
 
@@ -105,11 +105,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute));
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute));
       _constructor.AddCustomAttribute(declaration);
 
       Assert.That(_constructor.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
-      Assert.That(_constructor.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_constructor.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof(ObsoleteAttribute) }));
     }
 
     [Test]
@@ -117,7 +117,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       // Note: ToDebugString is defined in CustomConstructorInfo base class.
       var declaringType = MutableTypeObjectMother.Create(name: "Abc");
-      var ctor = MutableConstructorInfoObjectMother.Create(declaringType, parameters: new[] { new ParameterDeclaration(typeof (int), "p1") });
+      var ctor = MutableConstructorInfoObjectMother.Create(declaringType, parameters: new[] { new ParameterDeclaration(typeof(int), "p1") });
 
       var expected = "MutableConstructor = \"Void .ctor(Int32)\", DeclaringType = \"Abc\"";
       Assert.That(ctor.ToDebugString(), Is.EqualTo(expected));

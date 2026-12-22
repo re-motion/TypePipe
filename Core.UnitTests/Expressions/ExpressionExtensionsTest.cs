@@ -43,11 +43,11 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     {
       var expr1 = Expression.Constant(null);
       var expr2 = Expression.Empty();
-      var expr3 = Expression.Variable(typeof (int));
+      var expr3 = Expression.Variable(typeof(int));
       var tree = Expression.Block(new Expression[] { expr1, expr2, expr3 });
 
       var result1 = tree.Collect<ConstantExpression>();
-      var result2 = tree.Collect<ParameterExpression>(x => x.Type == typeof (int));
+      var result2 = tree.Collect<ParameterExpression>(x => x.Type == typeof(int));
 
       Assert.That(result1, Is.EqualTo(new[] { expr1 }));
       Assert.That(result2, Is.EqualTo(new[] { expr3 }));

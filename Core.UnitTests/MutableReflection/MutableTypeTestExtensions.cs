@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
         this MutableType mutableType, string name = null, TypeAttributes attributes = TypeAttributes.NestedPublic, Type baseType = null)
     {
       name = name ?? "NestedType_" + ++s_counter;
-      baseType = baseType ?? typeof (object);
+      baseType = baseType ?? typeof(object);
 
       return mutableType.AddNestedType(name, attributes, baseType);
     }
@@ -58,7 +58,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
         this MutableType mutableType, string name = null, FieldAttributes attributes = FieldAttributes.Private, Type type = null)
     {
       name = name ?? "Field_" + ++s_counter;
-      type = type ?? typeof (int);
+      type = type ?? typeof(int);
 
       return mutableType.AddField(name, attributes, type);
     }
@@ -84,7 +84,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
         Func<MethodBodyCreationContext, Expression> bodyProvider = null)
     {
       name = name ?? "Method_" + ++s_counter;
-      returnType = returnType ?? typeof (void);
+      returnType = returnType ?? typeof(void);
       parameters = parameters ?? ParameterDeclaration.None;
       bodyProvider = bodyProvider == null && !attributes.IsSet(MethodAttributes.Abstract)
                          ? (ctx => Expression.Default(ctx.ReturnType))
@@ -103,7 +103,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
         Func<MethodBodyCreationContext, Expression> setBodyProvider = null)
     {
       name = name ?? "Property_" + ++s_counter;
-      type = type ?? typeof (int);
+      type = type ?? typeof(int);
       indexParameters = indexParameters ?? ParameterDeclaration.None;
       if (getBodyProvider == null && setBodyProvider == null)
         getBodyProvider = ctx => Expression.Default(ctx.ReturnType);
@@ -120,7 +120,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       name = name ?? "Property_" + ++s_counter;
       if (getMethod == null && setMethod == null)
-        getMethod = MutableMethodInfoObjectMother.Create(mutableType, "Getter", returnType: typeof (int));
+        getMethod = MutableMethodInfoObjectMother.Create(mutableType, "Getter", returnType: typeof(int));
 
       return mutableType.AddProperty(name, attributes, getMethod, setMethod);
     }
@@ -135,7 +135,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
         Func<MethodBodyCreationContext, Expression> raiseBodyProvider = null)
     {
       name = name ?? "Event_" + ++s_counter;
-      handlerType = handlerType ?? typeof (Action);
+      handlerType = handlerType ?? typeof(Action);
 
       if (addBodyProvider == null)
         addBodyProvider = ctx => Expression.Empty();
@@ -155,7 +155,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       name = name ?? "Event_" + ++s_counter;
       var handlerMethod = addMethod ?? removeMethod;
-      var handlerType = handlerMethod != null ? handlerMethod.GetParameters().Single().ParameterType : typeof (Action);
+      var handlerType = handlerMethod != null ? handlerMethod.GetParameters().Single().ParameterType : typeof(Action);
       addMethod = addMethod ?? MutableMethodInfoObjectMother.Create(mutableType, "Adder", parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType) });
       removeMethod = removeMethod ?? MutableMethodInfoObjectMother.Create(mutableType, "Adder", parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType) });
 

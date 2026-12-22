@@ -32,8 +32,8 @@ namespace Remotion.TypePipe.StrongNaming
 
     private static StrongNameKeyPair Load ()
     {
-      var assembly = typeof (FallbackKey).Assembly;
-      using (var resourceStream = assembly.GetManifestResourceStream(typeof (FallbackKey), "FallbackKey.snk"))
+      var assembly = typeof(FallbackKey).Assembly;
+      using (var resourceStream = assembly.GetManifestResourceStream(typeof(FallbackKey), "FallbackKey.snk"))
       using (var reader = new BinaryReader(Assertion.IsNotNull(resourceStream, "Resource 'FallbackKey.snk' was not found.")))
       {
         var bytes = reader.ReadBytes(596);

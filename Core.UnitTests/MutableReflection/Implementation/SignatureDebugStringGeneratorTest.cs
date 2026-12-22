@@ -29,9 +29,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void GetTypeSignature ()
     {
-      var standardType = typeof (DomainType);
-      var genericType = typeof (DomainType.NestedGenericType<int, DomainType>);
-      var genericTypeDefinition = typeof (DomainType.NestedGenericType<,>);
+      var standardType = typeof(DomainType);
+      var genericType = typeof(DomainType.NestedGenericType<int, DomainType>);
+      var genericTypeDefinition = typeof(DomainType.NestedGenericType<,>);
 
       var standard = SignatureDebugStringGenerator.GetTypeSignature(standardType);
       var generic = SignatureDebugStringGenerator.GetTypeSignature(genericType);
@@ -110,7 +110,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void GetEventSignature ()
     {
-      var event_ = typeof (DomainType).GetEvent("Event");
+      var event_ = typeof(DomainType).GetEvent("Event");
 
       var result = SignatureDebugStringGenerator.GetEventSignature(event_);
 

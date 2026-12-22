@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         IEnumerable<Type> typeArguments = null)
     {
       memberSelector = memberSelector ?? new MemberSelector(new BindingFlagsEvaluator());
-      baseType = baseType ?? typeof (UnspecifiedType);
+      baseType = baseType ?? typeof(UnspecifiedType);
       // Declaring type stays null.
       // Generic type definition stays null.
       var typeArgs = (typeArguments ?? Type.EmptyTypes).ToList();

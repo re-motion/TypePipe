@@ -40,7 +40,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             proxyType.AddMethod(
                 "Method",
                 MethodAttributes.Public,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx => Expression.Call(ctx.This, methodWithManyArguments, abcdefghi.Cast<Expression>()));
           });

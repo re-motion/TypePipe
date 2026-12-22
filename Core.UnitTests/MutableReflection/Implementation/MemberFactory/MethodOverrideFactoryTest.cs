@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
 
       _factory = new MethodOverrideFactory(_relatedMethodFinderMock.Object, _methodFactoryMock.Object);
 
-      _mutableType = MutableTypeObjectMother.Create(name: "MyAbcType", baseType: typeof (DomainType));
+      _mutableType = MutableTypeObjectMother.Create(name: "MyAbcType", baseType: typeof(DomainType));
       _noGenericParameters = new GenericParameterContext(Type.EmptyTypes);
     }
 
@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var fakeResult = MutableMethodInfoObjectMother.Create(
           _mutableType,
           attributes: MethodAttributes.Virtual,
-          parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (int)) });
+          parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(int)) });
       _methodFactoryMock
           .Setup(
               mock =>
@@ -94,10 +94,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                 var returnType = returnTypeProvider(_noGenericParameters);
                 var parameters = parameterProvider(_noGenericParameters);
 
-                Assert.That(returnType, Is.SameAs(typeof (void)));
+                Assert.That(returnType, Is.SameAs(typeof(void)));
                 var parameter = parameters.Single();
                 Assert.That(parameter.Name, Is.EqualTo("aaa"));
-                Assert.That(parameter.Type, Is.SameAs(typeof (int)));
+                Assert.That(parameter.Type, Is.SameAs(typeof(int)));
               })
           .Verifiable();
 
@@ -111,7 +111,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateExplicitOverride_Generic ()
     {
-      var method = typeof (DomainType).GetMethod("GenericMethod");
+      var method = typeof(DomainType).GetMethod("GenericMethod");
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx => null;
 
       var fakeResult = CreateFakeGenericMethod();
@@ -148,10 +148,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                 Assert.That(genericParameter.Attributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
                 Assert.That(
                     genericParameter.ConstraintProvider(genericParameterContext),
-                    Is.EqualTo(new[] { typeof (DomainType), typeof (IDisposable) }));
+                    Is.EqualTo(new[] { typeof(DomainType), typeof(IDisposable) }));
 
                 Assert.That(returnType, Is.SameAs(fakeGenericParameter));
-                ParameterDeclarationTest.CheckParameter(parameters[0], typeof (int), "arg1", ParameterAttributes.None);
+                ParameterDeclarationTest.CheckParameter(parameters[0], typeof(int), "arg1", ParameterAttributes.None);
                 ParameterDeclarationTest.CheckParameter(parameters[1], fakeGenericParameter, "arg2", ParameterAttributes.None);
               })
           .Verifiable();
@@ -207,7 +207,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void GetOrCreateOverride_BaseMethod_ImplicitOverride_Generic ()
     {
-      var baseDefinition = typeof (DomainType).GetMethod("GenericMethod");
+      var baseDefinition = typeof(DomainType).GetMethod("GenericMethod");
       var inputMethod = baseDefinition;
       var baseMethod = baseDefinition;
 
@@ -246,7 +246,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider,
                   Func<MethodBodyCreationContext, Expression> bodyProvider) =>
               {
-                var fakeGenericParameter = typeof (TypeThatCompliesWithConstraints);
+                var fakeGenericParameter = typeof(TypeThatCompliesWithConstraints);
                 var genericParameterContext = new GenericParameterContext(new[] { fakeGenericParameter });
 
                 var returnType = returnTypeProvider(genericParameterContext);
@@ -257,10 +257,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                 Assert.That(genericParameter.Attributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
                 Assert.That(
                     genericParameter.ConstraintProvider(genericParameterContext),
-                    Is.EqualTo(new[] { typeof (DomainType), typeof (IDisposable) }));
+                    Is.EqualTo(new[] { typeof(DomainType), typeof(IDisposable) }));
 
                 Assert.That(returnType, Is.SameAs(fakeGenericParameter));
-                ParameterDeclarationTest.CheckParameter(parameters[0], typeof (int), "arg1", ParameterAttributes.None);
+                ParameterDeclarationTest.CheckParameter(parameters[0], typeof(int), "arg1", ParameterAttributes.None);
                 ParameterDeclarationTest.CheckParameter(parameters[1], fakeGenericParameter, "arg2", ParameterAttributes.None);
 
                 var parameterExpressions = parameters.Select(p => p.Expression).ToList();
@@ -326,7 +326,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
           expectedAddedExplicitBaseDefinitions: new MethodInfo[0],
           expectedOverrideMethodName: "Method",
           expectedOverrideAttributes: MethodAttributes.Abstract | MethodAttributes.Public | MethodAttributes.ReuseSlot,
-          mutableType: MutableTypeObjectMother.Create(typeof (AbstractTypeWithOneMethod)),
+          mutableType: MutableTypeObjectMother.Create(typeof(AbstractTypeWithOneMethod)),
           skipBodyProviderCheck: true);
     }
 
@@ -498,10 +498,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
               {
                 var returnType = returnTypeProvider(_noGenericParameters);
                 var parameters = parameterProvider(_noGenericParameters);
-                Assert.That(returnType, Is.SameAs(typeof (void)));
+                Assert.That(returnType, Is.SameAs(typeof(void)));
                 var parameter = parameters.Single();
                 Assert.That(parameter.Name, Is.EqualTo(expectedParameterName));
-                Assert.That(parameter.Type, Is.SameAs(typeof (int)));
+                Assert.That(parameter.Type, Is.SameAs(typeof(int)));
 
                 if (skipBodyProviderCheck)
                   return;
@@ -532,7 +532,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
           attributes: MethodAttributes.Virtual,
           genericParameters: new[] { genericParameter },
           returnType: genericParameter,
-          parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (int)), ParameterDeclarationObjectMother.Create(genericParameter) });
+          parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(int)), ParameterDeclarationObjectMother.Create(genericParameter) });
     }
 
     public class A

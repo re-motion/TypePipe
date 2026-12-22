@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           typeContext =>
           {
-            var addedType = typeContext.CreateAdditionalType(new object(), "MyType", "MyNamespace", TypeAttributes.Public, typeof (List<int>));
+            var addedType = typeContext.CreateAdditionalType(new object(), "MyType", "MyNamespace", TypeAttributes.Public, typeof(List<int>));
 
             typeContext.GenerationCompleted += ctx =>
             {
@@ -70,16 +70,16 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           {
             var proxyType = typeContext.ProxyType;
 
-            var addedNestedType = proxyType.AddNestedType("MyNestedType", TypeAttributes.NestedPublic, typeof (object));
+            var addedNestedType = proxyType.AddNestedType("MyNestedType", TypeAttributes.NestedPublic, typeof(object));
             var addedTypeInitializer = proxyType.AddTypeInitializer(ctx => Expression.Empty());
-            var addedField = proxyType.AddField("MyField", FieldAttributes.Public, typeof (int));
+            var addedField = proxyType.AddField("MyField", FieldAttributes.Public, typeof(int));
             var addedCtor = proxyType.AddedConstructors.Single();
             var addedMethod = proxyType.AddMethod(
-                "MyMethod", MethodAttributes.Public, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty());
+                "MyMethod", MethodAttributes.Public, typeof(void), ParameterDeclaration.None, ctx => Expression.Empty());
             var addedProperty = proxyType.AddProperty(
-                "MyProperty", typeof (string), ParameterDeclaration.None, MethodAttributes.Public, null, ctx => Expression.Empty());
+                "MyProperty", typeof(string), ParameterDeclaration.None, MethodAttributes.Public, null, ctx => Expression.Empty());
             var addedEvent = proxyType.AddEvent(
-                "MyEvent", typeof (Action), MethodAttributes.Public, ctx => Expression.Empty(), ctx => Expression.Empty());
+                "MyEvent", typeof(Action), MethodAttributes.Public, ctx => Expression.Empty(), ctx => Expression.Empty());
 
             typeContext.GenerationCompleted +=
                 ctx =>
@@ -112,10 +112,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           typeContext =>
           {
-            var newType = typeContext.CreateAdditionalType(new object(), "MyType", null, TypeAttributes.Public, typeof (object));
-            var addedField = newType.AddField("MyField", FieldAttributes.Public, typeof (int));
+            var newType = typeContext.CreateAdditionalType(new object(), "MyType", null, TypeAttributes.Public, typeof(object));
+            var addedField = newType.AddField("MyField", FieldAttributes.Public, typeof(int));
             var addedMethod = newType.AddMethod(
-                "MyMethod", MethodAttributes.Public, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty());
+                "MyMethod", MethodAttributes.Public, typeof(void), ParameterDeclaration.None, ctx => Expression.Empty());
 
             typeContext.GenerationCompleted +=
                 ctx =>

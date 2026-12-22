@@ -71,13 +71,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void CustomAttributeMethods ()
     {
-      _constructor.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute)) };
+      _constructor.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute)) };
 
-      Assert.That(_constructor.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof (ObsoleteAttribute) }));
-      Assert.That(_constructor.GetCustomAttributes(typeof (NonSerializedAttribute), false), Is.Empty);
+      Assert.That(_constructor.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof(ObsoleteAttribute) }));
+      Assert.That(_constructor.GetCustomAttributes(typeof(NonSerializedAttribute), false), Is.Empty);
 
-      Assert.That(_constructor.IsDefined(typeof (ObsoleteAttribute), false), Is.True);
-      Assert.That(_constructor.IsDefined(typeof (NonSerializedAttribute), false), Is.False);
+      Assert.That(_constructor.IsDefined(typeof(ObsoleteAttribute), false), Is.True);
+      Assert.That(_constructor.IsDefined(typeof(NonSerializedAttribute), false), Is.False);
     }
 
     [Test]
@@ -86,8 +86,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _constructor.Parameters =
           new ParameterInfo[]
           {
-              CustomParameterInfoObjectMother.Create(type: typeof (int)),
-              CustomParameterInfoObjectMother.Create(type: typeof (string).MakeByRefType())
+              CustomParameterInfoObjectMother.Create(type: typeof(int)),
+              CustomParameterInfoObjectMother.Create(type: typeof(string).MakeByRefType())
           };
 
       Assert.That(_constructor.ToString(), Is.EqualTo("Void .ctor(Int32, String&)"));
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var declaringType = CustomTypeObjectMother.Create(name: "Abc");
       var ctor = CustomConstructorInfoObjectMother.Create(
-          declaringType, parameters: new ParameterInfo[] { CustomParameterInfoObjectMother.Create(type: typeof (int)) });
+          declaringType, parameters: new ParameterInfo[] { CustomParameterInfoObjectMother.Create(type: typeof(int)) });
 
       var expected = "TestableCustomConstructor = \"Void .ctor(Int32)\", DeclaringType = \"Abc\"";
       Assert.That(ctor.ToDebugString(), Is.EqualTo(expected));

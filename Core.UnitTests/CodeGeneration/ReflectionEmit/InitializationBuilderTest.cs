@@ -57,12 +57,12 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var initMethod = (MutableMethodInfo) result.Item2;
 
       // Interface added.
-      Assert.That(_mutableType.AddedInterfaces, Is.EqualTo(new[] { typeof (IInitializableObject) }));
+      Assert.That(_mutableType.AddedInterfaces, Is.EqualTo(new[] { typeof(IInitializableObject) }));
 
       // Field added.
       Assert.That(_mutableType.AddedFields, Is.EqualTo(new[] { counter }));
       Assert.That(counter.Name, Is.EqualTo("<tp>_ctorRunCounter"));
-      Assert.That(counter.FieldType, Is.SameAs(typeof (int)));
+      Assert.That(counter.FieldType, Is.SameAs(typeof(int)));
 
       // Initialization method added.
       var methodAttributes = MethodAttributes.Private | MethodAttributes.Virtual | MethodAttributes.NewSlot | MethodAttributes.HideBySig;
@@ -70,15 +70,15 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       Assert.That(initMethod.DeclaringType, Is.SameAs(_mutableType));
       Assert.That(initMethod.Name, Is.EqualTo("Remotion.TypePipe.Implementation.IInitializableObject.Initialize"));
       Assert.That(initMethod.Attributes, Is.EqualTo(methodAttributes));
-      Assert.That(initMethod.ReturnType, Is.SameAs(typeof (void)));
+      Assert.That(initMethod.ReturnType, Is.SameAs(typeof(void)));
       var parameters = initMethod.GetParameters();
       Assert.That(parameters, Has.Length.EqualTo(1));
-      Assert.That(parameters[0].ParameterType, Is.SameAs(typeof (InitializationSemantics)));
+      Assert.That(parameters[0].ParameterType, Is.SameAs(typeof(InitializationSemantics)));
 
       var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IInitializableObject obj) => obj.Initialize(0));
       Assert.That(initMethod.AddedExplicitBaseDefinitions, Is.EqualTo(new[] { interfaceMethod }));
 
-      var expectedBody = Expression.Block(typeof (void), Expression.Constant("blub"), initMethod.ParameterExpressions[0]);
+      var expectedBody = Expression.Block(typeof(void), Expression.Constant("blub"), initMethod.ParameterExpressions[0]);
       ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, initMethod.Body);
     }
 
@@ -96,9 +96,9 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [Test]
     public void WireConstructorWithInitialization ()
     {
-      var counter = MutableFieldInfoObjectMother.Create(_mutableType, type: typeof (int));
+      var counter = MutableFieldInfoObjectMother.Create(_mutableType, type: typeof(int));
       var initMethod = MutableMethodInfoObjectMother.Create(
-          _mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (InitializationSemantics)) });
+          _mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(InitializationSemantics)) });
       var initializationMembers = Tuple.Create<FieldInfo, MethodInfo>(counter, initMethod);
       var constructor = MutableConstructorInfoObjectMother.Create(_mutableType);
       var oldBody = constructor.Body;

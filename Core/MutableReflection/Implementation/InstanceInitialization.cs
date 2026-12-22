@@ -26,7 +26,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   /// </summary>
   public class InstanceInitialization
   {
-    private readonly ParameterExpression _semantics = Expression.Parameter(typeof (InitializationSemantics), "initializationSemantics");
+    private readonly ParameterExpression _semantics = Expression.Parameter(typeof(InitializationSemantics), "initializationSemantics");
     private readonly List<Expression> _initailizations = new List<Expression>();
 
     /// <summary>

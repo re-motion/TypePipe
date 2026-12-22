@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     [Test]
     public void LoadTypes_PopulatesAssembledTypeCache ()
     {
-      var assembledType = typeof (AssembledType);
+      var assembledType = typeof(AssembledType);
       _typeAssemblerMock.Setup(mock => mock.IsAssembledType(assembledType)).Returns(true).Verifiable();
 
       var assembledTypeID = AssembledTypeIDObjectMother.Create();
@@ -112,7 +112,7 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     [Test]
     public void LoadTypes_DequeuesAllAssemblyContextDuringLoad ()
     {
-      var assembledType = typeof (AssembledType);
+      var assembledType = typeof(AssembledType);
       _typeAssemblerMock.Setup(stub => stub.IsAssembledType(assembledType)).Returns(true);
 
       var assembledTypeID = AssembledTypeIDObjectMother.Create();
@@ -170,7 +170,7 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     [Test]
     public void LoadTypes_AndExceptionDuringLoad_ReturnsAssemblyContextToPool ()
     {
-      var assembledType = typeof (AssembledType);
+      var assembledType = typeof(AssembledType);
       _typeAssemblerMock.Setup(stub => stub.IsAssembledType(assembledType)).Returns(true);
 
       var expectedException = new Exception();

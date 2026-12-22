@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      if (type == typeof (void))
+      if (type == typeof(void))
         throw new ArgumentException("Field cannot be of type void.", nameof(type));
 
       MemberAttributesUtility.ValidateAttributes("fields", MemberAttributesUtility.InvalidFieldAttributes, attributes, "attributes");

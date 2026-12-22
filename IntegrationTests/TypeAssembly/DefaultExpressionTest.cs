@@ -38,8 +38,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            proxyType.GetOrAddOverride(method1).SetBody(ctx => Expression.Default(typeof (string)));
-            proxyType.GetOrAddOverride(method2).SetBody(ctx => Expression.Default(typeof (int)));
+            proxyType.GetOrAddOverride(method1).SetBody(ctx => Expression.Default(typeof(string)));
+            proxyType.GetOrAddOverride(method2).SetBody(ctx => Expression.Default(typeof(int)));
             proxyType.GetOrAddOverride(method3).SetBody(ctx => Expression.Default(ctx.GenericParameters[0]));
             proxyType.GetOrAddOverride(method4).SetBody(ctx => Expression.Default(ctx.GenericParameters[0]));
             proxyType.GetOrAddOverride(method5).SetBody(ctx => Expression.Default(ctx.GenericParameters[0]));

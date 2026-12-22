@@ -29,14 +29,14 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void OverrideExplicitly ()
     {
-      var overriddenMethod = GetDeclaredMethod(typeof (A), "OverridableMethod");
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableMethod");
       var type = AssembleType<B>(
           proxyType =>
           {
             var mutableMethod = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 });
 
             var allMethods = proxyType.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            Assert.That(allMethods, Has.Member(typeof (B).GetMethod("OverridableMethod")));
+            Assert.That(allMethods, Has.Member(typeof(B).GetMethod("OverridableMethod")));
             Assert.That(allMethods, Has.Member(mutableMethod));
           });
 
@@ -76,14 +76,14 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void OverrideExplicitly_WithNewSlotMethod ()
     {
-      var overriddenMethod = GetDeclaredMethod(typeof (A), "OverridableMethod");
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableMethod");
       var type = AssembleType<B>(
           proxyType =>
           {
             var mutableMethodInfo = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual | MethodAttributes.NewSlot,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx => ExpressionHelper.StringConcat(ctx.CallBase(overriddenMethod), Expression.Constant(" explicitly overridden")));
 
@@ -100,15 +100,15 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void OverrideMultipleExplicitly ()
     {
-      var overriddenMethod = GetDeclaredMethod(typeof (A), "OverridableMethod");
-      var otherOverriddenMetod = GetDeclaredMethod(typeof (A), "OverridableMethodWithSameSignature");
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableMethod");
+      var otherOverriddenMetod = GetDeclaredMethod(typeof(A), "OverridableMethodWithSameSignature");
       var type = AssembleType<B>(
           proxyType =>
           {
             var mutableMethodInfo = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
@@ -132,7 +132,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void TurnExistingMethodIntoOverrideForBaseMethod ()
     {
-      var overriddenMethod = GetDeclaredMethod(typeof (A), "OverridableMethod");
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableMethod");
       var type = AssembleType<B>(
           proxyType =>
           {
@@ -150,8 +150,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void OverrideShadowedMethod_AndShadowingMethod ()
     {
-      var overriddenShadowedMethod = GetDeclaredMethod(typeof (A), "MethodShadowedByB");
-      var overriddenShadowingMethod = GetDeclaredMethod(typeof (B), "MethodShadowedByB");
+      var overriddenShadowedMethod = GetDeclaredMethod(typeof(A), "MethodShadowedByB");
+      var overriddenShadowingMethod = GetDeclaredMethod(typeof(B), "MethodShadowedByB");
 
       var type = AssembleType<C>(
           proxyType =>
@@ -159,7 +159,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             proxyType.AddMethod(
                 "MethodShadowedByB",
                 MethodAttributes.Public | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
@@ -170,7 +170,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var overrideForShadowedMethod = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
@@ -197,7 +197,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             /*var shadowingMethod = */proxyType.AddMethod(
                 "AbstractShadowedMethod",
                 MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.NewSlot,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
@@ -227,7 +227,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void OverrideGenericMethodExplicitly ()
     {
-      var overriddenMethod = GetDeclaredMethod(typeof (A), "OverridableGenericMethod");
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableGenericMethod");
       var type = AssembleType<B>(
           proxyType =>
           {
@@ -235,7 +235,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
                 new[] { new GenericParameterDeclaration("T") },
-                ctx => typeof (string),
+                ctx => typeof(string),
                 ctx => ParameterDeclaration.None,
                 ctx =>
                 {
@@ -249,12 +249,12 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(mutableMethod.GetBaseDefinition(), Is.EqualTo(mutableMethod));
 
             var allMethods = proxyType.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            Assert.That(allMethods, Has.Member(typeof (B).GetMethod("OverridableMethod")));
+            Assert.That(allMethods, Has.Member(typeof(B).GetMethod("OverridableMethod")));
             Assert.That(allMethods, Has.Member(mutableMethod));
           });
 
       A instance = (B) Activator.CreateInstance(type);
-      var method = GetDeclaredMethod(type, "DifferentName").MakeGenericMethod(typeof (string));
+      var method = GetDeclaredMethod(type, "DifferentName").MakeGenericMethod(typeof(string));
 
       var result = method.Invoke(instance, null);
       Assert.That(result, Is.EqualTo("A String explicitly overridden"));
@@ -281,7 +281,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       public virtual string OverridableGenericMethod<T> ()
       {
-        return "A " + typeof (T).Name;
+        return "A " + typeof(T).Name;
       }
     }
 

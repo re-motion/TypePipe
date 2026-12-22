@@ -32,13 +32,13 @@ namespace Remotion.TypePipe.Expressions
     private readonly MethodInfo _method;
 
     public NewDelegateExpression (Type delegateType, Expression target, MethodInfo method)
-        : base (ArgumentUtility.CheckNotNull(nameof(delegateType), delegateType))
+        : base(ArgumentUtility.CheckNotNull(nameof(delegateType), delegateType))
     {
       // target may be null for static methods
       ArgumentUtility.CheckNotNull(nameof(method), method);
       Assertion.IsNotNull(method.DeclaringType);
 
-      if (!delegateType.IsSubclassOf(typeof (MulticastDelegate)))
+      if (!delegateType.IsSubclassOf(typeof(MulticastDelegate)))
         throw new ArgumentException("Delegate type must be subclass of 'System.MulticastDelegate'.", nameof(delegateType));
 
       if (!method.IsStatic && target == null)

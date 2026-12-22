@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       var typeIDPart = "type ID part";
       var typeIdentifierProviderStub = new Mock<ITypeIdentifierProvider>();
-      typeIdentifierProviderStub.Setup(_ => _.GetID(typeof (RequestedType))).Returns(typeIDPart);
+      typeIdentifierProviderStub.Setup(_ => _.GetID(typeof(RequestedType))).Returns(typeIDPart);
 
       var participant1 = CreateParticipant((id, ctx) => Assert.That(id, Is.Null));
       var participant2 = CreateParticipant((id, ctx) => Assert.That(id, Is.EqualTo(typeIDPart)), typeIdentifierProviderStub.Object);

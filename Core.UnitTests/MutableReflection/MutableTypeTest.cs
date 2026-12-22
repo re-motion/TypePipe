@@ -56,12 +56,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       _mutableType = MutableTypeObjectMother.Create(
           name: "MyAbcType",
-          baseType: typeof (DomainType),
+          baseType: typeof(DomainType),
           memberSelector: _memberSelectorMock.Object,
           interfaceMappingComputer: _interfaceMappingComputerMock.Object,
           mutableMemberFactory: _mutableMemberFactoryMock.Object);
 
-      _mutableTypeWithoutMocks = MutableTypeObjectMother.Create(baseType: typeof (DomainType));
+      _mutableTypeWithoutMocks = MutableTypeObjectMother.Create(baseType: typeof(DomainType));
     }
 
     [Test]
@@ -118,17 +118,17 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute));
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute));
       _mutableType.AddCustomAttribute(declaration);
 
       Assert.That(_mutableType.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
-      Assert.That(_mutableType.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_mutableType.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof(ObsoleteAttribute) }));
     }
 
     [Test]
     public void GetAllNestedTypes ()
     {
-      Assertion.IsTrue(typeof (DomainType).GetNestedTypes().Length > 0);
+      Assertion.IsTrue(typeof(DomainType).GetNestedTypes().Length > 0);
       var addedNestedType = _mutableTypeWithoutMocks.AddNestedType();
 
       Assert.That(_mutableTypeWithoutMocks.GetAllNestedTypes(), Is.EqualTo(new[] { addedNestedType }));
@@ -137,7 +137,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAllInterfaces ()
     {
-      var baseInterfaces = typeof (DomainType).GetInterfaces();
+      var baseInterfaces = typeof(DomainType).GetInterfaces();
       Assert.That(baseInterfaces, Is.Not.Empty);
       var addedInterface = ReflectionObjectMother.GetSomeInterfaceType();
       _mutableType.AddInterface(addedInterface);
@@ -148,7 +148,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAllInterfaces_Distinct ()
     {
-      var baseInterface = typeof (DomainType).GetInterfaces().Single();
+      var baseInterface = typeof(DomainType).GetInterfaces().Single();
       _mutableType.AddInterface(baseInterface);
 
       Assert.That(_mutableType.GetInterfaces().Count(ifc => ifc == baseInterface), Is.EqualTo(1));
@@ -157,7 +157,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAllFields ()
     {
-      var baseFields = typeof (DomainType).GetFields(c_all);
+      var baseFields = typeof(DomainType).GetFields(c_all);
       Assert.That(baseFields, Is.Not.Empty);
       var addedField = _mutableTypeWithoutMocks.AddField();
 
@@ -167,7 +167,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAllConstructors ()
     {
-      var baseCtors = typeof (DomainType).GetConstructors(c_all);
+      var baseCtors = typeof(DomainType).GetConstructors(c_all);
       Assert.That(baseCtors, Is.Not.Empty);
       var addedCtor = _mutableTypeWithoutMocks.AddConstructor();
 
@@ -186,7 +186,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAllMethods ()
     {
-      var baseMethods = typeof (DomainType).GetMethods(c_all);
+      var baseMethods = typeof(DomainType).GetMethods(c_all);
       var addedMethod = _mutableTypeWithoutMocks.AddMethod();
 
       var result = _mutableTypeWithoutMocks.GetAllMethods().ToArray();
@@ -197,7 +197,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAllMethods_FiltersOverriddenMethods ()
     {
-      var baseMethod = typeof (DomainType).GetMethod("ToString");
+      var baseMethod = typeof(DomainType).GetMethod("ToString");
       var fakeOverride = MutableMethodInfoObjectMother.Create(
           declaringType: _mutableType,
           name: baseMethod.Name,
@@ -216,7 +216,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
                   It.IsAny<Func<MethodBodyCreationContext, Expression>>()))
           .Returns(fakeOverride)
           .Verifiable();
-      _mutableType.AddMethod("in", 0, typeof (int), ParameterDeclaration.None, ctx => null);
+      _mutableType.AddMethod("in", 0, typeof(int), ParameterDeclaration.None, ctx => null);
 
       var result = _mutableType.GetAllMethods().ToArray();
 
@@ -230,7 +230,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAllProperties ()
     {
-      var baseProperties = typeof (DomainType).GetProperties(c_all);
+      var baseProperties = typeof(DomainType).GetProperties(c_all);
       Assert.That(baseProperties, Is.Not.Empty);
       var addedProperty = _mutableTypeWithoutMocks.AddProperty();
 
@@ -240,7 +240,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAllEvents ()
     {
-      var baseEvents = typeof (DomainType).GetEvents(c_all);
+      var baseEvents = typeof(DomainType).GetEvents(c_all);
       Assert.That(baseEvents, Is.Not.Empty);
       var addedEvent = _mutableTypeWithoutMocks.AddEvent();
 
@@ -313,7 +313,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void AddInterface ()
     {
-      var baseInterface = typeof (DomainType).GetInterfaces().Single();
+      var baseInterface = typeof(DomainType).GetInterfaces().Single();
       var addedInterface = ReflectionObjectMother.GetSomeInterfaceType();
 
       _mutableType.AddInterface(addedInterface);
@@ -329,7 +329,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void AddInterface_ThrowsIfNotAnInterface ()
     {
       Assert.That(
-          () => _mutableType.AddInterface(typeof (string)),
+          () => _mutableType.AddInterface(typeof(string)),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Type must be an interface.", "interfaceType"));
@@ -338,7 +338,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void AddInterface_AlreadyImplemented ()
     {
-      var interfaceType = typeof (IDisposable);
+      var interfaceType = typeof(IDisposable);
       _mutableType.AddInterface(interfaceType);
 
       Assert.That(() => _mutableType.AddInterface(interfaceType, throwIfAlreadyImplemented: false), Throws.Nothing);
@@ -629,9 +629,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       Func<MethodBodyCreationContext, Expression> addBodyProvider = ctx => null;
       Func<MethodBodyCreationContext, Expression> removeBodyProvider = ctx => null;
 
-      var addRemoveParameters = new[] { new ParameterDeclaration(typeof (Func<int, string>), "handler") };
-      var addMethod = MutableMethodInfoObjectMother.Create(returnType: typeof (void), parameters: addRemoveParameters);
-      var removeMethod = MutableMethodInfoObjectMother.Create(returnType: typeof (void), parameters: addRemoveParameters);
+      var addRemoveParameters = new[] { new ParameterDeclaration(typeof(Func<int, string>), "handler") };
+      var addMethod = MutableMethodInfoObjectMother.Create(returnType: typeof(void), parameters: addRemoveParameters);
+      var removeMethod = MutableMethodInfoObjectMother.Create(returnType: typeof(void), parameters: addRemoveParameters);
       var fakeEvent = MutableEventInfoObjectMother.Create(addMethod: addMethod, removeMethod: removeMethod);
       Assert.That(fakeEvent.MutableRaiseMethod, Is.Null);
       _mutableMemberFactoryMock
@@ -674,13 +674,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetInterfaceMap ()
     {
-      var interfaceType = typeof (IDomainInterface);
+      var interfaceType = typeof(IDomainInterface);
       var fakeResult = new InterfaceMapping { InterfaceType = ReflectionObjectMother.GetSomeType() };
       _memberSelectorMock
           .Setup(stub => stub.SelectMethods(It.IsAny<IEnumerable<MethodInfo>>(), It.IsAny<BindingFlags>(), It.IsAny<Type>()))
           .Returns(new MethodInfo[0]);
       _interfaceMappingComputerMock
-          .Setup(mock => mock.ComputeMapping(_mutableType, typeof (DomainType).GetInterfaceMap, interfaceType, false))
+          .Setup(mock => mock.ComputeMapping(_mutableType, typeof(DomainType).GetInterfaceMap, interfaceType, false))
           .Returns(fakeResult)
           .Verifiable();
 
@@ -693,12 +693,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetInterfaceMap_AllowPartialInterfaceMapping ()
     {
-      var interfaceType = typeof (IDomainInterface);
+      var interfaceType = typeof(IDomainInterface);
       var allowPartial = BooleanObjectMother.GetRandomBoolean();
       var fakeResult = new InterfaceMapping { InterfaceType = ReflectionObjectMother.GetSomeType() };
       _memberSelectorMock.Setup(stub => stub.SelectMethods<MethodInfo>(It.IsAny<IEnumerable<MethodInfo>>(), It.IsAny<BindingFlags>(), It.IsAny<Type>())).Returns(new MethodInfo[0]);
       _interfaceMappingComputerMock
-          .Setup(mock => mock.ComputeMapping(_mutableType, typeof (DomainType).GetInterfaceMap, interfaceType, allowPartial))
+          .Setup(mock => mock.ComputeMapping(_mutableType, typeof(DomainType).GetInterfaceMap, interfaceType, allowPartial))
           .Returns(fakeResult)
           .Verifiable();
 
@@ -722,7 +722,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAttributeFlagsImpl_Abstract ()
     {
-      var proxyType = MutableTypeObjectMother.Create(baseType: typeof (AbstractType));
+      var proxyType = MutableTypeObjectMother.Create(baseType: typeof(AbstractType));
 
       Assert.That(proxyType.IsAbstract, Is.True);
       Assert.That(proxyType.Attributes, Is.EqualTo(TypeAttributes.Public | TypeAttributes.BeforeFieldInit | TypeAttributes.Abstract));
@@ -731,10 +731,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAttributeFlagsImpl_AbstractCache_Updated_WhenAddingAbstractMethod_ToNonAbstractType ()
     {
-      var proxyType = MutableTypeObjectMother.Create(baseType: typeof (DomainType));
+      var proxyType = MutableTypeObjectMother.Create(baseType: typeof(DomainType));
       Assert.That(proxyType.IsAbstract, Is.False);
 
-      proxyType.AddMethod("NonAbstractMethod", returnType: typeof (void), bodyProvider: c => Expression.Default(typeof (void)));
+      proxyType.AddMethod("NonAbstractMethod", returnType: typeof(void), bodyProvider: c => Expression.Default(typeof(void)));
       Assert.That(proxyType.IsAbstract, Is.False);
 
       proxyType.AddMethod("AbstractMethod", attributes: MethodAttributes.Abstract | MethodAttributes.Virtual);
@@ -744,10 +744,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAttributeFlagsImpl_AbstractCache_Updated_WhenSettingBody ()
     {
-      var proxyType = MutableTypeObjectMother.Create(baseType: typeof (DomainType));
+      var proxyType = MutableTypeObjectMother.Create(baseType: typeof(DomainType));
       Assert.That(proxyType.IsAbstract, Is.False);
 
-      var nonAbstractMethod = proxyType.AddMethod("NonAbstractMethod", returnType: typeof (void), bodyProvider: c => Expression.Default(typeof (void)));
+      var nonAbstractMethod = proxyType.AddMethod("NonAbstractMethod", returnType: typeof(void), bodyProvider: c => Expression.Default(typeof(void)));
       Assert.That(proxyType.IsAbstract, Is.False);
 
       var abstractMethod = proxyType.AddMethod("AbstractMethod", attributes: MethodAttributes.Abstract | MethodAttributes.Virtual);
@@ -763,7 +763,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAttributeFlagsImpl_AbstractCache_Updated_WhenAddingNonAbstractMethod_ThatOverridesAbstractMethod ()
     {
-      var proxyType = MutableTypeObjectMother.Create(baseType: typeof (AbstractTypeBase));
+      var proxyType = MutableTypeObjectMother.Create(baseType: typeof(AbstractTypeBase));
       Assert.That(proxyType.IsAbstract, Is.True);
 
       proxyType
@@ -778,7 +778,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAttributeFlagsImpl_AbstractCache_Updated_WhenAddingNonAbstractMethod_ThatExplicitlyOverridesAbstractMethod ()
     {
-      var proxyType = MutableTypeObjectMother.Create(baseType: typeof (AbstractTypeBase));
+      var proxyType = MutableTypeObjectMother.Create(baseType: typeof(AbstractTypeBase));
       Assert.That(proxyType.IsAbstract, Is.True);
 
       proxyType
@@ -791,7 +791,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAttributeFlagsImpl_AbstractCache_Updated_WhenSettingBodyOfAbstractOverride ()
     {
-      var proxyType = MutableTypeObjectMother.Create(baseType: typeof (AbstractTypeBase));
+      var proxyType = MutableTypeObjectMother.Create(baseType: typeof(AbstractTypeBase));
       Assert.That(proxyType.IsAbstract, Is.True);
 
       var addedOverride = proxyType.GetOrAddOverride(NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeBase t) => t.AbstractMethod1()));
@@ -805,7 +805,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAttributeFlagsImpl_AbstractCache_Updated_WhenAddingNonAbstractExplicitOverride ()
     {
-      var proxyType = MutableTypeObjectMother.Create(baseType: typeof (AbstractTypeBase));
+      var proxyType = MutableTypeObjectMother.Create(baseType: typeof(AbstractTypeBase));
       Assert.That(proxyType.IsAbstract, Is.True);
 
       proxyType.AddExplicitOverride(
@@ -817,7 +817,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAttributeFlagsImpl_AbstractCache_Updated_WhenAddingNonAbstractExplicitOverride_Later ()
     {
-      var proxyType = MutableTypeObjectMother.Create(baseType: typeof (AbstractTypeBase));
+      var proxyType = MutableTypeObjectMother.Create(baseType: typeof(AbstractTypeBase));
       Assert.That(proxyType.IsAbstract, Is.True);
 
       var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeBase t) => t.AbstractMethod1());
@@ -836,7 +836,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetAttributeFlagsImpl_NonAbstract ()
     {
-      var proxyType = MutableTypeObjectMother.Create(baseType: typeof (AbstractType));
+      var proxyType = MutableTypeObjectMother.Create(baseType: typeof(AbstractType));
       Assert.That(proxyType.IsAbstract, Is.True);
 
       var abstractMethodBaseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeBase obj) => obj.AbstractMethod1());

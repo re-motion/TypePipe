@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType => proxyType.AddMethod(
               "AnotherMethod",
               MethodAttributes.Public | MethodAttributes.Static,
-              typeof (int),
+              typeof(int),
               ParameterDeclaration.None,
               ctx => Expression.Constant(7)));
 
@@ -62,7 +62,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     public void OpenGenericType_Throws ()
     {
       Assert.That(
-          () => AssembleType(typeof (DomainType<>)),
+          () => AssembleType(typeof(DomainType<>)),
           Throws.ArgumentException
               .With.Message.StartsWith(
                   "Base type must not be sealed, an interface, an array, a byref type, a pointer, a generic parameter, "

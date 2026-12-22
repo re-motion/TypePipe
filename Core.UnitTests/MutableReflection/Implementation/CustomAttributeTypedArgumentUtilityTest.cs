@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof (int), new[] { 4, 5 } })]
+    [Domain (new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof(int), new[] { 4, 5 } })]
     public void Unwrap_Recursive ()
     {
       var typedArgument = GetTypedArgument(MethodBase.GetCurrentMethod());
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var array = ((object[]) result);
       Assert.That(array[2], Is.TypeOf<MyEnum[]>());
       Assert.That(array[4], Is.TypeOf<int[]>());
-      Assert.That(array, Is.EqualTo(new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof (int), new[] { 4, 5 } }));
+      Assert.That(array, Is.EqualTo(new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof(int), new[] { 4, 5 } }));
     }
 
     [Test]
@@ -100,7 +100,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     private CustomAttributeTypedArgument GetTypedArgument (MethodBase method)
     {
       return CustomAttributeData.GetCustomAttributes(method)
-          .Single(a => a.Constructor.DeclaringType == typeof (DomainAttribute))
+          .Single(a => a.Constructor.DeclaringType == typeof(DomainAttribute))
           .ConstructorArguments.Single();
     }
 

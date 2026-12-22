@@ -37,10 +37,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(p => p.GetOrAddOverride(overriddenMethod).SetBody(ctx =>
       {
         var parameter = ctx.Parameters[0];
-        var variable = Expression.Variable(typeof (string));
+        var variable = Expression.Variable(typeof(string));
 
         // TODO 5480: Remove conversion and inline.
-        var castedParameter = Expression.Convert(parameter, typeof (Constraint));
+        var castedParameter = Expression.Convert(parameter, typeof(Constraint));
 
         return Expression.Block(
             new[] { variable },
@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           p => p.GetOrAddOverride(overriddenMethod).SetBody(ctx =>
           {
-            var castedParameter = Expression.Convert(ctx.Parameters[0], typeof (Constraint));
+            var castedParameter = Expression.Convert(ctx.Parameters[0], typeof(Constraint));
             return Expression.Call(castedParameter, virtualMethod, ctx.Parameters[1]);
           }));
 
@@ -92,7 +92,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
               ctx =>
               {
                 // TODO 5480: Remove conversion and inline.
-                var castedInstance = Expression.Convert(ctx.Parameters[0], typeof (Constraint));
+                var castedInstance = Expression.Convert(ctx.Parameters[0], typeof(Constraint));
                 return Expression.Block(
                     Expression.Assign(Expression.Field(castedInstance, "Field"), ctx.Parameters[1]),
                     Expression.Field(castedInstance, "Field"));

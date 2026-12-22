@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
     public void SetReturnType (Type returnType)
     {
       // Constructors must always have void return type.
-      Assertion.IsTrue(returnType == typeof (void));
+      Assertion.IsTrue(returnType == typeof(void));
     }
 
     public void SetParameters (Type[] parameterType)

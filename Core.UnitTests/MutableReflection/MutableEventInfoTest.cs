@@ -48,14 +48,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       _attributes = (EventAttributes) 7;
       _argumentType = ReflectionObjectMother.GetSomeType();
       _returnType = ReflectionObjectMother.GetSomeOtherType();
-      _handlerType = typeof (Func<,>).MakeGenericType(_argumentType, _returnType);
+      _handlerType = typeof(Func<,>).MakeGenericType(_argumentType, _returnType);
       _addMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Public,
-          returnType: typeof (void),
+          returnType: typeof(void),
           parameters: new[] { new ParameterDeclaration(_handlerType, "handler") });
       _removeMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Public,
-          returnType: typeof (void),
+          returnType: typeof(void),
           parameters: new[] { new ParameterDeclaration(_handlerType, "handler") });
       _raiseMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Public,
@@ -91,11 +91,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       var addMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Private,
-          returnType: typeof (void),
+          returnType: typeof(void),
           parameters: new[] { new ParameterDeclaration(_handlerType, "handler") });
       var removeMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Private,
-          returnType: typeof (void),
+          returnType: typeof(void),
           parameters: new[] { new ParameterDeclaration(_handlerType, "handler") });
       var raiseMethod = MutableMethodInfoObjectMother.Create(
           attributes: MethodAttributes.Private,
@@ -112,11 +112,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute));
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute));
       _event.AddCustomAttribute(declaration);
 
       Assert.That(_event.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
-      Assert.That(_event.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_event.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof(ObsoleteAttribute) }));
     }
 
     [Test]

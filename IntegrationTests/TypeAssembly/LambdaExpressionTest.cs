@@ -82,7 +82,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType =>
           {
             var method = proxyType.GetOrAddOverride(_returnLambda);
-            var variable = Expression.Variable(typeof (int));
+            var variable = Expression.Variable(typeof(int));
             method.SetBody(
                 ctx => Expression.Block(
                     new[] { variable },

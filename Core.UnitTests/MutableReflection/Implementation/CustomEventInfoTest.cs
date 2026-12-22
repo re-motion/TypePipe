@@ -120,13 +120,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void CustomAttributeMethods ()
     {
       var event_ = CustomEventInfoObjectMother.Create(
-          customAttributes: new[] { CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute)) });
+          customAttributes: new[] { CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute)) });
 
-      Assert.That(event_.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof (ObsoleteAttribute) }));
-      Assert.That(event_.GetCustomAttributes(typeof (NonSerializedAttribute), false), Is.Empty);
+      Assert.That(event_.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof(ObsoleteAttribute) }));
+      Assert.That(event_.GetCustomAttributes(typeof(NonSerializedAttribute), false), Is.Empty);
 
-      Assert.That(event_.IsDefined(typeof (ObsoleteAttribute), false), Is.True);
-      Assert.That(event_.IsDefined(typeof (NonSerializedAttribute), false), Is.False);
+      Assert.That(event_.IsDefined(typeof(ObsoleteAttribute), false), Is.True);
+      Assert.That(event_.IsDefined(typeof(NonSerializedAttribute), false), Is.False);
     }
 
     [Test]

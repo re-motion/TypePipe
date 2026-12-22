@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     {
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
       if (getMethod == null && setMethod == null)
-        getMethod = MutableMethodInfoObjectMother.Create(declaringType, "Getter", returnType: typeof (int));
+        getMethod = MutableMethodInfoObjectMother.Create(declaringType, "Getter", returnType: typeof(int));
 
       return new MutablePropertyInfo(declaringType, name, attributes, getMethod, setMethod);
     }

@@ -94,11 +94,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute));
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute));
       _property.AddCustomAttribute(declaration);
 
       Assert.That(_property.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
-      Assert.That(_property.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_property.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof(ObsoleteAttribute) }));
     }
 
     [Test]

@@ -52,15 +52,15 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var parameters =
           new[]
           {
-              ParameterDeclarationObjectMother.Create(typeof (string), "param1"),
-              ParameterDeclarationObjectMother.Create(typeof (int), "param2")
+              ParameterDeclarationObjectMother.Create(typeof(string), "param1"),
+              ParameterDeclarationObjectMother.Create(typeof(int), "param2")
           };
-      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression(typeof (object));
+      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression(typeof(object));
       Func<ConstructorBodyCreationContext, Expression> bodyProvider = ctx =>
       {
         Assert.That(ctx.This.Type, Is.SameAs(_mutableType));
         Assert.That(ctx.IsStatic, Is.False);
-        Assert.That(ctx.Parameters.Select(p => p.Type), Is.EqualTo(new[] { typeof (string), typeof (int) }));
+        Assert.That(ctx.Parameters.Select(p => p.Type), Is.EqualTo(new[] { typeof(string), typeof(int) }));
         Assert.That(ctx.Parameters.Select(p => p.Name), Is.EqualTo(new[] { "param1", "param2" }));
 
         return fakeBody;
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
           };
       var actualParameterInfos = ctor.GetParameters().Select(pi => new { pi.ParameterType });
       Assert.That(actualParameterInfos, Is.EqualTo(expectedParameterInfos));
-      var expectedBody = Expression.Block(typeof (void), fakeBody);
+      var expectedBody = Expression.Block(typeof(void), fakeBody);
       ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, ctor.Body);
     }
 

@@ -49,9 +49,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((object obj) => obj.Equals(null));
       var signature = MethodSignature.Create(method);
 
-      Assert.That(signature.ReturnType, Is.SameAs(typeof (bool)));
+      Assert.That(signature.ReturnType, Is.SameAs(typeof(bool)));
       Assert.That(signature.GenericParameterCount, Is.EqualTo(0));
-      Assert.That(signature.ParameterTypes, Is.EqualTo(new[] { typeof (object) }));
+      Assert.That(signature.ParameterTypes, Is.EqualTo(new[] { typeof(object) }));
     }
 
     [Test]
@@ -69,7 +69,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void Create_ClosedGenericMethod ()
     {
-      var method = _genericMethod1.MakeGenericMethod(typeof (int), typeof (int));
+      var method = _genericMethod1.MakeGenericMethod(typeof(int), typeof(int));
       Assert.That(
           () => MethodSignature.Create(method),
           Throws.ArgumentException
@@ -80,8 +80,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void Initialization_UsesInjectedSignatureBuilder ()
     {
-      var returnType = typeof (int);
-      var parameterTypes = new[] { typeof (double) };
+      var returnType = typeof(int);
+      var parameterTypes = new[] { typeof(double) };
       var signatureBuilderMock = new Mock<IMethodSignatureStringBuilderHelper>(MockBehavior.Strict);
       signatureBuilderMock.Setup(mock => mock.AppendTypeString(It.IsAny<StringBuilder>(), returnType)).Verifiable();
       signatureBuilderMock.Setup(mock => mock.AppendSeparatedTypeStrings(It.IsAny<StringBuilder>(), parameterTypes)).Verifiable();
@@ -95,7 +95,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void ToString_NonGenericMethod ()
     {
-      var signature = new MethodSignature(typeof (string), new[] { typeof (int) }, 0);
+      var signature = new MethodSignature(typeof(string), new[] { typeof(int) }, 0);
 
       Assert.That(signature.ToString(), Is.EqualTo("System.String(System.Int32)"));
     }
@@ -123,8 +123,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void Equals_True ()
     {
-      var signature1 = new MethodSignature(typeof (int), new[] { typeof (double), typeof (string) }, 12);
-      var signature2 = new MethodSignature(typeof (int), new[] { typeof (double), typeof (string) }, 12);
+      var signature1 = new MethodSignature(typeof(int), new[] { typeof(double), typeof(string) }, 12);
+      var signature2 = new MethodSignature(typeof(int), new[] { typeof(double), typeof(string) }, 12);
 
       Assert.That(signature1.Equals(signature2), Is.True);
     }
@@ -132,16 +132,16 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void Equals_False ()
     {
-      var signature = new MethodSignature(typeof (int), new[] { typeof (double), typeof (string) }, 12);
+      var signature = new MethodSignature(typeof(int), new[] { typeof(double), typeof(string) }, 12);
       Assert.That(signature.Equals(null), Is.False);
 
-      var signatureWithDifferentMethodType = new MethodSignature(typeof (string), new[] { typeof (double), typeof (string) }, 12);
+      var signatureWithDifferentMethodType = new MethodSignature(typeof(string), new[] { typeof(double), typeof(string) }, 12);
       Assert.That(signature.Equals(signatureWithDifferentMethodType), Is.False);
 
-      var signatureWithDifferentIndexParameters = new MethodSignature(typeof (int), new[] { typeof (string), typeof (double) }, 12);
+      var signatureWithDifferentIndexParameters = new MethodSignature(typeof(int), new[] { typeof(string), typeof(double) }, 12);
       Assert.That(signature.Equals(signatureWithDifferentIndexParameters), Is.False);
 
-      var signatureWithDifferentGenericParameterCount = new MethodSignature(typeof (int), new[] { typeof (double), typeof (string) }, 7);
+      var signatureWithDifferentGenericParameterCount = new MethodSignature(typeof(int), new[] { typeof(double), typeof(string) }, 7);
       Assert.That(signature.Equals(signatureWithDifferentGenericParameterCount), Is.False);
     }
 
@@ -159,9 +159,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void Equals_Object ()
     {
-      var signature = new MethodSignature(typeof (int), new[] { typeof (double), typeof (string) }, 12);
+      var signature = new MethodSignature(typeof(int), new[] { typeof(double), typeof(string) }, 12);
 
-      object otherSignatureAsObject = new MethodSignature(typeof (int), new[] { typeof (double), typeof (string) }, 12);
+      object otherSignatureAsObject = new MethodSignature(typeof(int), new[] { typeof(double), typeof(string) }, 12);
       Assert.That(signature.Equals(otherSignatureAsObject), Is.True);
 
       Assert.That(signature.Equals((object) null), Is.False);
@@ -173,8 +173,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void GetHashCode_ForEqualObjects ()
     {
-      var signature1 = new MethodSignature(typeof (int), new[] { typeof (double), typeof (string) }, 12);
-      var signature2 = new MethodSignature(typeof (int), new[] { typeof (double), typeof (string) }, 12);
+      var signature1 = new MethodSignature(typeof(int), new[] { typeof(double), typeof(string) }, 12);
+      var signature2 = new MethodSignature(typeof(int), new[] { typeof(double), typeof(string) }, 12);
 
       Assert.That(signature1.GetHashCode(), Is.EqualTo(signature2.GetHashCode()));
     }

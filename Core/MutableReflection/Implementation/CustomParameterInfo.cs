@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       ArgumentUtility.CheckNotNull(nameof(declaringMember), declaringMember);
       // Name may be null.
       ArgumentUtility.CheckNotNull(nameof(type), type);
-      Assertion.IsTrue(type != typeof (void) || position == -1);
+      Assertion.IsTrue(type != typeof(void) || position == -1);
       Assertion.IsTrue(position >= -1);
 
       _member = declaringMember;

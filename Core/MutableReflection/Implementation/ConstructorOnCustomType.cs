@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     private readonly IReadOnlyCollection<ParameterOnCustomMember> _parameters;
 
     public ConstructorOnCustomType (CustomType declaringType, MethodAttributes attributes, IEnumerable<ParameterDeclaration> parameters)
-        : base (declaringType, attributes)
+        : base(declaringType, attributes)
     {
       ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
 

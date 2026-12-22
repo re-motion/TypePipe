@@ -32,12 +32,12 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType => proxyType.AddConstructor(
               MethodAttributes.Public, 
-              new[] { new ParameterDeclaration(typeof (int), "i") }, 
+              new[] { new ParameterDeclaration(typeof(int), "i") }, 
               context => Expression.Block(
                   context.CallThisConstructor(Expression.Call(context.Parameters[0], "ToString", Type.EmptyTypes)),
                   Expression.Assign(Expression.Field(context.This, "_addedConstructorInitializedValue"), Expression.Constant("hello")))));
 
-      var addedCtor = type.GetConstructor(new[] { typeof (int) });
+      var addedCtor = type.GetConstructor(new[] { typeof(int) });
       Assert.That(addedCtor, Is.Not.Null);
       Assert.That(addedCtor.Attributes, Is.EqualTo(MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName));
 
@@ -54,10 +54,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType => proxyType.AddConstructor(
               MethodAttributes.Public,
-              new[] { new ParameterDeclaration(typeof (int), "i"), new ParameterDeclaration(typeof (string).MakeByRefType(), "s", ParameterAttributes.Out) },
+              new[] { new ParameterDeclaration(typeof(int), "i"), new ParameterDeclaration(typeof(string).MakeByRefType(), "s", ParameterAttributes.Out) },
               context =>
               {
-                var toStringResultLocal = Expression.Variable(typeof (string), "toStringResult");
+                var toStringResultLocal = Expression.Variable(typeof(string), "toStringResult");
                 return Expression.Block(
                     new[] { toStringResultLocal },
                     Expression.Assign(toStringResultLocal, Expression.Call(context.Parameters[0], "ToString", Type.EmptyTypes)),
@@ -65,15 +65,15 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                     Expression.Assign(context.Parameters[1], toStringResultLocal));
               }));
 
-      var addedCtor = type.GetConstructor(new[] { typeof (int), typeof (string).MakeByRefType() });
+      var addedCtor = type.GetConstructor(new[] { typeof(int), typeof(string).MakeByRefType() });
       Assert.That(addedCtor, Is.Not.Null);
 
       var actualParameterData = addedCtor.GetParameters().Select(pi => new { pi.Name, pi.ParameterType, pi.Attributes });
       var expectedParameterData =
           new[]
           {
-              new { Name = "i", ParameterType = typeof (int), Attributes = ParameterAttributes.None },
-              new { Name = "s", ParameterType = typeof (string).MakeByRefType(), Attributes = ParameterAttributes.Out }
+              new { Name = "i", ParameterType = typeof(int), Attributes = ParameterAttributes.None },
+              new { Name = "s", ParameterType = typeof(string).MakeByRefType(), Attributes = ParameterAttributes.Out }
           };
       Assert.That(actualParameterData, Is.EqualTo(expectedParameterData));
 

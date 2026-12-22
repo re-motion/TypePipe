@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var genericParameter = genericMethod.GetGenericArguments().Single();
       Assert.That(genericParameter.Name, Is.EqualTo("T"));
 
-      var method = genericMethod.MakeGenericMethod(typeof (long));
+      var method = genericMethod.MakeGenericMethod(typeof(long));
       var instance = Activator.CreateInstance(type);
       var result = method.Invoke(instance, new object[] { 5L });
       Assert.That(result, Is.EqualTo(5L));
@@ -73,7 +73,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
               "GenericMethod",
               MethodAttributes.Public | MethodAttributes.Abstract | MethodAttributes.Virtual,
               new[] { new GenericParameterDeclaration("T", GenericParameterAttributes.NotNullableValueTypeConstraint) },
-              returnTypeProvider: ctx => typeof (void),
+              returnTypeProvider: ctx => typeof(void),
               parameterProvider: ctx => ParameterDeclaration.None,
               bodyProvider: null));
 
@@ -97,12 +97,12 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
               ctx =>
               new[]
               {
-                  new ParameterDeclaration(typeof (Func<,>).MakeTypePipeGenericType(ctx.GenericParameters[0], ctx.GenericParameters[1]), "conv"),
+                  new ParameterDeclaration(typeof(Func<,>).MakeTypePipeGenericType(ctx.GenericParameters[0], ctx.GenericParameters[1]), "conv"),
                   new ParameterDeclaration(ctx.GenericParameters[0], "arg")
               },
               ctx => Expression.Invoke(ctx.Parameters[0], ctx.Parameters[1])));
 
-      var method = type.GetMethod("GenericMethod").MakeGenericMethod(typeof (int), typeof (string));
+      var method = type.GetMethod("GenericMethod").MakeGenericMethod(typeof(int), typeof(string));
       Assert.That(method.IsStatic, Is.True);
       Func<int, string> converter = i => "Integer " + i;
       var result = method.Invoke(null, new object[] { converter, 7 });
@@ -121,8 +121,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           p => p.AddMethod(
               "GenericMethod",
               MethodAttributes.Public,
-              new[] { new GenericParameterDeclaration("T", constraintProvider: ctx => new[] { typeof (IDomainInterface) }) },
-              ctx => typeof (string),
+              new[] { new GenericParameterDeclaration("T", constraintProvider: ctx => new[] { typeof(IDomainInterface) }) },
+              ctx => typeof(string),
               ctx => new[] { new ParameterDeclaration(ctx.GenericParameters[0], "t") },
               ctx =>
               {
@@ -131,18 +131,18 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 Assert.That(genericParameter.IsGenericParameter, Is.True);
                 Assert.That(genericParameter.Name, Is.EqualTo("T"));
                 Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.None));
-                Assert.That(genericParameter.GetInterfaces(), Is.EqualTo(new[] { typeof (IDomainInterface) }));
-                Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EqualTo(new[] { typeof (IDomainInterface) }));
+                Assert.That(genericParameter.GetInterfaces(), Is.EqualTo(new[] { typeof(IDomainInterface) }));
+                Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EqualTo(new[] { typeof(IDomainInterface) }));
 
                 // TODO 5480: Remove conversion and inline.
-                var castedInstance = Expression.Convert(ctx.Parameters[0], typeof (IDomainInterface));
+                var castedInstance = Expression.Convert(ctx.Parameters[0], typeof(IDomainInterface));
                 return Expression.Call(castedInstance, ifcMethod); }));
 
       var genericMethod = type.GetMethod("GenericMethod");
       var instance = Activator.CreateInstance(type);
 
-      var instantiation1 = genericMethod.MakeGenericMethod(typeof (DomainType));
-      var instantiation2 = genericMethod.MakeGenericMethod(typeof (DomainValueType));
+      var instantiation1 = genericMethod.MakeGenericMethod(typeof(DomainType));
+      var instantiation2 = genericMethod.MakeGenericMethod(typeof(DomainValueType));
 
       Assert.That(instantiation1.Invoke(instance, new object[] { new DomainType() }), Is.EqualTo("DomainType"));
       Assert.That(instantiation2.Invoke(instance, new object[] { new DomainValueType() }), Is.EqualTo("value type"));
@@ -164,17 +164,17 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                   new GenericParameterDeclaration(
                       "T",
                       GenericParameterAttributes.DefaultConstructorConstraint | GenericParameterAttributes.ReferenceTypeConstraint,
-                      ctx => new[] { typeof (BaseType), typeof (IDomainInterface) })
+                      ctx => new[] { typeof(BaseType), typeof(IDomainInterface) })
               },
-              ctx => typeof (string),
+              ctx => typeof(string),
               ctx => new[] { new ParameterDeclaration(ctx.GenericParameters[0], "arg") },
               ctx =>
               {
-                Assert.That(ctx.GenericParameters[0].BaseType, Is.SameAs(typeof (BaseType)));
-                Assert.That(ctx.GenericParameters[0].GetInterfaces(), Is.EqualTo(new[] { typeof (IDomainInterface) }));
+                Assert.That(ctx.GenericParameters[0].BaseType, Is.SameAs(typeof(BaseType)));
+                Assert.That(ctx.GenericParameters[0].GetInterfaces(), Is.EqualTo(new[] { typeof(IDomainInterface) }));
                 Assert.That(
                     ctx.GenericParameters[0].GetGenericParameterConstraints(),
-                    Is.EquivalentTo(new[] { typeof (BaseType), typeof (IDomainInterface) }));
+                    Is.EquivalentTo(new[] { typeof(BaseType), typeof(IDomainInterface) }));
                 Assert.That(
                     ctx.GenericParameters[0].GenericParameterAttributes,
                     Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint | GenericParameterAttributes.ReferenceTypeConstraint));
@@ -184,7 +184,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
                 // TODO 5480: Remove conversion and inline.
                 var newInstance = Expression.New(ctx.GenericParameters[0]);
-                var castedInstance = Expression.Convert(newInstance, typeof (BaseType));
+                var castedInstance = Expression.Convert(newInstance, typeof(BaseType));
                 return Expression.Call(castedInstance, "BaseMethod", Type.EmptyTypes); 
               }));
 
@@ -193,11 +193,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(
           genericParameter.GenericParameterAttributes,
           Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint | GenericParameterAttributes.ReferenceTypeConstraint));
-      Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EquivalentTo(new[] { typeof (BaseType), typeof (IDomainInterface) }));
-      Assert.That(genericParameter.BaseType, Is.SameAs(typeof (BaseType)));
-      Assert.That(genericParameter.GetInterfaces(), Is.EqualTo(new[] { typeof (IDomainInterface) }));
+      Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EquivalentTo(new[] { typeof(BaseType), typeof(IDomainInterface) }));
+      Assert.That(genericParameter.BaseType, Is.SameAs(typeof(BaseType)));
+      Assert.That(genericParameter.GetInterfaces(), Is.EqualTo(new[] { typeof(IDomainInterface) }));
 
-      var method = genericMethod.MakeGenericMethod(typeof (DomainType));
+      var method = genericMethod.MakeGenericMethod(typeof(DomainType));
       var instance = Activator.CreateInstance(type);
       var result = method.Invoke(instance, new object[] { null });
       Assert.That(result, Is.EqualTo("base method"));
@@ -218,22 +218,22 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
               {
                   new GenericParameterDeclaration(
                       "T",
-                      constraintProvider: ctx => new[] { typeof (IComparable<>).MakeTypePipeGenericType(ctx.GenericParameters[0]) })
+                      constraintProvider: ctx => new[] { typeof(IComparable<>).MakeTypePipeGenericType(ctx.GenericParameters[0]) })
               },
-              ctx => typeof (bool),
+              ctx => typeof(bool),
               ctx => new[] { new ParameterDeclaration(ctx.GenericParameters[0], "a"), new ParameterDeclaration(ctx.GenericParameters[0], "b") },
               ctx =>
               {
                 var genericParam = ctx.GenericParameters[0];
                 Assert.That(
                     genericParam.GetGenericParameterConstraints(),
-                    Is.EquivalentTo(new[] {typeof (IComparable<>).MakeTypePipeGenericType(genericParam) }));
+                    Is.EquivalentTo(new[] {typeof(IComparable<>).MakeTypePipeGenericType(genericParam) }));
                 var paramTypes = ctx.Parameters.Select(para => para.Type).ToList();
                 Assert.That(paramTypes[0], Is.SameAs(paramTypes[1]).And.SameAs(genericParam));
 
-                var compareMethod = typeof (IComparable<>).MakeTypePipeGenericType(ctx.GenericParameters[0]).GetMethod("CompareTo");
+                var compareMethod = typeof(IComparable<>).MakeTypePipeGenericType(ctx.GenericParameters[0]).GetMethod("CompareTo");
                 // TODO 5480: Remove conversion and inline.
-                var constraintType = typeof (IComparable<>).MakeTypePipeGenericType(ctx.GenericParameters[0]);
+                var constraintType = typeof(IComparable<>).MakeTypePipeGenericType(ctx.GenericParameters[0]);
                 var castedInstance = Expression.Convert(ctx.Parameters[0], constraintType);
                 return Expression.Equal(Expression.Call(castedInstance, compareMethod, ctx.Parameters[1]), Expression.Constant(0));
               }));
@@ -243,11 +243,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(genericParameter.IsGenericParameter, Is.True);
       Assert.That(
           genericParameter.GetGenericParameterConstraints(),
-          Is.EquivalentTo(new[] { typeof (object), typeof (IComparable<>).MakeGenericType(genericParameter) }));
+          Is.EquivalentTo(new[] { typeof(object), typeof(IComparable<>).MakeGenericType(genericParameter) }));
       var parameterTypes = genericMethod.GetParameters().Select(p => p.ParameterType).ToList();
       Assert.That(parameterTypes[0], Is.SameAs(parameterTypes[1]).And.SameAs(genericParameter));
 
-      var method = genericMethod.MakeGenericMethod(typeof (int));
+      var method = genericMethod.MakeGenericMethod(typeof(int));
       var instance = Activator.CreateInstance(type);
 
       Assert.That(method.Invoke(instance, new object[] { 7, 7 }), Is.True);
@@ -267,7 +267,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(
           genericParameter.GenericParameterAttributes,
           Is.EqualTo(GenericParameterAttributes.ReferenceTypeConstraint | GenericParameterAttributes.DefaultConstructorConstraint));
-      Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EquivalentTo(new[] { typeof (object), typeof (IDisposable) }));
+      Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EquivalentTo(new[] { typeof(object), typeof(IDisposable) }));
     }
 
     public interface IDomainInterface

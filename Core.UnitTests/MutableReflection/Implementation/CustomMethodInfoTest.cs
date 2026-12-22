@@ -132,7 +132,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       Assert.That(_genericMethod.ContainsGenericParameters, Is.False);
       Assert.That(_genericMethodDefinition.ContainsGenericParameters, Is.True);
 
-      var typeInstantiation = TypeInstantiationObjectMother.Create(typeof (IList<>), new[] { ReflectionObjectMother.GetSomeGenericParameter() });
+      var typeInstantiation = TypeInstantiationObjectMother.Create(typeof(IList<>), new[] { ReflectionObjectMother.GetSomeGenericParameter() });
       var method1 = CustomMethodInfoObjectMother.Create(
           genericMethodDefintion: _genericMethodUnderlyingDefinition, typeArguments: new[] { typeInstantiation });
       Assert.That(method1.ContainsGenericParameters, Is.True);
@@ -164,13 +164,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void CustomAttributeMethods ()
     {
-      _customMethod.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute)) };
+      _customMethod.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute)) };
 
-      Assert.That(_customMethod.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof (ObsoleteAttribute) }));
-      Assert.That(_customMethod.GetCustomAttributes(typeof (NonSerializedAttribute), false), Is.Empty);
+      Assert.That(_customMethod.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof(ObsoleteAttribute) }));
+      Assert.That(_customMethod.GetCustomAttributes(typeof(NonSerializedAttribute), false), Is.Empty);
 
-      Assert.That(_customMethod.IsDefined(typeof (ObsoleteAttribute), false), Is.True);
-      Assert.That(_customMethod.IsDefined(typeof (NonSerializedAttribute), false), Is.False);
+      Assert.That(_customMethod.IsDefined(typeof(ObsoleteAttribute), false), Is.True);
+      Assert.That(_customMethod.IsDefined(typeof(NonSerializedAttribute), false), Is.False);
     }
 
     [Test]
@@ -179,10 +179,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var parameters =
           new[]
           {
-              CustomParameterInfoObjectMother.Create(type: typeof (int)),
-              CustomParameterInfoObjectMother.Create(type: typeof (string).MakeByRefType())
+              CustomParameterInfoObjectMother.Create(type: typeof(int)),
+              CustomParameterInfoObjectMother.Create(type: typeof(string).MakeByRefType())
           };
-      var returnParameter = CustomParameterInfoObjectMother.Create(type: typeof (string));
+      var returnParameter = CustomParameterInfoObjectMother.Create(type: typeof(string));
       var method = CustomMethodInfoObjectMother.Create(name: "Xxx", returnParameter: returnParameter, parameters: parameters);
 
       Assert.That(method.ToString(), Is.EqualTo("String Xxx(Int32, String&)"));
@@ -194,8 +194,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var method = CustomMethodInfoObjectMother.Create(
           declaringType: MutableTypeObjectMother.Create(name: "AbcProxy"),
           name: "Xxx",
-          returnParameter: CustomParameterInfoObjectMother.Create(position: -1, type: typeof (void)),
-          parameters: new[] { CustomParameterInfoObjectMother.Create(type: typeof (int)) });
+          returnParameter: CustomParameterInfoObjectMother.Create(position: -1, type: typeof(void)),
+          parameters: new[] { CustomParameterInfoObjectMother.Create(type: typeof(int)) });
 
       var expected = "TestableCustomMethod = \"Void Xxx(Int32)\", DeclaringType = \"AbcProxy\"";
       Assert.That(method.ToDebugString(), Is.EqualTo(expected));

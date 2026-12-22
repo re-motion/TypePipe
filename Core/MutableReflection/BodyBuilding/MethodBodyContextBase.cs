@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
         IEnumerable<Type> genericParameters,
         Type returnType,
         MethodInfo baseMethod)
-        : base (declaringType, isStatic, parameterExpressions)
+        : base(declaringType, isStatic, parameterExpressions)
     {
       ArgumentUtility.CheckNotNull(nameof(genericParameters), genericParameters);
       ArgumentUtility.CheckNotNull(nameof(returnType), returnType);

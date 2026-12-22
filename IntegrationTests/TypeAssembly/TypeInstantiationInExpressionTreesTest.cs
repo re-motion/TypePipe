@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
               ParameterDeclaration.None,
               ctx =>
               {
-                var instantiation = typeof (Func<>).MakeTypePipeGenericType(p);
+                var instantiation = typeof(Func<>).MakeTypePipeGenericType(p);
                 var localVariable = Expression.Parameter(instantiation);
                 return Expression.Block(new[] { localVariable }, Expression.Empty());
               }));
@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var localVariableType = methodBody.LocalVariables.Single().LocalType;
       Assertion.IsNotNull(localVariableType);
 
-      Assert.That(localVariableType.GetGenericTypeDefinition(), Is.SameAs(typeof (Func<>)));
+      Assert.That(localVariableType.GetGenericTypeDefinition(), Is.SameAs(typeof(Func<>)));
       Assert.That(localVariableType.GetGenericArguments().Single(), Is.SameAs(type));
     }
 
@@ -58,7 +58,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     {
       var type = AssembleType<DomainType>(proxyType =>
       {
-        var listType = typeof (List<>).MakeTypePipeGenericType(proxyType);
+        var listType = typeof(List<>).MakeTypePipeGenericType(proxyType);
         var field = proxyType.AddField("_list", FieldAttributes.Private, listType);
 
         var ctor = proxyType.AddedConstructors.Single();
@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
         proxyType.AddMethod(
             "Method",
             MethodAttributes.Public,
-            typeof (int),
+            typeof(int),
             ParameterDeclaration.None,
             ctx =>
             {
@@ -109,17 +109,17 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
               {
                   new ParameterDeclaration(ctx.GenericParameters[0], "key"),
                   new ParameterDeclaration(ctx.GenericParameters[1], "value"),
-                  new ParameterDeclaration(typeof (IDictionary<,>).MakeTypePipeGenericType(ctx.GenericParameters.ToArray()), "dictionary")
+                  new ParameterDeclaration(typeof(IDictionary<,>).MakeTypePipeGenericType(ctx.GenericParameters.ToArray()), "dictionary")
               },
               ctx =>
               {
-                var typeInstantiation = typeof (GenericType<>).MakeTypePipeGenericType(ctx.GenericParameters[0]);
+                var typeInstantiation = typeof(GenericType<>).MakeTypePipeGenericType(ctx.GenericParameters[0]);
                 var methodInstantiation = typeInstantiation.GetMethod("GenericMethod").MakeTypePipeGenericMethod(ctx.GenericParameters[1]);
 
                 return Expression.Call(methodInstantiation, ctx.Parameters.Cast<Expression>());
               }));
 
-      var method = type.GetMethod("Method").MakeGenericMethod(typeof (int), typeof (string));
+      var method = type.GetMethod("Method").MakeGenericMethod(typeof(int), typeof(string));
       var instance = Activator.CreateInstance(type);
       var dictionary = new Dictionary<int, string>();
       var result = method.Invoke(instance, new object[] { 7, "test", dictionary });

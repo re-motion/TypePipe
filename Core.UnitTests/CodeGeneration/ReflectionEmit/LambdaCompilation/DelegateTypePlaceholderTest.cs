@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
     [Test]
     public void Initialization ()
     {
-      Assert.That(_type.BaseType, Is.SameAs(typeof (MulticastDelegate)));
+      Assert.That(_type.BaseType, Is.SameAs(typeof(MulticastDelegate)));
       Assert.That(_type.Name, Is.EqualTo("DelegateTypePlaceholder"));
       Assert.That(_type.Namespace, Is.Null);
       Assert.That(_type.Attributes, Is.EqualTo(TypeAttributes.Public | TypeAttributes.Sealed));

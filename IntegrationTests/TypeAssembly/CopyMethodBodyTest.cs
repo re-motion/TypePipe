@@ -87,15 +87,15 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var methodToCopy = proxyType.AddMethod(
                 "from",
                 MethodAttributes.Static,
-                typeof (int),
-                new[] { new ParameterDeclaration(typeof (int), "i") },
+                typeof(int),
+                new[] { new ParameterDeclaration(typeof(int), "i") },
                 ctx => Expression.Call(_multiply, ctx.Parameters[0], ctx.Parameters[0]));
 
             proxyType.AddMethod(
                 "to",
                 MethodAttributes.Public | MethodAttributes.Static,
-                typeof (int),
-                new[] { new ParameterDeclaration(typeof (int), "i") },
+                typeof(int),
+                new[] { new ParameterDeclaration(typeof(int), "i") },
                 ctx => ctx.CopyMethodBody(methodToCopy, ctx.Parameters[0]));
           });
 
@@ -114,7 +114,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var methodToCopy = proxyType.GetOrAddOverride(_add);
             proxyType.AddConstructor(
                 MethodAttributes.Public,
-                new[] { new ParameterDeclaration(typeof (int), "i") },
+                new[] { new ParameterDeclaration(typeof(int), "i") },
                 ctx => Expression.Block(
                     ctx.CallThisConstructor(),
                     ctx.CopyMethodBody(methodToCopy, ctx.Parameters[0], ctx.Parameters[0])));

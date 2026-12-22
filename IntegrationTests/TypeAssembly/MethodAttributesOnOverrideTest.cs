@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxy =>
           {
-            proxy.AddInterface(typeof (IAddedInterface));
+            proxy.AddInterface(typeof(IAddedInterface));
             var implementation = proxy.GetOrAddImplementation(interfaceMethod);
             CheckMethodAttributes(implementation);
           });

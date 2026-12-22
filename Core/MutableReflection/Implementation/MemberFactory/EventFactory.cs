@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
     {
       ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
-      ArgumentUtility.CheckNotNullAndTypeIsAssignableFrom(nameof(handlerType), handlerType, typeof (Delegate));
+      ArgumentUtility.CheckNotNullAndTypeIsAssignableFrom(nameof(handlerType), handlerType, typeof(Delegate));
       ArgumentUtility.CheckNotNull(nameof(addBodyProvider), addBodyProvider);
       ArgumentUtility.CheckNotNull(nameof(removeBodyProvider), removeBodyProvider);
       // Raise body provider may be null.
@@ -65,8 +65,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
       var attributes = accessorAttributes | MethodAttributes.SpecialName;
       var addRemoveParameters = new[] { new ParameterDeclaration(handlerType, "handler") };
 
-      var addMethod = CreateAccessor(declaringType, "add_" + name, attributes, typeof (void), addRemoveParameters, addBodyProvider);
-      var removeMethod = CreateAccessor(declaringType, "remove_" + name, attributes, typeof (void), addRemoveParameters, removeBodyProvider);
+      var addMethod = CreateAccessor(declaringType, "add_" + name, attributes, typeof(void), addRemoveParameters, addBodyProvider);
+      var removeMethod = CreateAccessor(declaringType, "remove_" + name, attributes, typeof(void), addRemoveParameters, removeBodyProvider);
 
       MutableMethodInfo raiseMethod = null;
       if (raiseBodyProvider != null)
@@ -105,17 +105,17 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
       if (raiseMethod != null && !ReferenceEquals(raiseMethod.DeclaringType, declaringType))
         throw new ArgumentException("Raise method is not declared on the current type.", nameof(raiseMethod));
 
-      if (addMethod.ReturnType != typeof (void))
+      if (addMethod.ReturnType != typeof(void))
         throw new ArgumentException("Add method must have return type void.", nameof(addMethod));
-      if (removeMethod.ReturnType != typeof (void))
+      if (removeMethod.ReturnType != typeof(void))
         throw new ArgumentException("Remove method must have return type void.", nameof(removeMethod));
 
       var addMethodParameterTypes = addMethod.GetParameters().Select(p => p.ParameterType).ToList();
       var removeMethodParameterTypes = removeMethod.GetParameters().Select(p => p.ParameterType).ToList();
 
-      if (addMethodParameterTypes.Count != 1 || !addMethodParameterTypes[0].IsSubclassOf(typeof (Delegate)))
+      if (addMethodParameterTypes.Count != 1 || !addMethodParameterTypes[0].IsSubclassOf(typeof(Delegate)))
         throw new ArgumentException("Add method must have a single parameter that is assignable to 'System.Delegate'.", nameof(addMethod));
-      if (removeMethodParameterTypes.Count != 1 || !removeMethodParameterTypes[0].IsSubclassOf(typeof (Delegate)))
+      if (removeMethodParameterTypes.Count != 1 || !removeMethodParameterTypes[0].IsSubclassOf(typeof(Delegate)))
         throw new ArgumentException("Remove method must have a single parameter that is assignable to 'System.Delegate'.", nameof(removeMethod));
 
       if (addMethodParameterTypes.Single() != removeMethodParameterTypes.Single())
@@ -135,7 +135,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
 
     private MethodInfo GetInvokeMethod (Type delegateType)
     {
-      Assertion.IsTrue(delegateType.IsSubclassOf(typeof (Delegate)));
+      Assertion.IsTrue(delegateType.IsSubclassOf(typeof(Delegate)));
       return delegateType.GetMethod("Invoke", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
     }
 

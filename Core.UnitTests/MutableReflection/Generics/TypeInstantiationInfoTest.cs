@@ -39,11 +39,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [SetUp]
     public void SetUp ()
     {
-      _genericTypeDefinition = typeof (List<>);
+      _genericTypeDefinition = typeof(List<>);
       _typeArg = ReflectionObjectMother.GetSomeType();
 
       _info1 = new TypeInstantiationInfo(_genericTypeDefinition, new[] { _typeArg }.AsOneTime());
-      _info2 = new TypeInstantiationInfo(typeof (Func<>), new[] { _typeArg });
+      _info2 = new TypeInstantiationInfo(typeof(Func<>), new[] { _typeArg });
       _info3 = new TypeInstantiationInfo(_genericTypeDefinition, new[] { ReflectionObjectMother.GetSomeOtherType() });
       _info4 = new TypeInstantiationInfo(_genericTypeDefinition, new[] { _typeArg });
     }
@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     public void Initialization_NoGenericTypeDefinition ()
     {
       Assert.That(
-          () => Dev.Null = new TypeInstantiationInfo(typeof (List<int>), Type.EmptyTypes),
+          () => Dev.Null = new TypeInstantiationInfo(typeof(List<int>), Type.EmptyTypes),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo("Specified type must be a generic type definition.", "genericTypeDefinition"));
     }
@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     public void Initialization_NonMatchingGenericArgumentCount ()
     {
       Assert.That(
-          () => Dev.Null = new TypeInstantiationInfo(typeof (List<>), Type.EmptyTypes),
+          () => Dev.Null = new TypeInstantiationInfo(typeof(List<>), Type.EmptyTypes),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Generic parameter count of the generic type definition does not match the number of supplied type arguments.", "typeArguments"));

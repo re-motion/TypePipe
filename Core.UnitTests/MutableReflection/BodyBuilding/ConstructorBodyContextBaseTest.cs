@@ -43,8 +43,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [SetUp]
     public void SetUp ()
     {
-      _declaringType = MutableTypeObjectMother.Create(baseType: typeof (DomainType), name: "Domain_Proxy", copyCtorsFromBase: true);
-      _parameters = new[] { Expression.Parameter(typeof (string)) };
+      _declaringType = MutableTypeObjectMother.Create(baseType: typeof(DomainType), name: "Domain_Proxy", copyCtorsFromBase: true);
+      _parameters = new[] { Expression.Parameter(typeof(string)) };
 
       _context = new TestableConstructorBodyContextBase(_declaringType, false, _parameters.AsOneTime());
       _staticContext = new TestableConstructorBodyContextBase(_declaringType, true, _parameters.AsOneTime());
@@ -87,20 +87,20 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
 
       var result = _context.CallThisConstructor(arguments.AsOneTime());
 
-      var expectedCtor = _declaringType.AddedConstructors.Single(c => c.GetParameters().Single().ParameterType == typeof (string));
+      var expectedCtor = _declaringType.AddedConstructors.Single(c => c.GetParameters().Single().ParameterType == typeof(string));
       CheckConstructorCall(expectedCtor, arguments, result);
     }
 
     [Test]
     public void CallXXXConstructor_ByRefParams ()
     {
-      var argument = new Expression[] { Expression.Parameter(typeof (int).MakeByRefType()) };
+      var argument = new Expression[] { Expression.Parameter(typeof(int).MakeByRefType()) };
 
       var result1 = _context.CallBaseConstructor(argument);
       var result2 = _context.CallThisConstructor(argument);
 
       var baseCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainType(out Dev<int>.Dummy));
-      var thisCtor = _declaringType.AddedConstructors.Single(c => c.GetParameters().Single().ParameterType == typeof (int).MakeByRefType());
+      var thisCtor = _declaringType.AddedConstructors.Single(c => c.GetParameters().Single().ParameterType == typeof(int).MakeByRefType());
       CheckConstructorCall(baseCtor, argument, result1);
       CheckConstructorCall(thisCtor, argument, result2);
     }

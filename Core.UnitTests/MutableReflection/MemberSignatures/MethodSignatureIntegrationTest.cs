@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void MethodSignatureString_ClosedGenericType ()
     {
-      var method = typeof (DomainType<int, string>).GetMethod("MethodWithClosedGenericType");
+      var method = typeof(DomainType<int, string>).GetMethod("MethodWithClosedGenericType");
       var signature = BuildSignatureString(method);
 
       Assert.That(
@@ -40,7 +40,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void MethodSignatureString_NestedType ()
     {
-      var method = typeof (DomainType<,>).GetMethod("MethodWithNestedType");
+      var method = typeof(DomainType<,>).GetMethod("MethodWithNestedType");
       var signature = BuildSignatureString(method);
 
       Assert.That(
@@ -54,7 +54,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void MethodSignatureString_NestedGenericType ()
     {
-      var method = typeof (DomainType<,>).GetMethod("MethodWithNestedGenericType");
+      var method = typeof(DomainType<,>).GetMethod("MethodWithNestedGenericType");
       var signature = BuildSignatureString(method);
 
       Assert.That(
@@ -69,7 +69,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void MethodSignatureString_NestedGenericType_ClosedWithDifferentTypeParameters ()
     {
-      var method = typeof (DomainType<,>).GetMethod("MethodWithPartiallyClosedNestedGenericType");
+      var method = typeof(DomainType<,>).GetMethod("MethodWithPartiallyClosedNestedGenericType");
       var signature = BuildSignatureString(method);
 
       Assert.That(
@@ -89,7 +89,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void MethodSignatureString_NestedGenericType_ClosedWithOuterTypeParameters ()
     {
-      var method = typeof (DomainType<int, string>).GetMethod("MethodWithPartiallyClosedNestedGenericType");
+      var method = typeof(DomainType<int, string>).GetMethod("MethodWithPartiallyClosedNestedGenericType");
       var signature = BuildSignatureString(method);
 
       Assert.That(

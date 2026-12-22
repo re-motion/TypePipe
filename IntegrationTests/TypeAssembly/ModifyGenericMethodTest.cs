@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void ExistingMethodWithGenericParameters ()
     {
-      var baseMethod = GetDeclaredMethod(typeof (DomainType), "GenericMethod");
+      var baseMethod = GetDeclaredMethod(typeof(DomainType), "GenericMethod");
 
       var type = AssembleType<DomainType>(
           proxyType =>
@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var valueParameter = genericParameters[1];
             Assert.That(keyParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.None));
             var keyParameterConstraint = keyParameter.GetGenericParameterConstraints().Single();
-            Assert.That(keyParameterConstraint.GetGenericTypeDefinition(), Is.SameAs(typeof (IComparable<>)));
+            Assert.That(keyParameterConstraint.GetGenericTypeDefinition(), Is.SameAs(typeof(IComparable<>)));
             Assert.That(keyParameterConstraint.GetGenericArguments().Single(), Is.SameAs(keyParameter));
             Assert.That(valueParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.ReferenceTypeConstraint));
             Assert.That(valueParameter.GetGenericParameterConstraints(), Is.Empty);
@@ -54,7 +54,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 ctx =>
                 {
                   Assert.That(ctx.GenericParameters, Is.EqualTo(genericParameters));
-                  Assert.That(ctx.Parameters[0].Type, Is.EqualTo(typeof (IDictionary<,>).MakeTypePipeGenericType(genericParameters)), "TODO: 5452 Change to Is.SameAs");
+                  Assert.That(ctx.Parameters[0].Type, Is.EqualTo(typeof(IDictionary<,>).MakeTypePipeGenericType(genericParameters)), "TODO: 5452 Change to Is.SameAs");
 
                   var containsKeyMethod = ctx.Parameters[0].Type.GetMethod("ContainsKey");
                   return Expression.Condition(
@@ -64,7 +64,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 });
           });
 
-      var method = type.GetMethod("GenericMethod").MakeGenericMethod(typeof (int), typeof (string));
+      var method = type.GetMethod("GenericMethod").MakeGenericMethod(typeof(int), typeof(string));
       var instance = (DomainType) Activator.CreateInstance(type);
 
       var dict = new Dictionary<int, string> { { 7, "seven" } };

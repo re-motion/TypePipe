@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       _type = new TestableArrayTypeBase(_elementType, _rank);
 
-      _realArrayTypeForComparison = typeof (string[]);
+      _realArrayTypeForComparison = typeof(string[]);
     }
 
     [Test]
@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       Assert.That(_type.Name, Is.EqualTo("Abc[,]"));
       Assert.That(_type.Namespace, Is.EqualTo("MyNs"));
       Assert.That(_type.Attributes, Is.EqualTo(TypeAttributes.Public | TypeAttributes.Sealed));
-      Assert.That(_type.BaseType, Is.SameAs(typeof (Array)));
+      Assert.That(_type.BaseType, Is.SameAs(typeof(Array)));
       Assert.That(_type.DeclaringType, Is.Null);
       Assert.That(_type.IsGenericType, Is.False);
       Assert.That(_type.IsGenericTypeDefinition, Is.False);
@@ -163,7 +163,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void GetAllMethods ()
     {
-      var expectedBaseMethods = typeof (Array).GetMethods(c_all).Select(NameAndSignatureProvider);
+      var expectedBaseMethods = typeof(Array).GetMethods(c_all).Select(NameAndSignatureProvider);
       var expectedDeclaredMethods =
           new[]
           {
@@ -185,7 +185,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       // TODO
       //var expectedProperties = _realArrayTypeForComparison.GetProperties (c_all);
-      var expectedProperties = typeof (Array).GetProperties(c_all);
+      var expectedProperties = typeof(Array).GetProperties(c_all);
 
       var result = _type.GetAllProperties();
 

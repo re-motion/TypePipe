@@ -65,7 +65,7 @@ namespace Remotion.TypePipe.MutableReflection
       {
         var parametersToArguments = oldGenericParameters.Zip(ctx.GenericParameters, Tuple.Create).ToDictionary(t => t.Item1, t => t.Item2);
         return genericParameter.GetGenericParameterConstraints()
-                               .Where(g => g != typeof (ValueType))
+                               .Where(g => g != typeof(ValueType))
                                .Select(c => instantiationContext.SubstituteGenericParameters(c, parametersToArguments));
       };
       return new GenericParameterDeclaration(genericParameter.Name, genericParameter.GenericParameterAttributes, constraintProvider);

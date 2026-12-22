@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly MethodBuilder _methodBuilder;
 
     public MethodBuilderAdapter (MethodBuilder methodBuilder)
-        : base (ArgumentUtility.CheckNotNull(nameof(methodBuilder), methodBuilder).SetCustomAttribute)
+        : base(ArgumentUtility.CheckNotNull(nameof(methodBuilder), methodBuilder).SetCustomAttribute)
     {
       _methodBuilder = methodBuilder;
     }

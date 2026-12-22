@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     [CLSCompliant (false)]
     public PropertyBuilderDecorator (IPropertyBuilder propertyBuilder, IEmittableOperandProvider emittableOperandProvider)
-        : base (propertyBuilder, emittableOperandProvider)
+        : base(propertyBuilder, emittableOperandProvider)
     {
       _propertyBuilder = propertyBuilder;
     }

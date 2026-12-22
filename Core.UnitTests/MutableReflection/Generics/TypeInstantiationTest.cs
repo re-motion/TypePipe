@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [SetUp]
     public void SetUp ()
     {
-      _genericTypeDefinition = typeof (DeclaringType<>.GenericType<>);
+      _genericTypeDefinition = typeof(DeclaringType<>.GenericType<>);
       _outerCustomType = CustomTypeObjectMother.Create();
       _customType = CustomTypeObjectMother.Create();
       _typeArguments = new Type[] { _outerCustomType, _customType };
@@ -69,7 +69,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
       var declaringType = _instantiation.DeclaringType;
 
       Assert.That(declaringType, Is.TypeOf<TypeInstantiation>());
-      Assert.That(declaringType.GetGenericTypeDefinition(), Is.SameAs(typeof (DeclaringType<>)));
+      Assert.That(declaringType.GetGenericTypeDefinition(), Is.SameAs(typeof(DeclaringType<>)));
       Assert.That(declaringType.GetGenericArguments(), Is.EqualTo(new[] { _outerCustomType }));
     }
 
@@ -80,7 +80,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
 
       Assertion.IsNotNull(baseType);
       Assert.That(baseType, Is.TypeOf<TypeInstantiation>());
-      Assert.That(baseType.GetGenericTypeDefinition(), Is.SameAs(typeof (BaseType<>)));
+      Assert.That(baseType.GetGenericTypeDefinition(), Is.SameAs(typeof(BaseType<>)));
       Assert.That(baseType.GetGenericArguments(), Is.EqualTo(new[] { _customType }));
     }
 
@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
       var iface = _instantiation.GetInterfaces().Single();
 
       Assert.That(iface, Is.TypeOf<TypeInstantiation>());
-      Assert.That(iface.GetGenericTypeDefinition(), Is.SameAs(typeof (IMyInterface<>)));
+      Assert.That(iface.GetGenericTypeDefinition(), Is.SameAs(typeof(IMyInterface<>)));
       Assert.That(iface.GetGenericArguments(), Is.EqualTo(new[] { _customType }));
     }
 
@@ -146,7 +146,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [Test]
     public void Initialization_ReadOnlyAndWriteOnlyProperty ()
     {
-      var info1 = new TypeInstantiationInfo(typeof (GenericTypeWithProperties<>), new Type[] { _customType });
+      var info1 = new TypeInstantiationInfo(typeof(GenericTypeWithProperties<>), new Type[] { _customType });
       var instantiation = new TypeInstantiation(info1, new TypeInstantiationContext());
 
       var property1 = instantiation.GetProperty("ReadOnlyProperty");
@@ -300,18 +300,18 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     public void GetCustomAttributeData ()
     {
       var result = _instantiation.GetCustomAttributeData().Single();
-      Assert.That(result.Type, Is.SameAs(typeof (AbcAttribute)));
+      Assert.That(result.Type, Is.SameAs(typeof(AbcAttribute)));
       Assert.That(result.ConstructorArguments, Is.EqualTo(new[] { "generic type def" }));
     }
 
     [Test]
     public void IntegrationOfInitializationAndSubstitution_RecursiveGenericInBaseType ()
     {
-      var genericRuntimeType = typeof (RecursiveGenericType<int>);
-      var genericBaseRuntimeType = typeof (BaseType<RecursiveGenericType<int>>);
+      var genericRuntimeType = typeof(RecursiveGenericType<int>);
+      var genericBaseRuntimeType = typeof(BaseType<RecursiveGenericType<int>>);
       Assert.That(genericRuntimeType, Is.SameAs(genericBaseRuntimeType.GetGenericArguments().Single()), "Assert original reflection behavior.");
       
-      var genericTypeDefinition = typeof (RecursiveGenericType<>);
+      var genericTypeDefinition = typeof(RecursiveGenericType<>);
       var typeArguments = new Type[] { _customType };
       var info = new TypeInstantiationInfo(genericTypeDefinition, typeArguments);
       var instantiation = new TypeInstantiation(info, new TypeInstantiationContext());

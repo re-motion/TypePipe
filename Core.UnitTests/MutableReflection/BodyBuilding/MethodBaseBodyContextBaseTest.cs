@@ -52,8 +52,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void Initialization_Parameters ()
     {
-      var parameter1 = Expression.Parameter(typeof (int), "i");
-      var parameter2 = Expression.Parameter(typeof (string), "s");
+      var parameter1 = Expression.Parameter(typeof(int), "i");
+      var parameter2 = Expression.Parameter(typeof(string), "s");
 
       var context = new TestableMethodBaseBodyContextBase(_declaringType, new[] { parameter1, parameter2 }, _isStatic);
 

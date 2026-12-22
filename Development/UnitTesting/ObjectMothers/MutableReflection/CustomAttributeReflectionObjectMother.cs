@@ -40,17 +40,17 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     }
 
     private static readonly Dictionary<Type, PropertyInfo> s_propertiesByType =
-        typeof (ClassWithMembers).GetProperties().ToDictionary(pi => pi.PropertyType);
+        typeof(ClassWithMembers).GetProperties().ToDictionary(pi => pi.PropertyType);
 
     private static readonly Dictionary<Type, FieldInfo> s_fieldsByType = 
-        typeof (ClassWithMembers).GetFields().ToDictionary(fi => fi.FieldType);
+        typeof(ClassWithMembers).GetFields().ToDictionary(fi => fi.FieldType);
 
     public static PropertyInfo GetPropertyWithType (Type propertyType)
     {
       PropertyInfo property;
       if (!s_propertiesByType.TryGetValue(propertyType, out property))
       {
-        var message = String.Format("There is no property with type '{0}'. Please add it to '{1}'.", propertyType, typeof (ClassWithMembers));
+        var message = String.Format("There is no property with type '{0}'. Please add it to '{1}'.", propertyType, typeof(ClassWithMembers));
         throw new NotSupportedException(message);
       }
 
@@ -62,7 +62,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       FieldInfo field;
       if (! s_fieldsByType.TryGetValue(fieldType, out field))
       {
-        var message = String.Format("There is no field with type '{0}'. Please add it to '{1}'.", fieldType, typeof (ClassWithMembers));
+        var message = String.Format("There is no field with type '{0}'. Please add it to '{1}'.", fieldType, typeof(ClassWithMembers));
         throw new NotSupportedException(message);
       }
 

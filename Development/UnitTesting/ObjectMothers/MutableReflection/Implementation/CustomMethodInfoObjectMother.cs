@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         IEnumerable<Type> typeArguments = null)
     {
       declaringType = declaringType ?? CustomTypeObjectMother.Create();
-      returnParameter = returnParameter ?? CustomParameterInfoObjectMother.Create(position: -1, type: typeof (void));
+      returnParameter = returnParameter ?? CustomParameterInfoObjectMother.Create(position: -1, type: typeof(void));
       parameters = parameters ?? new ParameterInfo[0];
       // Base definition stays null.
       customAttributes = customAttributes ?? new ICustomAttributeData[0];

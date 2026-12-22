@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.MutableReflection
         Func<MethodBodyCreationContext, Expression> bodyProvider = null)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
-      returnType = returnType ?? typeof (void);
+      returnType = returnType ?? typeof(void);
       parameters = parameters ?? ParameterDeclaration.None;
       // Body provider may be null (for abstract methods).
 
@@ -81,7 +81,7 @@ namespace Remotion.TypePipe.MutableReflection
     {
       ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
-      returnType = returnType ?? typeof (void);
+      returnType = returnType ?? typeof(void);
       parameters = parameters ?? ParameterDeclaration.None;
 
       var abstractAttributes = attributes.Set(MethodAttributes.Abstract | MethodAttributes.Virtual);

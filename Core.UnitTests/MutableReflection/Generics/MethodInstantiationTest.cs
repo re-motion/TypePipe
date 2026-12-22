@@ -87,7 +87,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
 
       var parameterTypes = instantiation.GetParameters().Select(p => p.ParameterType).ToList();
       Assert.That(parameterTypes, Has.Count.EqualTo(2));
-      Assert.That(parameterTypes[0].GetGenericTypeDefinition(), Is.SameAs(typeof (List<>)));
+      Assert.That(parameterTypes[0].GetGenericTypeDefinition(), Is.SameAs(typeof(List<>)));
       Assert.That(parameterTypes[0].GetGenericArguments().Single(), Is.SameAs(_typeArgument));
       Assert.That(parameterTypes[0], Is.SameAs(parameterTypes[1]));
     }

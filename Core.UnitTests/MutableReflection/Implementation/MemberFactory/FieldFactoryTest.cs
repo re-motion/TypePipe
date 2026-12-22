@@ -42,11 +42,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateField ()
     {
-      var field = _factory.CreateField(_mutableType, "_newField", typeof (string), FieldAttributes.FamANDAssem);
+      var field = _factory.CreateField(_mutableType, "_newField", typeof(string), FieldAttributes.FamANDAssem);
 
       Assert.That(field.DeclaringType, Is.SameAs(_mutableType));
       Assert.That(field.Name, Is.EqualTo("_newField"));
-      Assert.That(field.FieldType, Is.EqualTo(typeof (string)));
+      Assert.That(field.FieldType, Is.EqualTo(typeof(string)));
       Assert.That(field.Attributes, Is.EqualTo(FieldAttributes.FamANDAssem));
     }
 
@@ -66,7 +66,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateField_VoidType ()
     {
       Assert.That(
-          () => _factory.CreateField(_mutableType, "NotImportant", typeof (void), FieldAttributes.ReservedMask),
+          () => _factory.CreateField(_mutableType, "NotImportant", typeof(void), FieldAttributes.ReservedMask),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Field cannot be of type void.", "type"));
@@ -75,14 +75,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateField_ThrowsIfAlreadyExist ()
     {
-      var field = _mutableType.AddField("Field", FieldAttributes.Private, typeof (int));
+      var field = _mutableType.AddField("Field", FieldAttributes.Private, typeof(int));
 
       Assert.That(
           () => _factory.CreateField(_mutableType, "OtherName", field.FieldType, 0),
           Throws.Nothing);
 
       Assert.That(
-          () => _factory.CreateField(_mutableType, field.Name, typeof (string), 0),
+          () => _factory.CreateField(_mutableType, field.Name, typeof(string), 0),
           Throws.Nothing);
 
       Assert.That(
@@ -92,7 +92,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
 
     private MutableFieldInfo CreateField (MutableType mutableType, FieldAttributes attributes)
     {
-      return _factory.CreateField(mutableType, "dummy", typeof (int), attributes);
+      return _factory.CreateField(mutableType, "dummy", typeof(int), attributes);
     }
   }
 }

@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     {
       var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => DerivedType.StaticMethod());
 
-      CheckStaticDelegateInstantiation(typeof (Func<string>), targetMethod, "static method");
+      CheckStaticDelegateInstantiation(typeof(Func<string>), targetMethod, "static method");
     }
 
     [Test]
@@ -47,7 +47,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     {
       var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.Method());
 
-      CheckDelegateInstantiation(typeof (Func<string>), targetMethod, expectedReturnValue: "method");
+      CheckDelegateInstantiation(typeof(Func<string>), targetMethod, expectedReturnValue: "method");
     }
 
     [Test]
@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     {
       var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.VoidMethod());
 
-      CheckDelegateInstantiation(typeof (Action), targetMethod, expectedFieldValue: "void method");
+      CheckDelegateInstantiation(typeof(Action), targetMethod, expectedFieldValue: "void method");
     }
 
     [Test]
@@ -64,7 +64,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.VirtualMethod());
       var expectedDelegateTargetMethod = targetMethod;
 
-      CheckDelegateInstantiation(typeof (Func<string>), targetMethod, expectedDelegateTargetMethod, expectedReturnValue: "derived");
+      CheckDelegateInstantiation(typeof(Func<string>), targetMethod, expectedDelegateTargetMethod, expectedReturnValue: "derived");
     }
 
     [Test]
@@ -73,7 +73,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var targetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((BaseType obj) => obj.VirtualMethod());
       var expectedDelegateTargetMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DerivedType obj) => obj.VirtualMethod());
 
-      CheckDelegateInstantiation(typeof (Func<string>), targetMethod, expectedDelegateTargetMethod, expectedReturnValue: "derived");
+      CheckDelegateInstantiation(typeof(Func<string>), targetMethod, expectedDelegateTargetMethod, expectedReturnValue: "derived");
     }
 
     [Test]
@@ -87,7 +87,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
               ctx =>
               {
                 var targetExpression = Expression.Call(ctx.This, targetProviderMethod);
-                return Expression.NewDelegate(typeof (Func<string>), targetExpression, targetMethod);
+                return Expression.NewDelegate(typeof(Func<string>), targetExpression, targetMethod);
               }));
 
       var instance = (DerivedType) Activator.CreateInstance(type);

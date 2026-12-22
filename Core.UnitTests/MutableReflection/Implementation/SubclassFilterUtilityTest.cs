@@ -33,16 +33,16 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void IsSubclassable ()
     {
-      Assert.That(SubclassFilterUtility.IsSubclassable(typeof (string)), Is.False);
-      Assert.That(SubclassFilterUtility.IsSubclassable(typeof (IDisposable)), Is.False);
-      Assert.That(SubclassFilterUtility.IsSubclassable(typeof (TypeWithoutVisibleCtor)), Is.False);
-      Assert.That(SubclassFilterUtility.IsSubclassable(typeof (object)), Is.True);
+      Assert.That(SubclassFilterUtility.IsSubclassable(typeof(string)), Is.False);
+      Assert.That(SubclassFilterUtility.IsSubclassable(typeof(IDisposable)), Is.False);
+      Assert.That(SubclassFilterUtility.IsSubclassable(typeof(TypeWithoutVisibleCtor)), Is.False);
+      Assert.That(SubclassFilterUtility.IsSubclassable(typeof(object)), Is.True);
     }
 
     [Test]
     public void IsVisibleFromSubclass_FieldInfo ()
     {
-      var allFields = typeof (TestDomain).GetFields(c_allMembers);
+      var allFields = typeof(TestDomain).GetFields(c_allMembers);
       Assert.That(
           GetMemberNames(allFields),
           Is.EquivalentTo(new[] { "PublicField", "ProtectedOrInternalField", "ProtectedField", "InternalField", "_privateField" }));
@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void IsVisibleFromSubclass_ConstructorInfo ()
     {
-      var instanceConstructors = typeof (TestDomain).GetConstructors(c_instanceMembers);
+      var instanceConstructors = typeof(TestDomain).GetConstructors(c_instanceMembers);
       Assert.That(
           GetCtorSignatures(instanceConstructors),
           Is.EquivalentTo(new[] { ".ctor()", ".ctor(Int32)", ".ctor(System.String)", ".ctor(Double)", ".ctor(Int64)" }));
@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void IsVisibleFromSubclass_MethodInfo ()
     {
-      var allMethods = typeof (TestDomain).GetMethods(c_allMembers);
+      var allMethods = typeof(TestDomain).GetMethods(c_allMembers);
       // Unfortunately, NUnit doesn't support Is.SupersetOf
       Assert.That(
           new[] { "PublicMethod", "ProtectedOrInternalMethod", "ProtectedMethod", "InternalMethod", "PrivateMethod" },

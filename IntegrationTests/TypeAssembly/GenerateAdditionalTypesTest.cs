@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           typeContext =>
           {
             var ifc = typeContext.CreateInterface(new object(), "INewInterface", "MyNamespace");
-            var ifcMethod = ifc.AddAbstractMethod("InterfaceMethod", returnType: typeof (string));
+            var ifcMethod = ifc.AddAbstractMethod("InterfaceMethod", returnType: typeof(string));
 
             typeContext.ProxyType.AddInterface(ifc);
             typeContext.ProxyType.GetOrAddImplementation(ifcMethod).SetBody(ctx => Expression.Constant("new interface implemented"));
@@ -96,7 +96,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var additionalTypeID2 = new object();
             var addedInterface1 = typeContext.CreateInterface(additionalTypeID1, "IInterface1", "ns");
             var addedInterface2 = typeContext.CreateInterface(additionalTypeID2, "IInterface2", "ns");
-            addedInterface1.AddInterface(typeof (IComparable<>).MakeTypePipeGenericType(addedInterface2));
+            addedInterface1.AddInterface(typeof(IComparable<>).MakeTypePipeGenericType(addedInterface2));
 
             Assert.That(
                 typeContext.AdditionalTypes,
@@ -111,7 +111,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var interface1 = assembly.GetType("ns.IInterface1");
       var interface2 = assembly.GetType("ns.IInterface2");
 
-      Assert.That(interface1.GetInterfaces().Single(), Is.SameAs(typeof (IComparable<>).MakeGenericType(interface2)));
+      Assert.That(interface1.GetInterfaces().Single(), Is.SameAs(typeof(IComparable<>).MakeGenericType(interface2)));
     }
 
     [Test]
@@ -135,18 +135,18 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           {
             var proxyType = typeContext.ProxyType;
             var newClass = 
-                typeContext.CreateAdditionalType(new object(), "NewClass", null, TypeAttributes.Public | TypeAttributes.Class, typeof (object));
+                typeContext.CreateAdditionalType(new object(), "NewClass", null, TypeAttributes.Public | TypeAttributes.Class, typeof(object));
 
             var method1 = proxyType.AddAbstractMethod(
                 "Method1",
                 MethodAttributes.Public,
-                typeof (int),
-                new[] { new ParameterDeclaration(newClass, "x"), new ParameterDeclaration(typeof (int), "i") });
+                typeof(int),
+                new[] { new ParameterDeclaration(newClass, "x"), new ParameterDeclaration(typeof(int), "i") });
             var method2 = newClass.AddMethod(
                 "Method2",
                 MethodAttributes.Public,
-                typeof (int),
-                new[] { new ParameterDeclaration(proxyType, "x"), new ParameterDeclaration(typeof (int), "i") },
+                typeof(int),
+                new[] { new ParameterDeclaration(proxyType, "x"), new ParameterDeclaration(typeof(int), "i") },
                 ctx => Expression.Call(ctx.Parameters[0], method1, ctx.This, Expression.Decrement(ctx.Parameters[1])));
 
             method1.SetBody(
@@ -171,15 +171,15 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           typeContext =>
           {
-            var newValueType = typeContext.CreateAdditionalType(new object(), "MyValueType", null, TypeAttributes.Sealed, typeof (ValueType));
-            newValueType.AddField("dummy", FieldAttributes.Private, typeof (int));
+            var newValueType = typeContext.CreateAdditionalType(new object(), "MyValueType", null, TypeAttributes.Sealed, typeof(ValueType));
+            newValueType.AddField("dummy", FieldAttributes.Private, typeof(int));
           });
       var assembly = type.Assembly;
 
       var valueType = assembly.GetType("MyValueType", throwOnError: true);
 
       Assert.That(valueType.IsValueType, Is.True);
-      Assert.That(valueType.BaseType, Is.SameAs(typeof (ValueType)));
+      Assert.That(valueType.BaseType, Is.SameAs(typeof(ValueType)));
       Assert.That(valueType.GetConstructors(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance), Is.Empty);
       Assert.That(Activator.CreateInstance(valueType), Is.Not.Null);
     }

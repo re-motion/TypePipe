@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           p => p.AddMethod(
               "Method",
               MethodAttributes.Public | MethodAttributes.Static,
-              typeof (void),
+              typeof(void),
               new[] { new ParameterDeclaration(p.MakeByRefType(), "ptRef") },
               ctx => Expression.Assign(ctx.Parameters[0], Expression.New(p))));
 
@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       //     base.GenericMethod<TRef', TOut'> (arg1, ref arg2, out arg3);
       //   }
       // }
-      var method = typeof (DomainType).GetMethod("GenericMethod");
+      var method = typeof(DomainType).GetMethod("GenericMethod");
       var type = AssembleType<DomainType>(p => p.GetOrAddOverride(method));
 
       var methodOverride = type.GetMethod("GenericMethod", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
@@ -97,12 +97,12 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           p => p.AddMethod(
               "Method",
               MethodAttributes.Public,
-              new[] { new GenericParameterDeclaration("T", constraintProvider: ctx => new[] { typeof (IMyInterface) }) },
-              ctx => typeof (void),
+              new[] { new GenericParameterDeclaration("T", constraintProvider: ctx => new[] { typeof(IMyInterface) }) },
+              ctx => typeof(void),
               ctx => new[] { new ParameterDeclaration(ctx.GenericParameters[0].MakeByRefType()) },
               ctx => Expression.Call(ctx.Parameters[0], mutatingMethod)));
 
-      var method = type.GetMethod("Method").MakeGenericMethod(typeof (MyStruct));
+      var method = type.GetMethod("Method").MakeGenericMethod(typeof(MyStruct));
       var instance = Activator.CreateInstance(type);
 
       var byRef = new MyStruct();
@@ -118,7 +118,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       {
         arg1.MutatingMethod();
         arg2.MutatingMethod();
-        arg3 = default (TOut);
+        arg3 = default(TOut);
       }
     }
 

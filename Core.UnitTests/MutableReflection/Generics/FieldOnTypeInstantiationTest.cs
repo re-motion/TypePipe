@@ -35,9 +35,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [SetUp]
     public void SetUp ()
     {
-      _typeParameter = typeof (GenericType<>).GetGenericArguments().Single();
+      _typeParameter = typeof(GenericType<>).GetGenericArguments().Single();
       _typeArgument = ReflectionObjectMother.GetSomeType();
-      _declaringType = TypeInstantiationObjectMother.Create(typeof (GenericType<>), new[] { _typeArgument });
+      _declaringType = TypeInstantiationObjectMother.Create(typeof(GenericType<>), new[] { _typeArgument });
     }
 
     [Test]

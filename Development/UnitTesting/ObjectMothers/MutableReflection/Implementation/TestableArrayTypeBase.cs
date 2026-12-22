@@ -25,7 +25,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
   public class TestableArrayTypeBase : ArrayTypeBase
   {
     public TestableArrayTypeBase (CustomType elementType, int rank)
-        : base (elementType, rank) {}
+        : base(elementType, rank) {}
 
     protected override IEnumerable<Type> CreateInterfaces (CustomType elementType)
     {

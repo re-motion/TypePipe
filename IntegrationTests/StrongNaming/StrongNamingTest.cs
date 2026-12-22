@@ -57,14 +57,14 @@ namespace Remotion.TypePipe.IntegrationTests.StrongNaming
     {
       base.SetUp();
 
-      _signedType = typeof (int);
-      _unsignedType = CreateUnsignedType(TypeAttributes.Class, typeof (object));
+      _signedType = typeof(int);
+      _unsignedType = CreateUnsignedType(TypeAttributes.Class, typeof(object));
 
-      _signedInterfaceType = typeof (IMarkerInterface);
+      _signedInterfaceType = typeof(IMarkerInterface);
       _unsignedInterfaceType = CreateUnsignedType(TypeAttributes.Interface | TypeAttributes.Abstract, baseType: null);
 
-      _signedDelegateType = typeof (Action);
-      _unsignedDelegateType = typeof (Action<>).MakeGenericType(_unsignedType);
+      _signedDelegateType = typeof(Action);
+      _unsignedDelegateType = typeof(Action<>).MakeGenericType(_unsignedType);
 
       var attributeCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new AbcAttribute(null));
       _signedAttribute = new CustomAttributeDeclaration(attributeCtor, new object[] { _signedType });
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.IntegrationTests.StrongNaming
       _signedMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => DomainType.Method());
       _unsignedMethod = _unsignedType.GetMethod("method");
 
-      _signedVarArgsMethod = typeof (DomainType).GetMethod("VarArgsMethod");
+      _signedVarArgsMethod = typeof(DomainType).GetMethod("VarArgsMethod");
       _unsignedVarArgsMethod = _unsignedType.GetMethod("varargs");
     }
 
@@ -256,7 +256,7 @@ namespace Remotion.TypePipe.IntegrationTests.StrongNaming
       var participant = CreateParticipant(participantAction);
       var objectFactory = CreateObjectFactoryForStrongNaming(participant, forceStrongNaming, keyFilePath);
 
-      var type = objectFactory.ReflectionService.GetAssembledType(typeof (DomainType));
+      var type = objectFactory.ReflectionService.GetAssembledType(typeof(DomainType));
       var assemblyName = type.Assembly.GetName();
 
       var isStrongNamed = assemblyName.GetPublicKeyToken().Length > 0;
@@ -272,12 +272,12 @@ namespace Remotion.TypePipe.IntegrationTests.StrongNaming
 
     private void CheckStrongNamingExpression (Expression methodBody)
     {
-      CheckStrongNaming(p => p.AddMethod("m", 0, typeof (void), ParameterDeclaration.None, ctx => methodBody), forceStrongNaming: true);
+      CheckStrongNaming(p => p.AddMethod("m", 0, typeof(void), ParameterDeclaration.None, ctx => methodBody), forceStrongNaming: true);
     }
 
     private void CheckStrongNamingException (Action<MutableType> participantAction, Type requestedType = null, Type unsignedType = null)
     {
-      requestedType = requestedType ?? typeof (DomainType);
+      requestedType = requestedType ?? typeof(DomainType);
       unsignedType = unsignedType ?? _unsignedType;
       var participant = CreateParticipant(participantAction);
       var objectFactory = CreateObjectFactoryForStrongNaming(participant, forceStrongNaming: true);
@@ -292,7 +292,7 @@ namespace Remotion.TypePipe.IntegrationTests.StrongNaming
 
     private void CheckStrongNamingExpressionException (Expression methodBody)
     {
-      CheckStrongNamingException(p => p.AddMethod("m", MethodAttributes.Public, typeof (void), ParameterDeclaration.None, ctx => methodBody));
+      CheckStrongNamingException(p => p.AddMethod("m", MethodAttributes.Public, typeof(void), ParameterDeclaration.None, ctx => methodBody));
     }
 
     private IPipeline CreateObjectFactoryForStrongNaming (IParticipant participant, bool forceStrongNaming, string keyFilePath = null)
@@ -314,7 +314,7 @@ namespace Remotion.TypePipe.IntegrationTests.StrongNaming
 
       if (attributes == TypeAttributes.Class)
       {
-        typeBuilder.DefineField("field", typeof (int), FieldAttributes.Public | FieldAttributes.Static);
+        typeBuilder.DefineField("field", typeof(int), FieldAttributes.Public | FieldAttributes.Static);
         typeBuilder.DefineMethod("method", MethodAttributes.Public | MethodAttributes.Static).GetILGenerator().Emit(OpCodes.Ret);
         typeBuilder.DefineMethod("varargs", MethodAttributes.Public | MethodAttributes.Static, CallingConventions.VarArgs).GetILGenerator().Emit(OpCodes.Ret);
       }

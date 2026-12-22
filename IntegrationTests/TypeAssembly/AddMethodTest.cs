@@ -36,18 +36,18 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType => proxyType.AddMethod(
               name,
               MethodAttributes.Public | MethodAttributes.Static,
-              typeof (void),
-              new[] { new ParameterDeclaration(typeof (int).MakeByRefType(), "parameterName", ParameterAttributes.Out) },
+              typeof(void),
+              new[] { new ParameterDeclaration(typeof(int).MakeByRefType(), "parameterName", ParameterAttributes.Out) },
               ctx => Expression.Assign(ctx.Parameters[0], Expression.Constant(7))));
 
       var addedMethod = type.GetMethod(name);
 
       Assert.That(addedMethod.Name, Is.EqualTo(name));
       Assert.That(addedMethod.Attributes, Is.EqualTo(MethodAttributes.Public | MethodAttributes.Static));
-      Assert.That(addedMethod.ReturnType, Is.SameAs(typeof (void)));
+      Assert.That(addedMethod.ReturnType, Is.SameAs(typeof(void)));
 
       var singleParameter = addedMethod.GetParameters().Single();
-      Assert.That(singleParameter.ParameterType, Is.SameAs(typeof (int).MakeByRefType()));
+      Assert.That(singleParameter.ParameterType, Is.SameAs(typeof(int).MakeByRefType()));
       Assert.That(singleParameter.Name, Is.EqualTo("parameterName"));
       Assert.That(singleParameter.Attributes, Is.EqualTo(ParameterAttributes.Out));
 
@@ -64,7 +64,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType => proxyType.AddMethod(
               "StaticMethod",
               MethodAttributes.Public | MethodAttributes.Static,
-              typeof (void),
+              typeof(void),
               ParameterDeclaration.None,
               ctx =>
               {
@@ -85,18 +85,18 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           proxyType => proxyType.AddMethod(
               name,
               MethodAttributes.Public,
-              typeof (void),
-              new[] { new ParameterDeclaration(typeof (string), "parameterName") },
+              typeof(void),
+              new[] { new ParameterDeclaration(typeof(string), "parameterName") },
               ctx => Expression.Assign(Expression.Property(ctx.This, "SettableProperty"), ctx.Parameters[0])));
 
       var addedMethod = type.GetMethod(name);
 
       Assert.That(addedMethod.Name, Is.EqualTo(name));
       Assert.That(addedMethod.Attributes, Is.EqualTo(MethodAttributes.Public));
-      Assert.That(addedMethod.ReturnType, Is.SameAs(typeof (void)));
+      Assert.That(addedMethod.ReturnType, Is.SameAs(typeof(void)));
 
       var singleParameter = addedMethod.GetParameters().Single();
-      Assert.That(singleParameter.ParameterType, Is.SameAs(typeof (string)));
+      Assert.That(singleParameter.ParameterType, Is.SameAs(typeof(string)));
       Assert.That(singleParameter.Name, Is.EqualTo("parameterName"));
       Assert.That(singleParameter.Attributes, Is.EqualTo(ParameterAttributes.None));
 
@@ -113,7 +113,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           p =>
           {
-            var method = p.AddMethod("Method", parameters: new[] { new ParameterDeclaration(typeof (int)) }, bodyProvider: ctx => Expression.Empty());
+            var method = p.AddMethod("Method", parameters: new[] { new ParameterDeclaration(typeof(int)) }, bodyProvider: ctx => Expression.Empty());
             Assert.That(method.MutableParameters.Single().Name, Is.Null);
           });
 
@@ -130,21 +130,21 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             proxyType.AddMethod(
                 "MethodWithExactResultType",
                 MethodAttributes.Public | MethodAttributes.Static,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx => Expression.Constant("return value"));
 
             proxyType.AddMethod(
                 "MethodWithBoxingConvertibleResultType",
                 MethodAttributes.Public | MethodAttributes.Static,
-                typeof (object),
+                typeof(object),
                 ParameterDeclaration.None,
                 ctx => Expression.Constant(7));
 
             proxyType.AddMethod(
                 "MethodWithReferenceConvertibleResultType",
                 MethodAttributes.Public | MethodAttributes.Static,
-                typeof (object),
+                typeof(object),
                 ParameterDeclaration.None,
                 ctx => Expression.Constant("string"));
           });
@@ -168,21 +168,21 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             CheckAddMethodThrows(
                 proxyType,
                 "MethodWithPotentiallyDangerousValueConversion",
-                typeof (int),
+                typeof(int),
                 Expression.Constant(7L),
                 "Type 'System.Int64' cannot be implicitly converted to type 'System.Int32'. " + exceptionMessagePart);
 
             CheckAddMethodThrows(
                 proxyType,
                 "MethodWithPotentiallyDangerousReferenceConversion",
-                typeof (string),
-                Expression.Constant(null, typeof (object)),
+                typeof(string),
+                Expression.Constant(null, typeof(object)),
                 "Type 'System.Object' cannot be implicitly converted to type 'System.String'. " + exceptionMessagePart);
 
             CheckAddMethodThrows(
                 proxyType,
                 "MethodWithInvalidResultType",
-                typeof (int),
+                typeof(int),
                 Expression.Constant("string"),
                 "Type 'System.String' cannot be implicitly converted to type 'System.Int32'. " + exceptionMessagePart);
           });
@@ -201,14 +201,14 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var method1 = proxyType.AddMethod(
                 "Method1",
                 MethodAttributes.Private | MethodAttributes.Static,
-                typeof (int),
+                typeof(int),
                 ParameterDeclaration.None,
                 ctx => Expression.Constant(7));
 
             proxyType.AddMethod(
                 "Method2",
                 MethodAttributes.Public | MethodAttributes.Static,
-                typeof (int),
+                typeof(int),
                 ParameterDeclaration.None,
                 ctx => Expression.Increment(Expression.Call(method1)));
           });
@@ -229,7 +229,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             proxyType.AddMethod(
                 "AddedMethod",
                 MethodAttributes.Public,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx => Expression.Block(
                     Expression.Assign(Expression.Field(ctx.This, baseField), Expression.Constant("blah")),
@@ -250,9 +250,9 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           p => p.AddMethod(
               "AddedMethod",
               MethodAttributes.Public,
-              typeof (void),
+              typeof(void),
               new[]
-              { new ParameterDeclaration(typeof (int).MakeByRefType(), "i"), new ParameterDeclaration(typeof (string).MakeByRefType(), "s") },
+              { new ParameterDeclaration(typeof(int).MakeByRefType(), "i"), new ParameterDeclaration(typeof(string).MakeByRefType(), "s") },
               ctx => Expression.Call(ctx.This, "MethodWithOutAndRefParameters", Type.EmptyTypes, ctx.Parameters.Cast<Expression>().ToArray())));
 
       var addedMethod = type.GetMethod("AddedMethod");
@@ -282,15 +282,15 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var method1 = proxyType.AddMethod(
                 "Method1",
                 MethodAttributes.Public | MethodAttributes.Static,
-                typeof (int),
-                new[] { new ParameterDeclaration(typeof (int), "i") },
-                ctx => Expression.Throw(Expression.Constant(new NotImplementedException()), typeof (int)));
+                typeof(int),
+                new[] { new ParameterDeclaration(typeof(int), "i") },
+                ctx => Expression.Throw(Expression.Constant(new NotImplementedException()), typeof(int)));
 
             var method2 = proxyType.AddMethod(
                 "Method2",
                 MethodAttributes.Private | MethodAttributes.Static,
-                typeof (int),
-                new[] { new ParameterDeclaration(typeof (int), "i") },
+                typeof(int),
+                new[] { new ParameterDeclaration(typeof(int), "i") },
                 ctx => Expression.Call(method1, Expression.Decrement(ctx.Parameters[0])));
 
             method1.SetBody(

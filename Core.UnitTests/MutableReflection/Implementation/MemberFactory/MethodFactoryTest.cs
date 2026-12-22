@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
 
       _factory = new MethodFactory(_relatedMethodFinderMock.Object);
 
-      _mutableType = MutableTypeObjectMother.Create(baseType: typeof (DomainType));
+      _mutableType = MutableTypeObjectMother.Create(baseType: typeof(DomainType));
     }
 
     [Test]
@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
               GenericParameterDeclarationObjectMother.Create("T1", GenericParameterAttributes.Covariant, constraintProvider),
               GenericParameterDeclarationObjectMother.Create()
           };
-      var returnType = typeof (IComparable);
+      var returnType = typeof(IComparable);
       Func<GenericParameterContext, Type> returnTypeProvider = ctx =>
       {
         Assert.That(ctx, Is.Not.Null.And.SameAs(genericParameterContext));
@@ -97,7 +97,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
         Assert.That(ctx, Is.Not.Null.And.SameAs(genericParameterContext));
         return new[] { parameter }.AsOneTime();
       };
-      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression(typeof (int));
+      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression(typeof(int));
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx =>
       {
         Assert.That(ctx.This.Type, Is.SameAs(_mutableType));
@@ -163,9 +163,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var name = "name";
       var attributes = MethodAttributes.Virtual | MethodAttributes.ReuseSlot;
 
-      CallCreateMethod(mutableType, name, attributes, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty());
+      CallCreateMethod(mutableType, name, attributes, typeof(void), ParameterDeclaration.None, ctx => Expression.Empty());
 
-      var signature = new MethodSignature(typeof (void), Type.EmptyTypes, 0);
+      var signature = new MethodSignature(typeof(void), Type.EmptyTypes, 0);
       _relatedMethodFinderMock.Verify(mock => mock.GetMostDerivedVirtualMethod(name, signature, null), Times.Never());
     }
 
@@ -174,7 +174,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       var shadowedMethod = _mutableType.GetMethod("ToString");
       Assert.That(shadowedMethod, Is.Not.Null);
-      Assert.That(shadowedMethod.DeclaringType, Is.SameAs(typeof (object)));
+      Assert.That(shadowedMethod.DeclaringType, Is.SameAs(typeof(object)));
 
       var nonVirtualAttributes = (MethodAttributes) 0;
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx =>
@@ -186,7 +186,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
           _mutableType,
           "ToString",
           nonVirtualAttributes,
-          typeof (string),
+          typeof(string),
           ParameterDeclaration.None,
           bodyProvider);
 
@@ -200,7 +200,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       var shadowedMethod = _mutableType.GetMethod("ToString");
       Assert.That(shadowedMethod, Is.Not.Null);
-      Assert.That(shadowedMethod.DeclaringType, Is.SameAs(typeof (object)));
+      Assert.That(shadowedMethod.DeclaringType, Is.SameAs(typeof(object)));
 
       var nonVirtualAttributes = MethodAttributes.Virtual | MethodAttributes.NewSlot;
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx =>
@@ -212,7 +212,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
           _mutableType,
           "ToString",
           nonVirtualAttributes,
-          typeof (string),
+          typeof(string),
           ParameterDeclaration.None,
           bodyProvider);
 
@@ -226,7 +226,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       var fakeOverridenMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((B obj) => obj.OverrideHierarchy(7));
       _relatedMethodFinderMock
-          .Setup(mock => mock.GetMostDerivedVirtualMethod("Method", new MethodSignature(typeof (int), Type.EmptyTypes, 0), _mutableType.BaseType))
+          .Setup(mock => mock.GetMostDerivedVirtualMethod("Method", new MethodSignature(typeof(int), Type.EmptyTypes, 0), _mutableType.BaseType))
           .Returns(fakeOverridenMethod)
           .Verifiable();
 
@@ -235,13 +235,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
         Assert.That(ctx.HasBaseMethod, Is.True);
         Assert.That(ctx.BaseMethod, Is.SameAs(fakeOverridenMethod));
 
-        return Expression.Default(typeof (int));
+        return Expression.Default(typeof(int));
       };
       var method = CallCreateMethod(
           _mutableType,
           "Method",
           MethodAttributes.Public | MethodAttributes.Virtual,
-          typeof (int),
+          typeof(int),
           ParameterDeclaration.None,
           bodyProvider);
 
@@ -253,7 +253,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateMethod_ImplicitOverride_FinalBaseMethod ()
     {
-      var signature = new MethodSignature(typeof (void), Type.EmptyTypes, 0);
+      var signature = new MethodSignature(typeof(void), Type.EmptyTypes, 0);
       var fakeBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((B obj) => obj.FinalBaseMethodInB(7));
       _relatedMethodFinderMock
           .Setup(mock => mock.GetMostDerivedVirtualMethod("MethodName", signature, _mutableType.BaseType))
@@ -264,7 +264,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
               _mutableType,
               "MethodName",
               MethodAttributes.Public | MethodAttributes.Virtual,
-              typeof (void),
+              typeof(void),
               ParameterDeclaration.None,
               ctx => Expression.Empty()),
           Throws.InstanceOf<NotSupportedException>()
@@ -275,7 +275,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateMethod_ImplicitOverride_InaccessibleBaseMethod ()
     {
-      var signature = new MethodSignature(typeof (void), Type.EmptyTypes, 0);
+      var signature = new MethodSignature(typeof(void), Type.EmptyTypes, 0);
       var fakeBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((B obj) => obj.InaccessibleBaseMethodInB(7));
       _relatedMethodFinderMock
           .Setup(mock => mock.GetMostDerivedVirtualMethod("MethodName", signature, _mutableType.BaseType))
@@ -286,7 +286,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
               _mutableType,
               "MethodName",
               MethodAttributes.Public | MethodAttributes.Virtual,
-              typeof (void),
+              typeof(void),
               ParameterDeclaration.None,
               ctx => Expression.Empty()),
           Throws.InstanceOf<NotSupportedException>()
@@ -297,7 +297,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateMethod_ThrowsIfNotAbstractAndNullBodyProvider ()
     {
       Assert.That(
-          () => CallCreateMethod(_mutableType, "NotImportant", 0, typeof (void), ParameterDeclaration.None, null),
+          () => CallCreateMethod(_mutableType, "NotImportant", 0, typeof(void), ParameterDeclaration.None, null),
           Throws.ArgumentNullException
               .With.ArgumentExceptionMessageEqualTo(
                   "Non-abstract methods must have a body.", "bodyProvider"));
@@ -307,7 +307,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateMethod_ThrowsIfAbstractAndBodyProvider ()
     {
       Assert.That(
-          () => CallCreateMethod(_mutableType, "NotImportant", MethodAttributes.Abstract, typeof (void), ParameterDeclaration.None, ctx => null),
+          () => CallCreateMethod(_mutableType, "NotImportant", MethodAttributes.Abstract, typeof(void), ParameterDeclaration.None, ctx => null),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Abstract methods cannot have a body.", "bodyProvider"));
@@ -325,7 +325,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateMethod_ThrowsIfAbstractAndNotVirtual ()
     {
       Assert.That(
-          () => CallCreateMethod(_mutableType, "NotImportant", MethodAttributes.Abstract, typeof (void), ParameterDeclaration.None, null),
+          () => CallCreateMethod(_mutableType, "NotImportant", MethodAttributes.Abstract, typeof(void), ParameterDeclaration.None, null),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Abstract methods must also be virtual.", "attributes"));
@@ -335,7 +335,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateMethod_ThrowsIfNonVirtualAndNewSlot ()
     {
       Assert.That(
-          () => CallCreateMethod(_mutableType, "NotImportant", MethodAttributes.NewSlot, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty()),
+          () => CallCreateMethod(_mutableType, "NotImportant", MethodAttributes.NewSlot, typeof(void), ParameterDeclaration.None, ctx => Expression.Empty()),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "NewSlot methods must also be virtual.", "attributes"));
@@ -357,7 +357,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       Assert.That(
           () => _factory.CreateMethod(
-          _mutableType, "NotImportant", 0, GenericParameterDeclaration.None, ctx => typeof (int), ctx => null, ctx => Expression.Empty()),
+          _mutableType, "NotImportant", 0, GenericParameterDeclaration.None, ctx => typeof(int), ctx => null, ctx => Expression.Empty()),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Provider must not return null.", "parameterProvider"));
@@ -367,13 +367,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateMethod_ThrowsIfAlreadyExists ()
     {
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx => Expression.Empty();
-      var method = _mutableType.AddMethod("Method", 0, typeof (void), ParameterDeclarationObjectMother.CreateMultiple(2), bodyProvider);
+      var method = _mutableType.AddMethod("Method", 0, typeof(void), ParameterDeclarationObjectMother.CreateMultiple(2), bodyProvider);
       var methodParameters = method.GetParameters().Select(p => new ParameterDeclaration(p.ParameterType, p.Name, p.Attributes));
 
       Assert.That(() => CallCreateMethod(_mutableType, "OtherName", 0, method.ReturnType, methodParameters, bodyProvider), Throws.Nothing);
 
       Assert.That(
-          () => CallCreateMethod(_mutableType, method.Name, 0, typeof (int), methodParameters, ctx => Expression.Constant(7)), Throws.Nothing);
+          () => CallCreateMethod(_mutableType, method.Name, 0, typeof(int), methodParameters, ctx => Expression.Constant(7)), Throws.Nothing);
 
       Assert.That(
           () => CallCreateMethod(_mutableType, method.Name, 0, method.ReturnType, ParameterDeclarationObjectMother.CreateMultiple(3), bodyProvider),
@@ -388,7 +388,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateMethod_ThrowsIfAlreadyExists_Generic ()
     {
       var genericParameters = new[] { new GenericParameterDeclaration("T1"), new GenericParameterDeclaration("T2") };
-      Func<GenericParameterContext, Type> returnTypeProvider = ctx => typeof (void);
+      Func<GenericParameterContext, Type> returnTypeProvider = ctx => typeof(void);
       Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider =
           ctx => new[] { new ParameterDeclaration(ctx.GenericParameters[0], "t1"), new ParameterDeclaration(ctx.GenericParameters[1], "t2") };
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx => Expression.Empty();
@@ -419,7 +419,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
           mutableType,
           "dummy",
           attributes,
-          typeof (void),
+          typeof(void),
           ParameterDeclaration.None,
           ctx => Expression.Empty());
     }

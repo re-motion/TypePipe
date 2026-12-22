@@ -32,16 +32,16 @@ namespace Remotion.TypePipe.UnitTests.Caching
     [SetUp]
     public void SetUp ()
     {
-      _id1 = new AssembledTypeID(typeof (int), new object[] { 1, 2 });
-      _id2 = new AssembledTypeID(typeof (string), new object[] { 1, 2 });
-      _id3 = new AssembledTypeID(typeof (int), new object[] { 1, 3 });
-      _id4 = new AssembledTypeID(typeof (int), new object[] { 1, 2 });
+      _id1 = new AssembledTypeID(typeof(int), new object[] { 1, 2 });
+      _id2 = new AssembledTypeID(typeof(string), new object[] { 1, 2 });
+      _id3 = new AssembledTypeID(typeof(int), new object[] { 1, 3 });
+      _id4 = new AssembledTypeID(typeof(int), new object[] { 1, 2 });
     }
 
     [Test]
     public void IsStruct_ForPerformance ()
     {
-      Assert.That(typeof (AssembledTypeID).IsValueType, Is.True);
+      Assert.That(typeof(AssembledTypeID).IsValueType, Is.True);
     }
 
     [Test]

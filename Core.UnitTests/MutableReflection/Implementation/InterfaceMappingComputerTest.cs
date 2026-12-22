@@ -54,7 +54,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       _computer = new InterfaceMappingComputer();
 
-      _mutableType = MutableTypeObjectMother.Create(baseType: typeof (DomainType));
+      _mutableType = MutableTypeObjectMother.Create(baseType: typeof(DomainType));
 
       _interfaceMapProviderMock = new Mock<IInterfaceMappingProvider>(MockBehavior.Strict);
     }
@@ -68,11 +68,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       explicitImplementation.AddExplicitBaseDefinition(_existingInterfaceMethod2);
 
       _interfaceMapProviderMock
-          .Setup(mock => mock.Get(typeof (IExistingInterface)))
+          .Setup(mock => mock.Get(typeof(IExistingInterface)))
           .Returns(
               new InterfaceMapping
               {
-                  InterfaceType = typeof (IExistingInterface),
+                  InterfaceType = typeof(IExistingInterface),
                   InterfaceMethods = new[] { _existingInterfaceMethod1, _existingInterfaceMethod2 },
                   TargetMethods = new[] { implicitImplementation1, implicitImplementation2 }
               })
@@ -80,7 +80,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       CallComputeMappingAndCheckResult(
           _mutableType,
-          typeof (IExistingInterface),
+          typeof(IExistingInterface),
           Tuple.Create(_existingInterfaceMethod1, implicitImplementation1),
           Tuple.Create(_existingInterfaceMethod2, (MethodInfo) explicitImplementation));
     }
@@ -93,11 +93,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var baseImplementationOverride = _mutableType.AddMethod("Method12", MethodAttributes.Public | MethodAttributes.Virtual);
 
       _interfaceMapProviderMock
-          .Setup(mock => mock.Get(typeof (IExistingInterface)))
+          .Setup(mock => mock.Get(typeof(IExistingInterface)))
           .Returns(
               new InterfaceMapping
               {
-                  InterfaceType = typeof (IExistingInterface),
+                  InterfaceType = typeof(IExistingInterface),
                   InterfaceMethods = new[] { _existingInterfaceMethod1, _existingInterfaceMethod2 },
                   TargetMethods = new[] { implicitImplementation1, implicitImplementation2 }
               })
@@ -105,7 +105,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       CallComputeMappingAndCheckResult(
           _mutableType,
-          typeof (IExistingInterface),
+          typeof(IExistingInterface),
           Tuple.Create(_existingInterfaceMethod1, implicitImplementation1),
           Tuple.Create(_existingInterfaceMethod2, (MethodInfo) baseImplementationOverride));
     }
@@ -113,23 +113,23 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void ComputeMapping_AddedInterface ()
     {
-      _mutableType.AddInterface(typeof (IAddedInterface));
+      _mutableType.AddInterface(typeof(IAddedInterface));
       var explicitImplementation = _mutableType.AddMethod("ExplicitImpl", MethodAttributes.Virtual);
       explicitImplementation.AddExplicitBaseDefinition(_addedInterfaceMethod1);
 
       var shadowedMethod = _mutableType.GetMethod("Method22");
-      Assert.That(shadowedMethod.DeclaringType, Is.SameAs(typeof (DomainType)));
+      Assert.That(shadowedMethod.DeclaringType, Is.SameAs(typeof(DomainType)));
       var implicitImplementation2 = _mutableType.AddMethod("Method22", MethodAttributes.NewSlot | MethodAttributes.Public | MethodAttributes.Virtual);
       Assert.That(implicitImplementation2.BaseMethod, Is.Null);
       // TODO 5059: comment in
       //Assert.That (_mutableType.GetMethod ("Method22"), Is.Not.EqualTo (shadowedMethod).And.EqualTo (implicitImplementation2));
 
       var implicitImplementation3 = _mutableType.GetMethod("Method23");
-      Assert.That(implicitImplementation3.DeclaringType, Is.SameAs(typeof (DomainType)));
+      Assert.That(implicitImplementation3.DeclaringType, Is.SameAs(typeof(DomainType)));
 
       CallComputeMappingAndCheckResult(
           _mutableType,
-          typeof (IAddedInterface),
+          typeof(IAddedInterface),
           Tuple.Create(_addedInterfaceMethod1, (MethodInfo) explicitImplementation),
           Tuple.Create(_addedInterfaceMethod2, (MethodInfo) implicitImplementation2),
           Tuple.Create(_addedInterfaceMethod3, implicitImplementation3));
@@ -139,7 +139,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void ComputeMapping_AddedInterface_CandidateOrder ()
     {
       // This interface contains Method21, Method22, Method23
-      _mutableType.AddInterface(typeof (IAddedInterface));
+      _mutableType.AddInterface(typeof(IAddedInterface));
       _mutableType.AddMethod("Method21", MethodAttributes.Public | MethodAttributes.Virtual);
 
       // The mutableType now has Method21 (added), Method22 (inherited), Method23 (inherited), and a few methods not related to IAddedInterface.
@@ -152,7 +152,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       CallComputeMappingAndCheckResult(
           _mutableType,
-          typeof (IAddedInterface),
+          typeof(IAddedInterface),
           Tuple.Create(_addedInterfaceMethod1, methods.First(m => m.Name == "Method21")),
           Tuple.Create(_addedInterfaceMethod2, methods.First(m => m.Name == "Method22")),
           Tuple.Create(_addedInterfaceMethod3, methods.First(m => m.Name == "Method23")));
@@ -161,18 +161,18 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void ComputeMapping_AddedInterface_NotFullyImplemented_AllowPartial ()
     {
-      _mutableType.AddInterface(typeof (IDisposable));
+      _mutableType.AddInterface(typeof(IDisposable));
       var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDisposable obj) => obj.Dispose());
 
-      CallComputeMappingAndCheckResult(_mutableType, typeof (IDisposable), Tuple.Create(interfaceMethod, (MethodInfo) null));
+      CallComputeMappingAndCheckResult(_mutableType, typeof(IDisposable), Tuple.Create(interfaceMethod, (MethodInfo) null));
     }
 
     [Test]
     public void ComputeMapping_AddedInterface_NotFullyImplemented_Throws ()
     {
-      _mutableType.AddInterface(typeof (IDisposable));
+      _mutableType.AddInterface(typeof(IDisposable));
       Assert.That(
-          () => _computer.ComputeMapping(_mutableType, _interfaceMapProviderMock.Object.Get, typeof (IDisposable), false),
+          () => _computer.ComputeMapping(_mutableType, _interfaceMapProviderMock.Object.Get, typeof(IDisposable), false),
           Throws.InvalidOperationException
               .With.Message.EqualTo(
                   "The added interface 'IDisposable' is not fully implemented. The following methods have no implementation: 'Dispose'."));
@@ -181,13 +181,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void ComputeMapping_AddedInterface_Candidates_AllowPartial ()
     {
-      _mutableType.AddInterface(typeof (IImplementationCandidates));
+      _mutableType.AddInterface(typeof(IImplementationCandidates));
       var interfaceMethod1 = NormalizingMemberInfoFromExpressionUtility.GetMethod((IImplementationCandidates obj) => obj.NonPublicMethod());
       var interfaceMethod2 = NormalizingMemberInfoFromExpressionUtility.GetMethod((IImplementationCandidates obj) => obj.NonVirtualMethod());
 
       CallComputeMappingAndCheckResult(
           _mutableType,
-          typeof (IImplementationCandidates),
+          typeof(IImplementationCandidates),
           Tuple.Create(interfaceMethod1, (MethodInfo) null),
           Tuple.Create(interfaceMethod2, (MethodInfo) null));
     }
@@ -195,9 +195,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void ComputeMapping_AddedInterface_Candidates_Throws ()
     {
-      _mutableType.AddInterface(typeof (IImplementationCandidates));
+      _mutableType.AddInterface(typeof(IImplementationCandidates));
       Assert.That(
-          () => _computer.ComputeMapping(_mutableType, _interfaceMapProviderMock.Object.Get, typeof (IImplementationCandidates), false),
+          () => _computer.ComputeMapping(_mutableType, _interfaceMapProviderMock.Object.Get, typeof(IImplementationCandidates), false),
           Throws.InvalidOperationException
               .With.Message.EqualTo(
                   "The added interface 'IImplementationCandidates' is not fully implemented. The following methods have no implementation: " +
@@ -208,7 +208,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void ComputeMapping_NoInterfaceType ()
     {
       Assert.That(
-          () => _computer.ComputeMapping(_mutableType, _interfaceMapProviderMock.Object.Get, typeof (object), false),
+          () => _computer.ComputeMapping(_mutableType, _interfaceMapProviderMock.Object.Get, typeof(object), false),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Type passed must be an interface.", "interfaceType"));
@@ -218,7 +218,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void ComputeMapping_NotImplemented ()
     {
       Assert.That(
-          () => _computer.ComputeMapping(_mutableType, _interfaceMapProviderMock.Object.Get, typeof (IDisposable), false),
+          () => _computer.ComputeMapping(_mutableType, _interfaceMapProviderMock.Object.Get, typeof(IDisposable), false),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Interface not found.", "interfaceType"));

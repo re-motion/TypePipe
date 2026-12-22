@@ -99,7 +99,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
       var typeIDField = proxyType.AddedFields.Single();
       Assert.That(typeIDField.Name, Is.EqualTo("__typeID"));
       Assert.That(typeIDField.Attributes, Is.EqualTo(FieldAttributes.Private | FieldAttributes.Static));
-      Assert.That(typeIDField.FieldType, Is.SameAs(typeof (AssembledTypeID)));
+      Assert.That(typeIDField.FieldType, Is.SameAs(typeof(AssembledTypeID)));
 
       CheckTypeIDInitialization(proxyType, typeID.RequestedType, idPartExpression);
     }
@@ -133,9 +133,9 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     [Test]
     public void ExtractTypeID ()
     {
-      var result = _provider.ExtractTypeID(typeof (AssembledType));
+      var result = _provider.ExtractTypeID(typeof(AssembledType));
 
-      Assert.That(result.RequestedType, Is.SameAs(typeof (int)));
+      Assert.That(result.RequestedType, Is.SameAs(typeof(int)));
       Assert.That(result.Parts, Is.EqualTo(new object[] { 1, "2" }));
     }
 
@@ -146,10 +146,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
 
       Assert.That(proxyType.MutableTypeInitializer, Is.Not.Null);
       var expected = Expression.Block(
-          typeof (void),
+          typeof(void),
           Expression.Assign(
               Expression.Field(null, typeIDField),
-              Expression.New(constructor, Expression.Constant(requestedType), Expression.NewArrayInit(typeof (object), idPartExpression))));
+              Expression.New(constructor, Expression.Constant(requestedType), Expression.NewArrayInit(typeof(object), idPartExpression))));
       ExpressionTreeComparer.CheckAreEqualTrees(expected, proxyType.MutableTypeInitializer.Body);
     }
 
@@ -157,7 +157,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     {
       // ReSharper disable InconsistentNaming
       // ReSharper disable UnusedMember.Local
-      private static AssembledTypeID __typeID = new AssembledTypeID(typeof (int), new object[] { 1, "2" });
+      private static AssembledTypeID __typeID = new AssembledTypeID(typeof(int), new object[] { 1, "2" });
       // ReSharper restore UnusedMember.Local
       // ReSharper restore InconsistentNaming
     }

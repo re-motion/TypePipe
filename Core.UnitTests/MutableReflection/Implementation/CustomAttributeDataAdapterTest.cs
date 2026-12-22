@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());
 
-      Assert.That(result.Type, Is.SameAs(typeof (DomainAttribute)));
+      Assert.That(result.Type, Is.SameAs(typeof(DomainAttribute)));
     }
 
     [Test]
@@ -48,25 +48,25 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     }
 
     [Test]
-    [Domain (typeof (string), 7, "abc")]
+    [Domain (typeof(string), 7, "abc")]
     public void ConstructorArguments_Simple ()
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());
 
-      Assert.That(result.ConstructorArguments, Is.EqualTo(new object[] { typeof (string), 7 , "abc"}));
+      Assert.That(result.ConstructorArguments, Is.EqualTo(new object[] { typeof(string), 7 , "abc"}));
     }
 
     [Test]
-    [Domain (new object[] { "s", 7, null, typeof (double), MyEnum.B, new[] { 4, 5 } })]
+    [Domain (new object[] { "s", 7, null, typeof(double), MyEnum.B, new[] { 4, 5 } })]
     public void ConstructorArguments_Complex ()
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());
 
-      Assert.That(result.ConstructorArguments[0], Is.EqualTo(new object[] { "s", 7, null, typeof (double), MyEnum.B, new[] { 4, 5 } }));
+      Assert.That(result.ConstructorArguments[0], Is.EqualTo(new object[] { "s", 7, null, typeof(double), MyEnum.B, new[] { 4, 5 } }));
     }
 
     [Test]
-    [Domain (null, Property = "prop", Field = typeof (double))]
+    [Domain (null, Property = "prop", Field = typeof(double))]
     public void NamedArguments ()
     {
       var result = GetCustomAttributeDataAdapter(MethodBase.GetCurrentMethod());
@@ -75,11 +75,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       Assert.That(
           result.NamedArguments,
           Has.Some.Matches<ICustomAttributeNamedArgument>(
-              x => x.MemberInfo.Name == "Property" && x.MemberType == typeof (string) && x.Value.Equals("prop")));
+              x => x.MemberInfo.Name == "Property" && x.MemberType == typeof(string) && x.Value.Equals("prop")));
       Assert.That(
           result.NamedArguments,
           Has.Some.Matches<ICustomAttributeNamedArgument>(
-              x => x.MemberInfo.Name == "Field" && x.MemberType == typeof (object) && x.Value.Equals(typeof (double))));
+              x => x.MemberInfo.Name == "Field" && x.MemberType == typeof(object) && x.Value.Equals(typeof(double))));
     }
 
     [Test]
@@ -99,7 +99,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
     private CustomAttributeDataAdapter GetCustomAttributeDataAdapter (MethodBase testMethod)
     {
-      var customAttributeData = CustomAttributeData.GetCustomAttributes(testMethod).Single(a => a.Constructor.DeclaringType == typeof (DomainAttribute));
+      var customAttributeData = CustomAttributeData.GetCustomAttributes(testMethod).Single(a => a.Constructor.DeclaringType == typeof(DomainAttribute));
       return new CustomAttributeDataAdapter(customAttributeData);
     }
 

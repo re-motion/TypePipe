@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     private readonly CustomType _elementType;
 
     public ByRefType (CustomType elementType)
-        : base (
+        : base(
             ArgumentUtility.CheckNotNull(nameof(elementType), elementType).Name + "&",
             elementType.Namespace,
             TypeAttributes.NotPublic,

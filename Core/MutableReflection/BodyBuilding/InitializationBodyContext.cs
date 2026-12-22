@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
     private readonly ParameterExpression _initializationSemantics;
 
     public InitializationBodyContext (MutableType declaringType, bool isStatic, ParameterExpression initializationSemantics)
-        : base (declaringType, isStatic)
+        : base(declaringType, isStatic)
     {
       ArgumentUtility.CheckNotNull(nameof(initializationSemantics), initializationSemantics);
 

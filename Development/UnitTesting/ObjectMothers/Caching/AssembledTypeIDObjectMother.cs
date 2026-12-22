@@ -23,7 +23,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.Caching
   {
     public static AssembledTypeID Create (Type requestedType = null, object[] parts = null)
     {
-      requestedType = requestedType ?? typeof (int);
+      requestedType = requestedType ?? typeof(int);
       parts = parts ?? new object[0];
 
       return new AssembledTypeID(requestedType, parts);

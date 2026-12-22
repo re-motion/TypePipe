@@ -53,25 +53,25 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     {
       _comparer = new MemberSignatureEqualityComparer();
 
-      _c1 = typeof (ClassForSignatureComparisons).GetConstructor(Type.EmptyTypes);
-      _c2 = typeof (ClassForSignatureComparisons2).GetConstructor(Type.EmptyTypes);
-      _c3 = typeof (ClassForSignatureComparisons).GetConstructor(new[] { typeof (int) });
+      _c1 = typeof(ClassForSignatureComparisons).GetConstructor(Type.EmptyTypes);
+      _c2 = typeof(ClassForSignatureComparisons2).GetConstructor(Type.EmptyTypes);
+      _c3 = typeof(ClassForSignatureComparisons).GetConstructor(new[] { typeof(int) });
 
-      _m1 = typeof (ClassForSignatureComparisons).GetMethod("M1");
-      _m2 = typeof (ClassForSignatureComparisons).GetMethod("M2");
-      _m3 = typeof (ClassForSignatureComparisons).GetMethod("M3");
+      _m1 = typeof(ClassForSignatureComparisons).GetMethod("M1");
+      _m2 = typeof(ClassForSignatureComparisons).GetMethod("M2");
+      _m3 = typeof(ClassForSignatureComparisons).GetMethod("M3");
 
-      _p1 = typeof (ClassForSignatureComparisons).GetProperty("P1");
-      _p2 = typeof (ClassForSignatureComparisons).GetProperty("P2");
-      _p3 = typeof (ClassForSignatureComparisons).GetProperty("P3");
+      _p1 = typeof(ClassForSignatureComparisons).GetProperty("P1");
+      _p2 = typeof(ClassForSignatureComparisons).GetProperty("P2");
+      _p3 = typeof(ClassForSignatureComparisons).GetProperty("P3");
 
-      _e1 = typeof (ClassForSignatureComparisons).GetEvent("E1");
-      _e2 = typeof (ClassForSignatureComparisons).GetEvent("E2");
-      _e3 = typeof (ClassForSignatureComparisons).GetEvent("E3");
+      _e1 = typeof(ClassForSignatureComparisons).GetEvent("E1");
+      _e2 = typeof(ClassForSignatureComparisons).GetEvent("E2");
+      _e3 = typeof(ClassForSignatureComparisons).GetEvent("E3");
 
-      _f1 = typeof (ClassForSignatureComparisons).GetField("F1");
-      _f2 = typeof (ClassForSignatureComparisons).GetField("F2");
-      _f3 = typeof (ClassForSignatureComparisons).GetField("F3");
+      _f1 = typeof(ClassForSignatureComparisons).GetField("F1");
+      _f2 = typeof(ClassForSignatureComparisons).GetField("F2");
+      _f3 = typeof(ClassForSignatureComparisons).GetField("F3");
     }
 
     [Test]
@@ -174,7 +174,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     public void Equals_InvalidMemberType ()
     {
       Assert.That(
-          () => _comparer.Equals(_m1, typeof (object)),
+          () => _comparer.Equals(_m1, typeof(object)),
           Throws.InstanceOf<NotSupportedException>()
               .With.Message.EqualTo(
                   "MemberSignatureEqualityComparer does not support member type 'TypeInfo', "
@@ -185,7 +185,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     public void GetHashCode_InvalidMemberType ()
     {
       Assert.That(
-          () => _comparer.GetHashCode(typeof (object)),
+          () => _comparer.GetHashCode(typeof(object)),
           Throws.InstanceOf<NotSupportedException>()
               .With.Message.EqualTo(
                   "MemberSignatureEqualityComparer does not support member type 'TypeInfo', "

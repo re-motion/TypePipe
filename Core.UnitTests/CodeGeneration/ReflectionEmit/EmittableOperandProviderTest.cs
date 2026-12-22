@@ -142,13 +142,13 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public void GetEmittableType_TypeInstantiation ()
     {
       _provider.AddMapping(_mutableType, _emittableType);
-      var instantiation = typeof (List<>).MakeTypePipeGenericType(_mutableType);
+      var instantiation = typeof(List<>).MakeTypePipeGenericType(_mutableType);
       Assert.That(instantiation, Is.TypeOf<TypeInstantiation>());
 
       var result = _provider.GetEmittableType(instantiation);
 
       Assert.That(result.IsRuntimeType(), Is.True);
-      Assert.That(result.GetGenericTypeDefinition(), Is.SameAs(typeof (List<>)));
+      Assert.That(result.GetGenericTypeDefinition(), Is.SameAs(typeof(List<>)));
       Assert.That(result.GetGenericArguments(), Is.EqualTo(new[] { _emittableType }));
     }
 
@@ -156,7 +156,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public void GetEmittableType_TypeInstantiation_Recursive ()
     {
       _provider.AddMapping(_mutableType, _emittableType);
-      var instantiation = typeof (List<>).MakeTypePipeGenericType(typeof (Func<>).MakeTypePipeGenericType(_mutableType));
+      var instantiation = typeof(List<>).MakeTypePipeGenericType(typeof(Func<>).MakeTypePipeGenericType(_mutableType));
 
       var result = _provider.GetEmittableType(instantiation);
 
@@ -218,7 +218,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [Test]
     public void GetEmittableMethod_MethodInstantiation_OnRuntimeType ()
     {
-      var genericMethodDefinition = typeof (Enumerable).GetMethod("Empty");
+      var genericMethodDefinition = typeof(Enumerable).GetMethod("Empty");
       var instantiation = genericMethodDefinition.MakeTypePipeGenericMethod(_mutableType);
       Assert.That(instantiation, Is.TypeOf<MethodInstantiation>());
       _provider.AddMapping(_mutableType, _emittableType);
@@ -234,7 +234,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public void GetEmittableMethod_MethodInstantiation_OnCustomType ()
     {
       var genericMethodDefinition = MutableMethodInfoObjectMother.Create(genericParameters: new[] { MutableGenericParameterObjectMother.Create() });
-      var emittableGenericMethodDefinition = typeof (Enumerable).GetMethod("Empty");
+      var emittableGenericMethodDefinition = typeof(Enumerable).GetMethod("Empty");
       _provider.AddMapping(genericMethodDefinition, emittableGenericMethodDefinition);
 
       var instantiation = genericMethodDefinition.MakeTypePipeGenericMethod(_emittableType);
@@ -250,7 +250,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [Test]
     public void GetEmittableXXX_MembersFromTypeInstantiation ()
     {
-      var instantiation = typeof (List<>).MakeTypePipeGenericType(_mutableType);
+      var instantiation = typeof(List<>).MakeTypePipeGenericType(_mutableType);
       var field = instantiation.GetField("_size", BindingFlags.NonPublic | BindingFlags.Instance);
       var ctor = instantiation.GetConstructor(Type.EmptyTypes);
       var method = instantiation.GetMethod("Add");

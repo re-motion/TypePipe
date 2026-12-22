@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions.ReflectionAdapters
     [Test]
     public void ReturnType ()
     {
-      Assert.That(_adapter.ReturnType, Is.SameAs(typeof (void)));
+      Assert.That(_adapter.ReturnType, Is.SameAs(typeof(void)));
     }
 
     [Test]

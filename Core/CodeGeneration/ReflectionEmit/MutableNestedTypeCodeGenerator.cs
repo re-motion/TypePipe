@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
         IEmittableOperandProvider emittableOperandProvider,
         IMemberEmitter memberEmitter,
         IInitializationBuilder initializationBuilder)
-        : base (
+        : base(
             mutableType,
             nestedTypeCodeGeneratorFactory,
             codeGenerator,

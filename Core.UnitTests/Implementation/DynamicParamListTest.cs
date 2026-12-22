@@ -36,15 +36,15 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void SetUp ()
     {
       _implementation0 = new DynamicParamList(new Type[0], new object[0]);
-      _implementation1 = new DynamicParamList(new[] { typeof (int) }, new object[] { 1 });
-      _implementation3 = new DynamicParamList(new[] { typeof (int), typeof (string), typeof (double) }, new object[] { 1, "2", 3.0 });
+      _implementation1 = new DynamicParamList(new[] { typeof(int) }, new object[] { 1 });
+      _implementation3 = new DynamicParamList(new[] { typeof(int), typeof(string), typeof(double) }, new object[] { 1, "2", 3.0 });
       _implementation20 = new DynamicParamList(
           new[]
           {
-              typeof (int), typeof (string), typeof (double), typeof (bool), typeof (bool),
-              typeof (bool), typeof (bool), typeof (bool), typeof (bool), typeof (bool), 
-              typeof (bool), typeof (bool), typeof (bool), typeof (bool), typeof (bool),
-              typeof (bool), typeof (bool), typeof (bool), typeof (bool), typeof (byte)
+              typeof(int), typeof(string), typeof(double), typeof(bool), typeof(bool),
+              typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool), 
+              typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool),
+              typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(byte)
           },
           new object[] { 1, "2", 3.0, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, (byte) 20 });
     }
@@ -61,10 +61,10 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void FuncType ()
     {
-      Assert.That(_implementation0.FuncType, Is.SameAs(typeof (Func<object>)));
-      Assert.That(_implementation1.FuncType, Is.SameAs(typeof (Func<int, object>)));
-      Assert.That(_implementation3.FuncType, Is.SameAs(typeof (Func<int, string, double, object>)));
-      Assert.That(_implementation3.FuncType, Is.SameAs(typeof (Func<int, string, double, object>)));
+      Assert.That(_implementation0.FuncType, Is.SameAs(typeof(Func<object>)));
+      Assert.That(_implementation1.FuncType, Is.SameAs(typeof(Func<int, object>)));
+      Assert.That(_implementation3.FuncType, Is.SameAs(typeof(Func<int, string, double, object>)));
+      Assert.That(_implementation3.FuncType, Is.SameAs(typeof(Func<int, string, double, object>)));
       Assert.That(_implementation20.FuncType, Is.Not.Null);
       Assert.That(_implementation20.FuncType, Is.SameAs(_implementation20.FuncType));
     }
@@ -82,9 +82,9 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void ActionType ()
     {
-      Assert.That(_implementation0.ActionType, Is.SameAs(typeof (Action)));
-      Assert.That(_implementation1.ActionType, Is.SameAs(typeof (Action<int>)));
-      Assert.That(_implementation3.ActionType, Is.SameAs(typeof (Action<int, string, double>)));
+      Assert.That(_implementation0.ActionType, Is.SameAs(typeof(Action)));
+      Assert.That(_implementation1.ActionType, Is.SameAs(typeof(Action<int>)));
+      Assert.That(_implementation3.ActionType, Is.SameAs(typeof(Action<int, string, double>)));
       Assert.That(_implementation20.ActionType, Is.Not.Null);
       Assert.That(_implementation20.ActionType, Is.SameAs(_implementation20.ActionType));
     }
@@ -204,15 +204,15 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void GetParameterTypes ()
     {
       Assert.That(_implementation0.GetParameterTypes(), Is.Empty);
-      Assert.That(_implementation1.GetParameterTypes(), Is.EqualTo(new[] { typeof (int) }));
-      Assert.That(_implementation3.GetParameterTypes(), Is.EqualTo(new[] { typeof (int), typeof (string), typeof (double) }));
+      Assert.That(_implementation1.GetParameterTypes(), Is.EqualTo(new[] { typeof(int) }));
+      Assert.That(_implementation3.GetParameterTypes(), Is.EqualTo(new[] { typeof(int), typeof(string), typeof(double) }));
     }
 
     [Test]
     public void GetParameterTypes_ReturnsClone ()
     {
-      _implementation3.GetParameterTypes()[0] = typeof (string);
-      Assert.That(_implementation3.GetParameterTypes(), Is.EqualTo(new[] { typeof (int), typeof (string), typeof (double) }));
+      _implementation3.GetParameterTypes()[0] = typeof(string);
+      Assert.That(_implementation3.GetParameterTypes(), Is.EqualTo(new[] { typeof(int), typeof(string), typeof(double) }));
     }
 
     [Test]

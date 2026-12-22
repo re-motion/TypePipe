@@ -87,7 +87,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var emittableMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => GenericMethod<int>());
       _innerMock.Setup(stub => stub.GetEmittableMethod(method)).Returns(emittableMethod);
       _typeAnalyzerMock.Setup(mock => mock.IsStrongNamed(emittableMethod.DeclaringType)).Returns(true).Verifiable();
-      _typeAnalyzerMock.Setup(mock => mock.IsStrongNamed(typeof (int))).Returns(true).Verifiable();
+      _typeAnalyzerMock.Setup(mock => mock.IsStrongNamed(typeof(int))).Returns(true).Verifiable();
 
       var result = _decorator.GetEmittableMethod(method);
 

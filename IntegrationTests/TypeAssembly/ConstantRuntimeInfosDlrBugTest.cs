@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     public void TypeConstant ()
     {
       var template = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.TypeConstant());
-      var type = typeof (int);
+      var type = typeof(int);
 
       var instance = ReturnMemberInfoViaConstantExpression(template, type);
 

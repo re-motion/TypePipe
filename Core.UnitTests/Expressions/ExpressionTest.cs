@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     [Test]
     public void NewDelegate ()
     {
-      var delegateType = typeof (Action);
+      var delegateType = typeof(Action);
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => Method());
       var target = ExpressionTreeObjectMother.GetSomeExpression(method.DeclaringType);
 
@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     [Test]
     public void NewDelegate_StaticMethod ()
     {
-      var delegateType = typeof (Action);
+      var delegateType = typeof(Action);
       var staticMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => StaticMethod());
 
       var result = Expression.NewDelegate(delegateType, null, staticMethod);
@@ -59,9 +59,9 @@ namespace Remotion.TypePipe.UnitTests.Expressions
 
       var result = Expression.ArrayConstant(constantValues.AsOneTime());
 
-      Assert.That(result.Type, Is.SameAs(typeof (IComparable[])));
+      Assert.That(result.Type, Is.SameAs(typeof(IComparable[])));
       var constantValue = (ConstantExpression) result.Expressions.Single();
-      Assert.That(constantValue.Type, Is.SameAs(typeof (IComparable)));
+      Assert.That(constantValue.Type, Is.SameAs(typeof(IComparable)));
       Assert.That(constantValue.Value, Is.EqualTo("7"));
     }
 
@@ -81,7 +81,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     {
       var result = Expression.BlockOrEmpty(new Expression[0]);
 
-      Assert.That(result, Is.TypeOf<DefaultExpression>().And.Property("Type").SameAs(typeof (void)));
+      Assert.That(result, Is.TypeOf<DefaultExpression>().And.Property("Type").SameAs(typeof(void)));
     }
 
     void Method () { }

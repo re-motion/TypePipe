@@ -77,7 +77,7 @@ namespace JetBrains.Annotations
   sealed partial class ContractAnnotationAttribute : Attribute
   {
     public ContractAnnotationAttribute ([NotNull] string fdt)
-        : this (fdt, false)
+        : this(fdt, false)
     {
     }
 

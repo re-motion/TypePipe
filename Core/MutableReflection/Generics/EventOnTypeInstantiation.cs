@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
         MethodOnTypeInstantiation addMethod,
         MethodOnTypeInstantiation removeMethod,
         MethodOnTypeInstantiation raiseMethod)
-        : base (declaringType, event_.Name, event_.Attributes, addMethod, removeMethod, raiseMethod)
+        : base(declaringType, event_.Name, event_.Attributes, addMethod, removeMethod, raiseMethod)
     {
       _event = event_;
     }

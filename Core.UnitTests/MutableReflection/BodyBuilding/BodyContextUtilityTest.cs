@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [SetUp]
     public void SetUp ()
     {
-      _parameters = new[] { Expression.Parameter(typeof (int)), Expression.Parameter(typeof (object)) };
+      _parameters = new[] { Expression.Parameter(typeof(int)), Expression.Parameter(typeof(object)) };
       _previousBody = Expression.Block(_parameters[0], _parameters[1]);
     }
 
@@ -62,7 +62,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void ReplaceParameters_WrongArgumentType ()
     {
-      var arg1 = ExpressionTreeObjectMother.GetSomeExpression(typeof (string));
+      var arg1 = ExpressionTreeObjectMother.GetSomeExpression(typeof(string));
       var arg2 = ExpressionTreeObjectMother.GetSomeExpression(_parameters[1].Type);
       Assert.That(
           () => CallReplaceParameters(arg1, arg2),
@@ -77,11 +77,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     public void ReplaceParameters_ConvertibleArgumentType ()
     {
       var arg1 = ExpressionTreeObjectMother.GetSomeExpression(_parameters[0].Type);
-      var arg2 = ExpressionTreeObjectMother.GetSomeExpression(typeof (int)); // convert from int to object
+      var arg2 = ExpressionTreeObjectMother.GetSomeExpression(typeof(int)); // convert from int to object
 
       var invokedBody = CallReplaceParameters(arg1, arg2);
 
-      var expectedBody = Expression.Block(arg1, Expression.Convert(arg2, typeof (object)));
+      var expectedBody = Expression.Block(arg1, Expression.Convert(arg2, typeof(object)));
       ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, invokedBody);
     }
 
@@ -89,11 +89,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     public void GetArgumentTypes ()
     {
       var arguments =
-          new Expression[] { Expression.Constant(""), Expression.Parameter(typeof (double)), Expression.Parameter(typeof (int).MakeByRefType()) };
+          new Expression[] { Expression.Constant(""), Expression.Parameter(typeof(double)), Expression.Parameter(typeof(int).MakeByRefType()) };
 
       var result = BodyContextUtility.GetArgumentTypes(arguments.AsOneTime());
 
-      Assert.That(result, Is.EqualTo(new[] { typeof (string), typeof (double), typeof (int).MakeByRefType() }));
+      Assert.That(result, Is.EqualTo(new[] { typeof(string), typeof(double), typeof(int).MakeByRefType() }));
     }
 
     private Expression CallReplaceParameters (params Expression[] arguments)

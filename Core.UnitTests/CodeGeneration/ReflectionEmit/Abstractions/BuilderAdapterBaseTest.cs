@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
         CheckCustomAttributeBuilder(
             customAttributeBuilder,
             attributeCtor,
-            new object[] { typeof (int) },
+            new object[] { typeof(int) },
             new[] { property },
             new object[] { "def" },
             new[] { field },
@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
       };
       var adapterBasePartialMock = new Mock<BuilderAdapterBase>(setCustomAttributeMethod) { CallBase = true };
       var declaration = new CustomAttributeDeclaration(
-          attributeCtor, new object[] { typeof (int) }, new NamedArgumentDeclaration(property, "def"), new NamedArgumentDeclaration(field, 8));
+          attributeCtor, new object[] { typeof(int) }, new NamedArgumentDeclaration(property, "def"), new NamedArgumentDeclaration(field, 8));
 
       adapterBasePartialMock.Object.SetCustomAttribute(declaration);
 

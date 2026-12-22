@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.MutableReflection
         IEnumerable<ParameterDeclaration> parameters,
         MethodInfo baseMethod,
         Expression body)
-        : base (
+        : base(
             declaringType,
             name,
             attributes,

@@ -29,13 +29,13 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void AddSimpleType ()
     {
-      var type = AssembleType<DomainType>(p => p.AddNestedType("NestedType", TypeAttributes.NestedPublic, typeof (BaseType)));
+      var type = AssembleType<DomainType>(p => p.AddNestedType("NestedType", TypeAttributes.NestedPublic, typeof(BaseType)));
     
       var addedNestedType = type.GetNestedTypes().Single();
       Assert.That(addedNestedType.Name, Is.EqualTo("NestedType"));
       Assert.That(addedNestedType.FullName, Is.EqualTo("Remotion.TypePipe.IntegrationTests.TypeAssembly.DomainType_AssembledTypeProxy_1+NestedType"));
       Assert.That(addedNestedType.Attributes, Is.EqualTo(TypeAttributes.NestedPublic));
-      Assert.That(addedNestedType.BaseType, Is.SameAs(typeof (BaseType)));
+      Assert.That(addedNestedType.BaseType, Is.SameAs(typeof(BaseType)));
       Assert.That(addedNestedType.DeclaringType, Is.SameAs(type));
     }
 
@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var nestedType = proxyType.AddNestedType("NestedType", TypeAttributes.NestedPublic, typeof (object));
+            var nestedType = proxyType.AddNestedType("NestedType", TypeAttributes.NestedPublic, typeof(object));
             var field = proxyType.AddField("field", FieldAttributes.Public | FieldAttributes.Static, nestedType);
             nestedType.AddMethod(
                 "Method",
@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           assemblyContext =>
           {
-            var nestedType = assemblyContext.ProxyType.AddNestedType("NestedBaseType", TypeAttributes.NestedPublic, typeof (object));
+            var nestedType = assemblyContext.ProxyType.AddNestedType("NestedBaseType", TypeAttributes.NestedPublic, typeof(object));
             nestedType.AddConstructor(MethodAttributes.Public, ParameterDeclaration.None, ctx => ctx.CallBaseConstructor());
             assemblyContext.CreateAdditionalType(new object(), "TypeWithNestedBaseType", "MyNs", TypeAttributes.Public, nestedType);
           });

@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
       if (methodInfo == null)
       {
         Assertion.IsTrue(methodBase is ConstructorInfo);
-        return typeof (void);
+        return typeof(void);
       }
 
       return methodInfo.ReturnType;
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
     }
 
     public MethodSignature (Type returnType, IEnumerable<Type> parameterTypes, int genericParameterCount)
-        : this (returnType, parameterTypes, genericParameterCount, s_helper)
+        : this(returnType, parameterTypes, genericParameterCount, s_helper)
     {
     }
 

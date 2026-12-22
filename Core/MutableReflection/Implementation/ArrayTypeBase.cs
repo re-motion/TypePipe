@@ -43,7 +43,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     private readonly Lazy<IReadOnlyCollection<MethodInfo>> _methods;
 
     protected ArrayTypeBase (CustomType elementType, int rank)
-        : base (
+        : base(
             GetArrayTypeName(ArgumentUtility.CheckNotNull(nameof(elementType), elementType).Name, rank),
             elementType.Namespace,
             TypeAttributes.Public | TypeAttributes.Sealed,
@@ -54,7 +54,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       _elementType = elementType;
       _rank = rank;
 
-      SetBaseType(typeof (Array));
+      SetBaseType(typeof(Array));
 
       // TODO 5452: Use unification instead of endless recursion.
       // The lazy initialization of members is not only a performance optimization, but is needed to prevent eager evaluation of endless recursions.
@@ -138,25 +138,25 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override IEnumerable<PropertyInfo> GetAllProperties ()
     {
-      return typeof (Array).GetProperties(c_all);
+      return typeof(Array).GetProperties(c_all);
     }
 
     public override IEnumerable<EventInfo> GetAllEvents ()
     {
-      return typeof (Array).GetEvents(c_all);
+      return typeof(Array).GetEvents(c_all);
     }
 
     private IEnumerable<MethodInfo> CreateMethods (CustomType elementType, int rank)
     {
       var attributes = MethodAttributes.Public;
-      var indexParameters = Enumerable.Range(0, rank).Select(i => new ParameterDeclaration(typeof (int), "index" + i)).ToList();
+      var indexParameters = Enumerable.Range(0, rank).Select(i => new ParameterDeclaration(typeof(int), "index" + i)).ToList();
       var valueParameter = new ParameterDeclaration(elementType, "value");
 
       yield return new MethodOnCustomType(this, "Address", attributes, EmptyTypes, elementType.MakeByRefType(), indexParameters);
       yield return new MethodOnCustomType(this, "Get", attributes, EmptyTypes, elementType, indexParameters);
-      yield return new MethodOnCustomType(this, "Set", attributes, EmptyTypes, typeof (void), indexParameters.Concat(new[] { valueParameter }));
+      yield return new MethodOnCustomType(this, "Set", attributes, EmptyTypes, typeof(void), indexParameters.Concat(new[] { valueParameter }));
 
-      foreach (var baseMethods in typeof (Array).GetMethods(c_all))
+      foreach (var baseMethods in typeof(Array).GetMethods(c_all))
         yield return baseMethods;
     }
   }

@@ -88,15 +88,15 @@ namespace Remotion.TypePipe.UnitTests.Expressions
 
     private void CheckAreEqualProperties (PropertyInfo property, Type valueType, object value1, object value2, object expected, object actual)
     {
-      if (typeof (Expression).IsAssignableFrom(valueType))
+      if (typeof(Expression).IsAssignableFrom(valueType))
       {
         Expression subNode1 = (Expression) value1;
         Expression subNode2 = (Expression) value2;
         CheckAreEqualNodes(subNode1, subNode2);
       }
-      else if (typeof (MemberBinding).IsAssignableFrom(valueType) || typeof (ElementInit).IsAssignableFrom(valueType))
+      else if (typeof(MemberBinding).IsAssignableFrom(valueType) || typeof(ElementInit).IsAssignableFrom(valueType))
         CheckAreEqualObjects(value1, value2);
-      else if (typeof (IList).IsAssignableFrom(valueType))
+      else if (typeof(IList).IsAssignableFrom(valueType))
       {
         IList list1 = (IList) value1;
         IList list2 = (IList) value2;
@@ -107,13 +107,13 @@ namespace Remotion.TypePipe.UnitTests.Expressions
           Assert.That(list1.Count, Is.EqualTo(list2.Count), GetMessage(expected, actual, "Number of elements in " + property.Name));
           for (int i = 0; i < list1.Count; ++i)
           {
-            var elementType1 = list1[i] != null ? list1[i].GetType() : typeof (object);
-            var elementType2 = list2[i] != null ? list2[i].GetType() : typeof (object);
+            var elementType1 = list1[i] != null ? list1[i].GetType() : typeof(object);
+            var elementType2 = list2[i] != null ? list2[i].GetType() : typeof(object);
 
-            if (typeof (BlockExpression).IsAssignableFrom(elementType1))
-              Assert.That(typeof (BlockExpression).IsAssignableFrom(elementType2));
-            else if (typeof (MethodCallExpression).IsAssignableFrom(elementType1))
-              Assert.That(typeof (MethodCallExpression).IsAssignableFrom(elementType2));
+            if (typeof(BlockExpression).IsAssignableFrom(elementType1))
+              Assert.That(typeof(BlockExpression).IsAssignableFrom(elementType2));
+            else if (typeof(MethodCallExpression).IsAssignableFrom(elementType1))
+              Assert.That(typeof(MethodCallExpression).IsAssignableFrom(elementType2));
             else
             {
               Assert.That(

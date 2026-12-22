@@ -58,7 +58,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Defaults ()
     {
-      var declaration = new ParameterDeclaration(typeof (object));
+      var declaration = new ParameterDeclaration(typeof(object));
 
       Assert.That(declaration.Attributes, Is.EqualTo(ParameterAttributes.None));
       Assert.That(declaration.Name, Is.Null);
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void Initialization_VoidType ()
     {
       Assert.That(
-          () => Dev.Null = new ParameterDeclaration(typeof (void), "foo"),
+          () => Dev.Null = new ParameterDeclaration(typeof(void), "foo"),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Parameter cannot be of type void.", "type"));

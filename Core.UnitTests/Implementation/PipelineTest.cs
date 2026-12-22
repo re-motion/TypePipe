@@ -140,8 +140,8 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void CreateObject_Generic ()
     {
-      var typeID = new AssembledTypeID(typeof (RequestedType), new object[0]);
-      _reflectionServiceMock.Setup(mock => mock.GetTypeIDForRequestedType(typeof (RequestedType))).Returns(typeID).Verifiable();
+      var typeID = new AssembledTypeID(typeof(RequestedType), new object[0]);
+      _reflectionServiceMock.Setup(mock => mock.GetTypeIDForRequestedType(typeof(RequestedType))).Returns(typeID).Verifiable();
       var assembledInstance = new AssembledType();
       _reflectionServiceMock
           .Setup(

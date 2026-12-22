@@ -36,14 +36,14 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       _finder = new ConstructorFinder();
 
-      _requestedType = typeof (RequestedType);
-      _assembledType = typeof (AssembledType);
+      _requestedType = typeof(RequestedType);
+      _assembledType = typeof(AssembledType);
     }
 
     [Test]
     public void GetConstructor ()
     {
-      var parameterTypes = new[] { typeof (string), typeof (int) };
+      var parameterTypes = new[] { typeof(string), typeof(int) };
 
       var result = _finder.GetConstructor(_requestedType, parameterTypes, false, _assembledType);
 
@@ -81,7 +81,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void GetConstructor_ThrowsForMissingMember ()
     {
       Assert.That(
-          () => _finder.GetConstructor(_requestedType, new[] { typeof (IDisposable), typeof (string) }, false, _assembledType),
+          () => _finder.GetConstructor(_requestedType, new[] { typeof(IDisposable), typeof(string) }, false, _assembledType),
           Throws.InstanceOf<MissingMethodException>()
               .With.Message.EqualTo(
                   "Type 'Remotion.TypePipe.UnitTests.Implementation.ConstructorFinderTest+RequestedType' does not contain a constructor with the following "
@@ -105,7 +105,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
       var parameterTypes = Type.EmptyTypes;
 
       Assert.That(
-          () => _finder.GetConstructor(_requestedType, parameterTypes, true, typeof (AbstractAssembledType)),
+          () => _finder.GetConstructor(_requestedType, parameterTypes, true, typeof(AbstractAssembledType)),
           Throws.InvalidOperationException.With.Message.EqualTo(
               "The type 'Remotion.TypePipe.UnitTests.Implementation.ConstructorFinderTest+RequestedType' cannot be constructed because the "
               + "assembled type is abstract."));
@@ -125,7 +125,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
 
     class AssembledType : RequestedType
     {
-      public AssembledType (string s1, int i2) : base (s1, i2) {}
+      public AssembledType (string s1, int i2) : base(s1, i2) {}
       public AssembledType () {}
     }
 

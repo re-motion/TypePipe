@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
 
     public static ParameterDeclaration Create (Type type = null, string name = "parameter", ParameterAttributes attributes = ParameterAttributes.None)
     {
-      type = type ?? typeof (UnspecifiedType);
+      type = type ?? typeof(UnspecifiedType);
 
       return new ParameterDeclaration(type, name, attributes);
     }

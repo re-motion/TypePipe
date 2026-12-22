@@ -36,9 +36,9 @@ namespace Remotion.TypePipe.MutableReflection.Generics
       {
         var message = string.Format(
             "{0} can only represent parameters of members on {1} or parameters of {2} instances.",
-            typeof (MemberParameterOnInstantiation).Name,
-            typeof (TypeInstantiation).Name,
-            typeof (MethodInstantiation).Name);
+            typeof(MemberParameterOnInstantiation).Name,
+            typeof(TypeInstantiation).Name,
+            typeof(MethodInstantiation).Name);
         throw new ArgumentException(message, nameof(declaringMember));
       }
 
@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     private readonly ParameterInfo _parameter;
 
     public MemberParameterOnInstantiation (MemberInfo declaringMember, ParameterInfo parameter)
-        : base (
+        : base(
             ArgumentUtility.CheckNotNull(nameof(declaringMember), declaringMember),
             ArgumentUtility.CheckNotNull(nameof(parameter), parameter).Position,
             parameter.Name,

@@ -26,7 +26,7 @@ namespace Remotion.TypePipe.Expressions
   public class ThisExpression : PrimitiveTypePipeExpressionBase
   {
     public ThisExpression (Type type)
-      : base (ArgumentUtility.CheckNotNull(nameof(type), type))
+      : base(ArgumentUtility.CheckNotNull(nameof(type), type))
     {
     }
 

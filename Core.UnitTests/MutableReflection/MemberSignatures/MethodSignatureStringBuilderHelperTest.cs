@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendTypeString_SimpleType ()
     {
-      _helper.AppendTypeString(_sb, typeof (void));
+      _helper.AppendTypeString(_sb, typeof(void));
       
       Assert.That(_sb.ToString(), Is.EqualTo("System.Void"));
     }
@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendTypeString_GenericTypeParameter ()
     {
-      var genericParameter = typeof (GenericDomainType<,>).GetGenericArguments()[0];
+      var genericParameter = typeof(GenericDomainType<,>).GetGenericArguments()[0];
       _helper.AppendTypeString(_sb, genericParameter);
 
       Assert.That(_sb.ToString(), Is.EqualTo("[0/Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures.MethodSignatureStringBuilderHelperTest+GenericDomainType`2]"));
@@ -66,7 +66,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendTypeString_ClosedGenericType ()
     {
-      _helper.AppendTypeString(_sb, typeof (GenericDomainType<int, string>));
+      _helper.AppendTypeString(_sb, typeof(GenericDomainType<int, string>));
 
       Assert.That(_sb.ToString(), Is.EqualTo("Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures.MethodSignatureStringBuilderHelperTest+GenericDomainType`2[System.Int32,System.String]"));
     }
@@ -74,7 +74,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendTypeString_GenericTypeDefinition ()
     {
-      _helper.AppendTypeString(_sb, typeof (GenericDomainType<,>));
+      _helper.AppendTypeString(_sb, typeof(GenericDomainType<,>));
 
       Assert.That(_sb.ToString(), Is.EqualTo("Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures.MethodSignatureStringBuilderHelperTest+GenericDomainType`2"));
     }
@@ -82,7 +82,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendTypeString_NestedType ()
     {
-      _helper.AppendTypeString(_sb, typeof (GenericDomainTypeWithNestedType<,>.Nested));
+      _helper.AppendTypeString(_sb, typeof(GenericDomainTypeWithNestedType<,>.Nested));
 
       Assert.That(_sb.ToString(), Is.EqualTo("Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures.MethodSignatureStringBuilderHelperTest+GenericDomainTypeWithNestedType`2+Nested"));
     }
@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendTypeString_ClosedNestedType ()
     {
-      _helper.AppendTypeString(_sb, typeof (GenericDomainTypeWithNestedType<int,string>.Nested));
+      _helper.AppendTypeString(_sb, typeof(GenericDomainTypeWithNestedType<int,string>.Nested));
 
       Assert.That(_sb.ToString(), Is.EqualTo(
           "Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures.MethodSignatureStringBuilderHelperTest+GenericDomainTypeWithNestedType`2+Nested[System.Int32,System.String]"));
@@ -99,7 +99,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendTypeString_NestedGenericType ()
     {
-      _helper.AppendTypeString(_sb, typeof (GenericDomainTypeWithNestedType<,>.NestedGeneric<>));
+      _helper.AppendTypeString(_sb, typeof(GenericDomainTypeWithNestedType<,>.NestedGeneric<>));
 
       Assert.That(_sb.ToString(), Is.EqualTo("Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures.MethodSignatureStringBuilderHelperTest+GenericDomainTypeWithNestedType`2+NestedGeneric`1"));
     }
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendTypeString_ClosedNestedGenericType ()
     {
-      _helper.AppendTypeString(_sb, typeof (GenericDomainTypeWithNestedType<int,string>.NestedGeneric<double>));
+      _helper.AppendTypeString(_sb, typeof(GenericDomainTypeWithNestedType<int,string>.NestedGeneric<double>));
 
       Assert.That(_sb.ToString(), Is.EqualTo(
           "Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures.MethodSignatureStringBuilderHelperTest+GenericDomainTypeWithNestedType`2+NestedGeneric`1[System.Int32,System.String,System.Double]"));
@@ -124,7 +124,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendSeparatedTypeStrings_One ()
     {
-      _helper.AppendSeparatedTypeStrings(_sb, new[] { typeof (int) });
+      _helper.AppendSeparatedTypeStrings(_sb, new[] { typeof(int) });
 
       Assert.That(_sb.ToString(), Is.EqualTo("System.Int32"));
     }
@@ -132,7 +132,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void AppendSeparatedTypeStrings_Many ()
     {
-      _helper.AppendSeparatedTypeStrings(_sb, new[] { typeof (int), typeof (double), typeof (string) });
+      _helper.AppendSeparatedTypeStrings(_sb, new[] { typeof(int), typeof(double), typeof(string) });
 
       Assert.That(_sb.ToString(), Is.EqualTo("System.Int32,System.Double,System.String"));
     }
@@ -144,7 +144,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
       public T1 MethodWithUsedGenericParameters<T1, T2> (T2 p1)
       {
         Dev.Null = p1;
-        return default (T1);
+        return default(T1);
       }
     }
 

@@ -55,12 +55,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var expectedInterfaces =
           new[]
           {
-              typeof (ICloneable), typeof (IList), typeof (ICollection), typeof (IEnumerable),
-              typeof (IStructuralComparable),
-              typeof (IStructuralEquatable),
-              typeof (IList<>).MakeTypePipeGenericType(_elementType),
-              typeof (ICollection<>).MakeTypePipeGenericType(_elementType),
-              typeof (IEnumerable<>).MakeTypePipeGenericType(_elementType)
+              typeof(ICloneable), typeof(IList), typeof(ICollection), typeof(IEnumerable),
+              typeof(IStructuralComparable),
+              typeof(IStructuralEquatable),
+              typeof(IList<>).MakeTypePipeGenericType(_elementType),
+              typeof(ICollection<>).MakeTypePipeGenericType(_elementType),
+              typeof(IEnumerable<>).MakeTypePipeGenericType(_elementType)
           };
       Assert.That(result, Is.EquivalentTo(expectedInterfaces));
     }

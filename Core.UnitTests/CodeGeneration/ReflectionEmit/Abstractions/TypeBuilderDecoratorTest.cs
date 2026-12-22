@@ -152,8 +152,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     public void DefineMethodOverride ()
     {
       var methods = ReflectionObjectMother.GetMultipeMethods(2);
-      var type1ParseMethodInfo = typeof (int).GetMethod("Parse", Type.EmptyTypes);
-      var type2ParseMethodInfo = typeof (bool).GetMethod("Parse", new[] { typeof (string) });
+      var type1ParseMethodInfo = typeof(int).GetMethod("Parse", Type.EmptyTypes);
+      var type2ParseMethodInfo = typeof(bool).GetMethod("Parse", new[] { typeof(string) });
 
       var emittableMethods = new[] { type1ParseMethodInfo, type2ParseMethodInfo };
       _operandProvider.Setup(mock => mock.GetEmittableMethod(methods[0])).Returns(emittableMethods[0]).Verifiable();
@@ -172,11 +172,11 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
       var name = "property";
       var attributes = (PropertyAttributes) 7;
       var callingConventions = (CallingConventions) 8;
-      var returnType = typeof (int);
-      var parameterType = typeof (string);
+      var returnType = typeof(int);
+      var parameterType = typeof(string);
 
-      var emittableReturnType = typeof (bool);
-      var emittableParameterType = typeof (double);
+      var emittableReturnType = typeof(bool);
+      var emittableParameterType = typeof(double);
       var fakePropertyBuilder = new Mock<IPropertyBuilder>().Object;
       _operandProvider.Setup(mock => mock.GetEmittableType(returnType)).Returns(emittableReturnType).Verifiable();
       _operandProvider.Setup(mock => mock.GetEmittableType(parameterType)).Returns(emittableParameterType).Verifiable();
@@ -198,7 +198,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     {
       var name = "event";
       var attributes = (EventAttributes) 7;
-      var eventType = typeof (Action<string, int>);
+      var eventType = typeof(Action<string, int>);
 
       var emittableEventType = ReflectionObjectMother.GetSomeType();
       var fakeEventBuilder = new Mock<IEventBuilder>().Object;

@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     private readonly FieldInfo _field;
 
     public FieldOnTypeInstantiation (TypeInstantiation declaringType, FieldInfo field)
-        : base (
+        : base(
             declaringType,
             ArgumentUtility.CheckNotNull(nameof(field), field).Name,
             ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType).SubstituteGenericParameters(field.FieldType),

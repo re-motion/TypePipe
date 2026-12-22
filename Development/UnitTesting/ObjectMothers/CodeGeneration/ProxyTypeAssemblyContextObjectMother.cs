@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.CodeGeneration
         string participantConfigurationID = "participant configuration ID",
         IParticipantState state = null)
     {
-      requestedType = requestedType ?? typeof (UnspecifiedRequestedType);
+      requestedType = requestedType ?? typeof(UnspecifiedRequestedType);
       proxyType = proxyType ?? MutableTypeObjectMother.Create(requestedType);
       mutableTypeFactory = mutableTypeFactory ?? new MutableTypeFactory();
       state = state ?? new ParticipantState();

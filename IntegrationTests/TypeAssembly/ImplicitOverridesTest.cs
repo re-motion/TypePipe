@@ -31,14 +31,14 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void OverrideMethod ()
     {
-      var overriddenMethod = GetDeclaredMethod(typeof (BaseType), "OverridableMethod");
+      var overriddenMethod = GetDeclaredMethod(typeof(BaseType), "OverridableMethod");
       var type = AssembleType<DerivedType>(
           proxyType =>
           {
             var mutableMethod = proxyType.AddMethod(
                 "OverridableMethod",
                 MethodAttributes.Public | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
             var methods = proxyType.GetMethods();
             Assert.That(methods.Where(mi => mi.Name == "OverridableMethod"), Is.EqualTo(new[] { mutableMethod }));
-            Assert.That(methods, Has.No.Member(typeof (DerivedType).GetMethod("OverridableMethod")));
+            Assert.That(methods, Has.No.Member(typeof(DerivedType).GetMethod("OverridableMethod")));
           });
 
       var instance = (DerivedType) Activator.CreateInstance(type);
@@ -68,15 +68,15 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void OverrideMethod_WithParameters ()
     {
-      var overriddenMethod = GetDeclaredMethod(typeof (BaseType), "OverridableMethodWithParameters");
+      var overriddenMethod = GetDeclaredMethod(typeof(BaseType), "OverridableMethodWithParameters");
       var type = AssembleType<DerivedType>(
           proxyType =>
           {
             var mutableMethod = proxyType.AddMethod(
                 "OverridableMethodWithParameters",
                 MethodAttributes.Public | MethodAttributes.Virtual,
-                typeof (string),
-                new[] { new ParameterDeclaration(typeof (string), "p1") },
+                typeof(string),
+                new[] { new ParameterDeclaration(typeof(string), "p1") },
                 ctx =>
                 {
                   Assert.That(ctx.HasBaseMethod, Is.True);
@@ -89,7 +89,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
             var methods = proxyType.GetMethods();
             Assert.That(methods.Where(mi => mi.Name == "OverridableMethodWithParameters"), Is.EqualTo(new[] { mutableMethod }));
-            Assert.That(methods, Has.No.Member(typeof (DerivedType).GetMethod("OverridableMethodWithParameters")));
+            Assert.That(methods, Has.No.Member(typeof(DerivedType).GetMethod("OverridableMethodWithParameters")));
           });
 
       var instance = (DerivedType) Activator.CreateInstance(type);
@@ -105,8 +105,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void OverrideOverride ()
     {
-      var overriddenMethodInBase = GetDeclaredMethod(typeof (BaseType), "MethodOverriddenInDerived");
-      var overriddenMethodInDerived = GetDeclaredMethod(typeof (DerivedType), "MethodOverriddenInDerived");
+      var overriddenMethodInBase = GetDeclaredMethod(typeof(BaseType), "MethodOverriddenInDerived");
+      var overriddenMethodInDerived = GetDeclaredMethod(typeof(DerivedType), "MethodOverriddenInDerived");
 
       var type = AssembleType<DerivedType>(
           proxyType =>
@@ -114,7 +114,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var mutableMethod = proxyType.AddMethod(
                 "MethodOverriddenInDerived",
                 MethodAttributes.Public | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
@@ -139,7 +139,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void Override_OutAndRefParameters ()
     {
-      var overriddenMethod = GetDeclaredMethod(typeof (BaseType), "MethodWithOutAndRefParameters");
+      var overriddenMethod = GetDeclaredMethod(typeof(BaseType), "MethodWithOutAndRefParameters");
 
       var type = AssembleType<DerivedType>(p => p.GetOrAddOverride(overriddenMethod));
 
@@ -167,7 +167,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 "OverridableGenericMethod",
                 MethodAttributes.Public | MethodAttributes.Virtual,
                 new[] { new GenericParameterDeclaration("TDerived", GenericParameterAttributes.ReferenceTypeConstraint) },
-                ctx => typeof (string),
+                ctx => typeof(string),
                 ctx => new[] { new ParameterDeclaration(ctx.GenericParameters[0], "arg") },
                 ctx =>
                 {
@@ -184,7 +184,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
             var methods = proxyType.GetMethods();
             Assert.That(methods.Where(mi => mi.Name == "OverridableGenericMethod"), Is.EqualTo(new[] { mutableMethod }));
-            Assert.That(methods, Has.No.Member(typeof (DerivedType).GetMethod("OverridableGenericMethod")));
+            Assert.That(methods, Has.No.Member(typeof(DerivedType).GetMethod("OverridableGenericMethod")));
           });
 
       var genericMethod = GetDeclaredMethod(type, "OverridableGenericMethod");
@@ -204,7 +204,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
               "OverridableGenericMethod",
               MethodAttributes.Public | MethodAttributes.Virtual,
               new[] { new GenericParameterDeclaration("TDerived") },
-              ctx => typeof (string),
+              ctx => typeof(string),
               ctx => new[] { new ParameterDeclaration(ctx.GenericParameters[0], "arg") },
               ctx => ExpressionHelper.StringConcat(Expression.Constant("overridden (no base call) "), ctx.Parameters[0])));
 

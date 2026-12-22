@@ -27,8 +27,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
   [TestFixture]
   public class CachingTest : IntegrationTestBase
   {
-    private readonly Type _type1 = typeof (DomainType1);
-    private readonly Type _type2 = typeof (DomainType2);
+    private readonly Type _type1 = typeof(DomainType1);
+    private readonly Type _type2 = typeof(DomainType2);
 
     [Test]
     public void SameType_EqualCacheKey ()

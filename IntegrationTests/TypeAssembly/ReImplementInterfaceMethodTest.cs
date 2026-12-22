@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           p =>
           {
-            p.AddInterface(typeof (IAddedInterface));
+            p.AddInterface(typeof(IAddedInterface));
 
             var method = p.GetOrAddImplementation(interfaceMethod);
             Assert.That(method, Is.SameAs(p.GetOrAddImplementation(interfaceMethod)));
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             method.SetBody(ctx =>
             {
               Assert.That(ctx.HasBaseMethod, Is.False);
-              Assert.That(p.AddedInterfaces, Is.EqualTo(new[] { typeof (IMyInterface) }));
+              Assert.That(p.AddedInterfaces, Is.EqualTo(new[] { typeof(IMyInterface) }));
 
               return ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" re-implementation"));
             });

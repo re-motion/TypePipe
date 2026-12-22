@@ -33,12 +33,12 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     public void KeepPublicAndProtectedConstructors ()
     {
       Assert.That(
-          GetCtorSignatures(typeof (DomainType)),
+          GetCtorSignatures(typeof(DomainType)),
           Is.EquivalentTo(new[] { ".ctor(System.String)", ".ctor()", ".ctor(Double)", ".ctor(Int32)", ".ctor(System.String, Int32)" }));
 
       var type = AssembleType<DomainType>((MutableType p) => { });
 
-      Assert.That(type, Is.Not.SameAs(typeof (DomainType))); // No shortcut for zero modifications (yet).
+      Assert.That(type, Is.Not.SameAs(typeof(DomainType))); // No shortcut for zero modifications (yet).
       Assert.That(GetCtorSignatures(type), Is.EquivalentTo(new[] { ".ctor(System.String)", ".ctor()", ".ctor(Double)" }));
 
       CheckConstructorUsage("public", -10, MethodAttributes.Public, type, "public");

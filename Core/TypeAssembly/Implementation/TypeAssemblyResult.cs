@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
     private readonly IReadOnlyDictionary<object, Type> _additionalTypes;
 
     public TypeAssemblyResult (Type type)
-        : this (type, s_emptyDictionary)
+        : this(type, s_emptyDictionary)
     {
     }
 

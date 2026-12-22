@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
     private const string c_typeIDFieldName = "__typeID";
 
     private static readonly ConstructorInfo s_assembledTypeIDConstructor =
-        MemberInfoFromExpressionUtility.GetConstructor(() => new AssembledTypeID(typeof (object), new object[0]));
+        MemberInfoFromExpressionUtility.GetConstructor(() => new AssembledTypeID(typeof(object), new object[0]));
 
     private readonly IReadOnlyList<ITypeIdentifierProvider> _identifierProviders;
     private readonly IReadOnlyDictionary<IParticipant, int> _identifierProviderIndexes;
@@ -81,9 +81,9 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
       ArgumentUtility.CheckNotNull(nameof(proxyType), proxyType);
       ArgumentUtility.CheckNotNull(nameof(typeID), typeID);
 
-      var typeIDField = proxyType.AddField(c_typeIDFieldName, FieldAttributes.Private | FieldAttributes.Static, typeof (AssembledTypeID));
+      var typeIDField = proxyType.AddField(c_typeIDFieldName, FieldAttributes.Private | FieldAttributes.Static, typeof(AssembledTypeID));
       var typeIDExpression = CreateNewTypeIDExpression(
-          s_assembledTypeIDConstructor, typeID.RequestedType, typeID.Parts, typeof (object), (p, id) => p.GetExpression(id), "GetExpression");
+          s_assembledTypeIDConstructor, typeID.RequestedType, typeID.Parts, typeof(object), (p, id) => p.GetExpression(id), "GetExpression");
       var typeIDFieldInitialization = Expression.Assign(Expression.Field(null, typeIDField), typeIDExpression);
 
       proxyType.AddTypeInitialization(typeIDFieldInitialization);

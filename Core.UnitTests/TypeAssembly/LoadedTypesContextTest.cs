@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly
     [Test]
     public void Initialization ()
     {
-      var proxyType = new LoadedProxy(typeof (int), typeof (string));
+      var proxyType = new LoadedProxy(typeof(int), typeof(string));
       var additionalType = ReflectionObjectMother.GetSomeOtherType();
       var state = new ParticipantState();
 

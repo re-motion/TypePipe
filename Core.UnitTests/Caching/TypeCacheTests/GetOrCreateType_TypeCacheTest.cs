@@ -40,8 +40,8 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     private IDictionary<AssembledTypeID, Lazy<Type>> _assembledTypes;
     private IDictionary<object, Lazy<Type>> _additionalTypes;
 
-    private readonly Type _requestedType = typeof (RequestedType);
-    private readonly Type _assembledType = typeof (AssembledType);
+    private readonly Type _requestedType = typeof(RequestedType);
+    private readonly Type _assembledType = typeof(AssembledType);
 
     [SetUp]
     public void SetUp ()

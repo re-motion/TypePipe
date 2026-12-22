@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var customAttributes = new[] { CustomAttributeDeclarationObjectMother.Create() };
       _elementType = CustomTypeObjectMother.Create(
-          name: "Abc", @namespace: "MyNs", typeArguments: new[] { typeof (int) }, customAttributeDatas: customAttributes);
+          name: "Abc", @namespace: "MyNs", typeArguments: new[] { typeof(int) }, customAttributeDatas: customAttributes);
 
       _type = new ByRefType(_elementType);
     }

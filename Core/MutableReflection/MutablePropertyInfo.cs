@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.MutableReflection
 
     public MutablePropertyInfo (
         MutableType declaringType, string name, PropertyAttributes attributes, MutableMethodInfo getMethod, MutableMethodInfo setMethod)
-        : base (declaringType, name, attributes, getMethod, setMethod)
+        : base(declaringType, name, attributes, getMethod, setMethod)
     {
       IEnumerable<ParameterInfo> indexParameters;
       if (getMethod != null)

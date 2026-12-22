@@ -50,9 +50,9 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       _mutableTypeFactoryMock = new Mock<IMutableTypeFactory>(MockBehavior.Strict);
       _participantStateMock = new Mock<IParticipantState>(MockBehavior.Strict);
 
-      _requestedType = typeof (RequestedType);
+      _requestedType = typeof(RequestedType);
       _typeID = AssembledTypeIDObjectMother.Create(_requestedType);
-      _assembledType = typeof (AssembledType);
+      _assembledType = typeof(AssembledType);
     }
 
     [Test]
@@ -78,22 +78,22 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     [Test]
     public void IsAssembledType ()
     {
-      Assert.That(typeof (AssembledTypeSubclass).BaseType, Is.SameAs(typeof (AssembledType)));
+      Assert.That(typeof(AssembledTypeSubclass).BaseType, Is.SameAs(typeof(AssembledType)));
       var typeAssembler = CreateTypeAssembler();
 
-      Assert.That(typeAssembler.IsAssembledType(typeof (AssembledType)), Is.True);
-      Assert.That(typeAssembler.IsAssembledType(typeof (AssembledTypeSubclass)), Is.False);
-      Assert.That(typeAssembler.IsAssembledType(typeof (object)), Is.False);
+      Assert.That(typeAssembler.IsAssembledType(typeof(AssembledType)), Is.True);
+      Assert.That(typeAssembler.IsAssembledType(typeof(AssembledTypeSubclass)), Is.False);
+      Assert.That(typeAssembler.IsAssembledType(typeof(object)), Is.False);
     }
 
     [Test]
     public void GetRequestedType ()
     {
-      var otherType = typeof (int);
+      var otherType = typeof(int);
 
       var typeAssembler = CreateTypeAssembler();
 
-      Assert.That(typeAssembler.GetRequestedType(_assembledType), Is.SameAs(typeof (RequestedType)));
+      Assert.That(typeAssembler.GetRequestedType(_assembledType), Is.SameAs(typeof(RequestedType)));
       Assert.That(
           () => typeAssembler.GetRequestedType(otherType),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo("The argument type 'Int32' is not an assembled type.", "assembledType"));
@@ -120,7 +120,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     [Test]
     public void ExtractTypeID ()
     {
-      var otherType = typeof (int);
+      var otherType = typeof(int);
       var fakeTypeID = AssembledTypeIDObjectMother.Create();
       var assembledTypeIdentifierProviderStub = new Mock<IAssembledTypeIdentifierProvider>();
       assembledTypeIdentifierProviderStub.Setup(_ => _.ExtractTypeID(_assembledType)).Returns(fakeTypeID);
@@ -190,7 +190,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
                 Assert.That(proxyTypeAssemblyContextPassedToParticipant1.RequestedType, Is.SameAs(_requestedType));
                 Assert.That(proxyTypeAssemblyContextPassedToParticipant1.ProxyType, Is.SameAs(proxyType));
 
-                proxyTypeAssemblyContextPassedToParticipant1.CreateAdditionalType(additionalTypeID, "AdditionalType", null, 0, typeof (int));
+                proxyTypeAssemblyContextPassedToParticipant1.CreateAdditionalType(additionalTypeID, "AdditionalType", null, 0, typeof(int));
 
                 proxyTypeAssemblyContextPassedToParticipant1.GenerationCompleted += ctx =>
                 {
@@ -201,7 +201,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var additionalType = MutableTypeObjectMother.Create();
       mutableTypeFactoryMock
           .InVerifiableSequence(sequence)
-          .Setup(mock => mock.CreateType("AdditionalType", null, 0, typeof (int), null)).Returns(additionalType);
+          .Setup(mock => mock.CreateType("AdditionalType", null, 0, typeof(int), null)).Returns(additionalType);
 
       assembledTypeIdentifierProviderMock
           .InVerifiableSequence(sequence)
@@ -239,7 +239,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
                 Assert.That(generationCompletedEventRaised, Is.False);
 
                 var proxyAttribute = proxyType.AddedCustomAttributes.Single();
-                Assert.That(proxyAttribute.Type, Is.SameAs(typeof (AssembledTypeAttribute)));
+                Assert.That(proxyAttribute.Type, Is.SameAs(typeof(AssembledTypeAttribute)));
                 Assert.That(proxyAttribute.ConstructorArguments, Is.Empty);
                 Assert.That(proxyAttribute.NamedArguments, Is.Empty);
               });
@@ -380,8 +380,8 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
                 Assert.That(additionalTypeAssemblyContext.ParticipantConfigurationID, Is.EqualTo(participantConfigurationID));
                 Assert.That(additionalTypeAssemblyContext.ParticipantState, Is.SameAs(_participantStateMock.Object));
 
-                additionalTypeAssemblyContext.CreateAdditionalType(additionalTypeID, "AdditionalType", null, 0, typeof (int));
-                additionalTypeAssemblyContext.CreateAdditionalType(otherAdditionalTypeID, "OtherAdditionalType", null, 0, typeof (int));
+                additionalTypeAssemblyContext.CreateAdditionalType(additionalTypeID, "AdditionalType", null, 0, typeof(int));
+                additionalTypeAssemblyContext.CreateAdditionalType(otherAdditionalTypeID, "OtherAdditionalType", null, 0, typeof(int));
 
                 additionalTypeAssemblyContext.GenerationCompleted += ctx =>
                 {
@@ -392,10 +392,10 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
               });
       mutableTypeFactoryMock
           .InVerifiableSequence(sequence)
-          .Setup(mock => mock.CreateType("AdditionalType", null, 0, typeof (int), null)).Returns(additionalMutableType);
+          .Setup(mock => mock.CreateType("AdditionalType", null, 0, typeof(int), null)).Returns(additionalMutableType);
       mutableTypeFactoryMock
           .InVerifiableSequence(sequence)
-          .Setup(mock => mock.CreateType("OtherAdditionalType", null, 0, typeof (int), null)).Returns(otherAdditionalType);
+          .Setup(mock => mock.CreateType("OtherAdditionalType", null, 0, typeof(int), null)).Returns(otherAdditionalType);
 
       participantMock2
           .InVerifiableSequence(sequence)

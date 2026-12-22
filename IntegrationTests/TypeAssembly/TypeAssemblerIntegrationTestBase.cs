@@ -34,12 +34,12 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     protected Type AssembleType<T> (params Action<MutableType>[] participantActions)
     {
       var actions = participantActions.Select(a => (Action<IProxyTypeAssemblyContext>) (ctx => a(ctx.ProxyType))).ToArray();
-      return AssembleType(typeof (T), actions);
+      return AssembleType(typeof(T), actions);
     }
 
     protected Type AssembleType<T> (params Action<IProxyTypeAssemblyContext>[] participantActions)
     {
-      return AssembleType(typeof (T), participantActions);
+      return AssembleType(typeof(T), participantActions);
     }
 
     protected Type AssembleType (Type requestedType, params Action<IProxyTypeAssemblyContext>[] participantActions)

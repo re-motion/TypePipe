@@ -52,37 +52,37 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void ToReferenceType_FromGenericParameter ()
     {
-      CheckConversion(typeof (object), _t1);// TODO 5480: Should be implicitly convertible.
-      CheckConversion(typeof (A), _t1);// TODO 5480: Should be implicitly convertible.
-      CheckConversion(typeof (B), _t1);// TODO 5480: Should be implicitly convertible.
+      CheckConversion(typeof(object), _t1);// TODO 5480: Should be implicitly convertible.
+      CheckConversion(typeof(A), _t1);// TODO 5480: Should be implicitly convertible.
+      CheckConversion(typeof(B), _t1);// TODO 5480: Should be implicitly convertible.
 
-      CheckInvalidConversion(typeof (C), _t1);
-      CheckInvalidConversion(typeof (D), _t1);
+      CheckInvalidConversion(typeof(C), _t1);
+      CheckInvalidConversion(typeof(D), _t1);
     }
 
     [Test]
     public void ToGenericParameter_FromReferenceType ()
     {
-      CheckConversion(_t1, typeof (object));
-      CheckConversion(_t1, typeof (A));
-      CheckConversion(_t1, typeof (B));
+      CheckConversion(_t1, typeof(object));
+      CheckConversion(_t1, typeof(A));
+      CheckConversion(_t1, typeof(B));
 
-      CheckInvalidConversion(_t1, typeof (C));
-      CheckInvalidConversion(_t1, typeof (D));
+      CheckInvalidConversion(_t1, typeof(C));
+      CheckInvalidConversion(_t1, typeof(D));
     }
 
     [Test]
     public void ToValueType_FromGenericType ()
     {
       SkipSavingAndPeVerification();
-      CheckInvalidConversion(typeof (int), _t1);
+      CheckInvalidConversion(typeof(int), _t1);
     }
 
     [Test]
     public void ToGenericParameter_FromValueType ()
     {
       SkipSavingAndPeVerification();
-      CheckInvalidConversion(_t1, typeof (int));
+      CheckInvalidConversion(_t1, typeof(int));
     }
 
     private void CheckAssignability (Type toType, Type fromType)

@@ -53,12 +53,12 @@ for (int i = 0; i <= parameterCount; i++)
 
     public override Type FuncType
     {
-      get { return typeof (Func<#= typeArgumentsForFunc #>); }
+      get { return typeof(Func<#= typeArgumentsForFunc #>); }
     }
 
     public override Type ActionType
     {
-      get { return typeof (Action<#= typeArgumentsForAction #>); }
+      get { return typeof(Action<#= typeArgumentsForAction #>); }
     }
 
     public override void InvokeAction (Delegate action)
@@ -97,7 +97,7 @@ for (int i = 0; i <= parameterCount; i++)
 
     public override Type[] GetParameterTypes ()
     {
-      return new Type[] { <#= string.Join (", ", parameters.Select (p => string.Format ("typeof (A{0})", p))) #> };
+      return new Type[] { <#= string.Join (", ", parameters.Select (p => string.Format ("typeof(A{0})", p))) #> };
     }
 
     public override object[] GetParameterValues ()

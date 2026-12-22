@@ -63,7 +63,7 @@ namespace Remotion.TypePipe.MutableReflection
         TypeAttributes attributes,
         IInterfaceMappingComputer interfaceMappingComputer,
         IMutableMemberFactory mutableMemberFactory)
-        : base (name, @namespace, attributes, null, EmptyTypes)
+        : base(name, @namespace, attributes, null, EmptyTypes)
     {
       // Base type may be null (for interfaces).
       // Declaring type may be null.

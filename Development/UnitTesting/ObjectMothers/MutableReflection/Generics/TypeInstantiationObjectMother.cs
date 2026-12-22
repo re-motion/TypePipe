@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         TypeInstantiationContext instantiationContext = null,
         IMemberSelector memberSelector = null)
     {
-      genericTypeDefinition = genericTypeDefinition ?? typeof (MyGenericType<>);
+      genericTypeDefinition = genericTypeDefinition ?? typeof(MyGenericType<>);
       typeArguments = typeArguments ?? genericTypeDefinition.GetGenericArguments().Select(a => ReflectionObjectMother.GetSomeType());
       var instantiationInfo = new TypeInstantiationInfo(genericTypeDefinition, typeArguments);
       instantiationContext = instantiationContext ?? new TypeInstantiationContext();

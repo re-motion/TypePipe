@@ -34,22 +34,22 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var field = proxyType.AddField("Field", FieldAttributes.Public, typeof (int));
+            var field = proxyType.AddField("Field", FieldAttributes.Public, typeof(int));
             var constructor = proxyType.AddedConstructors.Single();
-            var parameters = new[] { new ParameterDeclaration(typeof (int), "p") };
+            var parameters = new[] { new ParameterDeclaration(typeof(int), "p") };
             var method = proxyType.AddMethod(
                 "Method",
                 MethodAttributes.Public,
                 new[] { new GenericParameterDeclaration("T1") },
-                ctx => typeof (int),
+                ctx => typeof(int),
                 ctx => parameters,
                 ctx => Expression.Constant(7));
             var genericParameter = method.MutableGenericParameters.Single();
             var parameter = method.MutableParameters.Single();
             var returnParameter = method.MutableReturnParameter;
             var property = proxyType.AddProperty(
-                "Property", typeof (string), ParameterDeclaration.None, MethodAttributes.Public, ctx => Expression.Constant(""), null);
-            var @event = proxyType.AddEvent("Event", typeof (Action), MethodAttributes.Public, ctx => Expression.Empty(), ctx => Expression.Empty());
+                "Property", typeof(string), ParameterDeclaration.None, MethodAttributes.Public, ctx => Expression.Constant(""), null);
+            var @event = proxyType.AddEvent("Event", typeof(Action), MethodAttributes.Public, ctx => Expression.Empty(), ctx => Expression.Empty());
 
             AddCustomAttributes(proxyType);
             AddCustomAttributes(field);
@@ -89,9 +89,9 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
     private void CheckAddedCustomAttributes (ICustomAttributeProvider attributeProvider)
     {
-      var attributes = attributeProvider.GetCustomAttributes(false).Where(a => a.GetType() != typeof (AssembledTypeAttribute)).ToList();
+      var attributes = attributeProvider.GetCustomAttributes(false).Where(a => a.GetType() != typeof(AssembledTypeAttribute)).ToList();
 
-      var expectedAttributeTypes = new[] { typeof (SingleAttribute), typeof (MultipleAttribute), typeof (MultipleAttribute) };
+      var expectedAttributeTypes = new[] { typeof(SingleAttribute), typeof(MultipleAttribute), typeof(MultipleAttribute) };
       Assert.That(attributes.Select(a => a.GetType()), Is.EquivalentTo(expectedAttributeTypes));
       Assert.That(attributes.OfType<MultipleAttribute>().Select(a => a.String), Is.EquivalentTo(new[] { "abc", "def" }));
     }

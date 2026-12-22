@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     [CLSCompliant (false)]
     public ConstructorBuilderDecorator (IConstructorBuilder constructorBuilder, IEmittableOperandProvider emittableOperandProvider)
-        : base (constructorBuilder, emittableOperandProvider)
+        : base(constructorBuilder, emittableOperandProvider)
     {
       _constructorBuilder = constructorBuilder;
     }

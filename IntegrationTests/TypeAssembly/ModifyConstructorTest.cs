@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                ctx => Expression.Block(
                    ctx.InvokePreviousBodyWithArguments(ExpressionHelper.StringConcat(ctx.Parameters[0], Expression.Constant(" cd"))),
                    // TODO 4744: Use Expression.Property (ctx.This, "SettableProperty")
-                   Expression.Assign(Expression.Property(ctx.This, typeof (DomainType).GetProperty("SettableProperty")), ctx.Parameters[0]))));
+                   Expression.Assign(Expression.Property(ctx.This, typeof(DomainType).GetProperty("SettableProperty")), ctx.Parameters[0]))));
 
       var instance = (DomainType) Activator.CreateInstance(type, "ab");
 
@@ -99,7 +99,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 ctx => Expression.Block(
                     ctx.CallThisConstructor(),
                     // TODO 4744: Use Expression.Property (ctx.This, "SettableProperty")
-                    Expression.Assign(Expression.Property(ctx.This, typeof (DomainType).GetProperty("SettableProperty")), ctx.Parameters[1])));
+                    Expression.Assign(Expression.Property(ctx.This, typeof(DomainType).GetProperty("SettableProperty")), ctx.Parameters[1])));
           });
 
       var instance = (DomainType) Activator.CreateInstance(type, "ignored", "modified existing");

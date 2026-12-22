@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void GetMemberSignature_NestedType ()
     {
-      var nestedType = typeof (DomainType.NestedType);
+      var nestedType = typeof(DomainType.NestedType);
 
       var result = MemberSignatureProvider.GetMemberSignature(nestedType);
 
@@ -81,7 +81,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     [Test]
     public void GetMemberSignature_Event ()
     {
-      var eventInfo = typeof (DomainType).GetEvent("Event");
+      var eventInfo = typeof(DomainType).GetEvent("Event");
 
       var result = MemberSignatureProvider.GetMemberSignature(eventInfo);
 

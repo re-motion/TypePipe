@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_Exact ()
     {
-      var expectedType = typeof (string);
+      var expectedType = typeof(string);
       var expression = ExpressionTreeObjectMother.GetSomeExpression(expectedType);
 
       var result = ExpressionTypeUtility.EnsureCorrectType(expression, expectedType);
@@ -40,7 +40,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_Exact_Void ()
     {
-      var expectedType = typeof (void);
+      var expectedType = typeof(void);
       var expression = ExpressionTreeObjectMother.GetSomeExpression(expectedType);
 
       var result = ExpressionTypeUtility.EnsureCorrectType(expression, expectedType);
@@ -51,7 +51,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_Exact_ValueTypes ()
     {
-      var expectedType = typeof (int);
+      var expectedType = typeof(int);
       var expression = ExpressionTreeObjectMother.GetSomeExpression(expectedType);
 
       var result = ExpressionTypeUtility.EnsureCorrectType(expression, expectedType);
@@ -63,7 +63,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     public void EnsureCorrectType_ReferenceAssignable ()
     {
       var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof(string));
-      var expectedType = typeof (object);
+      var expectedType = typeof(object);
 
       var result = ExpressionTypeUtility.EnsureCorrectType(expression, expectedType);
 
@@ -73,8 +73,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_BoxingConvertibleToBaseClass ()
     {
-      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof (int));
-      var expectedType = typeof (object);
+      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof(int));
+      var expectedType = typeof(object);
 
       var result = ExpressionTypeUtility.EnsureCorrectType(expression, expectedType);
 
@@ -84,8 +84,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_BoxingConvertibleToInterface ()
     {
-      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof (int));
-      var expectedType = typeof (IComparable);
+      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof(int));
+      var expectedType = typeof(IComparable);
 
       var result = ExpressionTypeUtility.EnsureCorrectType(expression, expectedType);
 
@@ -95,8 +95,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_NonVoidExpression_WrappedAsVoid ()
     {
-      var expectedType = typeof (void);
-      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof (string));
+      var expectedType = typeof(void);
+      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof(string));
 
       var result = ExpressionTypeUtility.EnsureCorrectType(expression, expectedType);
 
@@ -110,8 +110,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_CompletelyUnrelated ()
     {
-      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof (string));
-      var expectedType = typeof (List<int>);
+      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof(string));
+      var expectedType = typeof(List<int>);
       Assert.That(
           () => ExpressionTypeUtility.EnsureCorrectType(expression, expectedType),
           Throws.InvalidOperationException
@@ -123,8 +123,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_UnsafeCastRequired ()
     {
-      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof (object));
-      var expectedType = typeof (string);
+      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof(object));
+      var expectedType = typeof(string);
       Assert.That(
           () => ExpressionTypeUtility.EnsureCorrectType(expression, expectedType),
           Throws.InvalidOperationException
@@ -136,8 +136,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_UnsafeValueConversion ()
     {
-      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof (long));
-      var expectedType = typeof (int);
+      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof(long));
+      var expectedType = typeof(int);
       Assert.That(
           () => ExpressionTypeUtility.EnsureCorrectType(expression, expectedType),
           Throws.InvalidOperationException
@@ -149,8 +149,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void EnsureCorrectType_SafeValueConversion ()
     {
-      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof (int));
-      var expectedType = typeof (long);
+      var expression = ExpressionTreeObjectMother.GetSomeExpression(typeof(int));
+      var expectedType = typeof(long);
       Assert.That(
           () => ExpressionTypeUtility.EnsureCorrectType(expression, expectedType),
           Throws.InvalidOperationException

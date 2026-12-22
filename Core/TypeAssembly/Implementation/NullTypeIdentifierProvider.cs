@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
     {
       Assertion.IsNull(id);
 
-      return Expression.Constant(null, typeof (object));
+      return Expression.Constant(null, typeof(object));
     }
   }
 }

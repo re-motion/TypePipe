@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
     }
 
     public NonVirtualCallMethodInfoAdapter (MethodInfo adaptedMethod)
-        : base (adaptedMethod)
+        : base(adaptedMethod)
     {
     }
 

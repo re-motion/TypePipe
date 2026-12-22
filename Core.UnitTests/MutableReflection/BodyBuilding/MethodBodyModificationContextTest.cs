@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     {
       _declaringType = MutableTypeObjectMother.Create();
       _isStatic = BooleanObjectMother.GetRandomBoolean();
-      _parameters = new[] { Expression.Parameter(typeof (int)), Expression.Parameter(typeof (object)) };
+      _parameters = new[] { Expression.Parameter(typeof(int)), Expression.Parameter(typeof(object)) };
       _baseMethod = ReflectionObjectMother.GetSomeMethod();
       _genericParameters = new[] { ReflectionObjectMother.GetSomeGenericParameter() };
       _returnType = ReflectionObjectMother.GetSomeType();

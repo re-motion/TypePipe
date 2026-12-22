@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         TypeAttributes attributes,
         Type genericTypeDefinition,
         IEnumerable<Type> typeArguments)
-        : base (name, @namespace, attributes, genericTypeDefinition, typeArguments)
+        : base(name, @namespace, attributes, genericTypeDefinition, typeArguments)
     {
     }
 

@@ -47,7 +47,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
 
       _provider = new MethodTrampolineProvider(_memberEmitterMock.Object);
 
-      _mutableType = MutableTypeObjectMother.Create(baseType: typeof (DomainType));
+      _mutableType = MutableTypeObjectMother.Create(baseType: typeof(DomainType));
       _context = CodeGenerationContextObjectMother.GetSomeContext(_mutableType);
     }
 
@@ -71,13 +71,13 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var name = "Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.MethodTrampolineProviderTest+DomainType.Abc_NonVirtualCallTrampoline";
       Assert.That(result.Name, Is.EqualTo(name));
       Assert.That(result.Attributes, Is.EqualTo(MethodAttributes.Private));
-      Assert.That(result.ReturnType, Is.SameAs(typeof (string)));
+      Assert.That(result.ReturnType, Is.SameAs(typeof(string)));
 
       var parameters = result.GetParameters().Select(p => new { p.ParameterType, p.Name, p.Attributes });
       var expectedParameters = new[]
                                {
-                                   new { ParameterType = typeof (int).MakeByRefType(), Name = "i", Attributes = ParameterAttributes.Out },
-                                   new { ParameterType = typeof (double), Name = "d", Attributes = ParameterAttributes.None }
+                                   new { ParameterType = typeof(int).MakeByRefType(), Name = "i", Attributes = ParameterAttributes.Out },
+                                   new { ParameterType = typeof(double), Name = "d", Attributes = ParameterAttributes.None }
                                };
       Assert.That(parameters, Is.EqualTo(expectedParameters));
 
@@ -97,7 +97,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public void GetNonVirtualCallTrampoline_ReuseGeneratedMethod ()
     {
       var method1 = NormalizingMemberInfoFromExpressionUtility.GetMethod((object obj) => obj.ToString());
-      var method2 = typeof (DomainType).GetMethod("ToString");
+      var method2 = typeof(DomainType).GetMethod("ToString");
       Assert.That(method1, Is.Not.SameAs(method2));
 
       _memberEmitterMock.Setup(mock => mock.AddMethod(It.IsAny<CodeGenerationContext>(), It.IsAny<MutableMethodInfo>())).Verifiable();

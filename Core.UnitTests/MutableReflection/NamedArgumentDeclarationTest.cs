@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Property ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(ValueType));
       int value = 7;
 
       var declaration = new NamedArgumentDeclaration(propertyInfo, value);
@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Property_ValueNotAssignable ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(ValueType));
       string value = "not assignable";
       Assert.That(
           () => new NamedArgumentDeclaration(propertyInfo, value),
@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Property_ValueAssignable ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(ValueType));
       int value = 7;
 
       new NamedArgumentDeclaration(propertyInfo, value);
@@ -62,8 +62,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Property_WithNullArgument ()
     {
-      var nullableMember2 = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof (object));
-      var nullableMember1 = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof (int?));
+      var nullableMember2 = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(object));
+      var nullableMember1 = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(int?));
 
       new NamedArgumentDeclaration(nullableMember1, null);
       new NamedArgumentDeclaration(nullableMember2, null);
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Property_WithInvalidNullArgument ()
     {
-      var nonNullMember = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof (int));
+      var nonNullMember = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(int));
       Assert.That(
           () => new NamedArgumentDeclaration(nonNullMember, null),
           Throws.ArgumentException
@@ -82,7 +82,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Property_MustBeWritable ()
     {
-      var property = typeof (string).GetProperty("Length");
+      var property = typeof(string).GetProperty("Length");
       Assert.That(
           () => new NamedArgumentDeclaration(property, 0),
           Throws.ArgumentException
@@ -112,20 +112,20 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Field ()
     {
-      var fieldInfo = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof (ValueType));
+      var fieldInfo = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(ValueType));
       int value = 7;
 
       var declaration = new NamedArgumentDeclaration(fieldInfo, value);
 
       Assert.That(declaration.MemberInfo, Is.SameAs(fieldInfo));
-      Assert.That(declaration.MemberType, Is.SameAs(typeof (ValueType)));
+      Assert.That(declaration.MemberType, Is.SameAs(typeof(ValueType)));
       Assert.That(declaration.Value, Is.EqualTo(value));
     }
 
     [Test]
     public void Initialization_Field_ValueNotAssignable ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(ValueType));
       string value = "not assignable";
       Assert.That(
           () => new NamedArgumentDeclaration(propertyInfo, value),
@@ -137,7 +137,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Field_ValueAssignable ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(ValueType));
       int value = 7;
 
       new NamedArgumentDeclaration(propertyInfo, value);
@@ -146,8 +146,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Field_WithNullArgument ()
     {
-      var nullableMember2 = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof (object));
-      var nullableMember1 = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof (int?));
+      var nullableMember2 = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(object));
+      var nullableMember1 = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(int?));
 
       new NamedArgumentDeclaration(nullableMember1, null);
       new NamedArgumentDeclaration(nullableMember2, null);
@@ -156,7 +156,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Field_WithInvalidNullArgument ()
     {
-      var nonNullMember = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof (int));
+      var nonNullMember = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(int));
       Assert.That(
           () => new NamedArgumentDeclaration(nonNullMember, null),
           Throws.ArgumentException
@@ -166,7 +166,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Field_MustBeWritable_Readonly ()
     {
-      var readonlyField = typeof (Type).GetField("EmptyTypes");
+      var readonlyField = typeof(Type).GetField("EmptyTypes");
       Assert.That(
           () => new NamedArgumentDeclaration(readonlyField, Type.EmptyTypes),
           Throws.ArgumentException

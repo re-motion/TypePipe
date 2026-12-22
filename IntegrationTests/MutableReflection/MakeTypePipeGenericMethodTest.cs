@@ -39,8 +39,8 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     public void SetUp ()
     {
       _genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => GenericMethod<Dev.T, Dev.T>(null));
-      _typeArg1 = MutableTypeObjectMother.Create(typeof (object));
-      _typeArg2 = MutableTypeObjectMother.Create(typeof (Exception));
+      _typeArg1 = MutableTypeObjectMother.Create(typeof(object));
+      _typeArg2 = MutableTypeObjectMother.Create(typeof(Exception));
 
       _instantiation = _genericMethodDefinition.MakeTypePipeGenericMethod(_typeArg1, _typeArg2);
     }
@@ -85,6 +85,6 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       Assert.That(parameter.ParameterType, Is.SameAs(_typeArg2));
     }
 
-    T1 GenericMethod<T1, T2> (T2 t) { return default (T1); }
+    T1 GenericMethod<T1, T2> (T2 t) { return default(T1); }
   }
 }

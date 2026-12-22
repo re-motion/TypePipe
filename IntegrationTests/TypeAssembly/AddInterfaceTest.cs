@@ -29,11 +29,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void MarkerInterface ()
     {
-      Assert.That(typeof (DomainType).GetInterfaces(), Is.EqualTo(new[] { typeof (IOriginalInterface) }));
+      Assert.That(typeof(DomainType).GetInterfaces(), Is.EqualTo(new[] { typeof(IOriginalInterface) }));
 
-      var type = AssembleType<DomainType>(proxyType => proxyType.AddInterface(typeof (IMarkerInterface)));
+      var type = AssembleType<DomainType>(proxyType => proxyType.AddInterface(typeof(IMarkerInterface)));
 
-      Assert.That(type.GetInterfaces(), Is.EquivalentTo(new[] { typeof (IOriginalInterface), typeof (IMarkerInterface) }));
+      Assert.That(type.GetInterfaces(), Is.EquivalentTo(new[] { typeof(IOriginalInterface), typeof(IMarkerInterface) }));
     }
 
     [Test]
@@ -43,11 +43,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            proxyType.AddInterface(typeof (IInterfaceWithMethod));
+            proxyType.AddInterface(typeof(IInterfaceWithMethod));
             var mutableMethod = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
@@ -82,7 +82,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainTypeWithMethod>(
           proxyType =>
           {
-            proxyType.AddInterface(typeof (IInterfaceWithMethod));
+            proxyType.AddInterface(typeof(IInterfaceWithMethod));
             var mutableMethod = AddEquivalentMethod(
                 proxyType,
                 interfaceMethod,

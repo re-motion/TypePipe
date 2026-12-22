@@ -237,7 +237,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       var assemblyMock = new Mock<FakeAssembly>(MockBehavior.Strict);
       var assemblyAttribute = new TypePipeAssemblyAttribute(participantConfigurationID);
-      assemblyMock.Setup(mock => mock.GetCustomAttributes(typeof (TypePipeAssemblyAttribute), false)).Returns(new object[] { assemblyAttribute }).Verifiable();
+      assemblyMock.Setup(mock => mock.GetCustomAttributes(typeof(TypePipeAssemblyAttribute), false)).Returns(new object[] { assemblyAttribute }).Verifiable();
       assemblyMock.Setup(mock => mock.GetTypes()).Returns(types).Verifiable();
 
       return assemblyMock;

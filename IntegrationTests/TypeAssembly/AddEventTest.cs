@@ -46,22 +46,22 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var removeField = NormalizingMemberInfoFromExpressionUtility.GetField((DomainType obj) => obj.RemoveCalled);
             proxyType.AddEvent(
                 "Event",
-                typeof (Func<int, string, long>),
+                typeof(Func<int, string, long>),
                 MethodAttributes.Public,
                 addBodyProvider: ctx =>
                 {
-                  Assert.That(ctx.Parameters.Single().Type, Is.SameAs(typeof (Func<int, string, long>)));
+                  Assert.That(ctx.Parameters.Single().Type, Is.SameAs(typeof(Func<int, string, long>)));
                   return Expression.Assign(Expression.Field(ctx.This, addField), Expression.Constant(true));
                 },
                 removeBodyProvider: ctx =>
                 {
-                  Assert.That(ctx.Parameters.Single().Type, Is.SameAs(typeof (Func<int, string, long>)));
+                  Assert.That(ctx.Parameters.Single().Type, Is.SameAs(typeof(Func<int, string, long>)));
                   return Expression.Assign(Expression.Field(ctx.This, removeField), Expression.Constant(true));
                 },
                 raiseBodyProvider: ctx =>
                 {
-                  Assert.That(ctx.Parameters.Select(p => p.Type), Is.EqualTo(new[] { typeof (int), typeof (string) }));
-                  Assert.That(ctx.ReturnType, Is.SameAs(typeof (long)));
+                  Assert.That(ctx.Parameters.Select(p => p.Type), Is.EqualTo(new[] { typeof(int), typeof(string) }));
+                  Assert.That(ctx.ReturnType, Is.SameAs(typeof(long)));
                   return Expression.Constant(7L);
                 });
           });
@@ -86,7 +86,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           {
             var evt = proxyType.AddEvent(
                 "Event",
-                typeof (Action),
+                typeof(Action),
                 accessorAttributes,
                 addBodyProvider: ctx => Expression.Empty(),
                 removeBodyProvider: ctx => Expression.Empty());
@@ -165,8 +165,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             var method = proxyType.AddMethod(
                 "StaticMethod",
                 accessorAttributes,
-                typeof (void),
-                new[] { new ParameterDeclaration(typeof (Action), "handler") },
+                typeof(void),
+                new[] { new ParameterDeclaration(typeof(Action), "handler") },
                 ctx => Expression.Assign(Expression.Field(null, staticField), ctx.Parameters.Single()));
             proxyType.AddEvent("StaticEvent", EventAttributes.SpecialName, addMethod: method, removeMethod: method);
           });

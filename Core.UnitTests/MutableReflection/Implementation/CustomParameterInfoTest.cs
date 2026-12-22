@@ -86,19 +86,19 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void CustomAttributeMethods ()
     {
-      _parameter.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute)) };
+      _parameter.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute)) };
 
-      Assert.That(_parameter.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof (ObsoleteAttribute) }));
-      Assert.That(_parameter.GetCustomAttributes(typeof (NonSerializedAttribute), false), Is.Empty);
+      Assert.That(_parameter.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof(ObsoleteAttribute) }));
+      Assert.That(_parameter.GetCustomAttributes(typeof(NonSerializedAttribute), false), Is.Empty);
 
-      Assert.That(_parameter.IsDefined(typeof (ObsoleteAttribute), false), Is.True);
-      Assert.That(_parameter.IsDefined(typeof (NonSerializedAttribute), false), Is.False);
+      Assert.That(_parameter.IsDefined(typeof(ObsoleteAttribute), false), Is.True);
+      Assert.That(_parameter.IsDefined(typeof(NonSerializedAttribute), false), Is.False);
     }
 
     [Test]
     public new void ToString ()
     {
-      var parameter = CustomParameterInfoObjectMother.Create(name: "param1", type: typeof (int), attributes: ParameterAttributes.Out);
+      var parameter = CustomParameterInfoObjectMother.Create(name: "param1", type: typeof(int), attributes: ParameterAttributes.Out);
 
       Assert.That(parameter.ToString(), Is.EqualTo("Int32 param1"));
     }

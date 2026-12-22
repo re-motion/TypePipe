@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void Create_1 ()
     {
       var paramList = ParamList.Create("s");
-      Assert.That(paramList.GetParameterTypes(), Is.EqualTo(new[] {typeof (string)}));
+      Assert.That(paramList.GetParameterTypes(), Is.EqualTo(new[] {typeof(string)}));
       Assert.That(paramList.GetParameterValues(), Is.EqualTo(new object[] { "s" }));
     }
 
@@ -51,16 +51,16 @@ namespace Remotion.TypePipe.UnitTests.Implementation
       var paramList = ParamList.Create("s", 2, 3, 4, 5.0, 6, 7, 8, DateTime.MinValue, "10");
       Assert.That(paramList.GetParameterTypes(), 
           Is.EqualTo(new[] {
-              typeof (string), 
-              typeof (int), 
-              typeof (int), 
-              typeof (int), 
-              typeof (double), 
-              typeof (int), 
-              typeof (int), 
-              typeof (int), 
-              typeof (DateTime),
-              typeof (string)
+              typeof(string), 
+              typeof(int), 
+              typeof(int), 
+              typeof(int), 
+              typeof(double), 
+              typeof(int), 
+              typeof(int), 
+              typeof(int), 
+              typeof(DateTime),
+              typeof(string)
           }));
 
       Assert.That(paramList.GetParameterValues(), Is.EqualTo(new object[] { "s", 2, 3, 4, 5.0, 6, 7, 8, DateTime.MinValue, "10" }));
@@ -69,8 +69,8 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void CreateDynamic_WithTypes ()
     {
-      var paramList = ParamList.CreateDynamic(new Type[] {typeof (int)}, new object[] {1});
-      Assert.That(paramList.GetParameterTypes(), Is.EqualTo(new[] {typeof (int)}));
+      var paramList = ParamList.CreateDynamic(new Type[] {typeof(int)}, new object[] {1});
+      Assert.That(paramList.GetParameterTypes(), Is.EqualTo(new[] {typeof(int)}));
       Assert.That(paramList.GetParameterValues(), Is.EqualTo(new object[] {1}));
     }
 
@@ -78,10 +78,10 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void CreateDynamic_WithoutTypes ()
     {
       var paramList = ParamList.CreateDynamic(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28);
-      Assert.That(paramList.GetParameterTypes(), Is.EqualTo(new[] { typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), 
-        typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int),
-        typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int),
-        typeof (int), typeof (int), typeof (int)}));
+      Assert.That(paramList.GetParameterTypes(), Is.EqualTo(new[] { typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), 
+        typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int),
+        typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int),
+        typeof(int), typeof(int), typeof(int)}));
       Assert.That(paramList.GetParameterValues(), Is.EqualTo(new object[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 
           21, 22, 23, 24, 25, 26, 27, 28 }));
     }
@@ -90,10 +90,10 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void Create_Arbitrary_WithoutTypes_AndNulls ()
     {
       var paramList = ParamList.CreateDynamic(1, 2, 3, 4, null, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28);
-      Assert.That(paramList.GetParameterTypes(), Is.EqualTo(new[] { typeof (int), typeof (int), typeof (int), typeof (int), typeof (object), 
-        typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int),
-        typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int), typeof (int),
-        typeof (int), typeof (int), typeof (int)}));
+      Assert.That(paramList.GetParameterTypes(), Is.EqualTo(new[] { typeof(int), typeof(int), typeof(int), typeof(int), typeof(object), 
+        typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int),
+        typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(int),
+        typeof(int), typeof(int), typeof(int)}));
       Assert.That(paramList.GetParameterValues(), Is.EqualTo(new object[] { 1, 2, 3, 4, null, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 
           21, 22, 23, 24, 25, 26, 27, 28 }));
     }

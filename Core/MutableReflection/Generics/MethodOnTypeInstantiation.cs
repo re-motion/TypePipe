@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     private readonly IReadOnlyCollection<ParameterInfo> _parameters;
 
     public MethodOnTypeInstantiation (TypeInstantiation declaringType, MethodInfo method)
-        : base (
+        : base(
             declaringType,
             ArgumentUtility.CheckNotNull(nameof(method), method).Name,
             method.Attributes,

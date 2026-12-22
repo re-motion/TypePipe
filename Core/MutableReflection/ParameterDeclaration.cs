@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.MutableReflection
       ArgumentUtility.CheckNotNull(nameof(type), type);
       // Name may be null.
 
-      if (type == typeof (void))
+      if (type == typeof(void))
         throw new ArgumentException("Parameter cannot be of type void.", nameof(type));
 
       _type = type;

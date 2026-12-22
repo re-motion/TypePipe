@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
   public class BoxAndCastExpression : UnaryExpressionBase
   {
     public BoxAndCastExpression (Expression operand, Type toType)
-        : base (operand, toType)
+        : base(operand, toType)
     {
     }
 

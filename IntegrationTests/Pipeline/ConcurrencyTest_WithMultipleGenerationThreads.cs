@@ -42,10 +42,10 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       var blockingParticipant = CreateParticipant(
           participateAction: (id, ctx) =>
           {
-            if (ctx.RequestedType == typeof (DomainTypeCausingParticipantToBlockMutexA))
+            if (ctx.RequestedType == typeof(DomainTypeCausingParticipantToBlockMutexA))
               _blockingMutexA.WaitOne();
 
-            if (ctx.RequestedType == typeof (DomainTypeCausingParticipantToBlockMutexB))
+            if (ctx.RequestedType == typeof(DomainTypeCausingParticipantToBlockMutexB))
               _blockingMutexB.WaitOne();
           },
           additionalTypeFunc: (additionalTypeID, ctx) =>
@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
           },
           getAdditionalTypeIDFunc: additionalType =>
           {
-            if (additionalType.BaseType == typeof (DomainTypeCausingParticipantToBlockMutexA))
+            if (additionalType.BaseType == typeof(DomainTypeCausingParticipantToBlockMutexA))
               _blockingMutexA.WaitOne();
 
             return additionalType.BaseType.FullName;
@@ -92,8 +92,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       // Now both threads run to completion (code generation is serialized).
       WaitUntilCompleted(t);
 
-      var typeFromMutexA = _pipeline.ReflectionService.GetAssembledType(typeof (DomainTypeCausingParticipantToBlockMutexA));
-      var domainType = _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
+      var typeFromMutexA = _pipeline.ReflectionService.GetAssembledType(typeof(DomainTypeCausingParticipantToBlockMutexA));
+      var domainType = _pipeline.ReflectionService.GetAssembledType(typeof(DomainType));
       Assert.That(typeFromMutexA.Assembly, Is.Not.SameAs(domainType.Assembly));
     }
 
@@ -117,9 +117,9 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       // Now threads [t2] can run to completion.
       WaitUntilCompleted(t2);
 
-      var typeFromMutexA = _pipeline.ReflectionService.GetAssembledType(typeof (DomainTypeCausingParticipantToBlockMutexA));
-      var typeFromMutexB = _pipeline.ReflectionService.GetAssembledType(typeof (DomainTypeCausingParticipantToBlockMutexB));
-      var domainType = _pipeline.ReflectionService.GetAssembledType(typeof (DomainType));
+      var typeFromMutexA = _pipeline.ReflectionService.GetAssembledType(typeof(DomainTypeCausingParticipantToBlockMutexA));
+      var typeFromMutexB = _pipeline.ReflectionService.GetAssembledType(typeof(DomainTypeCausingParticipantToBlockMutexB));
+      var domainType = _pipeline.ReflectionService.GetAssembledType(typeof(DomainType));
 
       Assert.That(typeFromMutexA.Assembly, Is.SameAs(domainType.Assembly));
       Assert.That(typeFromMutexB.Assembly, Is.Not.SameAs(domainType.Assembly));
@@ -136,8 +136,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
           "ConcurrencyTest_WithMultipleGenerationThreads",
           PipelineSettings.Defaults,
           _pipeline.Participants.ToArray());
-      tempPipeline.ReflectionService.GetAdditionalType(typeof (DomainTypeCausingParticipantToBlockMutexA).FullName);
-      tempPipeline.ReflectionService.GetAdditionalType(typeof (DomainType).FullName);
+      tempPipeline.ReflectionService.GetAdditionalType(typeof(DomainTypeCausingParticipantToBlockMutexA).FullName);
+      tempPipeline.ReflectionService.GetAdditionalType(typeof(DomainType).FullName);
       var assemblyPaths = tempPipeline.CodeManager.FlushCodeToDisk();
       var assembly = AssemblyLoader.LoadWithoutLocking(assemblyPaths.Single());
 
@@ -147,15 +147,15 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       Assert.That(t1.ThreadState, Is.EqualTo(ThreadState.WaitSleepJoin));
 
       var t2 = StartAndWaitUntilBlocked(
-          () => _pipeline.ReflectionService.GetAdditionalType(typeof (DomainTypeCausingParticipantToBlockMutexA).FullName));
+          () => _pipeline.ReflectionService.GetAdditionalType(typeof(DomainTypeCausingParticipantToBlockMutexA).FullName));
       // [t2] is blocked by the mutex-A.
       Assert.That(t2.ThreadState, Is.EqualTo(ThreadState.WaitSleepJoin));
-      var domainTypeProxy = _pipeline.ReflectionService.GetAdditionalType(typeof (DomainType).FullName);
+      var domainTypeProxy = _pipeline.ReflectionService.GetAdditionalType(typeof(DomainType).FullName);
 
       _blockingMutexA.ReleaseMutex();
       // Now threads [t1] and [t2] can run to completion.
       WaitUntilCompleted(t1, t2);
-      Assert.That(domainTypeProxy.BaseType, Is.EqualTo(typeof (DomainType)));
+      Assert.That(domainTypeProxy.BaseType, Is.EqualTo(typeof(DomainType)));
     }
 
     [Test]

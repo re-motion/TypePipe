@@ -73,7 +73,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
       if (setBodyProvider != null)
       {
         var setterParams = indexParams.Concat(new[] { new ParameterDeclaration(type, "value") });
-        setMethod = CreateAccessor(declaringType, "set_" + name, attributes, typeof (void), setterParams, setBodyProvider);
+        setMethod = CreateAccessor(declaringType, "set_" + name, attributes, typeof(void), setterParams, setBodyProvider);
       }
 
       return new MutablePropertyInfo(declaringType, name, PropertyAttributes.None, getMethod, setMethod);
@@ -101,9 +101,9 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
       if (setMethod != null && !ReferenceEquals(setMethod.DeclaringType, declaringType))
         throw new ArgumentException("Set method is not declared on the current type.", nameof(setMethod));
 
-      if (getMethod != null && getMethod.ReturnType == typeof (void))
+      if (getMethod != null && getMethod.ReturnType == typeof(void))
         throw new ArgumentException("Get accessor must be a non-void method.", nameof(getMethod));
-      if (setMethod != null && setMethod.ReturnType != typeof (void))
+      if (setMethod != null && setMethod.ReturnType != typeof(void))
         throw new ArgumentException("Set accessor must have return type void.", nameof(setMethod));
 
       var getSignature = getMethod != null ? new PropertySignature(getMethod.ReturnType, getMethod.GetParameters().Select(p => p.ParameterType)) : null;

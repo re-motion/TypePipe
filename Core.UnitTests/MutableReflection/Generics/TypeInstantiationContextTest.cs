@@ -45,11 +45,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       _context = new TypeInstantiationContext();
 
-      _genericTypeDefinition = typeof (List<>);
+      _genericTypeDefinition = typeof(List<>);
       _customType = CustomTypeObjectMother.Create();
       _info = new TypeInstantiationInfo(_genericTypeDefinition, new[] { _customType }.AsOneTime());
 
-      _parameter = typeof (GenericType<>).GetGenericArguments().Single();
+      _parameter = typeof(GenericType<>).GetGenericArguments().Single();
       _argument = ReflectionObjectMother.GetSomeType();
       _parametersToArguments = new Dictionary<Type, Type> { { _parameter, _argument } };
     }
@@ -135,13 +135,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [Test]
     public void SubstituteGenericParameters_RecursiveGenericType ()
     {
-      var recursiveGeneric = typeof (GenericType<>).GetField("RecursiveGeneric").FieldType;
+      var recursiveGeneric = typeof(GenericType<>).GetField("RecursiveGeneric").FieldType;
 
       var list = _context.SubstituteGenericParameters(recursiveGeneric, _parametersToArguments);
 
-      Assert.That(list.GetGenericTypeDefinition(), Is.SameAs(typeof (List<>)));
+      Assert.That(list.GetGenericTypeDefinition(), Is.SameAs(typeof(List<>)));
       var func = list.GetGenericArguments().Single();
-      Assert.That(func.GetGenericTypeDefinition(), Is.SameAs(typeof (Func<>)));
+      Assert.That(func.GetGenericTypeDefinition(), Is.SameAs(typeof(Func<>)));
       var typeArgument = func.GetGenericArguments().Single();
       Assert.That(typeArgument, Is.SameAs(_argument));
     }

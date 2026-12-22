@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var shadowedMethod = typeof (DomainType).GetMethod("OverridableMethod");
+            var shadowedMethod = typeof(DomainType).GetMethod("OverridableMethod");
             var mutableMethodInfo = AddEquivalentMethod(
                 proxyType, 
                 shadowedMethod,
@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
             Assert.That(
                 proxyType.GetMethods().Where(mi => mi.Name == "OverridableMethod"),
-                Is.EquivalentTo(new[] { mutableMethodInfo, typeof (DomainType).GetMethod("OverridableMethod") }));
+                Is.EquivalentTo(new[] { mutableMethodInfo, typeof(DomainType).GetMethod("OverridableMethod") }));
           });
 
       var instance = (DomainType) Activator.CreateInstance(type);
@@ -71,7 +71,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var shadowedMethod = typeof (DomainType).GetMethod("OverridableMethod");
+            var shadowedMethod = typeof(DomainType).GetMethod("OverridableMethod");
             var mutableMethodInfo = AddEquivalentMethod(
                 proxyType,
                 shadowedMethod,
@@ -88,7 +88,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
             Assert.That(
                 proxyType.GetMethods().Where(mi => mi.Name == "OverridableMethod"),
-                Is.EquivalentTo(new[] { mutableMethodInfo, typeof (DomainType).GetMethod("OverridableMethod") }));
+                Is.EquivalentTo(new[] { mutableMethodInfo, typeof(DomainType).GetMethod("OverridableMethod") }));
           });
 
       var instance = (DomainType) Activator.CreateInstance(type);
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var shadowedMethod = typeof (DomainType).GetMethod("OverridableGenericMethod");
+            var shadowedMethod = typeof(DomainType).GetMethod("OverridableGenericMethod");
             var mutableMethod = AddEquivalentMethod(
                 proxyType,
                 shadowedMethod,
@@ -124,7 +124,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
             Assert.That(
                 proxyType.GetMethods().Where(mi => mi.Name == "OverridableGenericMethod"),
-                Is.EquivalentTo(new[] { mutableMethod, typeof (DomainType).GetMethod("OverridableGenericMethod") }));
+                Is.EquivalentTo(new[] { mutableMethod, typeof(DomainType).GetMethod("OverridableGenericMethod") }));
           });
 
       var instance = (DomainType) Activator.CreateInstance(type);
@@ -132,7 +132,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       Assert.That(genericMethod.GetBaseDefinition(), Is.SameAs(genericMethod));
 
-      var method = genericMethod.MakeGenericMethod(typeof (string));
+      var method = genericMethod.MakeGenericMethod(typeof(string));
       var result = method.Invoke(instance, null);
       Assert.That(result, Is.EqualTo("DomainType String shadowed"));
       Assert.That(instance.OverridableMethod(), Is.EqualTo("DomainType"));
@@ -147,7 +147,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       public virtual string OverridableGenericMethod<T> ()
       {
-        return "DomainType " + typeof (T).Name;
+        return "DomainType " + typeof(T).Name;
       }
     }
   }

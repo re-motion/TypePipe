@@ -63,7 +63,7 @@ namespace JetBrains.Annotations
   /// </code>
   /// </example>
   [AttributeUsage (AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
-  [BaseTypeRequired (typeof (Attribute))]
+  [BaseTypeRequired (typeof(Attribute))]
   sealed partial class BaseTypeRequiredAttribute : Attribute
   {
     /// <summary>

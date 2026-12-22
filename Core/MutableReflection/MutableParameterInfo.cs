@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.MutableReflection
     private readonly CustomAttributeContainer _customAttributeContainer = new CustomAttributeContainer();
 
     public MutableParameterInfo (MemberInfo declaringMember, int position, string name, Type type, ParameterAttributes attributes)
-        : base (declaringMember, position, name, type, attributes)
+        : base(declaringMember, position, name, type, attributes)
     {
     }
 

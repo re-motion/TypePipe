@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly ModuleBuilder _moduleBuilder;
 
     public AssemblyBuilderAdapter (AssemblyBuilder assemblyBuilder, ModuleBuilder moduleBuilder)
-        : base (ArgumentUtility.CheckNotNull(nameof(assemblyBuilder), assemblyBuilder).SetCustomAttribute)
+        : base(ArgumentUtility.CheckNotNull(nameof(assemblyBuilder), assemblyBuilder).SetCustomAttribute)
     {
       ArgumentUtility.CheckNotNull(nameof(moduleBuilder), moduleBuilder);
 

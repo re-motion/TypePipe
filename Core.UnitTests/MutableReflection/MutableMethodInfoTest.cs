@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [SetUp]
     public void SetUp ()
     {
-      _declaringType = MutableTypeObjectMother.Create(baseType: typeof (DomainType));
+      _declaringType = MutableTypeObjectMother.Create(baseType: typeof(DomainType));
 
       _method = MutableMethodInfoObjectMother.Create(_declaringType, "NonVirtualMethod");
       _virtualMethod = MutableMethodInfoObjectMother.Create(_declaringType, attributes: MethodAttributes.Virtual);
@@ -166,8 +166,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void AddExplicitBaseDefinition_AllowsMethodsFromHierarchy ()
     {
-      Assert.That(_declaringType.GetInterfaces(), Has.Member(typeof (IExistingInterface)));
-      _declaringType.AddInterface(typeof (IAddedInterface));
+      Assert.That(_declaringType.GetInterfaces(), Has.Member(typeof(IExistingInterface)));
+      _declaringType.AddInterface(typeof(IAddedInterface));
       var overriddenMethodDefinition1 = NormalizingMemberInfoFromExpressionUtility.GetMethod((IExistingInterface obj) => obj.InterfaceMethod());
       var overriddenMethodDefinition2 = NormalizingMemberInfoFromExpressionUtility.GetMethod((IAddedInterface obj) => obj.VirtualMethod());
 
@@ -191,7 +191,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void AddExplicitBaseDefinition_FinalAndVirtualMethods ()
     {
       var nonVirtualMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.NonVirtualMethod());
-      var finalMethodDefinition = typeof (DomainType).GetMethod("FinalMethod");
+      var finalMethodDefinition = typeof(DomainType).GetMethod("FinalMethod");
 
       var message = "Method must be virtual and non-final.";
       var paramName = "overriddenMethodBaseDefinition";
@@ -227,7 +227,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void AddExplicitBaseDefinition_NoRootMethod ()
     {
-      var nonBaseDefinitionMethod = typeof (DomainType).GetMethod("OverridingMethod");
+      var nonBaseDefinitionMethod = typeof(DomainType).GetMethod("OverridingMethod");
       Assert.That(
           () => _virtualMethod.AddExplicitBaseDefinition(nonBaseDefinitionMethod),
           Throws.ArgumentException
@@ -258,14 +258,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       var declaringType = MutableTypeObjectMother.Create();
       var attribtes = MethodAttributes.Virtual; // Methods which have a base method must be virtual.
-      var returnType = typeof (object);
+      var returnType = typeof(object);
       var parameters = ParameterDeclarationObjectMother.CreateMultiple(2);
       var baseMethod = ReflectionObjectMother.GetSomeVirtualMethod(); // Base method must be virtual.
       var genericParameters = new[] { MutableGenericParameterObjectMother.Create() };
       var method = MutableMethodInfoObjectMother.Create(
           declaringType, "Method", attribtes, returnType, parameters, baseMethod, genericParameters: genericParameters);
 
-      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression(typeof (int));
+      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression(typeof(int));
       Func<MethodBodyModificationContext, Expression> bodyProvider = ctx =>
       {
         Assert.That(ctx.DeclaringType, Is.SameAs(declaringType));
@@ -335,11 +335,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof (ObsoleteAttribute));
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute));
       _method.AddCustomAttribute(declaration);
 
       Assert.That(_method.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
-      Assert.That(_method.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_method.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof(ObsoleteAttribute) }));
     }
 
     [Test]
@@ -349,8 +349,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var method = MutableMethodInfoObjectMother.Create(
           declaringType: MutableTypeObjectMother.Create(name: "AbcProxy"),
           name: "Xxx",
-          returnType: typeof (void),
-          parameters: new[] { new ParameterDeclaration(typeof (int), "p1") });
+          returnType: typeof(void),
+          parameters: new[] { new ParameterDeclaration(typeof(int), "p1") });
 
       var expected = "MutableMethod = \"Void Xxx(Int32)\", DeclaringType = \"AbcProxy\"";
       Assert.That(method.ToDebugString(), Is.EqualTo(expected));

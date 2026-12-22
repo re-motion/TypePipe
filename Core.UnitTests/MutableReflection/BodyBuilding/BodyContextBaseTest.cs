@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [SetUp]
     public void SetUp ()
     {
-      _mutableType = MutableTypeObjectMother.Create(baseType: typeof (DomainType));
+      _mutableType = MutableTypeObjectMother.Create(baseType: typeof(DomainType));
 
       _context = new TestableBodyContextBase(_mutableType, isStatic: false);
       _staticContext = new TestableBodyContextBase(_mutableType, isStatic: true);
@@ -76,7 +76,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     public void CallBase ()
     {
       var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method(1));
-      var arguments = new[] { ExpressionTreeObjectMother.GetSomeExpression(typeof (int)) };
+      var arguments = new[] { ExpressionTreeObjectMother.GetSomeExpression(typeof(int)) };
 
       var result = _context.CallBase(method, arguments.AsOneTime());
 
@@ -136,7 +136,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [Test]
     public void CallBase_Visibility ()
     {
-      var protectedMethod = typeof (DomainType).GetMethod("ProtectedMethod", BindingFlags.NonPublic | BindingFlags.Instance);
+      var protectedMethod = typeof(DomainType).GetMethod("ProtectedMethod", BindingFlags.NonPublic | BindingFlags.Instance);
       var protectedInternalMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.ProtectedInternalMethod());
       var internalMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.InternalMethod());
 
@@ -168,9 +168,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     public void CopyMethodBody_Enumerable ()
     {
       var methodToCopy = MutableMethodInfoObjectMother.Create(
-          declaringType: _mutableType, returnType: typeof (int), parameters: new[] { new ParameterDeclaration(typeof (int), "i") });
+          declaringType: _mutableType, returnType: typeof(int), parameters: new[] { new ParameterDeclaration(typeof(int), "i") });
       methodToCopy.SetBody(ctx => ctx.Parameters[0]);
-      var argument = ExpressionTreeObjectMother.GetSomeExpression(typeof (int));
+      var argument = ExpressionTreeObjectMother.GetSomeExpression(typeof(int));
 
       var result = _context.CopyMethodBody(methodToCopy, new[] { argument }.AsOneTime());
 
@@ -180,10 +180,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     private void CopyMethodBodyAndCheckResult (BodyContextBase context, MethodAttributes methodAttributes)
     {
       var parameter = ParameterDeclarationObjectMother.CreateMultiple(2);
-      var constantBodyPart = ExpressionTreeObjectMother.GetSomeExpression(typeof (int));
+      var constantBodyPart = ExpressionTreeObjectMother.GetSomeExpression(typeof(int));
       var body = Expression.Block(parameter[0].Expression, parameter[1].Expression, constantBodyPart);
       var methodToCopy = MutableMethodInfoObjectMother.Create(
-          declaringType: _mutableType, attributes: methodAttributes, returnType: typeof (int), parameters: parameter, body: body);
+          declaringType: _mutableType, attributes: methodAttributes, returnType: typeof(int), parameters: parameter, body: body);
       var arguments = parameter.Select(p => ExpressionTreeObjectMother.GetSomeExpression(p.Type)).ToArray();
 
       var result = context.CopyMethodBody(methodToCopy, arguments.AsOneTime());

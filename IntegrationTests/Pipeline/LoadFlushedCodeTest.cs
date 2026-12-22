@@ -63,8 +63,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       _codeManager.LoadFlushedCode(_assembly1);
       _codeManager.LoadFlushedCode(_assembly2);
 
-      var assembledType1 = _reflectionService.GetAssembledType(typeof (DomainType1));
-      var assembledType2 = _reflectionService.GetAssembledType(typeof (DomainType2));
+      var assembledType1 = _reflectionService.GetAssembledType(typeof(DomainType1));
+      var assembledType2 = _reflectionService.GetAssembledType(typeof(DomainType2));
 
       Assert.That(assembledType1.Assembly, Is.SameAs(_assembly1));
       Assert.That(assembledType2.Assembly, Is.SameAs(_assembly2));
@@ -76,12 +76,12 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       _codeManager.LoadFlushedCode(_assembly1);
 
-      var assembledType1 = _reflectionService.GetAssembledType(typeof (DomainType1));
+      var assembledType1 = _reflectionService.GetAssembledType(typeof(DomainType1));
 
       Assert.That(assembledType1.Assembly, Is.SameAs(_assembly1));
       Assert.That(Flush(), Is.Empty, "No new code should be generated.");
 
-      var assembledType2 = _reflectionService.GetAssembledType(typeof (DomainType2));
+      var assembledType2 = _reflectionService.GetAssembledType(typeof(DomainType2));
 
       Assert.That(assembledType2.Assembly.IsDynamic, Is.True);
       Assert.That(Flush(), Is.Not.Empty);
@@ -92,16 +92,16 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       // Load and get type 1.
       _codeManager.LoadFlushedCode(_assembly1);
-      var loadedType = _reflectionService.GetAssembledType(typeof (DomainType1));
+      var loadedType = _reflectionService.GetAssembledType(typeof(DomainType1));
       // Generate and get type 2.
-      var generatedType = _reflectionService.GetAssembledType(typeof (DomainType2));
+      var generatedType = _reflectionService.GetAssembledType(typeof(DomainType2));
       var additionalType = _reflectionService.GetAdditionalType(c_additionalTypeID);
 
       _codeManager.LoadFlushedCode(_assembly1);
       _codeManager.LoadFlushedCode(_assembly2);
 
-      Assert.That(_reflectionService.GetAssembledType(typeof (DomainType1)), Is.SameAs(loadedType));
-      Assert.That(_reflectionService.GetAssembledType(typeof (DomainType2)), Is.SameAs(generatedType));
+      Assert.That(_reflectionService.GetAssembledType(typeof(DomainType1)), Is.SameAs(loadedType));
+      Assert.That(_reflectionService.GetAssembledType(typeof(DomainType2)), Is.SameAs(generatedType));
       Assert.That(_reflectionService.GetAdditionalType(c_additionalTypeID), Is.SameAs(additionalType));
     }
 
@@ -109,18 +109,18 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     public void LoadTypes_IdentifierSavedInType_MustMatchComputedIdentifier_ToReturnLoadedType ()
     {
       var typeIdentifierProviderStub = new Mock<ITypeIdentifierProvider>();
-      typeIdentifierProviderStub.Setup(_ => _.GetID(typeof (DomainType1))).Returns("key1");
-      typeIdentifierProviderStub.Setup(_ => _.GetID(typeof (DomainType2))).Returns("key2");
+      typeIdentifierProviderStub.Setup(_ => _.GetID(typeof(DomainType1))).Returns("key1");
+      typeIdentifierProviderStub.Setup(_ => _.GetID(typeof(DomainType2))).Returns("key2");
       typeIdentifierProviderStub.Setup(_ => _.GetExpression("key1")).Returns(Expression.Constant("key1"));
       typeIdentifierProviderStub.Setup(_ => _.GetExpression("key2")).Returns(Expression.Constant("key2"));
       var participant = CreateParticipant(typeIdentifierProvider: typeIdentifierProviderStub.Object);
 
       var savingPipeline = CreatePipeline(c_participantConfigurationID, participant);
-      var assembly1 = GenerateTypeFlushAndLoadAssembly(savingPipeline, typeof (DomainType1));
-      var assembly2 = GenerateTypeFlushAndLoadAssembly(savingPipeline, typeof (DomainType2));
+      var assembly1 = GenerateTypeFlushAndLoadAssembly(savingPipeline, typeof(DomainType1));
+      var assembly2 = GenerateTypeFlushAndLoadAssembly(savingPipeline, typeof(DomainType2));
 
       // Change returned identifier.
-      typeIdentifierProviderStub.Setup(_ => _.GetID(typeof (DomainType2))).Returns("other key");
+      typeIdentifierProviderStub.Setup(_ => _.GetID(typeof(DomainType2))).Returns("other key");
 
       var loadingPipeline = CreatePipeline(c_participantConfigurationID, participant);
       loadingPipeline.CodeManager.LoadFlushedCode(assembly1);
@@ -128,8 +128,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       var loadedTypeWithMatchingIdentifier = assembly1.GetTypes().Single();
       var loadedTypeWithNonMatchingIdentifier = assembly2.GetTypes().Single();
-      Assert.That(loadingPipeline.ReflectionService.GetAssembledType(typeof (DomainType1)), Is.SameAs(loadedTypeWithMatchingIdentifier));
-      Assert.That(loadingPipeline.ReflectionService.GetAssembledType(typeof (DomainType2)), Is.Not.SameAs(loadedTypeWithNonMatchingIdentifier));
+      Assert.That(loadingPipeline.ReflectionService.GetAssembledType(typeof(DomainType1)), Is.SameAs(loadedTypeWithMatchingIdentifier));
+      Assert.That(loadingPipeline.ReflectionService.GetAssembledType(typeof(DomainType2)), Is.Not.SameAs(loadedTypeWithNonMatchingIdentifier));
     }
 
     [Test]
@@ -164,10 +164,10 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       var pipeline = CreatePipelineWithAdditionalTypeParticipant();
 
-      var assembledType1 = pipeline.ReflectionService.GetAssembledType(typeof (DomainType1));
+      var assembledType1 = pipeline.ReflectionService.GetAssembledType(typeof(DomainType1));
       pipeline.ReflectionService.GetAdditionalType(c_additionalTypeID);
       var assemblyPath1 = Flush().Single();
-      var assembledType2 = pipeline.ReflectionService.GetAssembledType(typeof (DomainType2));
+      var assembledType2 = pipeline.ReflectionService.GetAssembledType(typeof(DomainType2));
       var assemblyPath2 = Flush().Single();
 
       Assert.That(assembledType1.Assembly, Is.Not.SameAs(assembledType2.Assembly));
@@ -185,7 +185,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
               additionalTypeFunc: (id, ctx) =>
               {
                 if ((string) id == c_additionalTypeID)
-                  return ctx.CreateAdditionalType(c_additionalTypeID, "AdditionalType", "MyNs", TypeAttributes.Class, typeof (object));
+                  return ctx.CreateAdditionalType(c_additionalTypeID, "AdditionalType", "MyNs", TypeAttributes.Class, typeof(object));
                 return null;
               });
 

@@ -98,11 +98,11 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var constructor = MutableConstructorInfoObjectMother.Create(
           parameters: new[]
                       {
-                          new ParameterDeclaration(typeof (string), "p1", ParameterAttributes.In),
-                          new ParameterDeclaration(typeof (int).MakeByRefType(), "p2", ParameterAttributes.Out)
+                          new ParameterDeclaration(typeof(string), "p1", ParameterAttributes.In),
+                          new ParameterDeclaration(typeof(int).MakeByRefType(), "p2", ParameterAttributes.Out)
                       });
       var expectedAttributes = constructor.Attributes;
-      var expectedParameterTypes = new[] { typeof (string), typeof (int).MakeByRefType() };
+      var expectedParameterTypes = new[] { typeof(string), typeof(int).MakeByRefType() };
       var expectedCallingConventions = CallingConventions.Standard | CallingConventions.HasThis;
 
       var constructorBuilderMock = new Mock<IConstructorBuilder>();
@@ -149,14 +149,14 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public void AddMethod ()
     {
       var method = MutableMethodInfoObjectMother.Create(
-          MutableTypeObjectMother.Create(baseType: typeof (DomainType)),
+          MutableTypeObjectMother.Create(baseType: typeof(DomainType)),
           "Method",
           MethodAttributes.Virtual,
-          typeof (string),
+          typeof(string),
           new[]
           {
-              new ParameterDeclaration(typeof (int), "i", ParameterAttributes.Reserved3),
-              new ParameterDeclaration(typeof (double).MakeByRefType(), "d", ParameterAttributes.Out)
+              new ParameterDeclaration(typeof(int), "i", ParameterAttributes.Reserved3),
+              new ParameterDeclaration(typeof(double).MakeByRefType(), "d", ParameterAttributes.Out)
           });
 
       var overriddenMethod =
@@ -167,8 +167,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       _typeBuilderMock.Setup(mock => mock.DefineMethod("Method", MethodAttributes.Virtual)).Returns(methodBuilderMock.Object).Verifiable();
       methodBuilderMock.Setup(mock => mock.RegisterWith(_emittableOperandProviderMock.Object, method)).Verifiable();
 
-      methodBuilderMock.Setup(mock => mock.SetReturnType(typeof (string))).Verifiable();
-      methodBuilderMock.Setup(mock => mock.SetParameters(new[] { typeof (int), typeof (double).MakeByRefType() })).Verifiable();
+      methodBuilderMock.Setup(mock => mock.SetReturnType(typeof(string))).Verifiable();
+      methodBuilderMock.Setup(mock => mock.SetParameters(new[] { typeof(int), typeof(double).MakeByRefType() })).Verifiable();
 
       var returnParameterBuilderMock = SetupDefineParameter(methodBuilderMock, 0, null, ParameterAttributes.None);
       SetupDefineCustomAttribute(returnParameterBuilderMock, method.MutableReturnParameter);
@@ -198,8 +198,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [Test]
     public void AddMethod_GenericMethodDefinition ()
     {
-      var baseTypeConstraint = typeof (DomainType);
-      var interfaceConstraint = typeof (IDisposable);
+      var baseTypeConstraint = typeof(DomainType);
+      var interfaceConstraint = typeof(IDisposable);
       Assert.That(baseTypeConstraint.GetInterfaces(), Is.Not.Empty);
       Assert.That(baseTypeConstraint.GetInterfaces(), Has.No.Member(interfaceConstraint));
 
@@ -242,14 +242,14 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
           null,
           "AbstractMethod",
           MethodAttributes.Abstract,
-          typeof (int),
+          typeof(int),
           ParameterDeclaration.None);
 
       var methodBuilderMock = new Mock<IMethodBuilder>(MockBehavior.Strict);
       _typeBuilderMock.Setup(stub => stub.DefineMethod("AbstractMethod", MethodAttributes.Abstract)).Returns(methodBuilderMock.Object);
       methodBuilderMock.Setup(stub => stub.RegisterWith(_emittableOperandProviderMock.Object, method));
 
-      methodBuilderMock.Setup(stub => stub.SetReturnType(typeof (int)));
+      methodBuilderMock.Setup(stub => stub.SetReturnType(typeof(int)));
       methodBuilderMock.Setup(stub => stub.SetParameters(Type.EmptyTypes));
       SetupDefineParameter(methodBuilderMock, 0, parameterName: null, parameterAttributes: ParameterAttributes.None);
 
@@ -302,8 +302,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [Test]
     public void AddProperty_ReadOnly_WriteOnly ()
     {
-      var staticGetMethod = MutableMethodInfoObjectMother.Create(attributes: MethodAttributes.Static, returnType: typeof (int));
-      var setMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (long)) });
+      var staticGetMethod = MutableMethodInfoObjectMother.Create(attributes: MethodAttributes.Static, returnType: typeof(int));
+      var setMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(long)) });
       var readOnlyProperty = MutablePropertyInfoObjectMother.Create(getMethod: staticGetMethod);
       var writeOnlyProperty = MutablePropertyInfoObjectMother.Create(setMethod: setMethod);
       Assert.That(readOnlyProperty.MutableSetMethod, Is.Null);
@@ -321,7 +321,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
                   readOnlyProperty.Name,
                   readOnlyProperty.Attributes,
                   staticGetMethod.CallingConvention,
-                  typeof (int),
+                  typeof(int),
                   Type.EmptyTypes))
           .Returns(propertyBuilderMock1.Object)
           .Verifiable();
@@ -331,7 +331,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
                   writeOnlyProperty.Name,
                   writeOnlyProperty.Attributes,
                   setMethod.CallingConvention,
-                  typeof (long),
+                  typeof(long),
                   Type.EmptyTypes))
           .Returns(propertyBuilderMock2.Object)
           .Verifiable();
@@ -351,11 +351,11 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     {
       var name = "Event";
       var attributes = (EventAttributes) 7;
-      var handlerType = typeof (Func<int, string>);
+      var handlerType = typeof(Func<int, string>);
       var addMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType) });
       var removeMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType) });
       var raiseMethod = MutableMethodInfoObjectMother.Create(
-          returnType: typeof (string), parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (int)) });
+          returnType: typeof(string), parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(int)) });
       var event_ = MutableEventInfoObjectMother.Create(
           name: name, attributes: attributes, addMethod: addMethod, removeMethod: removeMethod, raiseMethod: raiseMethod);
 

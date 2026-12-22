@@ -55,19 +55,19 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       var name = "Event";
       var accessorAttributes = (MethodAttributes) 7;
-      var handlerType = typeof (SomeDelegate);
-      var handlerReturnType = typeof (string);
+      var handlerType = typeof(SomeDelegate);
+      var handlerReturnType = typeof(string);
       Func<MethodBodyCreationContext, Expression> addBodyProvider = ctx => null;
       Func<MethodBodyCreationContext, Expression> removeBodyProvider = ctx => null;
       Func<MethodBodyCreationContext, Expression> raiseBodyProvider = ctx => null;
       var fakeAddMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType) });
       var fakeRemoveMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType) });
       var fakeRaiseMethod = MutableMethodInfoObjectMother.Create(
-          returnType: typeof (string),
+          returnType: typeof(string),
           parameters: new[]
                       {
-                          ParameterDeclarationObjectMother.Create(typeof (object)),
-                          ParameterDeclarationObjectMother.Create(typeof (int).MakeByRefType())
+                          ParameterDeclarationObjectMother.Create(typeof(object)),
+                          ParameterDeclarationObjectMother.Create(typeof(int).MakeByRefType())
                       });
 
       _methodFactoryMock
@@ -92,7 +92,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   Func<MethodBodyCreationContext, Expression> bodyProvider) =>
               {
                 var returnType = returnTypeProvider(null);
-                Assert.That(returnType, Is.SameAs(typeof (void)));
+                Assert.That(returnType, Is.SameAs(typeof(void)));
 
                 var parameter = parameterProvider(null).Single();
                 Assert.That(parameter.Type, Is.SameAs(handlerType));
@@ -122,7 +122,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   Func<MethodBodyCreationContext, Expression> bodyProvider) =>
               {
                 var returnType = returnTypeProvider(null);
-                Assert.That(returnType, Is.SameAs(typeof (void)));
+                Assert.That(returnType, Is.SameAs(typeof(void)));
 
                 var parameter = parameterProvider(null).Single();
                 Assert.That(parameter.Type, Is.SameAs(handlerType));
@@ -155,10 +155,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                 Assert.That(returnType, Is.SameAs(handlerReturnType));
 
                 var parameters = parameterProvider(null).ToList();
-                Assert.That(parameters[0].Type, Is.SameAs(typeof (object)));
+                Assert.That(parameters[0].Type, Is.SameAs(typeof(object)));
                 Assert.That(parameters[0].Name, Is.EqualTo("sender"));
                 Assert.That(parameters[0].Attributes, Is.EqualTo(ParameterAttributes.None));
-                Assert.That(parameters[1].Type, Is.SameAs(typeof (int).MakeByRefType()));
+                Assert.That(parameters[1].Type, Is.SameAs(typeof(int).MakeByRefType()));
                 Assert.That(parameters[1].Name, Is.EqualTo("outParam"));
                 Assert.That(parameters[1].Attributes, Is.EqualTo(ParameterAttributes.Out));
               })
@@ -182,7 +182,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       Func<MethodBodyCreationContext, Expression> addBodyProvider = ctx => null;
       Func<MethodBodyCreationContext, Expression> removeBodyProvider = ctx => null;
-      var addAndRemoveMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (Action)) });
+      var addAndRemoveMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(Action)) });
       _methodFactoryMock
           .Setup(
               stub => stub.CreateMethod(
@@ -195,7 +195,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   It.IsAny<Func<MethodBodyCreationContext, Expression>>()))
           .Returns(addAndRemoveMethod);
 
-      var result = _factory.CreateEvent(_mutableType, "Event", typeof (Action), 0, addBodyProvider, removeBodyProvider, null);
+      var result = _factory.CreateEvent(_mutableType, "Event", typeof(Action), 0, addBodyProvider, removeBodyProvider, null);
 
       Assert.That(result.MutableRaiseMethod, Is.Null);
     }
@@ -204,7 +204,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateEvent_Providers_ThrowsForNonDelegateHandlerType ()
     {
       Assert.That(
-          () => _factory.CreateEvent(_mutableType, "Event", typeof (int), 0, null, null, null),
+          () => _factory.CreateEvent(_mutableType, "Event", typeof(int), 0, null, null, null),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Parameter 'handlerType' is a 'System.Int32', which cannot be assigned to type 'System.Delegate'.", "handlerType"));
@@ -224,14 +224,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var factory = new EventFactory(new MethodFactory(new RelatedMethodFinder()));
 
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx => Expression.Empty();
-      var event_ = _mutableType.AddEvent("Event", typeof (Action), addBodyProvider: bodyProvider, removeBodyProvider: bodyProvider);
+      var event_ = _mutableType.AddEvent("Event", typeof(Action), addBodyProvider: bodyProvider, removeBodyProvider: bodyProvider);
 
       Assert.That(
           () => factory.CreateEvent(_mutableType, "OtherName", event_.EventHandlerType, 0, bodyProvider, bodyProvider, null),
           Throws.Nothing);
 
       Assert.That(
-          () => factory.CreateEvent(_mutableType, event_.Name, typeof (Action<int>), 0, bodyProvider, bodyProvider, null),
+          () => factory.CreateEvent(_mutableType, event_.Name, typeof(Action<int>), 0, bodyProvider, bodyProvider, null),
           Throws.Nothing);
 
       Assert.That(
@@ -246,7 +246,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var attributes = (EventAttributes) 7;
       var argumentType = ReflectionObjectMother.GetSomeType();
       var returnType = ReflectionObjectMother.GetSomeOtherType();
-      var addRemoveParameters = new[] { new ParameterDeclaration(typeof (Func<,>).MakeGenericType(argumentType, returnType), "handler") };
+      var addRemoveParameters = new[] { new ParameterDeclaration(typeof(Func<,>).MakeGenericType(argumentType, returnType), "handler") };
       var addMethod = MutableMethodInfoObjectMother.Create(_mutableType, parameters: addRemoveParameters);
       var removeMethod = MutableMethodInfoObjectMother.Create(_mutableType, parameters: addRemoveParameters);
       var raiseMethod = MutableMethodInfoObjectMother.Create(
@@ -308,7 +308,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateEvent_Accessors_ThrowsForNonVoidAddMethodOrRemoveMethod ()
     {
-      var nonVoidMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType, returnType: typeof (int));
+      var nonVoidMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType, returnType: typeof(int));
       var voidMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType);
 
       var message = "{0} method must have return type void.";
@@ -325,7 +325,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       var nonParameterMethod = MutableMethodInfoObjectMother.Create(_mutableType);
       var nonDelegateMethod = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create() });
-      var method = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (Action)) });
+      var method = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(Action)) });
 
       var message = "{0} method must have a single parameter that is assignable to 'System.Delegate'.";
       Assert.That(
@@ -345,8 +345,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateEvent_Accessors_ThrowsForNonMatchingAddRemoveHandlerParameter ()
     {
-      var addMethod = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (Action)) });
-      var removeMethod = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (Func<int>)) });
+      var addMethod = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(Action)) });
+      var removeMethod = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(Func<int>)) });
       Assert.That(
           () => _factory.CreateEvent(_mutableType, "Event", 0, addMethod, removeMethod, null),
           Throws.ArgumentException
@@ -356,11 +356,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateEvent_Accessors_ThrowsForNonMatchingRaiseMethodSignature ()
     {
-      var handlerType1 = typeof (Action<long>);
-      var handlerType2 = typeof (Func<int, string>);
+      var handlerType1 = typeof(Action<long>);
+      var handlerType2 = typeof(Func<int, string>);
       var addOrRemoveMethod1 = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType1) });
       var addOrRemoveMethod2 = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType2) });
-      var raiseMethod = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (int)) });
+      var raiseMethod = MutableMethodInfoObjectMother.Create(_mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(int)) });
 
       var message = "The signature of the raise method does not match the handler type.";
       var paramName = "raiseMethod";
@@ -376,9 +376,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateEvent_Accessors_ThrowsIfAlreadyExists ()
     {
       var addRemoveMethod = MutableMethodInfoObjectMother.Create(
-          _mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (Action)) });
+          _mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(Action)) });
       var differentHandlerAddRemoveMethod = MutableMethodInfoObjectMother.Create(
-          _mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof (Func<int>)) });
+          _mutableType, parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(Func<int>)) });
       var event_ = _mutableType.AddEvent2("Event", addMethod: addRemoveMethod, removeMethod: addRemoveMethod);
 
       Assert.That(() => _factory.CreateEvent(_mutableType, "OtherName", 0, addRemoveMethod, addRemoveMethod, null), Throws.Nothing);
@@ -394,7 +394,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       var argumentType = ReflectionObjectMother.GetSomeType();
       var returnType = ReflectionObjectMother.GetSomeOtherType();
-      var handlerType = typeof (Func<,>).MakeGenericType(argumentType, returnType);
+      var handlerType = typeof(Func<,>).MakeGenericType(argumentType, returnType);
 
       return _factory.CreateEvent(
           mutableType,

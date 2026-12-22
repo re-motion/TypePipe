@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     {
       _assembly = GetType().Assembly;
       _module = GetType().Module;
-      _type = typeof (DomainType);
+      _type = typeof(DomainType);
       _typeInitializer = _type.TypeInitializer;
       _field = NormalizingMemberInfoFromExpressionUtility.GetField((DomainType obj) => obj.Field);
       _ctor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainType());
@@ -72,13 +72,13 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       _getterReturnParameter = _getter.ReturnParameter;
       _setter = _property.GetSetMethod();
       _setterValueParameter = _setter.GetParameters().Single();
-      _event = typeof (DomainType).GetEvents().Single();
+      _event = typeof(DomainType).GetEvents().Single();
       _eventAdder = _event.GetAddMethod();
       _eventAdderParameter = _eventAdder.GetParameters().Single();
       _eventRemover = _event.GetRemoveMethod();
       _eventRemoveParameter = _eventRemover.GetParameters().Single();
-      _nestedType = typeof (DomainType.NestedType);
-      _genericType = typeof (DomainType.GenericType<>).GetGenericArguments().Single();
+      _nestedType = typeof(DomainType.NestedType);
+      _genericType = typeof(DomainType.GenericType<>).GetGenericArguments().Single();
     }
 
     [Test]
@@ -117,17 +117,17 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     [Test]
     public void MutableReflection ()
     {
-      var mutableType = MutableTypeObjectMother.Create(typeof (DomainType));
+      var mutableType = MutableTypeObjectMother.Create(typeof(DomainType));
       var typeInitializer = mutableType.AddTypeInitializer(ctx => Expression.Empty());
-      var field = mutableType.AddField("_field", FieldAttributes.Private, typeof (int));
+      var field = mutableType.AddField("_field", FieldAttributes.Private, typeof(int));
       var ctor = mutableType.AddedConstructors.Single();
       var method = mutableType.AddMethod(
-          "Method", MethodAttributes.Public, typeof (int), new[] { new ParameterDeclaration(typeof (int)) }, ctx => Expression.Constant(7));
+          "Method", MethodAttributes.Public, typeof(int), new[] { new ParameterDeclaration(typeof(int)) }, ctx => Expression.Constant(7));
       var returnParameter = method.MutableReturnParameter;
       var parameter = method.MutableParameters.Single();
       var property = mutableType.AddProperty(
-          "Property", typeof (int), new[] { new ParameterDeclaration(typeof (int)) }, MethodAttributes.Public, ctx => Expression.Default(typeof (int)), ctx => Expression.Empty());
-      var event_ = mutableType.AddEvent("Event", typeof (Action), MethodAttributes.Public, ctx => Expression.Empty(), ctx => Expression.Empty());
+          "Property", typeof(int), new[] { new ParameterDeclaration(typeof(int)) }, MethodAttributes.Public, ctx => Expression.Default(typeof(int)), ctx => Expression.Empty());
+      var event_ = mutableType.AddEvent("Event", typeof(Action), MethodAttributes.Public, ctx => Expression.Empty(), ctx => Expression.Empty());
       // TODO 4791
       // var genericParmaeter = proxyType.MutableGenericParameter.Single();
       //var nestedType = MutableType.GetNestedTypes().Single();
@@ -188,15 +188,15 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     }
 
     [Test]
-    [ComplexArguments (new[] { 1, 2, 3 }, new[] { typeof (double), typeof (string) }, new object[] { "s", 7, null, typeof (int), new[] { 4, 5 } })]
+    [ComplexArguments (new[] { 1, 2, 3 }, new[] { typeof(double), typeof(string) }, new object[] { "s", 7, null, typeof(int), new[] { 4, 5 } })]
     public void WithComplexArguments ()
     {
       var result = GetCustomAttributeData(MethodBase.GetCurrentMethod());
 
       var attributeData = result.Single();
       Assert.That(attributeData.ConstructorArguments[0], Is.EqualTo(new[] { 1, 2, 3 }));
-      Assert.That(attributeData.ConstructorArguments[1], Is.EqualTo(new[] { typeof (double), typeof (string) }));
-      Assert.That(attributeData.ConstructorArguments[2], Is.EqualTo(new object[] { "s", 7, null, typeof (int), new[] { 4, 5 } }));
+      Assert.That(attributeData.ConstructorArguments[1], Is.EqualTo(new[] { typeof(double), typeof(string) }));
+      Assert.That(attributeData.ConstructorArguments[2], Is.EqualTo(new object[] { "s", 7, null, typeof(int), new[] { 4, 5 } }));
     }
 
     private void CheckAbcAttribute (IEnumerable<ICustomAttributeData> actualAttributes, IEnumerable<CustomAttributeData> expectedAttributes)
@@ -212,8 +212,8 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     private void CheckAbcAttributeOnly (IEnumerable<ICustomAttributeData> actualAttributes, IEnumerable<CustomAttributeData> expectedAttributes)
     {
       CheckAbcAttribute(
-          actualAttributes.Where(a => a.Type == typeof (AbcAttribute)),
-          expectedAttributes.Where(a => a.Constructor.DeclaringType == typeof (AbcAttribute)));
+          actualAttributes.Where(a => a.Type == typeof(AbcAttribute)),
+          expectedAttributes.Where(a => a.Constructor.DeclaringType == typeof(AbcAttribute)));
     }
 
     private void AddAbcAttribute (IMutableInfo customAttributeTarget, string value)
@@ -225,7 +225,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
 
     private IEnumerable<ICustomAttributeData> GetCustomAttributeData (MemberInfo member)
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes(member).Where(a => a.Type != typeof (TestAttribute));
+      return TypePipeCustomAttributeData.GetCustomAttributes(member).Where(a => a.Type != typeof(TestAttribute));
     }
 
     [Abc ("class")]

@@ -37,10 +37,10 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     public void Standard ()
     {
       var pipeline = CreatePipeline();
-      var assembledType1 = RequestType(pipeline, typeof (RequestedType));
+      var assembledType1 = RequestType(pipeline, typeof(RequestedType));
       var path1 = Flush();
 
-      var assembledType2 = RequestType(pipeline, typeof (OtherRequestedType));
+      var assembledType2 = RequestType(pipeline, typeof(OtherRequestedType));
       var path2 = Flush();
 
       Assert.That(path1, Is.Not.EqualTo(path2));
@@ -58,8 +58,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       Assert.That(codeManager.FlushCodeToDisk(), Is.Empty);
 
-      RequestTypeAndFlush(pipeline, typeof (RequestedType));
-      RequestType(pipeline, typeof (RequestedType));
+      RequestTypeAndFlush(pipeline, typeof(RequestedType));
+      RequestType(pipeline, typeof(RequestedType));
 
       Assert.That(codeManager.FlushCodeToDisk(), Is.Empty);
     }
@@ -96,7 +96,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       var path = RequestTypeAndFlush(pipeline, skipPeVerification: true);
 
-      var counter = (int) PrivateInvoke.GetNonPublicStaticField(typeof (ReflectionEmitCodeGenerator), "s_counter");
+      var counter = (int) PrivateInvoke.GetNonPublicStaticField(typeof(ReflectionEmitCodeGenerator), "s_counter");
       var filename = string.Format("TypePipe_GeneratedAssembly_{0}.dll", counter);
       var expectedPath = Path.Combine(Environment.CurrentDirectory, filename);
       Assert.That(path, Is.EqualTo(expectedPath));
@@ -132,8 +132,8 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       var pipeline = CreatePipelineExactAssemblyLocation("standard", settings, CreateParticipant());
 
-      var assemblyPath1 = RequestTypeAndFlush(pipeline, typeof (RequestedType));
-      var assemblyPath2 = RequestTypeAndFlush(pipeline, typeof (OtherRequestedType));
+      var assemblyPath1 = RequestTypeAndFlush(pipeline, typeof(RequestedType));
+      var assemblyPath2 = RequestTypeAndFlush(pipeline, typeof(OtherRequestedType));
 
       Assert.That(assemblyPath1, Is.EqualTo(assemblyPath2));
     }
@@ -148,15 +148,15 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       var pipeline = CreatePipelineExactAssemblyLocation("standard", settings, CreateParticipant());
 
-      var assemblyPath1 = RequestTypeAndFlush(pipeline, typeof (RequestedType));
-      var assemblyPath2 = RequestTypeAndFlush(pipeline, typeof (OtherRequestedType));
+      var assemblyPath1 = RequestTypeAndFlush(pipeline, typeof(RequestedType));
+      var assemblyPath2 = RequestTypeAndFlush(pipeline, typeof(OtherRequestedType));
 
       Assert.That(assemblyPath1, Is.Not.EqualTo(assemblyPath2));
     }
 
     private Type RequestType (IPipeline pipeline, Type requestedType = null)
     {
-      requestedType = requestedType ?? typeof (RequestedType);
+      requestedType = requestedType ?? typeof(RequestedType);
       return pipeline.ReflectionService.GetAssembledType(requestedType);
     }
 
@@ -186,7 +186,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       var assembly = AssemblyLoader.LoadWithoutLocking(assemblyPath);
       var typePipeAssemblyAttribute = 
-          (TypePipeAssemblyAttribute) assembly.GetCustomAttributes(typeof (TypePipeAssemblyAttribute), false).SingleOrDefault();
+          (TypePipeAssemblyAttribute) assembly.GetCustomAttributes(typeof(TypePipeAssemblyAttribute), false).SingleOrDefault();
       Assert.That(typePipeAssemblyAttribute, Is.Not.Null);
       Assert.That(typePipeAssemblyAttribute.ParticipantConfigurationID, Is.EqualTo(participantConfigurationID));
 

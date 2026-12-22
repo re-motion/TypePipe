@@ -44,8 +44,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
       _indexParameter = CustomParameterInfoObjectMother.Create();
 
       _declaringType = TypeInstantiationObjectMother.Create();
-      _getMethod = MethodOnTypeInstantiationObjectMother.Create(_declaringType, typeof (GenericType<>).GetMethod("get_Item"));
-      _setMethod = MethodOnTypeInstantiationObjectMother.Create(_declaringType, typeof (GenericType<>).GetMethod("set_Item"));
+      _getMethod = MethodOnTypeInstantiationObjectMother.Create(_declaringType, typeof(GenericType<>).GetMethod("get_Item"));
+      _setMethod = MethodOnTypeInstantiationObjectMother.Create(_declaringType, typeof(GenericType<>).GetMethod("set_Item"));
       _originalProperty = CustomPropertyInfoObjectMother.Create(
           indexParameters: new[] { _indexParameter }, getMethod: _getMethod, setMethod: _setMethod);
 
@@ -91,7 +91,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       public T this [int index]
       {
-        get { return default (T); }
+        get { return default(T); }
         set { Dev.Null = value; }
       }
     }
