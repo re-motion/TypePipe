@@ -35,10 +35,10 @@ namespace Remotion.TypePipe.MutableReflection.Generics
         PropertyInfo property,
         MethodOnTypeInstantiation getMethod,
         MethodOnTypeInstantiation setMethod)
-        : base (declaringType, property.Name, property.Attributes, getMethod, setMethod)
+        : base(declaringType, property.Name, property.Attributes, getMethod, setMethod)
     {
       _property = property;
-      _indexParameters = property.GetIndexParameters().Select (p => new MemberParameterOnInstantiation (this, p))
+      _indexParameters = property.GetIndexParameters().Select(p => new MemberParameterOnInstantiation(this, p))
           .Cast<ParameterInfo>().ToList().AsReadOnly();
     }
 
@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (_property);
+      return TypePipeCustomAttributeData.GetCustomAttributes(_property);
     }
 
     public override ParameterInfo[] GetIndexParameters ()

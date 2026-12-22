@@ -50,7 +50,7 @@ namespace JetBrains.Annotations
   /// <summary>
   /// Indicates that marked element should be localized or not.
   /// </summary>
-  [AttributeUsage (AttributeTargets.All, AllowMultiple = false, Inherited = true)]
+  [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = true)]
   sealed partial class LocalizationRequiredAttribute : Attribute
   {
     /// <summary>
@@ -58,7 +58,7 @@ namespace JetBrains.Annotations
     /// <see cref="Required"/> set to <see langword="true"/>.
     /// </summary>
     public LocalizationRequiredAttribute ()
-        : this (true)
+        : this(true)
     {
     }
 
@@ -96,7 +96,7 @@ namespace JetBrains.Annotations
     /// <returns>A hash code for the current <see cref="LocalizationRequiredAttribute"/>.</returns>
     public override int GetHashCode ()
     {
-      return base.GetHashCode ();
+      return base.GetHashCode();
     }
   }
 }

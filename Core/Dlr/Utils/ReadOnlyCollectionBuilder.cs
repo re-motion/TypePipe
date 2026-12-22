@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <summary>
         /// Constructs a ReadOnlyCollectionBuilder.
         /// </summary>
-        public ReadOnlyCollectionBuilder() {
+        public ReadOnlyCollectionBuilder () {
             _items = _emptyArray;
         }
 
@@ -62,7 +62,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// The contents are empty but builder will have reserved room for the given
         /// number of elements before any reallocations are required.
         /// </summary> 
-        public ReadOnlyCollectionBuilder(int capacity) {
+        public ReadOnlyCollectionBuilder (int capacity) {
             ContractUtils.Requires(capacity >= 0, "capacity");
             _items = new T[capacity];
         }
@@ -71,7 +71,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// Constructs a ReadOnlyCollectionBuilder, copying contents of the given collection.
         /// </summary>
         /// <param name="collection"></param>
-        public ReadOnlyCollectionBuilder(IEnumerable<T> collection) {
+        public ReadOnlyCollectionBuilder (IEnumerable<T> collection) {
             ContractUtils.Requires(collection != null, "collection");
 
             ICollection<T> c = collection as ICollection<T>;
@@ -128,7 +128,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// </summary>
         /// <param name="item">An item to search for.</param>
         /// <returns>The index of the first occurrence of an item.</returns>
-        public int IndexOf(T item) {
+        public int IndexOf (T item) {
             return Array.IndexOf(_items, item, 0, _size);
         }
 
@@ -137,9 +137,9 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// </summary>
         /// <param name="index">The zero-based index at which item should be inserted.</param>
         /// <param name="item">The object to insert into the <see cref="ReadOnlyCollectionBuilder{T}"/>.</param>
-        public void Insert(int index, T item) {
+        public void Insert (int index, T item) {
             ContractUtils.Requires(index <= _size, "index");
-            
+
             if (_size == _items.Length) {
                 EnsureCapacity(_size + 1);
             }
@@ -155,7 +155,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// Removes the <see cref="ReadOnlyCollectionBuilder{T}"/> item at the specified index.
         /// </summary>
         /// <param name="index">The zero-based index of the item to remove.</param>
-        public void RemoveAt(int index) {
+        public void RemoveAt (int index) {
             ContractUtils.Requires(index >= 0 && index < _size, "index");
 
             _size--;
@@ -191,7 +191,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// Adds an item to the <see cref="ReadOnlyCollectionBuilder{T}"/>.
         /// </summary>
         /// <param name="item">The object to add to the <see cref="ReadOnlyCollectionBuilder{T}"/>.</param>
-        public void Add(T item) {
+        public void Add (T item) {
             if (_size == _items.Length) {
                 EnsureCapacity(_size + 1);
             }
@@ -202,7 +202,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <summary>
         /// Removes all items from the <see cref="ReadOnlyCollectionBuilder{T}"/>.
         /// </summary>
-        public void Clear() {
+        public void Clear () {
             if (_size > 0) {
                 Array.Clear(_items, 0, _size);
                 _size = 0;
@@ -215,7 +215,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// </summary>
         /// <param name="item">the object to locate in the <see cref="ReadOnlyCollectionBuilder{T}"/>.</param>
         /// <returns>true if item is found in the <see cref="ReadOnlyCollectionBuilder{T}"/>; otherwise, false.</returns>
-        public bool Contains(T item) {
+        public bool Contains (T item) {
             if ((Object)item == null) {
                 for (int i = 0; i < _size; i++) {
                     if ((Object)_items[i] == null) {
@@ -240,7 +240,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// </summary>
         /// <param name="array">The one-dimensional <see cref="Array"/> that is the destination of the elements copied from <see cref="ReadOnlyCollectionBuilder{T}"/>.</param>
         /// <param name="arrayIndex">The zero-based index in array at which copying begins.</param>
-        public void CopyTo(T[] array, int arrayIndex) {
+        public void CopyTo (T[] array, int arrayIndex) {
             Array.Copy(_items, 0, array, arrayIndex, _size);
         }
 
@@ -255,7 +255,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <returns>true if item was successfully removed from the <see cref="ReadOnlyCollectionBuilder{T}"/>;
         /// otherwise, false. This method also returns false if item is not found in the original <see cref="ReadOnlyCollectionBuilder{T}"/>.
         /// </returns>
-        public bool Remove(T item) {
+        public bool Remove (T item) {
             int index = IndexOf(item);
             if (index >= 0) {
                 RemoveAt(index);
@@ -273,7 +273,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// Returns an enumerator that iterates through the collection.
         /// </summary>
         /// <returns>A <see cref="IEnumerator{T}"/> that can be used to iterate through the collection.</returns>
-        public IEnumerator<T> GetEnumerator() {
+        public IEnumerator<T> GetEnumerator () {
             return new Enumerator(this);
         }
 
@@ -281,7 +281,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
 
         #region IEnumerable Members
 
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator () {
             return GetEnumerator();
         }
 
@@ -293,7 +293,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             get { return false; }
         }
 
-        int System.Collections.IList.Add(object value) {
+        int System.Collections.IList.Add (object value) {
             ValidateNullValue(value, "value");
             try {
                 Add((T)value);
@@ -303,20 +303,20 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             return Count - 1;
         }
 
-        bool System.Collections.IList.Contains(object value) {
+        bool System.Collections.IList.Contains (object value) {
             if (IsCompatibleObject(value)) {
                 return Contains((T)value);
             } else return false;
         }
 
-        int System.Collections.IList.IndexOf(object value) {
+        int System.Collections.IList.IndexOf (object value) {
             if (IsCompatibleObject(value)) {
                 return IndexOf((T)value);
             }
             return -1;
         }
 
-        void System.Collections.IList.Insert(int index, object value) {
+        void System.Collections.IList.Insert (int index, object value) {
             ValidateNullValue(value, "value");
             try {
                 Insert(index, (T)value);
@@ -329,7 +329,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             get { return false; }
         }
 
-        void System.Collections.IList.Remove(object value) {
+        void System.Collections.IList.Remove (object value) {
             if (IsCompatibleObject(value)) {
                 Remove((T)value);
             }
@@ -354,7 +354,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
 
         #region ICollection Members
 
-        void System.Collections.ICollection.CopyTo(Array array, int index) {
+        void System.Collections.ICollection.CopyTo (Array array, int index) {
             ContractUtils.RequiresNotNull(array, "array");
             ContractUtils.Requires(array.Rank == 1, "array");
             Array.Copy(_items, 0, array, index, _size);
@@ -378,7 +378,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <summary>
         /// Reverses the order of the elements in the entire <see cref="ReadOnlyCollectionBuilder{T}"/>.
         /// </summary>
-        public void Reverse() {
+        public void Reverse () {
             Reverse(0, Count);
         }
 
@@ -387,7 +387,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// </summary>
         /// <param name="index">The zero-based starting index of the range to reverse.</param>
         /// <param name="count">The number of elements in the range to reverse.</param>
-        public void Reverse(int index, int count) {
+        public void Reverse (int index, int count) {
             ContractUtils.Requires(index >= 0, "index");
             ContractUtils.Requires(count >= 0, "count");
 
@@ -399,7 +399,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// Copies the elements of the <see cref="ReadOnlyCollectionBuilder{T}"/> to a new array.
         /// </summary>
         /// <returns>An array containing copies of the elements of the <see cref="ReadOnlyCollectionBuilder{T}"/>.</returns>
-        public T[] ToArray() {
+        public T[] ToArray () {
             T[] array = new T[_size];
             Array.Copy(_items, 0, array, 0, _size);
             return array;
@@ -411,7 +411,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <see cref="ReadOnlyCollection{T}"/> has been created.
         /// </summary>
         /// <returns>A new instance of <see cref="ReadOnlyCollection{T}"/>.</returns>
-        public ReadOnlyCollection<T> ToReadOnlyCollection() {
+        public ReadOnlyCollection<T> ToReadOnlyCollection () {
             // Can we use the stored array?
             T[] items;
             if (_size == _items.Length) {
@@ -426,7 +426,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             return new TrueReadOnlyCollection<T>(items);
         }
 
-        private void EnsureCapacity(int min) {
+        private void EnsureCapacity (int min) {
             if (_items.Length < min) {
                 int newCapacity = DefaultCapacity;
                 if (_items.Length > 0) {
@@ -439,17 +439,17 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             }
         }
 
-        private static bool IsCompatibleObject(object value) {
+        private static bool IsCompatibleObject (object value) {
             return ((value is T) || (value == null && default(T) == null));
         }
 
-        private static void ValidateNullValue(object value, string argument) {
+        private static void ValidateNullValue (object value, string argument) {
             if (value == null && !(default(T) == null)) {
                 throw new ArgumentException(Strings.InvalidNullValue(typeof(T)), argument);
             }
         }
 
-        private static void ThrowInvalidTypeException(object value, string argument) {
+        private static void ThrowInvalidTypeException (object value, string argument) {
             throw new ArgumentException(Strings.InvalidObjectType(value != null ? value.GetType() : (object)"null", typeof(T)), argument);
         }
 
@@ -463,7 +463,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             private int _index;
             private T _current;
 
-            internal Enumerator(ReadOnlyCollectionBuilder<T> builder) {
+            internal Enumerator (ReadOnlyCollectionBuilder<T> builder) {
                 _builder = builder;
                 _version = builder._version;
                 _index = 0;
@@ -480,7 +480,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
 
             #region IDisposable Members
 
-            public void Dispose() {
+            public void Dispose () {
                 GC.SuppressFinalize(this);
             }
 
@@ -497,7 +497,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
                 }
             }
 
-            public bool MoveNext() {
+            public bool MoveNext () {
                 if (_version == _builder._version) {
                     if (_index < _builder._size) {
                         _current = _builder._items[_index++];
@@ -516,7 +516,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
 
             #region IEnumerator Members
 
-            void System.Collections.IEnumerator.Reset() {
+            void System.Collections.IEnumerator.Reset () {
                 if (_version != _builder._version) {
                     throw Error.CollectionModifiedWhileEnumerating();
                 }

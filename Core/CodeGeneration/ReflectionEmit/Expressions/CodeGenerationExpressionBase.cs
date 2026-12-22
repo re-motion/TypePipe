@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
   public abstract class CodeGenerationExpressionBase : PrimitiveTypePipeExpressionBase, ICodeGenerationExpression
   {
     protected CodeGenerationExpressionBase (Type type)
-        : base (type)
+        : base(type)
     {
     }
 
@@ -37,13 +37,13 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
 
     public override Expression Accept (IPrimitiveTypePipeExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var codeGenerationExpressionVisitor = visitor as ICodeGenerationExpressionVisitor;
       if (codeGenerationExpressionVisitor != null)
-        return Accept (codeGenerationExpressionVisitor);
+        return Accept(codeGenerationExpressionVisitor);
 
-      return visitor.VisitExtension (this);
+      return visitor.VisitExtension(this);
     }
   }
 }

@@ -37,48 +37,48 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [SetUp]
     public void SetUp ()
     {
-      _innerMock = new Mock<ICustomAttributeTargetBuilder> (MockBehavior.Strict);
-      _operandProvider = new Mock<IEmittableOperandProvider> (MockBehavior.Strict);
+      _innerMock = new Mock<ICustomAttributeTargetBuilder>(MockBehavior.Strict);
+      _operandProvider = new Mock<IEmittableOperandProvider>(MockBehavior.Strict);
 
-      _decorator = new Mock<BuilderDecoratorBase> (_innerMock.Object, _operandProvider.Object).Object;
+      _decorator = new Mock<BuilderDecoratorBase>(_innerMock.Object, _operandProvider.Object).Object;
     }
 
     [Test]
     public void SetCustomAttribute ()
     {
-      var attributeCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new AbcAttribute (null));
-      var field = NormalizingMemberInfoFromExpressionUtility.GetField ((AbcAttribute obj) => obj.TypeField);
+      var attributeCtor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new AbcAttribute(null));
+      var field = NormalizingMemberInfoFromExpressionUtility.GetField((AbcAttribute obj) => obj.TypeField);
       var type = ReflectionObjectMother.GetSomeType();
       var ctorArg = new object[] { 7, new object[] { "7", type } };
-      var declaration = new CustomAttributeDeclaration (attributeCtor, new object[] { ctorArg }, new NamedArgumentDeclaration (field, type));
+      var declaration = new CustomAttributeDeclaration(attributeCtor, new object[] { ctorArg }, new NamedArgumentDeclaration(field, type));
 
       var emittableType = ReflectionObjectMother.GetSomeOtherType();
-      _operandProvider.Setup (mock => mock.GetEmittableType (type)).Returns (emittableType).Verifiable();
+      _operandProvider.Setup(mock => mock.GetEmittableType(type)).Returns(emittableType).Verifiable();
       _innerMock
-          .Setup (mock => mock.SetCustomAttribute (It.IsAny<CustomAttributeDeclaration>()))
-          .Callback (
+          .Setup(mock => mock.SetCustomAttribute(It.IsAny<CustomAttributeDeclaration>()))
+          .Callback(
               (CustomAttributeDeclaration customAttributeDeclaration) =>
               {
-                var emittableDeclaration = (ICustomAttributeData) customAttributeDeclaration;
-                Assert.That (emittableDeclaration, Is.Not.SameAs (declaration));
-                Assert.That (emittableDeclaration.Constructor, Is.SameAs (attributeCtor));
+                var emittableDeclaration = (ICustomAttributeData)customAttributeDeclaration;
+                Assert.That(emittableDeclaration, Is.Not.SameAs(declaration));
+                Assert.That(emittableDeclaration.Constructor, Is.SameAs(attributeCtor));
 
-                Assert.That (emittableDeclaration.ConstructorArguments, Has.Count.EqualTo (1));
-                Assert.That (
+                Assert.That(emittableDeclaration.ConstructorArguments, Has.Count.EqualTo(1));
+                Assert.That(
                     emittableDeclaration.ConstructorArguments.Single(),
-                    Is.EqualTo (new object[] { 7, new object[] { "7", emittableType } }));
+                    Is.EqualTo(new object[] { 7, new object[] { "7", emittableType } }));
 
-                Assert.That (emittableDeclaration.NamedArguments, Has.Count.EqualTo (1));
+                Assert.That(emittableDeclaration.NamedArguments, Has.Count.EqualTo(1));
                 var namedArgument = emittableDeclaration.NamedArguments.Single();
-                Assert.That (namedArgument.MemberInfo, Is.EqualTo (field));
-                Assert.That (namedArgument.Value, Is.SameAs (emittableType));
+                Assert.That(namedArgument.MemberInfo, Is.EqualTo(field));
+                Assert.That(namedArgument.Value, Is.SameAs(emittableType));
               })
           .Verifiable();
 
-      _decorator.SetCustomAttribute (declaration);
+      _decorator.SetCustomAttribute(declaration);
 
       _operandProvider.Verify();
-      _operandProvider.Verify (mock => mock.GetEmittableType (type), Times.Exactly (2));
+      _operandProvider.Verify(mock => mock.GetEmittableType(type), Times.Exactly(2));
       _innerMock.Verify();
     }
 

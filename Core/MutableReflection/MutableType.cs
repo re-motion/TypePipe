@@ -63,31 +63,31 @@ namespace Remotion.TypePipe.MutableReflection
         TypeAttributes attributes,
         IInterfaceMappingComputer interfaceMappingComputer,
         IMutableMemberFactory mutableMemberFactory)
-        : base (name, @namespace, attributes, null, EmptyTypes)
+        : base(name, @namespace, attributes, null, EmptyTypes)
     {
       // Base type may be null (for interfaces).
       // Declaring type may be null.
-      ArgumentUtility.CheckNotNull (nameof(interfaceMappingComputer), interfaceMappingComputer);
-      ArgumentUtility.CheckNotNull (nameof(mutableMemberFactory), mutableMemberFactory);
+      ArgumentUtility.CheckNotNull(nameof(interfaceMappingComputer), interfaceMappingComputer);
+      ArgumentUtility.CheckNotNull(nameof(mutableMemberFactory), mutableMemberFactory);
 
-      SetDeclaringType (declaringType);
-      SetBaseType (baseType);
+      SetDeclaringType(declaringType);
+      SetBaseType(baseType);
 
       _interfaceMappingComputer = interfaceMappingComputer;
       _mutableMemberFactory = mutableMemberFactory;
 
-      _allMethods = GetAllBaseMethods (baseType);
+      _allMethods = GetAllBaseMethods(baseType);
 
       _allMethodsIndex = new Dictionary<MethodInfo, int>();
       for (int index = 0; index < _allMethods.Count; index++)
-        _allMethodsIndex.Add (MethodBaseDefinitionCache.GetBaseDefinition (_allMethods[index]), index);
+        _allMethodsIndex.Add(MethodBaseDefinitionCache.GetBaseDefinition(_allMethods[index]), index);
 
-      _baseDefinitionsOfAbstractMethods = GetBaseDefinitionsOfAbstractMethods (baseType);
+      _baseDefinitionsOfAbstractMethods = GetBaseDefinitionsOfAbstractMethods(baseType);
     }
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.MutableReflection
     public IReadOnlyCollection<MutableType> AddedNestedTypes
     {
       get { return _addedNestedTypes.AsReadOnly(); }
-    } 
+    }
 
     public MutableConstructorInfo MutableTypeInitializer
     {
@@ -166,13 +166,13 @@ namespace Remotion.TypePipe.MutableReflection
     public override IEnumerable<ConstructorInfo> GetAllConstructors ()
     {
       return _typeInitializer != null
-          ? _addedConstructors.Cast<ConstructorInfo>().Concat (new[] { _typeInitializer })
+          ? _addedConstructors.Cast<ConstructorInfo>().Concat(new[] { _typeInitializer })
           : _addedConstructors;
     }
 
     public override IEnumerable<MethodInfo> GetAllMethods ()
     {
-      return _allMethods.Where (m => m != null);
+      return _allMethods.Where(m => m != null);
     }
 
     public override IEnumerable<PropertyInfo> GetAllProperties ()
@@ -187,27 +187,27 @@ namespace Remotion.TypePipe.MutableReflection
 
     public void AddCustomAttribute (CustomAttributeDeclaration customAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttribute), customAttribute);
+      ArgumentUtility.CheckNotNull(nameof(customAttribute), customAttribute);
 
       _customAttributes.AddCustomAttribute(customAttribute);
     }
 
     public MutableType AddNestedType (string typeName, TypeAttributes attributes, Type baseType)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(typeName), typeName);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(typeName), typeName);
       // Base type can be null
 
-      var nestedType = _mutableMemberFactory.CreateNestedType (this, typeName, attributes, baseType);
-      _addedNestedTypes.Add (nestedType);
-      
+      var nestedType = _mutableMemberFactory.CreateNestedType(this, typeName, attributes, baseType);
+      _addedNestedTypes.Add(nestedType);
+
       return nestedType;
     }
 
     public MutableConstructorInfo AddTypeInitializer (Func<ConstructorBodyCreationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(bodyProvider), bodyProvider);
+      ArgumentUtility.CheckNotNull(nameof(bodyProvider), bodyProvider);
 
-      return AddConstructor (MethodAttributes.Private | MethodAttributes.Static, ParameterDeclaration.None, bodyProvider);
+      return AddConstructor(MethodAttributes.Private | MethodAttributes.Static, ParameterDeclaration.None, bodyProvider);
     }
 
     /// <summary>
@@ -229,39 +229,39 @@ namespace Remotion.TypePipe.MutableReflection
     /// <seealso cref="Initialization"/>
     public void AddInitialization (Func<InitializationBodyContext, Expression> initializationProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(initializationProvider), initializationProvider);
+      ArgumentUtility.CheckNotNull(nameof(initializationProvider), initializationProvider);
 
-      var initialization = _mutableMemberFactory.CreateInitialization (this, initializationProvider);
-      _initialization.Expressions.Add (initialization);
+      var initialization = _mutableMemberFactory.CreateInitialization(this, initializationProvider);
+      _initialization.Expressions.Add(initialization);
     }
 
     public void AddInterface (Type interfaceType, bool throwIfAlreadyImplemented = true)
     {
-      ArgumentUtility.CheckNotNull (nameof(interfaceType), interfaceType);
+      ArgumentUtility.CheckNotNull(nameof(interfaceType), interfaceType);
 
       if (!interfaceType.IsInterface)
-        throw new ArgumentException ("Type must be an interface.", nameof(interfaceType));
+        throw new ArgumentException("Type must be an interface.", nameof(interfaceType));
 
       // TODO 4744: Check that interface is visible.
 
-      var alreadyImplemented = _addedInterfaces.Contains (interfaceType);
+      var alreadyImplemented = _addedInterfaces.Contains(interfaceType);
       if (alreadyImplemented && throwIfAlreadyImplemented)
       {
-        var message = string.Format ("Interface '{0}' is already implemented.", interfaceType.Name);
-        throw new ArgumentException (message, nameof(interfaceType));
+        var message = string.Format("Interface '{0}' is already implemented.", interfaceType.Name);
+        throw new ArgumentException(message, nameof(interfaceType));
       }
 
       if (!alreadyImplemented)
-        _addedInterfaces.Add (interfaceType);
+        _addedInterfaces.Add(interfaceType);
     }
 
     public MutableFieldInfo AddField (string name, FieldAttributes attributes, Type type)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      var field = _mutableMemberFactory.CreateField (this, name, type, attributes);
-      _addedFields.Add (field);
+      var field = _mutableMemberFactory.CreateField(this, name, type, attributes);
+      _addedFields.Add(field);
 
       return field;
     }
@@ -269,17 +269,17 @@ namespace Remotion.TypePipe.MutableReflection
     public MutableConstructorInfo AddConstructor (
         MethodAttributes attributes, IEnumerable<ParameterDeclaration> parameters, Func<ConstructorBodyCreationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameters), parameters);
-      ArgumentUtility.CheckNotNull (nameof(bodyProvider), bodyProvider);
+      ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
+      ArgumentUtility.CheckNotNull(nameof(bodyProvider), bodyProvider);
 
-      var constructor = _mutableMemberFactory.CreateConstructor (this, attributes, parameters, bodyProvider);
+      var constructor = _mutableMemberFactory.CreateConstructor(this, attributes, parameters, bodyProvider);
       if (constructor.IsStatic)
       {
-        Assertion.IsNull (_typeInitializer);
+        Assertion.IsNull(_typeInitializer);
         _typeInitializer = constructor;
       }
       else
-        _addedConstructors.Add (constructor);
+        _addedConstructors.Add(constructor);
 
       return constructor;
     }
@@ -292,24 +292,24 @@ namespace Remotion.TypePipe.MutableReflection
         Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider,
         Func<MethodBodyCreationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(genericParameters), genericParameters);
-      ArgumentUtility.CheckNotNull (nameof(returnTypeProvider), returnTypeProvider);
-      ArgumentUtility.CheckNotNull (nameof(parameterProvider), parameterProvider);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(genericParameters), genericParameters);
+      ArgumentUtility.CheckNotNull(nameof(returnTypeProvider), returnTypeProvider);
+      ArgumentUtility.CheckNotNull(nameof(parameterProvider), parameterProvider);
       // Body provider may be null (for abstract methods).
 
-      var method = _mutableMemberFactory.CreateMethod (this, name, attributes, genericParameters, returnTypeProvider, parameterProvider, bodyProvider);
-      AddTrackedMethod (method);
+      var method = _mutableMemberFactory.CreateMethod(this, name, attributes, genericParameters, returnTypeProvider, parameterProvider, bodyProvider);
+      AddTrackedMethod(method);
 
       return method;
     }
 
     public MutableMethodInfo AddExplicitOverride (MethodInfo overriddenMethodBaseDefinition, Func<MethodBodyCreationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(overriddenMethodBaseDefinition), overriddenMethodBaseDefinition);
-      ArgumentUtility.CheckNotNull (nameof(bodyProvider), bodyProvider);
+      ArgumentUtility.CheckNotNull(nameof(overriddenMethodBaseDefinition), overriddenMethodBaseDefinition);
+      ArgumentUtility.CheckNotNull(nameof(bodyProvider), bodyProvider);
 
-      var overrideMethod = _mutableMemberFactory.CreateExplicitOverride (this, overriddenMethodBaseDefinition, bodyProvider);
+      var overrideMethod = _mutableMemberFactory.CreateExplicitOverride(this, overriddenMethodBaseDefinition, bodyProvider);
       AddTrackedMethod(overrideMethod);
 
       return overrideMethod;
@@ -325,12 +325,12 @@ namespace Remotion.TypePipe.MutableReflection
     /// </exception>
     public MutableMethodInfo GetOrAddOverride (MethodInfo overriddenMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(overriddenMethod), overriddenMethod);
+      ArgumentUtility.CheckNotNull(nameof(overriddenMethod), overriddenMethod);
 
       bool isNewlyCreated;
-      var method = _mutableMemberFactory.GetOrCreateOverride (this, overriddenMethod, out isNewlyCreated);
+      var method = _mutableMemberFactory.GetOrCreateOverride(this, overriddenMethod, out isNewlyCreated);
       if (isNewlyCreated)
-        AddTrackedMethod (method);
+        AddTrackedMethod(method);
 
       return method;
     }
@@ -356,12 +356,12 @@ namespace Remotion.TypePipe.MutableReflection
     /// </remarks>
     public MutableMethodInfo GetOrAddImplementation (MethodInfo interfaceMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(interfaceMethod), interfaceMethod);
+      ArgumentUtility.CheckNotNull(nameof(interfaceMethod), interfaceMethod);
 
       bool isNewlyCreated;
-      var method = _mutableMemberFactory.GetOrCreateImplementation (this, interfaceMethod, out isNewlyCreated);
+      var method = _mutableMemberFactory.GetOrCreateImplementation(this, interfaceMethod, out isNewlyCreated);
       if (isNewlyCreated)
-        AddTrackedMethod (method);
+        AddTrackedMethod(method);
 
       return method;
     }
@@ -374,31 +374,31 @@ namespace Remotion.TypePipe.MutableReflection
         Func<MethodBodyCreationContext, Expression> getBodyProvider,
         Func<MethodBodyCreationContext, Expression> setBodyProvider)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(indexParameters), indexParameters);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(indexParameters), indexParameters);
       // Get body provider may be null (for write-only properties).
       // Set body provider may be null (for read-only properties).
 
-      var property = _mutableMemberFactory.CreateProperty (this, name, type, indexParameters, accessorAttributes, getBodyProvider, setBodyProvider);
-      _addedProperties.Add (property);
+      var property = _mutableMemberFactory.CreateProperty(this, name, type, indexParameters, accessorAttributes, getBodyProvider, setBodyProvider);
+      _addedProperties.Add(property);
 
       if (property.MutableGetMethod != null)
-        AddTrackedMethod (property.MutableGetMethod);
+        AddTrackedMethod(property.MutableGetMethod);
       if (property.MutableSetMethod != null)
-        AddTrackedMethod (property.MutableSetMethod);
+        AddTrackedMethod(property.MutableSetMethod);
 
       return property;
     }
 
     public MutablePropertyInfo AddProperty (string name, PropertyAttributes attributes, MutableMethodInfo getMethod, MutableMethodInfo setMethod)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       // Set method may be null (for write-only properties).
       // Get method may be null (for read-only properties).
 
-      var property = _mutableMemberFactory.CreateProperty (this, name, attributes, getMethod, setMethod);
-      _addedProperties.Add (property);
+      var property = _mutableMemberFactory.CreateProperty(this, name, attributes, getMethod, setMethod);
+      _addedProperties.Add(property);
 
       return property;
     }
@@ -411,18 +411,18 @@ namespace Remotion.TypePipe.MutableReflection
         Func<MethodBodyCreationContext, Expression> removeBodyProvider,
         Func<MethodBodyCreationContext, Expression> raiseBodyProvider = null)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(handlerType), handlerType);
-      ArgumentUtility.CheckNotNull (nameof(addBodyProvider), addBodyProvider);
-      ArgumentUtility.CheckNotNull (nameof(removeBodyProvider), removeBodyProvider);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(handlerType), handlerType);
+      ArgumentUtility.CheckNotNull(nameof(addBodyProvider), addBodyProvider);
+      ArgumentUtility.CheckNotNull(nameof(removeBodyProvider), removeBodyProvider);
       // Raise body provider may be null.
 
-      var event_ = _mutableMemberFactory.CreateEvent (
+      var event_ = _mutableMemberFactory.CreateEvent(
           this, name, handlerType, accessorAttributes, addBodyProvider, removeBodyProvider, raiseBodyProvider);
-      _addedEvents.Add (event_);
+      _addedEvents.Add(event_);
 
-      AddTrackedMethod (event_.MutableAddMethod);
-      AddTrackedMethod (event_.MutableRemoveMethod);
+      AddTrackedMethod(event_.MutableAddMethod);
+      AddTrackedMethod(event_.MutableRemoveMethod);
       if (event_.MutableRaiseMethod != null)
         AddTrackedMethod(event_.MutableRaiseMethod);
 
@@ -432,22 +432,22 @@ namespace Remotion.TypePipe.MutableReflection
     public MutableEventInfo AddEvent (
         string name, EventAttributes attributes, MutableMethodInfo addMethod, MutableMethodInfo removeMethod, MutableMethodInfo raiseMethod = null)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(addMethod), addMethod);
-      ArgumentUtility.CheckNotNull (nameof(removeMethod), removeMethod);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(addMethod), addMethod);
+      ArgumentUtility.CheckNotNull(nameof(removeMethod), removeMethod);
       // Raise method may be null.
 
-      var event_ = _mutableMemberFactory.CreateEvent (this, name, attributes, addMethod, removeMethod, raiseMethod);
-      _addedEvents.Add (event_);
+      var event_ = _mutableMemberFactory.CreateEvent(this, name, attributes, addMethod, removeMethod, raiseMethod);
+      _addedEvents.Add(event_);
 
       return event_;
     }
 
     public override InterfaceMapping GetInterfaceMap (Type interfaceType)
     {
-      ArgumentUtility.CheckNotNull (nameof(interfaceType), interfaceType);
+      ArgumentUtility.CheckNotNull(nameof(interfaceType), interfaceType);
 
-      return GetInterfaceMap (interfaceType, allowPartialInterfaceMapping: false);
+      return GetInterfaceMap(interfaceType, allowPartialInterfaceMapping: false);
     }
 
     /// <summary>
@@ -460,20 +460,20 @@ namespace Remotion.TypePipe.MutableReflection
     /// <returns></returns>
     public InterfaceMapping GetInterfaceMap (Type interfaceType, bool allowPartialInterfaceMapping)
     {
-      ArgumentUtility.CheckNotNull (nameof(interfaceType), interfaceType);
+      ArgumentUtility.CheckNotNull(nameof(interfaceType), interfaceType);
 
       if (IsInterface)
-        throw new NotSupportedException ("Method GetInterfaceMap is not supported by interface types.");
+        throw new NotSupportedException("Method GetInterfaceMap is not supported by interface types.");
 
-      Assertion.IsNotNull (BaseType);
-      return _interfaceMappingComputer.ComputeMapping (this, BaseType.GetInterfaceMap, interfaceType, allowPartialInterfaceMapping);
+      Assertion.IsNotNull(BaseType);
+      return _interfaceMappingComputer.ComputeMapping(this, BaseType.GetInterfaceMap, interfaceType, allowPartialInterfaceMapping);
     }
 
     protected override TypeAttributes GetAttributeFlagsImpl ()
     {
       var attributes = base.GetAttributeFlagsImpl();
 
-      if (attributes.IsSet (TypeAttributes.Interface))
+      if (attributes.IsSet(TypeAttributes.Interface))
         return attributes | TypeAttributes.Abstract;
 
       if (HasAbstractMethods())
@@ -488,7 +488,7 @@ namespace Remotion.TypePipe.MutableReflection
       if (BaseType == null)
         return addedMembers.Cast<T>();
 
-      return addedMembers.Cast<T>().Concat (baseMemberProvider (BaseType));
+      return addedMembers.Cast<T>().Concat(baseMemberProvider(BaseType));
     }
 
     private bool HasAbstractMethods ()
@@ -501,7 +501,7 @@ namespace Remotion.TypePipe.MutableReflection
       if (baseTypeOrNull == null)
         return new List<MethodInfo>();
 
-      return baseTypeOrNull.GetMethods (c_allMembers).ToList();
+      return baseTypeOrNull.GetMethods(c_allMembers).ToList();
     }
 
     private HashSet<MethodInfo> GetBaseDefinitionsOfAbstractMethods (Type baseTypeOrNull)
@@ -510,53 +510,53 @@ namespace Remotion.TypePipe.MutableReflection
         return new HashSet<MethodInfo>();
 
       var baseDefinitions = baseTypeOrNull
-          .GetMethods (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
-          .Where (m => m.IsAbstract)
-          .Select (MethodBaseDefinitionCache.GetBaseDefinition);
+          .GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+          .Where(m => m.IsAbstract)
+          .Select(MethodBaseDefinitionCache.GetBaseDefinition);
 
-      return new HashSet<MethodInfo> (baseDefinitions);
+      return new HashSet<MethodInfo>(baseDefinitions);
     }
 
     private void AddTrackedMethod (MutableMethodInfo method)
     {
-      _addedMethods.Add (method);
+      _addedMethods.Add(method);
 
-      UpdateAllMethods (method);
-      UpdateAbstractMethods (method);
+      UpdateAllMethods(method);
+      UpdateAbstractMethods(method);
 
-      method.BodyChanged += (sender, args) => UpdateAbstractMethods ((MutableMethodInfo) sender);
-      method.ExplicitBaseDefinitionAdded += (sender, args) => UpdateAbstractMethods ((MutableMethodInfo) sender);
+      method.BodyChanged += (sender, args) => UpdateAbstractMethods((MutableMethodInfo)sender);
+      method.ExplicitBaseDefinitionAdded += (sender, args) => UpdateAbstractMethods((MutableMethodInfo)sender);
     }
 
     private void UpdateAllMethods (MutableMethodInfo method)
     {
-      var overriddenBaseDefinition = MethodBaseDefinitionCache.GetBaseDefinition (method);
+      var overriddenBaseDefinition = MethodBaseDefinitionCache.GetBaseDefinition(method);
       int existingIndex;
-      if (_allMethodsIndex.TryGetValue (overriddenBaseDefinition, out existingIndex))
+      if (_allMethodsIndex.TryGetValue(overriddenBaseDefinition, out existingIndex))
       {
         // Remove overridden methods.
         _allMethods[existingIndex] = null;
-        _allMethodsIndex.Remove (overriddenBaseDefinition);
+        _allMethodsIndex.Remove(overriddenBaseDefinition);
       }
-      _allMethods.Add (method);
+      _allMethods.Add(method);
       int newMethodIndex = _allMethods.Count - 1;
-      _allMethodsIndex.Add (method, newMethodIndex);
+      _allMethodsIndex.Add(method, newMethodIndex);
     }
 
     private void UpdateAbstractMethods (MutableMethodInfo method)
     {
-      var baseDefinition = MethodBaseDefinitionCache.GetBaseDefinition (method);
+      var baseDefinition = MethodBaseDefinitionCache.GetBaseDefinition(method);
       var explicitBaseDefinitions = method.AddedExplicitBaseDefinitions;
 
       if (method.IsAbstract)
       {
-        _baseDefinitionsOfAbstractMethods.Add (baseDefinition);
-        _baseDefinitionsOfAbstractMethods.UnionWith (explicitBaseDefinitions);
+        _baseDefinitionsOfAbstractMethods.Add(baseDefinition);
+        _baseDefinitionsOfAbstractMethods.UnionWith(explicitBaseDefinitions);
       }
       else
       {
-        _baseDefinitionsOfAbstractMethods.Remove (baseDefinition);
-        _baseDefinitionsOfAbstractMethods.ExceptWith (explicitBaseDefinitions);
+        _baseDefinitionsOfAbstractMethods.Remove(baseDefinition);
+        _baseDefinitionsOfAbstractMethods.ExceptWith(explicitBaseDefinitions);
       }
     }
   }

@@ -26,7 +26,7 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
   public class ConstructorAsMethodInfoAdapter : DelegatingMethodInfoBase<ConstructorInfo>
   {
     public ConstructorAsMethodInfoAdapter (ConstructorInfo adaptedConstructor)
-        : base (adaptedConstructor)
+        : base(adaptedConstructor)
     {
     }
 
@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
 
     public override Type ReturnType
     {
-      get { return typeof (void); }
+      get { return typeof(void); }
     }
 
     public override ICustomAttributeProvider ReturnTypeCustomAttributes

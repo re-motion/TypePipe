@@ -52,7 +52,7 @@ namespace System.Linq.Expressions.Compiler {
                 get { return _temps; }
             }
 
-            internal ParameterExpression Temp(Type type) {
+            internal ParameterExpression Temp (Type type) {
                 ParameterExpression temp;
                 if (_freeTemps != null) {
                     // Recycle from the free-list if possible.
@@ -70,7 +70,7 @@ namespace System.Linq.Expressions.Compiler {
                 return UseTemp(temp);
             }
 
-            private ParameterExpression UseTemp(ParameterExpression temp) {
+            private ParameterExpression UseTemp (ParameterExpression temp) {
                 Debug.Assert(_freeTemps == null || !_freeTemps.Contains(temp));
                 Debug.Assert(_usedTemps == null || !_usedTemps.Contains(temp));
 
@@ -81,7 +81,7 @@ namespace System.Linq.Expressions.Compiler {
                 return temp;
             }
 
-            private void FreeTemp(ParameterExpression temp) {
+            private void FreeTemp (ParameterExpression temp) {
                 Debug.Assert(_freeTemps == null || !_freeTemps.Contains(temp));
                 if (_freeTemps == null) {
                     _freeTemps = new List<ParameterExpression>();
@@ -89,13 +89,13 @@ namespace System.Linq.Expressions.Compiler {
                 _freeTemps.Add(temp);
             }
 
-            internal int Mark() {
+            internal int Mark () {
                 return _usedTemps != null ? _usedTemps.Count : 0;
             }
 
             // Free temporaries created since the last marking. 
             // This is a performance optimization to lower the overall number of tempories needed.
-            internal void Free(int mark) {
+            internal void Free (int mark) {
                 // (_usedTemps != null) ==> (mark <= _usedTemps.Count)
                 Debug.Assert(_usedTemps == null || mark <= _usedTemps.Count);
                 // (_usedTemps == null) ==> (mark == 0)
@@ -110,7 +110,7 @@ namespace System.Linq.Expressions.Compiler {
 
             [Conditional("DEBUG")]
             [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1822:MarkMembersAsStatic")]
-            internal void VerifyTemps() {
+            internal void VerifyTemps () {
                 Debug.Assert(_usedTemps == null || _usedTemps.Count == 0);
             }
         }
@@ -136,13 +136,13 @@ namespace System.Linq.Expressions.Compiler {
             private Stack _stack;
             private bool _done;
 
-            internal ChildRewriter(StackSpiller self, Stack stack, int count) {
+            internal ChildRewriter (StackSpiller self, Stack stack, int count) {
                 _self = self;
                 _stack = stack;
                 _expressions = new Expression[count];
             }
 
-            internal void Add(Expression node) {
+            internal void Add (Expression node) {
                 Debug.Assert(!_done);
 
                 if (node == null) {
@@ -158,19 +158,19 @@ namespace System.Linq.Expressions.Compiler {
                 _expressions[_expressionsCount++] = exp.Node;
             }
 
-            internal void Add(IList<Expression> expressions) {
+            internal void Add (IList<Expression> expressions) {
                 for (int i = 0, count = expressions.Count; i < count; i++) {
                     Add(expressions[i]);
                 }
             }
 
-            internal void AddArguments(IArgumentProvider expressions) {
+            internal void AddArguments (IArgumentProvider expressions) {
                 for (int i = 0, count = expressions.ArgumentCount; i < count; i++) {
                     Add(expressions.GetArgument(i));
                 }
             }
 
-            private void EnsureDone() {
+            private void EnsureDone () {
                 // done adding arguments, build the comma if necessary
                 if (!_done) {
                     _done = true;
@@ -200,7 +200,7 @@ namespace System.Linq.Expressions.Compiler {
                 get { return _action; }
             }
 
-            internal Result Finish(Expression expr) {
+            internal Result Finish (Expression expr) {
                 EnsureDone();
 
                 if (_action == RewriteAction.SpillStack) {
@@ -245,21 +245,21 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private ParameterExpression MakeTemp(Type type) {
+        private ParameterExpression MakeTemp (Type type) {
             return _tm.Temp(type);
         }
 
-        private int Mark() {
+        private int Mark () {
             return _tm.Mark();
         }
 
-        private void Free(int mark) {
+        private void Free (int mark) {
             _tm.Free(mark);
         }
 
         [Conditional("DEBUG")]
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1822:MarkMembersAsStatic")]
-        private void VerifyTemps() {
+        private void VerifyTemps () {
             _tm.VerifyTemps();
         }
 
@@ -268,7 +268,7 @@ namespace System.Linq.Expressions.Compiler {
         ///     save: temp = expression
         ///     return value: temp
         /// </summary>
-        private ParameterExpression ToTemp(Expression expression, out Expression save) {
+        private ParameterExpression ToTemp (Expression expression, out Expression save) {
             ParameterExpression temp = MakeTemp(expression.Type);
             save = Expression.Assign(temp, expression);
             return temp;
@@ -279,7 +279,7 @@ namespace System.Linq.Expressions.Compiler {
         /// This should not be used for rewriting BlockExpression itself, or
         /// anything else that supports jumping.
         /// </summary>
-        private static Expression MakeBlock(params Expression[] expressions) {
+        private static Expression MakeBlock (params Expression[] expressions) {
             return MakeBlock((IList<Expression>)expressions);
         }
 
@@ -288,7 +288,7 @@ namespace System.Linq.Expressions.Compiler {
         /// This should not be used for rewriting BlockExpression itself, or
         /// anything else that supports jumping.
         /// </summary>
-        private static Expression MakeBlock(IList<Expression> expressions) {
+        private static Expression MakeBlock (IList<Expression> expressions) {
             return new SpilledExpressionBlock(expressions);
         }
     }
@@ -298,10 +298,10 @@ namespace System.Linq.Expressions.Compiler {
     /// that this block is a spilled expression and should not allow jumps in.
     /// </summary>
     internal sealed class SpilledExpressionBlock : BlockN {
-        internal SpilledExpressionBlock(IList<Expression> expressions)
+        internal SpilledExpressionBlock (IList<Expression> expressions)
             : base(expressions) {
         }
-        internal override BlockExpression Rewrite(ReadOnlyCollection<ParameterExpression> variables, Expression[] args) {
+        internal override BlockExpression Rewrite (ReadOnlyCollection<ParameterExpression> variables, Expression[] args) {
             throw ContractUtils.Unreachable;
         }
     }

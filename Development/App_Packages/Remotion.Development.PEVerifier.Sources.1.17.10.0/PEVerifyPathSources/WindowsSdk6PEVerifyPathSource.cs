@@ -35,7 +35,7 @@ namespace Remotion.Development.UnitTesting.PEVerifyPathSources
         return "Windows SDK 6: n/a";
       else
       {
-        return string.Format (
+        return string.Format(
             "Windows SDK 6: Registry: HKEY_LOCAL_MACHINE\\{0}\\[CurrentVersion]\\{1}\\bin\\PEVerify.exe",
             WindowsSdkRegistryKey,
             WindowsSdkRegistryInstallationFolderValue);
@@ -48,13 +48,13 @@ namespace Remotion.Development.UnitTesting.PEVerifyPathSources
         return null;
 
       return Maybe
-          .ForValue (RegistryKey.OpenBaseKey (RegistryHive.LocalMachine, RegistryView.Registry32))
-          .Select (key => key.OpenSubKey (WindowsSdkRegistryKey, false))
-          .Select (key => key.GetValue (WindowsSdkRegistryVersionValue) as string)
-          .Select (windowsSdkVersion => Registry.LocalMachine.OpenSubKey (WindowsSdkRegistryKey + "\\" + windowsSdkVersion, false))
-          .Select (key => key.GetValue (WindowsSdkRegistryInstallationFolderValue) as string)
-          .Select (path => Path.Combine (path, "bin"))
-          .Select (path => Path.Combine (path, "PEVerify.exe"))
+          .ForValue(RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32))
+          .Select(key => key.OpenSubKey(WindowsSdkRegistryKey, false))
+          .Select(key => key.GetValue(WindowsSdkRegistryVersionValue) as string)
+          .Select(windowsSdkVersion => Registry.LocalMachine.OpenSubKey(WindowsSdkRegistryKey + "\\" + windowsSdkVersion, false))
+          .Select(key => key.GetValue(WindowsSdkRegistryInstallationFolderValue) as string)
+          .Select(path => Path.Combine(path, "bin"))
+          .Select(path => Path.Combine(path, "PEVerify.exe"))
           .ValueOrDefault();
     }
   }

@@ -38,10 +38,10 @@ namespace Remotion.TypePipe.Implementation
         IReflectionService reflectionService,
         ITypeAssembler typeAssembler)
     {
-      ArgumentUtility.CheckNotNull (nameof(settings), settings);
-      ArgumentUtility.CheckNotNull (nameof(codeManager), codeManager);
-      ArgumentUtility.CheckNotNull (nameof(reflectionService), reflectionService);
-      ArgumentUtility.CheckNotNull (nameof(typeAssembler), typeAssembler);
+      ArgumentUtility.CheckNotNull(nameof(settings), settings);
+      ArgumentUtility.CheckNotNull(nameof(codeManager), codeManager);
+      ArgumentUtility.CheckNotNull(nameof(reflectionService), reflectionService);
+      ArgumentUtility.CheckNotNull(nameof(typeAssembler), typeAssembler);
 
       _settings = settings;
       _codeManager = codeManager;
@@ -77,17 +77,17 @@ namespace Remotion.TypePipe.Implementation
     public T Create<T> (ParamList constructorArguments = null, bool allowNonPublicConstructor = false)
         where T : class
     {
-      return (T) Create (typeof (T), constructorArguments, allowNonPublicConstructor);
+      return (T)Create(typeof(T), constructorArguments, allowNonPublicConstructor);
     }
 
     public object Create (Type requestedType, ParamList constructorArguments = null, bool allowNonPublicConstructor = false)
     {
-      ArgumentUtility.DebugCheckNotNull (nameof(requestedType), requestedType);
+      ArgumentUtility.DebugCheckNotNull(nameof(requestedType), requestedType);
 
       constructorArguments = constructorArguments ?? ParamList.Empty;
 
-      var typeID = _reflectionService.GetTypeIDForRequestedType (requestedType);
-      return _reflectionService.InstantiateAssembledType (typeID, constructorArguments, allowNonPublicConstructor);
+      var typeID = _reflectionService.GetTypeIDForRequestedType(requestedType);
+      return _reflectionService.InstantiateAssembledType(typeID, constructorArguments, allowNonPublicConstructor);
     }
   }
 }

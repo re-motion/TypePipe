@@ -30,82 +30,82 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void ModifyCopiedConstructor ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           p =>
           p.AddedConstructors
-           .Single (c => c.GetParameters().Length == 1)
-           .SetBody (
-               ctx => Expression.Block (
-                   ctx.InvokePreviousBodyWithArguments (ExpressionHelper.StringConcat (ctx.Parameters[0], Expression.Constant (" cd"))),
+           .Single(c => c.GetParameters().Length == 1)
+           .SetBody(
+               ctx => Expression.Block(
+                   ctx.InvokePreviousBodyWithArguments(ExpressionHelper.StringConcat(ctx.Parameters[0], Expression.Constant(" cd"))),
                    // TODO 4744: Use Expression.Property (ctx.This, "SettableProperty")
-                   Expression.Assign (Expression.Property (ctx.This, typeof (DomainType).GetProperty ("SettableProperty")), ctx.Parameters[0]))));
+                   Expression.Assign(Expression.Property(ctx.This, typeof(DomainType).GetProperty("SettableProperty")), ctx.Parameters[0]))));
 
-      var instance = (DomainType) Activator.CreateInstance (type, "ab");
+      var instance = (DomainType)Activator.CreateInstance(type, "ab");
 
-      Assert.That (instance.ctorArg, Is.EqualTo ("ab cd"));
-      Assert.That (instance.SettableProperty, Is.EqualTo ("ab"));
+      Assert.That(instance.ctorArg, Is.EqualTo("ab cd"));
+      Assert.That(instance.SettableProperty, Is.EqualTo("ab"));
     }
 
     [Test]
     public void ModifyAddedConstructor ()
     {
-      var type = AssembleType<DomainType> (
-          proxyType => proxyType.AddConstructor (
+      var type = AssembleType<DomainType>(
+          proxyType => proxyType.AddConstructor(
               MethodAttributes.Public,
               ParameterDeclaration.None,
-              ctx => ctx.CallThisConstructor (Expression.Constant ("added"))),
+              ctx => ctx.CallThisConstructor(Expression.Constant("added"))),
           proxyType =>
           {
-            var addedCtor = proxyType.AddedConstructors.Single (c => c.GetParameters().Length == 0);
-            addedCtor.SetBody (ctx => ctx.CallThisConstructor (Expression.Constant ("modified added")));
+            var addedCtor = proxyType.AddedConstructors.Single(c => c.GetParameters().Length == 0);
+            addedCtor.SetBody(ctx => ctx.CallThisConstructor(Expression.Constant("modified added")));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
-      Assert.That (instance.ctorArg, Is.EqualTo ("modified added"));
+      Assert.That(instance.ctorArg, Is.EqualTo("modified added"));
     }
 
     [Test]
     public void AddedCtor_DelegatesTo_ModifiedCopiedCtor ()
     {
-      var type = AssembleType<DomainType> (
-          proxyType => proxyType.AddConstructor (
+      var type = AssembleType<DomainType>(
+          proxyType => proxyType.AddConstructor(
               MethodAttributes.Public,
               ParameterDeclaration.None,
-              ctx => ctx.CallThisConstructor (Expression.Constant ("added"))),
+              ctx => ctx.CallThisConstructor(Expression.Constant("added"))),
           proxyType =>
           {
-            var ctor = proxyType.AddedConstructors.Single (c => c.GetParameters().Length == 1);
-            ctor.SetBody (ctx => ctx.InvokePreviousBodyWithArguments (Expression.Constant ("modified existing")));
+            var ctor = proxyType.AddedConstructors.Single(c => c.GetParameters().Length == 1);
+            ctor.SetBody(ctx => ctx.InvokePreviousBodyWithArguments(Expression.Constant("modified existing")));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
-      Assert.That (instance.ctorArg, Is.EqualTo ("modified existing"));
+      Assert.That(instance.ctorArg, Is.EqualTo("modified existing"));
     }
 
     [Test]
     public void ModifiedExistingCtor_DelegatesTo_AddedCtor ()
     {
-      var type = AssembleType<DomainType> (
-          proxyType => proxyType.AddConstructor (
+      var type = AssembleType<DomainType>(
+          proxyType => proxyType.AddConstructor(
               MethodAttributes.Public,
               ParameterDeclaration.None,
-              ctx => ctx.CallThisConstructor (Expression.Constant ("added"))),
+              ctx => ctx.CallThisConstructor(Expression.Constant("added"))),
           proxyType =>
           {
-            var ctor = proxyType.AddedConstructors.Single (c => c.GetParameters().Length == 2);
-            ctor.SetBody (
-                ctx => Expression.Block (
+            var ctor = proxyType.AddedConstructors.Single(c => c.GetParameters().Length == 2);
+            ctor.SetBody(
+                ctx => Expression.Block(
                     ctx.CallThisConstructor(),
                     // TODO 4744: Use Expression.Property (ctx.This, "SettableProperty")
-                    Expression.Assign (Expression.Property (ctx.This, typeof (DomainType).GetProperty ("SettableProperty")), ctx.Parameters[1])));
+                    Expression.Assign(Expression.Property(ctx.This, typeof(DomainType).GetProperty("SettableProperty")), ctx.Parameters[1])));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type, "ignored", "modified existing");
+      var instance = (DomainType)Activator.CreateInstance(type, "ignored", "modified existing");
 
-      Assert.That (instance.ctorArg, Is.EqualTo ("added"));
-      Assert.That (instance.SettableProperty, Is.EqualTo ("modified existing"));
+      Assert.That(instance.ctorArg, Is.EqualTo("added"));
+      Assert.That(instance.SettableProperty, Is.EqualTo("modified existing"));
     }
 
     public class DomainType

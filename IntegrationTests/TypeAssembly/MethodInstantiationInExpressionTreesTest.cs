@@ -32,42 +32,42 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void ExistingMethod ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.Method());
-      var genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.Method());
+      var genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(
 #if NETFRAMEWORK
           () => Enumerable.Empty<Dev.T>()
 #else
           () => Array.Empty<Dev.T>()
 #endif
           );
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           p =>
-          p.GetOrAddOverride (method)
-           .SetBody (
+          p.GetOrAddOverride(method)
+           .SetBody(
                ctx =>
                {
-                 var methodInstantiation = genericMethodDefinition.MakeTypePipeGenericMethod (p);
-                 Assert.That (methodInstantiation.IsGenericMethod, Is.True);
-                 Assert.That (methodInstantiation.IsGenericMethodDefinition, Is.False);
-                 Assert.That (methodInstantiation.GetGenericArguments(), Is.EqualTo (new[] { p }));
+                 var methodInstantiation = genericMethodDefinition.MakeTypePipeGenericMethod(p);
+                 Assert.That(methodInstantiation.IsGenericMethod, Is.True);
+                 Assert.That(methodInstantiation.IsGenericMethodDefinition, Is.False);
+                 Assert.That(methodInstantiation.GetGenericArguments(), Is.EqualTo(new[] { p }));
 
-                 return Expression.Call (methodInstantiation);
-               })); 
+                 return Expression.Call(methodInstantiation);
+               }));
 
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = instance.Method();
 
-      Assert.That (result, Is.InstanceOf<IEnumerable<DomainType>>());
+      Assert.That(result, Is.InstanceOf<IEnumerable<DomainType>>());
       var resultType = result.GetType();
-      Assert.That (resultType.IsArray, Is.True);
-      Assert.That (resultType.GetElementType(), Is.SameAs (type));
+      Assert.That(resultType.IsArray, Is.True);
+      Assert.That(resultType.GetElementType(), Is.SameAs(type));
     }
 
     [Test]
     public void AddedMethod ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.Method());
-      var genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.Method());
+      var genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(
 #if NETFRAMEWORK
           () => Enumerable.Empty<Dev.T>()
 #else
@@ -75,36 +75,36 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 #endif
           );
 
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var addedGenericMethod = proxyType.AddMethod (
+            var addedGenericMethod = proxyType.AddMethod(
                 "GenericMethod",
                 MethodAttributes.Public,
-                new[] { new GenericParameterDeclaration ("T") },
-                ctx => typeof (IEnumerable<>).MakeTypePipeGenericType (ctx.GenericParameters[0]),
+                new[] { new GenericParameterDeclaration("T") },
+                ctx => typeof(IEnumerable<>).MakeTypePipeGenericType(ctx.GenericParameters[0]),
                 ctx => ParameterDeclaration.None,
-                ctx => Expression.Call (genericMethodDefinition.MakeTypePipeGenericMethod (ctx.GenericParameters[0])));
+                ctx => Expression.Call(genericMethodDefinition.MakeTypePipeGenericMethod(ctx.GenericParameters[0])));
 
-            proxyType.GetOrAddOverride (method).SetBody (
+            proxyType.GetOrAddOverride(method).SetBody(
                 ctx =>
                 {
-                  var methodInstantiation = addedGenericMethod.MakeTypePipeGenericMethod (proxyType);
-                  Assert.That (methodInstantiation.IsGenericMethod, Is.True);
-                  Assert.That (methodInstantiation.IsGenericMethodDefinition, Is.False);
-                  Assert.That (methodInstantiation.GetGenericArguments(), Is.EqualTo (new[] { proxyType }));
+                  var methodInstantiation = addedGenericMethod.MakeTypePipeGenericMethod(proxyType);
+                  Assert.That(methodInstantiation.IsGenericMethod, Is.True);
+                  Assert.That(methodInstantiation.IsGenericMethodDefinition, Is.False);
+                  Assert.That(methodInstantiation.GetGenericArguments(), Is.EqualTo(new[] { proxyType }));
 
-                  return Expression.Call (ctx.This, methodInstantiation);
+                  return Expression.Call(ctx.This, methodInstantiation);
                 });
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = instance.Method();
 
-      Assert.That (result, Is.InstanceOf<IEnumerable<DomainType>>());
+      Assert.That(result, Is.InstanceOf<IEnumerable<DomainType>>());
       var resultType = result.GetType();
-      Assert.That (resultType.IsArray, Is.True);
-      Assert.That (resultType.GetElementType(), Is.SameAs (type));
+      Assert.That(resultType.IsArray, Is.True);
+      Assert.That(resultType.GetElementType(), Is.SameAs(type));
     }
 
     public class DomainType

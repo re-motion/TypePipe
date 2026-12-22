@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         Type declaringType = null,
         string name = "CustomType",
         string @namespace = null,
-        TypeAttributes attributes = (TypeAttributes) 7,
+        TypeAttributes attributes = (TypeAttributes)7,
         IEnumerable<ICustomAttributeData> customAttributeDatas = null,
         IEnumerable<Type> nestedTypes = null,
         IEnumerable<Type> interfaces = null,
@@ -43,14 +43,14 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         Type genericTypeDefinition = null,
         IEnumerable<Type> typeArguments = null)
     {
-      memberSelector = memberSelector ?? new MemberSelector (new BindingFlagsEvaluator());
-      baseType = baseType ?? typeof (UnspecifiedType);
+      memberSelector = memberSelector ?? new MemberSelector(new BindingFlagsEvaluator());
+      baseType = baseType ?? typeof(UnspecifiedType);
       // Declaring type stays null.
       // Generic type definition stays null.
       var typeArgs = (typeArguments ?? Type.EmptyTypes).ToList();
 
       var customType =
-          new TestableCustomType (
+          new TestableCustomType(
               name,
               @namespace,
               attributes,
@@ -66,9 +66,9 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
               Properties = properties ?? new PropertyInfo[0],
               Events = events ?? new EventInfo[0]
           };
-      customType.SetMemberSelector (memberSelector);
-      customType.CallSetBaseType (baseType);
-      customType.CallSetDeclaringType (declaringType);
+      customType.SetMemberSelector(memberSelector);
+      customType.CallSetBaseType(baseType);
+      customType.CallSetDeclaringType(declaringType);
 
       return customType;
     }

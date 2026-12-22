@@ -29,20 +29,20 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
   {
     public bool Equals (MemberInfo x, MemberInfo y)
     {
-      ArgumentUtility.CheckNotNull (nameof(x), x);
-      ArgumentUtility.CheckNotNull (nameof(y), y);
+      ArgumentUtility.CheckNotNull(nameof(x), x);
+      ArgumentUtility.CheckNotNull(nameof(y), y);
 
-      var signatureX = GetMemberSignature (x);
-      var signatureY = GetMemberSignature (y);
+      var signatureX = GetMemberSignature(x);
+      var signatureY = GetMemberSignature(y);
 
-      return signatureX.Equals (signatureY);
+      return signatureX.Equals(signatureY);
     }
 
     public int GetHashCode (MemberInfo obj)
     {
-      ArgumentUtility.CheckNotNull (nameof(obj), obj);
+      ArgumentUtility.CheckNotNull(nameof(obj), obj);
 
-      var signature = GetMemberSignature (obj);
+      var signature = GetMemberSignature(obj);
       return signature.GetHashCode();
     }
 
@@ -50,15 +50,15 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
     {
       try
       {
-        return MemberSignatureProvider.GetMemberSignature (x);
+        return MemberSignatureProvider.GetMemberSignature(x);
       }
       catch (NotSupportedException ex)
       {
-        var message = string.Format (
+        var message = string.Format(
             "MemberSignatureEqualityComparer does not support member type '{0}', "
             + "only constructors, methods, properties, events and fields are supported.",
             x.MemberType);
-        throw new NotSupportedException (message, ex);
+        throw new NotSupportedException(message, ex);
       }
     }
   }

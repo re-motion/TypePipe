@@ -44,27 +44,27 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       var fakeExpression = ExpressionTreeObjectMother.GetSomeExpression();
 
-      var result = _factory.CreateInitialization (
+      var result = _factory.CreateInitialization(
           _mutableType,
           ctx =>
           {
-            Assert.That (ctx.DeclaringType, Is.SameAs (_mutableType));
-            Assert.That (ctx.IsStatic, Is.False);
-            Assert.That (ctx.InitializationSemantics, Is.SameAs (_mutableType.Initialization.Semantics));
+            Assert.That(ctx.DeclaringType, Is.SameAs(_mutableType));
+            Assert.That(ctx.IsStatic, Is.False);
+            Assert.That(ctx.InitializationSemantics, Is.SameAs(_mutableType.Initialization.Semantics));
 
             return fakeExpression;
           });
 
-      Assert.That (result, Is.SameAs (fakeExpression));
+      Assert.That(result, Is.SameAs(fakeExpression));
     }
 
     [Test]
     public void CreateInitialization_NullBody ()
     {
-      Assert.That (
-          () => _factory.CreateInitialization (_mutableType, ctx => null),
+      Assert.That(
+          () => _factory.CreateInitialization(_mutableType, ctx => null),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Provider must not return null.", "initializationProvider"));
     }
   }

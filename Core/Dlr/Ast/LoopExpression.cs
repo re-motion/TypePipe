@@ -36,7 +36,7 @@ namespace System.Linq.Expressions {
         private readonly LabelTarget _break;
         private readonly LabelTarget _continue;
 
-        internal LoopExpression(Expression body, LabelTarget @break, LabelTarget @continue) {
+        internal LoopExpression (Expression body, LabelTarget @break, LabelTarget @continue) {
             _body = body;
             _break = @break;
             _continue = @continue;
@@ -83,7 +83,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitLoop(this);
         }
 
@@ -96,7 +96,7 @@ namespace System.Linq.Expressions {
         /// <param name="continueLabel">The <see cref="ContinueLabel" /> property of the result.</param>
         /// <param name="body">The <see cref="Body" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public LoopExpression Update(LabelTarget breakLabel, LabelTarget continueLabel, Expression body) {
+        public LoopExpression Update (LabelTarget breakLabel, LabelTarget continueLabel, Expression body) {
             if (breakLabel == BreakLabel && continueLabel == ContinueLabel && body == Body) {
                 return this;
             }
@@ -110,7 +110,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="body">The body of the loop.</param>
         /// <returns>The created <see cref="LoopExpression"/>.</returns>
-        public static LoopExpression Loop(Expression body) {
+        public static LoopExpression Loop (Expression body) {
             return Loop(body, null);
         }
 
@@ -120,7 +120,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">The body of the loop.</param>
         /// <param name="break">The break target used by the loop body.</param>
         /// <returns>The created <see cref="LoopExpression"/>.</returns>
-        public static LoopExpression Loop(Expression body, LabelTarget @break) {
+        public static LoopExpression Loop (Expression body, LabelTarget @break) {
             return Loop(body, @break, null);
         }
 
@@ -131,7 +131,7 @@ namespace System.Linq.Expressions {
         /// <param name="break">The break target used by the loop body.</param>
         /// <param name="continue">The continue target used by the loop body.</param>
         /// <returns>The created <see cref="LoopExpression"/>.</returns>
-        public static LoopExpression Loop(Expression body, LabelTarget @break, LabelTarget @continue) {
+        public static LoopExpression Loop (Expression body, LabelTarget @break, LabelTarget @continue) {
             RequiresCanRead(body, "body");
             if (@continue != null && @continue.Type != typeof(void)) throw Error.LabelTypeMustBeVoid();
             return new LoopExpression(body, @break, @continue);

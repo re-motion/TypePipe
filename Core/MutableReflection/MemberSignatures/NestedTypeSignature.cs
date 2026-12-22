@@ -26,10 +26,10 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
   {
     public static NestedTypeSignature Create (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      Assertion.IsNotNull (type.DeclaringType);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      Assertion.IsNotNull(type.DeclaringType);
 
-      return new NestedTypeSignature (type.GetGenericArguments().Length);
+      return new NestedTypeSignature(type.GetGenericArguments().Length);
     }
 
     private readonly int _genericParameterCount;
@@ -51,22 +51,22 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
 
     public bool Equals (NestedTypeSignature other)
     {
-      return !ReferenceEquals (other, null)
+      return !ReferenceEquals(other, null)
              && GenericParameterCount == other.GenericParameterCount;
     }
 
     public sealed override bool Equals (object obj)
     {
-      if (obj == null || obj.GetType () != GetType ())
+      if (obj == null || obj.GetType() != GetType())
         return false;
 
-      var other = (NestedTypeSignature) obj;
-      return Equals (other);
+      var other = (NestedTypeSignature)obj;
+      return Equals(other);
     }
 
     bool IEquatable<IMemberSignature>.Equals (IMemberSignature other)
     {
-      return Equals (other);
+      return Equals(other);
     }
 
 

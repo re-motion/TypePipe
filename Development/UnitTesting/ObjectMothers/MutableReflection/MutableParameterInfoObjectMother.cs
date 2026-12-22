@@ -24,12 +24,12 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
   public static class MutableParameterInfoObjectMother
   {
     public static MutableParameterInfo Create (
-        MemberInfo member = null, int position = 7, string name = "abc", Type type = null, ParameterAttributes attributes = (ParameterAttributes) 7)
+        MemberInfo member = null, int position = 7, string name = "abc", Type type = null, ParameterAttributes attributes = (ParameterAttributes)7)
     {
       member = member ?? ReflectionObjectMother.GetSomeMember();
       type = type ?? ReflectionObjectMother.GetSomeType();
 
-      return new MutableParameterInfo (member, position, name, type, attributes);
+      return new MutableParameterInfo(member, position, name, type, attributes);
     }
   }
 }

@@ -31,9 +31,9 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
 
     public ConstructorBodyModificationContext (
         MutableType declaringType, bool isStatic, IEnumerable<ParameterExpression> parameterExpressions, Expression previousBody)
-        : base (declaringType, isStatic, parameterExpressions)
+        : base(declaringType, isStatic, parameterExpressions)
     {
-      ArgumentUtility.CheckNotNull (nameof(previousBody), previousBody);
+      ArgumentUtility.CheckNotNull(nameof(previousBody), previousBody);
 
       _previousBody = previousBody;
     }
@@ -45,16 +45,16 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
 
     public Expression InvokePreviousBodyWithArguments (params Expression[] arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return InvokePreviousBodyWithArguments ((IEnumerable<Expression>) arguments);
+      return InvokePreviousBodyWithArguments((IEnumerable<Expression>)arguments);
     }
 
     public Expression InvokePreviousBodyWithArguments (IEnumerable<Expression> arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return BodyContextUtility.ReplaceParameters (Parameters, _previousBody, arguments);
+      return BodyContextUtility.ReplaceParameters(Parameters, _previousBody, arguments);
     }
   }
 }

@@ -28,33 +28,33 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly IPropertyBuilder _propertyBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public PropertyBuilderDecorator (IPropertyBuilder propertyBuilder, IEmittableOperandProvider emittableOperandProvider)
-        : base (propertyBuilder, emittableOperandProvider)
+        : base(propertyBuilder, emittableOperandProvider)
     {
       _propertyBuilder = propertyBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IPropertyBuilder DecoratedPropertyBuilder
     {
       get { return _propertyBuilder; }
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetGetMethod (IMethodBuilder getMethodBuilder)
     {
-      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator> (nameof(getMethodBuilder), getMethodBuilder);
+      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator>(nameof(getMethodBuilder), getMethodBuilder);
 
-      _propertyBuilder.SetGetMethod (decorator.DecoratedMethodBuilder);
+      _propertyBuilder.SetGetMethod(decorator.DecoratedMethodBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetSetMethod (IMethodBuilder setMethodBuilder)
     {
-      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator> (nameof(setMethodBuilder), setMethodBuilder);
+      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator>(nameof(setMethodBuilder), setMethodBuilder);
 
-      _propertyBuilder.SetSetMethod (decorator.DecoratedMethodBuilder);
+      _propertyBuilder.SetSetMethod(decorator.DecoratedMethodBuilder);
     }
   }
 }

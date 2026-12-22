@@ -38,21 +38,21 @@ namespace System.Linq.Expressions.Compiler {
         private readonly Stack<BoundConstants> _constants = new Stack<BoundConstants>();
         private bool _inQuote;
 
-        internal static AnalyzedTree Bind(LambdaExpression lambda) {
+        internal static AnalyzedTree Bind (LambdaExpression lambda) {
             var binder = new VariableBinder();
             binder.Visit(lambda);
             return binder._tree;
         }
 
-        private VariableBinder() {
+        private VariableBinder () {
         }
 
-        protected internal override Expression VisitConstant(ConstantExpression node) {
+        protected internal override Expression VisitConstant (ConstantExpression node) {
             // If we're in Quote, we can ignore constants completely
             if (_inQuote) {
                 return node;
             }
-            
+
             // Constants that can be emitted into IL don't need to be stored on
             // the delegate
             if (ILGen.CanEmitConstant(node.Value, node.Type)) {
@@ -63,7 +63,7 @@ namespace System.Linq.Expressions.Compiler {
             return node;
         }
 
-        protected internal override Expression VisitUnary(UnaryExpression node) {
+        protected internal override Expression VisitUnary (UnaryExpression node) {
             if (node.NodeType == ExpressionType.Quote) {
                 bool savedInQuote = _inQuote;
                 _inQuote = true;
@@ -75,7 +75,7 @@ namespace System.Linq.Expressions.Compiler {
             return node;
         }
 
-        protected internal override Expression VisitLambda(LambdaExpression node) {
+        protected internal override Expression VisitLambda (LambdaExpression node) {
             _scopes.Push(_tree.Scopes[node] = new CompilerScope(node, true));
             _constants.Push(_tree.Constants[node] = new BoundConstants());
             Visit(MergeScopes(node));
@@ -84,7 +84,7 @@ namespace System.Linq.Expressions.Compiler {
             return node;
         }
 
-        protected internal override Expression VisitInvocation(InvocationExpression node) {
+        protected internal override Expression VisitInvocation (InvocationExpression node) {
             LambdaExpression lambda = node.LambdaOperand;
 
             // optimization: inline code for literal lambda's directly
@@ -101,7 +101,7 @@ namespace System.Linq.Expressions.Compiler {
             return base.VisitInvocation(node);
         }
 
-        protected internal override Expression VisitBlock(BlockExpression node) {
+        protected internal override Expression VisitBlock (BlockExpression node) {
             if (node.Variables.Count == 0) {
                 Visit(node.Expressions);
                 return node;
@@ -112,7 +112,7 @@ namespace System.Linq.Expressions.Compiler {
             return node;
         }
 
-        protected override CatchBlock VisitCatchBlock(CatchBlock node) {
+        protected override CatchBlock VisitCatchBlock (CatchBlock node) {
             if (node.Variable == null) {
                 Visit(node.Body);
                 return node;
@@ -126,7 +126,7 @@ namespace System.Linq.Expressions.Compiler {
         // If the immediate child is another scope, merge it into this one
         // This is an optimization to save environment allocations and
         // array accesses.
-        private ReadOnlyCollection<Expression> MergeScopes(Expression node) {
+        private ReadOnlyCollection<Expression> MergeScopes (Expression node) {
             ReadOnlyCollection<Expression> body;
             var lambda = node as LambdaExpression;
             if (lambda != null) {
@@ -167,7 +167,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        protected internal override Expression VisitParameter(ParameterExpression node) {
+        protected internal override Expression VisitParameter (ParameterExpression node) {
             Reference(node, VariableStorageKind.Local);
 
             //
@@ -199,7 +199,7 @@ namespace System.Linq.Expressions.Compiler {
             return node;
         }
 
-        protected internal override Expression VisitRuntimeVariables(RuntimeVariablesExpression node) {
+        protected internal override Expression VisitRuntimeVariables (RuntimeVariablesExpression node) {
             foreach (var v in node.Variables) {
                 // Force hoisting of these variables
                 Reference(v, VariableStorageKind.Hoisted);
@@ -207,7 +207,7 @@ namespace System.Linq.Expressions.Compiler {
             return node;
         }
 
-        private void Reference(ParameterExpression node, VariableStorageKind storage) {
+        private void Reference (ParameterExpression node, VariableStorageKind storage) {
             CompilerScope definition = null;
             foreach (CompilerScope scope in _scopes) {
                 if (scope.Definitions.ContainsKey(node)) {

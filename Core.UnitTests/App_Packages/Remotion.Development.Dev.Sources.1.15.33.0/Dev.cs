@@ -62,7 +62,7 @@ namespace Remotion.Development.UnitTesting
     /// </summary>
     public static T Null
     {
-      get { return default (T); }
+      get { return default(T); }
       set { Dev.Null = value; }
     }
   }

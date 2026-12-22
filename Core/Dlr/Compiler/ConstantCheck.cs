@@ -32,7 +32,7 @@ namespace System.Linq.Expressions {
 
     internal static class ConstantCheck {
 
-        internal static bool IsNull(Expression e) {
+        internal static bool IsNull (Expression e) {
             if (e.NodeType == ExpressionType.Constant) {
                 return ((ConstantExpression)e).Value == null;
             }
@@ -48,7 +48,7 @@ namespace System.Linq.Expressions {
         /// The result of this function must be equivalent to IsInst, or
         /// null.
         /// </summary>
-        internal static AnalyzeTypeIsResult AnalyzeTypeIs(TypeBinaryExpression typeIs) {
+        internal static AnalyzeTypeIsResult AnalyzeTypeIs (TypeBinaryExpression typeIs) {
             return AnalyzeTypeIs(typeIs.Expression, typeIs.TypeOperand);
         }
 
@@ -60,7 +60,7 @@ namespace System.Linq.Expressions {
         /// The result of this function must be equivalent to IsInst, or
         /// null.
         /// </summary>
-        private static AnalyzeTypeIsResult AnalyzeTypeIs(Expression operand, Type testType) {
+        private static AnalyzeTypeIsResult AnalyzeTypeIs (Expression operand, Type testType) {
             Type operandType = operand.Type;
 
             // Oddly, we allow void operands

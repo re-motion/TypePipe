@@ -32,17 +32,17 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public TypeInstantiationInfo (Type genericTypeDefinition, IEnumerable<Type> typeArguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(genericTypeDefinition), genericTypeDefinition);
-      ArgumentUtility.CheckNotNull (nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNull(nameof(genericTypeDefinition), genericTypeDefinition);
+      ArgumentUtility.CheckNotNull(nameof(typeArguments), typeArguments);
 
       if (!genericTypeDefinition.IsGenericTypeDefinition)
-        throw new ArgumentException ("Specified type must be a generic type definition.", nameof(genericTypeDefinition));
+        throw new ArgumentException("Specified type must be a generic type definition.", nameof(genericTypeDefinition));
 
       _genericTypeDefinition = genericTypeDefinition;
       _typeArguments = typeArguments.ToList().AsReadOnly();
 
       if (genericTypeDefinition.GetGenericArguments().Length != _typeArguments.Count)
-        throw new ArgumentException (
+        throw new ArgumentException(
             "Generic parameter count of the generic type definition does not match the number of supplied type arguments.", nameof(typeArguments));
     }
 
@@ -63,13 +63,13 @@ namespace Remotion.TypePipe.MutableReflection.Generics
         return false;
 
       // ReSharper disable CheckForReferenceEqualityInstead.2
-      return Equals (_genericTypeDefinition, other.GenericTypeDefinition) && _typeArguments.SequenceEqual (other._typeArguments);
+      return Equals(_genericTypeDefinition, other.GenericTypeDefinition) && _typeArguments.SequenceEqual(other._typeArguments);
       // ReSharper restore CheckForReferenceEqualityInstead.2
     }
 
     public override int GetHashCode ()
     {
-      return _genericTypeDefinition.GetHashCode() ^ EqualityUtility.GetRotatedHashCode (_typeArguments);
+      return _genericTypeDefinition.GetHashCode() ^ EqualityUtility.GetRotatedHashCode(_typeArguments);
     }
   }
 }

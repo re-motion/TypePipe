@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
   {
     private readonly ITypeBuilder _enclosingTypeBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public MutableNestedTypeCodeGenerator (
         ITypeBuilder enclosingTypeBuilder,
         MutableType mutableType,
@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
         IEmittableOperandProvider emittableOperandProvider,
         IMemberEmitter memberEmitter,
         IInitializationBuilder initializationBuilder)
-        : base (
+        : base(
             mutableType,
             nestedTypeCodeGeneratorFactory,
             codeGenerator,
@@ -45,15 +45,15 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
             memberEmitter,
             initializationBuilder)
     {
-      ArgumentUtility.CheckNotNull (nameof(enclosingTypeBuilder), enclosingTypeBuilder);
+      ArgumentUtility.CheckNotNull(nameof(enclosingTypeBuilder), enclosingTypeBuilder);
 
       _enclosingTypeBuilder = enclosingTypeBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected override ITypeBuilder DefineType (IReflectionEmitCodeGenerator codeGenerator, IEmittableOperandProvider emittableOperandProvider)
     {
-      return _enclosingTypeBuilder.DefineNestedType (MutableType.Name, MutableType.Attributes);
+      return _enclosingTypeBuilder.DefineNestedType(MutableType.Name, MutableType.Attributes);
     }
   }
 }

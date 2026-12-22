@@ -37,16 +37,16 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
     private readonly IReadOnlyCollection<MethodInfo> _methods;
 
     public DelegateTypePlaceholder (Type returnType, IEnumerable<Type> parameterTypes)
-        : base ("DelegateTypePlaceholder", null, c_delegateTypeAttributes, null, EmptyTypes)
+        : base("DelegateTypePlaceholder", null, c_delegateTypeAttributes, null, EmptyTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(returnType), returnType);
-      ArgumentUtility.CheckNotNull (nameof(parameterTypes), parameterTypes);
+      ArgumentUtility.CheckNotNull(nameof(returnType), returnType);
+      ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
 
-      SetBaseType (typeof (MulticastDelegate));
+      SetBaseType(typeof(MulticastDelegate));
 
       _returnType = returnType;
       _parameterTypes = parameterTypes.ToList().AsReadOnly();
-      _methods = CreateMethods (returnType, _parameterTypes).ToList().AsReadOnly();
+      _methods = CreateMethods(returnType, _parameterTypes).ToList().AsReadOnly();
     }
 
     public Type ReturnType
@@ -65,34 +65,34 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
       // This is OK because the only purpose of this class is to be a placeholder within the LambdaCompiler, which only queries for the 'Invoke' method.
 
       var attributes = MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.NewSlot | MethodAttributes.HideBySig;
-      var parameters = parameterTypes.Select (t => new ParameterDeclaration (t));
+      var parameters = parameterTypes.Select(t => new ParameterDeclaration(t));
 
-      yield return new MethodOnCustomType (this, "Invoke", attributes, EmptyTypes, returnType, parameters);
+      yield return new MethodOnCustomType(this, "Invoke", attributes, EmptyTypes, returnType, parameters);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      throw new NotSupportedException ("Method GetCustomAttributeData is not supported.");
+      throw new NotSupportedException("Method GetCustomAttributeData is not supported.");
     }
 
     public override IEnumerable<Type> GetAllNestedTypes ()
     {
-      throw new NotSupportedException ("Method GetAllNestedTypes is not supported.");
+      throw new NotSupportedException("Method GetAllNestedTypes is not supported.");
     }
 
     public override IEnumerable<Type> GetAllInterfaces ()
     {
-      throw new NotSupportedException ("Method GetAllInterfaces is not supported.");
+      throw new NotSupportedException("Method GetAllInterfaces is not supported.");
     }
 
     public override IEnumerable<FieldInfo> GetAllFields ()
     {
-      throw new NotSupportedException ("Method GetAllFields is not supported.");
+      throw new NotSupportedException("Method GetAllFields is not supported.");
     }
 
     public override IEnumerable<ConstructorInfo> GetAllConstructors ()
     {
-      throw new NotSupportedException ("Method GetAllConstructors is not supported.");
+      throw new NotSupportedException("Method GetAllConstructors is not supported.");
     }
 
     public override IEnumerable<MethodInfo> GetAllMethods ()
@@ -102,12 +102,12 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
 
     public override IEnumerable<PropertyInfo> GetAllProperties ()
     {
-      throw new NotSupportedException ("Method GetAllProperties is not supported.");
+      throw new NotSupportedException("Method GetAllProperties is not supported.");
     }
 
     public override IEnumerable<EventInfo> GetAllEvents ()
     {
-      throw new NotSupportedException ("Method GetAllEvents is not supported.");
+      throw new NotSupportedException("Method GetAllEvents is not supported.");
     }
   }
 }

@@ -31,84 +31,84 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
     public override void SetUp ()
     {
-      base.SetUp ();
+      base.SetUp();
 
-      _invokeLambda = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.InvokeLambda (7));
-      _returnLambda = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.ReturnLambda (7));
+      _invokeLambda = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.InvokeLambda(7));
+      _returnLambda = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.ReturnLambda(7));
     }
 
     [Test]
     public void InvokeLambda ()
     {
-      var type = AssembleType<DomainType> (
-          p => p.GetOrAddOverride (_invokeLambda)
-                .SetBody (ctx => Expression.Invoke (Expression.Lambda (Expression.Add (Expression.Field (ctx.This, "Field"), ctx.PreviousBody)))));
+      var type = AssembleType<DomainType>(
+          p => p.GetOrAddOverride(_invokeLambda)
+                .SetBody(ctx => Expression.Invoke(Expression.Lambda(Expression.Add(Expression.Field(ctx.This, "Field"), ctx.PreviousBody)))));
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      var result = instance.InvokeLambda (3);
+      var instance = (DomainType)Activator.CreateInstance(type);
+      var result = instance.InvokeLambda(3);
 
-      Assert.That (result, Is.EqualTo (5));
+      Assert.That(result, Is.EqualTo(5));
     }
 
     [Test]
     public void ReturnLambda_NoClosure ()
     {
-      var type = AssembleType<DomainType> (
-          p => p.GetOrAddOverride (_returnLambda).SetBody (ctx => Expression.Lambda (Expression.Field (ctx.This, "Field"))));
+      var type = AssembleType<DomainType>(
+          p => p.GetOrAddOverride(_returnLambda).SetBody(ctx => Expression.Lambda(Expression.Field(ctx.This, "Field"))));
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      var lambda = instance.ReturnLambda (-7);
+      var instance = (DomainType)Activator.CreateInstance(type);
+      var lambda = instance.ReturnLambda(-7);
       var result = lambda();
 
-      Assert.That (result, Is.EqualTo (1));
+      Assert.That(result, Is.EqualTo(1));
     }
 
     [Test]
     public void ReturnLambda_StaticClosure ()
     {
-      var type = AssembleType<DomainType> (p => p.GetOrAddOverride (_returnLambda).SetBody (ctx => Expression.Lambda (ctx.Parameters[0])));
+      var type = AssembleType<DomainType>(p => p.GetOrAddOverride(_returnLambda).SetBody(ctx => Expression.Lambda(ctx.Parameters[0])));
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      var lambda = instance.ReturnLambda (7);
+      var instance = (DomainType)Activator.CreateInstance(type);
+      var lambda = instance.ReturnLambda(7);
       var result = lambda();
 
-      Assert.That (result, Is.EqualTo (7));
+      Assert.That(result, Is.EqualTo(7));
     }
 
     [Test]
     public void ReturnLambda_InstanceClosure ()
     {
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var method = proxyType.GetOrAddOverride (_returnLambda);
-            var variable = Expression.Variable (typeof (int));
-            method.SetBody (
-                ctx => Expression.Block (
+            var method = proxyType.GetOrAddOverride(_returnLambda);
+            var variable = Expression.Variable(typeof(int));
+            method.SetBody(
+                ctx => Expression.Block(
                     new[] { variable },
-                    Expression.Assign (variable, Expression.Constant (2)),
-                    Expression.Lambda (Expression.Add (variable, Expression.Add (Expression.Field (ctx.This, "Field"), ctx.Parameters[0])))));
+                    Expression.Assign(variable, Expression.Constant(2)),
+                    Expression.Lambda(Expression.Add(variable, Expression.Add(Expression.Field(ctx.This, "Field"), ctx.Parameters[0])))));
           });
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      var lambda = instance.ReturnLambda (7);
+      var instance = (DomainType)Activator.CreateInstance(type);
+      var lambda = instance.ReturnLambda(7);
       var result = lambda();
 
-      Assert.That (result, Is.EqualTo (10));
+      Assert.That(result, Is.EqualTo(10));
     }
 
     [Test]
     public void ReturnLambda_InstanceClosure_BaseCall ()
     {
-      var type = AssembleType<DomainType> (
-          p => p.GetOrAddOverride (_returnLambda)
-                .SetBody (ctx => Expression.Lambda (Expression.Add (Expression.Field (ctx.This, "Field"), Expression.Invoke (ctx.PreviousBody)))));
+      var type = AssembleType<DomainType>(
+          p => p.GetOrAddOverride(_returnLambda)
+                .SetBody(ctx => Expression.Lambda(Expression.Add(Expression.Field(ctx.This, "Field"), Expression.Invoke(ctx.PreviousBody)))));
 
-      var instance = (DomainType) Activator.CreateInstance (type);
-      var lambda = instance.ReturnLambda (3);
+      var instance = (DomainType)Activator.CreateInstance(type);
+      var lambda = instance.ReturnLambda(3);
       var result = lambda();
 
-      Assert.That (result, Is.EqualTo (5));
+      Assert.That(result, Is.EqualTo(5));
     }
 
     public class DomainType

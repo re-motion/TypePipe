@@ -30,10 +30,10 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     private readonly FieldInfo _field;
 
     public FieldOnTypeInstantiation (TypeInstantiation declaringType, FieldInfo field)
-        : base (
+        : base(
             declaringType,
-            ArgumentUtility.CheckNotNull (nameof(field), field).Name,
-            ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType).SubstituteGenericParameters (field.FieldType),
+            ArgumentUtility.CheckNotNull(nameof(field), field).Name,
+            ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType).SubstituteGenericParameters(field.FieldType),
             field.Attributes)
     {
       _field = field;
@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (_field);
+      return TypePipeCustomAttributeData.GetCustomAttributes(_field);
     }
   }
 }

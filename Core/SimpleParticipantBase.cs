@@ -36,7 +36,7 @@ namespace Remotion.TypePipe
     }
 
     public abstract void Participate (object id, IProxyTypeAssemblyContext proxyTypeAssemblyContext);
-    
+
     public virtual object GetAdditionalTypeID (Type additionalType)
     {
       return null; // Does nothing.

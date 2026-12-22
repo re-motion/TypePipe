@@ -36,137 +36,137 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     [SetUp]
     public void SetUp ()
     {
-      _mutableType = MutableTypeObjectMother.Create (typeof (DomainType));
+      _mutableType = MutableTypeObjectMother.Create(typeof(DomainType));
 
-      _existingInterfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IExistingInterface obj) => obj.MethodOnExistingInterface());
-      _addedInterfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IAddedInterface obj) => obj.MethodOnAddedInterface());
-      _otherAddedInterfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IOtherAddedInterface obj) => obj.MethodOnOtherAddedInterface());
+      _existingInterfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IExistingInterface obj) => obj.MethodOnExistingInterface());
+      _addedInterfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IAddedInterface obj) => obj.MethodOnAddedInterface());
+      _otherAddedInterfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IOtherAddedInterface obj) => obj.MethodOnOtherAddedInterface());
     }
 
     [Test]
     public void ExistingInterface_ExistingMethod ()
     {
-      var implementation = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.MethodOnExistingInterface());
+      var implementation = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.MethodOnExistingInterface());
 
-      CheckGetInterfaceMap (_mutableType, _existingInterfaceMethod, implementation);
+      CheckGetInterfaceMap(_mutableType, _existingInterfaceMethod, implementation);
     }
 
     [Test]
     public void ExistingInterface_AddedMethod ()
     {
       // Although we add a method that could be used as an implementation (no override!), the existing base implementation is returned.
-      AddSimiliarMethod (_mutableType, _existingInterfaceMethod);
-      var implementationOnBase = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.MethodOnExistingInterface());
+      AddSimiliarMethod(_mutableType, _existingInterfaceMethod);
+      var implementationOnBase = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.MethodOnExistingInterface());
 
-      CheckGetInterfaceMap (_mutableType, _existingInterfaceMethod, implementationOnBase);
+      CheckGetInterfaceMap(_mutableType, _existingInterfaceMethod, implementationOnBase);
     }
 
     [Test]
     public void ExistingInterface_AddedMethod_ReImplementation ()
     {
-      _mutableType.AddInterface (typeof (IExistingInterface));
-      var implementation = AddSimiliarMethod (_mutableType, _existingInterfaceMethod);
+      _mutableType.AddInterface(typeof(IExistingInterface));
+      var implementation = AddSimiliarMethod(_mutableType, _existingInterfaceMethod);
 
-      CheckGetInterfaceMap (_mutableType, _existingInterfaceMethod, implementation);
+      CheckGetInterfaceMap(_mutableType, _existingInterfaceMethod, implementation);
     }
 
     [Test]
     public void ExistingInterface_AddedMethod_Override ()
     {
-      var implementation = AddSimiliarMethod (_mutableType, _existingInterfaceMethod, vtableLayout: MethodAttributes.ReuseSlot);
+      var implementation = AddSimiliarMethod(_mutableType, _existingInterfaceMethod, vtableLayout: MethodAttributes.ReuseSlot);
 
-      CheckGetInterfaceMap (_mutableType, _existingInterfaceMethod, implementation);
+      CheckGetInterfaceMap(_mutableType, _existingInterfaceMethod, implementation);
     }
 
     [Test]
     public void ExistingInterface_ExistingMethod_Explicit ()
     {
-      var implementation = GetExplicitImplementation (typeof (OtherDomainType), _existingInterfaceMethod);
-      var proxyType = MutableTypeObjectMother.Create (typeof (OtherDomainType));
+      var implementation = GetExplicitImplementation(typeof(OtherDomainType), _existingInterfaceMethod);
+      var proxyType = MutableTypeObjectMother.Create(typeof(OtherDomainType));
 
-      CheckGetInterfaceMap (proxyType, _existingInterfaceMethod, implementation);
+      CheckGetInterfaceMap(proxyType, _existingInterfaceMethod, implementation);
     }
 
     [Test]
     public void ExistingInterface_ExistingMethod_ExplicitReplacesImplicit ()
     {
-      CheckGetInterfaceMap (_mutableType, _existingInterfaceMethod, _mutableType.GetMethod ("MethodOnExistingInterface"));
-      var implementation = _mutableType.AddMethod (
-          "UnrelatedMethod", MethodAttributes.Virtual, typeof (void), ParameterDeclaration.None, ctx => Expression.Empty());
-      implementation.AddExplicitBaseDefinition (_existingInterfaceMethod);
+      CheckGetInterfaceMap(_mutableType, _existingInterfaceMethod, _mutableType.GetMethod("MethodOnExistingInterface"));
+      var implementation = _mutableType.AddMethod(
+          "UnrelatedMethod", MethodAttributes.Virtual, typeof(void), ParameterDeclaration.None, ctx => Expression.Empty());
+      implementation.AddExplicitBaseDefinition(_existingInterfaceMethod);
 
-      CheckGetInterfaceMap (_mutableType, _existingInterfaceMethod, implementation);
+      CheckGetInterfaceMap(_mutableType, _existingInterfaceMethod, implementation);
     }
 
     [Test]
     public void ExistingInterface_AddedMethod_Explicit ()
     {
-      var implementation = AddSimiliarMethod (_mutableType, _existingInterfaceMethod, methodName: "ExplicitImplementation");
-      implementation.AddExplicitBaseDefinition (_existingInterfaceMethod);
+      var implementation = AddSimiliarMethod(_mutableType, _existingInterfaceMethod, methodName: "ExplicitImplementation");
+      implementation.AddExplicitBaseDefinition(_existingInterfaceMethod);
 
-      CheckGetInterfaceMap (_mutableType, _existingInterfaceMethod, implementation);
+      CheckGetInterfaceMap(_mutableType, _existingInterfaceMethod, implementation);
     }
 
     [Test]
     public void AddedInterface_ExistingMethod ()
     {
-      var proxyType = MutableTypeObjectMother.Create (typeof (OtherDomainType));
-      proxyType.AddInterface (typeof (IAddedInterface));
-      var implementation = proxyType.GetMethod ("MethodOnAddedInterface");
+      var proxyType = MutableTypeObjectMother.Create(typeof(OtherDomainType));
+      proxyType.AddInterface(typeof(IAddedInterface));
+      var implementation = proxyType.GetMethod("MethodOnAddedInterface");
 
-      CheckGetInterfaceMap (proxyType, _addedInterfaceMethod, implementation);
+      CheckGetInterfaceMap(proxyType, _addedInterfaceMethod, implementation);
     }
 
     [Test]
     public void AddedInterface_AddedMethod ()
     {
-      _mutableType.AddInterface (typeof (IAddedInterface));
-      var implementation = AddSimiliarMethod (_mutableType, _addedInterfaceMethod);
+      _mutableType.AddInterface(typeof(IAddedInterface));
+      var implementation = AddSimiliarMethod(_mutableType, _addedInterfaceMethod);
 
-      CheckGetInterfaceMap (_mutableType, _addedInterfaceMethod, implementation);
+      CheckGetInterfaceMap(_mutableType, _addedInterfaceMethod, implementation);
     }
 
     [Test]
     public void AddInterface_ExistingMethod_ShadowedByAddedMethod ()
     {
-      _mutableType.AddInterface (typeof (IOtherAddedInterface));
-      var implementationOnBase = _mutableType.GetMethod ("MethodOnOtherAddedInterface");
-      CheckGetInterfaceMap (_mutableType, _otherAddedInterfaceMethod, implementationOnBase);
+      _mutableType.AddInterface(typeof(IOtherAddedInterface));
+      var implementationOnBase = _mutableType.GetMethod("MethodOnOtherAddedInterface");
+      CheckGetInterfaceMap(_mutableType, _otherAddedInterfaceMethod, implementationOnBase);
 
-      var shadowingImplementation = AddSimiliarMethod (_mutableType, _otherAddedInterfaceMethod);
+      var shadowingImplementation = AddSimiliarMethod(_mutableType, _otherAddedInterfaceMethod);
 
-      CheckGetInterfaceMap (_mutableType, _otherAddedInterfaceMethod, shadowingImplementation);
+      CheckGetInterfaceMap(_mutableType, _otherAddedInterfaceMethod, shadowingImplementation);
     }
 
     [Test]
     public void AddedInterface_AddedMethod_Explicit ()
     {
-      _mutableType.AddInterface (typeof (IAddedInterface));
-      var implementation = AddSimiliarMethod (_mutableType, _addedInterfaceMethod, methodName: "ExplicitImplementation");
-      implementation.AddExplicitBaseDefinition (_addedInterfaceMethod);
+      _mutableType.AddInterface(typeof(IAddedInterface));
+      var implementation = AddSimiliarMethod(_mutableType, _addedInterfaceMethod, methodName: "ExplicitImplementation");
+      implementation.AddExplicitBaseDefinition(_addedInterfaceMethod);
 
-      CheckGetInterfaceMap (_mutableType, _addedInterfaceMethod, implementation);
+      CheckGetInterfaceMap(_mutableType, _addedInterfaceMethod, implementation);
     }
 
     [Test]
     public void AddedInterface_NotImplemented ()
     {
-      _mutableType.AddInterface (typeof (IAddedInterface));
-      Assert.That (
-          () => _mutableType.GetInterfaceMap (typeof (IAddedInterface)),
+      _mutableType.AddInterface(typeof(IAddedInterface));
+      Assert.That(
+          () => _mutableType.GetInterfaceMap(typeof(IAddedInterface)),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "The added interface 'IAddedInterface' is not fully implemented. The following methods have no implementation: 'MethodOnAddedInterface'."));
     }
 
     [Test]
     public void AddedInterface_NotImplemented_Candidates ()
     {
-      _mutableType.AddInterface (typeof (IImplementationCandidates));
-      Assert.That (
-          () => _mutableType.GetInterfaceMap (typeof (IImplementationCandidates)),
+      _mutableType.AddInterface(typeof(IImplementationCandidates));
+      Assert.That(
+          () => _mutableType.GetInterfaceMap(typeof(IImplementationCandidates)),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "The added interface 'IImplementationCandidates' is not fully implemented. The following methods have no implementation: "
                   + "'NonPublicMethod', 'NonVirtualMethod', 'StaticMethod'."));
     }
@@ -174,37 +174,37 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     private void CheckGetInterfaceMap (MutableType mutableType, MethodInfo interfaceMethod, MethodInfo expectedImplementationMethod)
     {
       var interfaceType = interfaceMethod.DeclaringType;
-      Assertion.IsNotNull (interfaceType);
-      Assert.That (interfaceType.IsInterface, Is.True);
+      Assertion.IsNotNull(interfaceType);
+      Assert.That(interfaceType.IsInterface, Is.True);
 
-      var mapping = mutableType.GetInterfaceMap (interfaceType);
+      var mapping = mutableType.GetInterfaceMap(interfaceType);
 
-      Assert.That (mapping.InterfaceType, Is.SameAs (interfaceType));
-      Assert.That (mapping.TargetType, Is.SameAs (mutableType));
-      var interfaceMethodIndex = Array.IndexOf (mapping.InterfaceMethods, interfaceMethod);
-      var targetMethodIndex = Array.IndexOf (mapping.TargetMethods, expectedImplementationMethod);
-      Assert.That (targetMethodIndex, Is.EqualTo (interfaceMethodIndex).And.Not.EqualTo (-1));
+      Assert.That(mapping.InterfaceType, Is.SameAs(interfaceType));
+      Assert.That(mapping.TargetType, Is.SameAs(mutableType));
+      var interfaceMethodIndex = Array.IndexOf(mapping.InterfaceMethods, interfaceMethod);
+      var targetMethodIndex = Array.IndexOf(mapping.TargetMethods, expectedImplementationMethod);
+      Assert.That(targetMethodIndex, Is.EqualTo(interfaceMethodIndex).And.Not.EqualTo(-1));
     }
 
     private MutableMethodInfo AddSimiliarMethod (
         MutableType mutableType, MethodInfo template, string methodName = null, MethodAttributes vtableLayout = MethodAttributes.NewSlot)
     {
-      var methodDeclaration = MethodDeclaration.CreateEquivalent (template);
-      return mutableType.AddMethod (
+      var methodDeclaration = MethodDeclaration.CreateEquivalent(template);
+      return mutableType.AddMethod(
           methodName ?? template.Name,
           MethodAttributes.Public | MethodAttributes.Virtual | vtableLayout,
           methodDeclaration,
-          ctx => Expression.Default (template.ReturnType));
+          ctx => Expression.Default(template.ReturnType));
     }
 
     private MethodInfo GetExplicitImplementation (Type implementationType, MethodInfo interfaceMethod)
     {
-      Assertion.IsNotNull (interfaceMethod.DeclaringType);
-      var interfaceFullName = interfaceMethod.DeclaringType.FullName.Replace ('+', '.');
-      var explicitMethodName = string.Format ("{0}.{1}", interfaceFullName, interfaceMethod.Name);
+      Assertion.IsNotNull(interfaceMethod.DeclaringType);
+      var interfaceFullName = interfaceMethod.DeclaringType.FullName.Replace('+', '.');
+      var explicitMethodName = string.Format("{0}.{1}", interfaceFullName, interfaceMethod.Name);
       var bindingFlags = BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly;
-      var explicitImplementation = implementationType.GetMethod (explicitMethodName, bindingFlags);
-      Assertion.IsNotNull (explicitImplementation);
+      var explicitImplementation = implementationType.GetMethod(explicitMethodName, bindingFlags);
+      Assertion.IsNotNull(explicitImplementation);
 
       return explicitImplementation;
     }

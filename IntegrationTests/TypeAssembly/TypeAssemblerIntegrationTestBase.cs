@@ -33,34 +33,34 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
     protected Type AssembleType<T> (params Action<MutableType>[] participantActions)
     {
-      var actions = participantActions.Select (a => (Action<IProxyTypeAssemblyContext>) (ctx => a (ctx.ProxyType))).ToArray();
-      return AssembleType (typeof (T), actions);
+      var actions = participantActions.Select(a => (Action<IProxyTypeAssemblyContext>)(ctx => a(ctx.ProxyType))).ToArray();
+      return AssembleType(typeof(T), actions);
     }
 
     protected Type AssembleType<T> (params Action<IProxyTypeAssemblyContext>[] participantActions)
     {
-      return AssembleType (typeof (T), participantActions);
+      return AssembleType(typeof(T), participantActions);
     }
 
     protected Type AssembleType (Type requestedType, params Action<IProxyTypeAssemblyContext>[] participantActions)
     {
-      var participants = participantActions.Select (CreateParticipant).ToArray();
-      var pipeline = CreatePipeline (participants);
+      var participants = participantActions.Select(CreateParticipant).ToArray();
+      var pipeline = CreatePipeline(participants);
 
-      return pipeline.ReflectionService.GetAssembledType (requestedType);
+      return pipeline.ReflectionService.GetAssembledType(requestedType);
     }
 
     protected MethodInfo GetDeclaredMethod (Type type, string name)
     {
-      var method = type.GetMethod (name, c_allDeclared);
-      Assert.That (method, Is.Not.Null);
+      var method = type.GetMethod(name, c_allDeclared);
+      Assert.That(method, Is.Not.Null);
       return method;
     }
 
     protected MethodInfo GetDeclaredExplicitOverrideMethod (Type type, MethodInfo overriddenMethod)
     {
-      var method = type.GetMethod (MethodOverrideUtility.GetNameForExplicitOverride (overriddenMethod), c_allDeclared);
-      Assert.That (method, Is.Not.Null);
+      var method = type.GetMethod(MethodOverrideUtility.GetNameForExplicitOverride(overriddenMethod), c_allDeclared);
+      Assert.That(method, Is.Not.Null);
       return method;
     }
 
@@ -70,9 +70,9 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
         MethodAttributes adjustedAttributes,
         Func<MethodBodyCreationContext, Expression> bodyProvider = null)
     {
-      bodyProvider = bodyProvider ?? (ctx => Expression.Default (template.ReturnType));
-      var methodDeclaration = MethodDeclaration.CreateEquivalent (template);
-      return mutableType.AddMethod (template.Name, adjustedAttributes, methodDeclaration, bodyProvider);
+      bodyProvider = bodyProvider ?? (ctx => Expression.Default(template.ReturnType));
+      var methodDeclaration = MethodDeclaration.CreateEquivalent(template);
+      return mutableType.AddMethod(template.Name, adjustedAttributes, methodDeclaration, bodyProvider);
     }
   }
 }

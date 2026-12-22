@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// be displayed on the language code's stack. Otherwise, false.
         /// </returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
-        public static bool IsInternalFrame(MethodBase mb) {
+        public static bool IsInternalFrame (MethodBase mb) {
             //All the dynamic methods created for DLR rules have a special name.
             //We also check if the method has a different type than the known
             //non-static method. If it does, it is a dynamic method.

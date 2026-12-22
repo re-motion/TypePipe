@@ -73,7 +73,7 @@ namespace System.Linq.Expressions.Compiler {
         // A virtual variable for accessing this locals array
         internal readonly ParameterExpression SelfVariable;
 
-        internal HoistedLocals(HoistedLocals parent, ReadOnlyCollection<ParameterExpression> vars) {
+        internal HoistedLocals (HoistedLocals parent, ReadOnlyCollection<ParameterExpression> vars) {
 
             if (parent != null) {
                 // Add the parent locals array as the 0th element in the array
@@ -95,7 +95,7 @@ namespace System.Linq.Expressions.Compiler {
             get { return Parent != null ? Parent.SelfVariable : null; }
         }
 
-        internal static object[] GetParent(object[] locals) {
+        internal static object[] GetParent (object[] locals) {
             return ((System.Runtime.CompilerServices.StrongBox<object[]>)locals[0]).Value;
         }
     }

@@ -36,39 +36,39 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Expressions
     {
       _type = ReflectionObjectMother.GetSomeType();
 
-      _expressionPartialMock = new Mock<CodeGenerationExpressionBase> (_type) { CallBase = true };
+      _expressionPartialMock = new Mock<CodeGenerationExpressionBase>(_type) { CallBase = true };
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_expressionPartialMock.Object.Type, Is.SameAs (_type));
+      Assert.That(_expressionPartialMock.Object.Type, Is.SameAs(_type));
     }
 
     [Test]
     public void Accept_PrimitiveTypePipeExpressionVisitor ()
     {
-      var expressionVisitorMock = new Mock<IPrimitiveTypePipeExpressionVisitor> (MockBehavior.Strict);
+      var expressionVisitorMock = new Mock<IPrimitiveTypePipeExpressionVisitor>(MockBehavior.Strict);
       var fakeExpression = ExpressionTreeObjectMother.GetSomeExpression();
-      expressionVisitorMock.Setup (mock => mock.VisitExtension (_expressionPartialMock.Object)).Returns (fakeExpression).Verifiable();
+      expressionVisitorMock.Setup(mock => mock.VisitExtension(_expressionPartialMock.Object)).Returns(fakeExpression).Verifiable();
 
-      var result = _expressionPartialMock.Object.Accept (expressionVisitorMock.Object);
+      var result = _expressionPartialMock.Object.Accept(expressionVisitorMock.Object);
 
       _expressionPartialMock.Verify();
-      Assert.That (result, Is.SameAs (fakeExpression));
+      Assert.That(result, Is.SameAs(fakeExpression));
     }
 
     [Test]
     public void Accept_CodeGenerationExpressionVisitor ()
     {
-      var expressionVisitorMock = new Mock<ICodeGenerationExpressionVisitor> (MockBehavior.Strict);
+      var expressionVisitorMock = new Mock<ICodeGenerationExpressionVisitor>(MockBehavior.Strict);
       var fakeExpression = ExpressionTreeObjectMother.GetSomeExpression();
-      _expressionPartialMock.Setup (mock => mock.Accept (expressionVisitorMock.Object)).Returns (fakeExpression).Verifiable();
+      _expressionPartialMock.Setup(mock => mock.Accept(expressionVisitorMock.Object)).Returns(fakeExpression).Verifiable();
 
-      var result = _expressionPartialMock.Object.Accept (expressionVisitorMock.Object);
+      var result = _expressionPartialMock.Object.Accept(expressionVisitorMock.Object);
 
       _expressionPartialMock.Verify();
-      Assert.That (result, Is.SameAs (fakeExpression));
+      Assert.That(result, Is.SameAs(fakeExpression));
     }
   }
 }

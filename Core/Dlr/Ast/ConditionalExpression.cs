@@ -37,12 +37,12 @@ namespace System.Linq.Expressions {
         private readonly Expression _test;
         private readonly Expression _true;
 
-        internal ConditionalExpression(Expression test, Expression ifTrue) {
+        internal ConditionalExpression (Expression test, Expression ifTrue) {
             _test = test;
             _true = ifTrue;
         }
 
-        internal static ConditionalExpression Make(Expression test, Expression ifTrue, Expression ifFalse, Type type) {
+        internal static ConditionalExpression Make (Expression test, Expression ifTrue, Expression ifFalse, Type type) {
             if (ifTrue.Type != type || ifFalse.Type != type) {
                 return new FullConditionalExpressionWithType(test, ifTrue, ifFalse, type);
             } if (ifFalse is DefaultExpression && ifFalse.Type == typeof(void)) {
@@ -88,14 +88,14 @@ namespace System.Linq.Expressions {
             get { return GetFalse(); }
         }
 
-        internal virtual Expression GetFalse() {
+        internal virtual Expression GetFalse () {
             return Expression.Empty();
         }
 
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitConditional(this);
         }
 
@@ -108,7 +108,7 @@ namespace System.Linq.Expressions {
         /// <param name="ifTrue">The <see cref="IfTrue" /> property of the result.</param>
         /// <param name="ifFalse">The <see cref="IfFalse" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public ConditionalExpression Update(Expression test, Expression ifTrue, Expression ifFalse) {
+        public ConditionalExpression Update (Expression test, Expression ifTrue, Expression ifFalse) {
             if (test == Test && ifTrue == IfTrue && ifFalse == IfFalse) {
                 return this;
             }
@@ -119,12 +119,12 @@ namespace System.Linq.Expressions {
     internal class FullConditionalExpression : ConditionalExpression {
         private readonly Expression _false;
 
-        internal FullConditionalExpression(Expression test, Expression ifTrue, Expression ifFalse)
+        internal FullConditionalExpression (Expression test, Expression ifTrue, Expression ifFalse)
             : base(test, ifTrue) {
             _false = ifFalse;
         }
 
-        internal override Expression GetFalse() {
+        internal override Expression GetFalse () {
             return _false;
         }
     }
@@ -132,7 +132,7 @@ namespace System.Linq.Expressions {
     internal class FullConditionalExpressionWithType : FullConditionalExpression {
         private readonly Type _type;
 
-        internal FullConditionalExpressionWithType(Expression test, Expression ifTrue, Expression ifFalse, Type type)
+        internal FullConditionalExpressionWithType (Expression test, Expression ifTrue, Expression ifFalse, Type type)
             : base(test, ifTrue, ifFalse) {
             _type = type;
         }
@@ -153,7 +153,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="ConditionalExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to 
         /// <see cref="F:ExpressionType.Conditional"/> and the <see cref="P:ConditionalExpression.Test"/>, <see cref="P:ConditionalExpression.IfTrue"/>, 
         /// and <see cref="P:ConditionalExpression.IfFalse"/> properties set to the specified values.</returns>
-        public static ConditionalExpression Condition(Expression test, Expression ifTrue, Expression ifFalse) {
+        public static ConditionalExpression Condition (Expression test, Expression ifTrue, Expression ifFalse) {
             RequiresCanRead(test, "test");
             RequiresCanRead(ifTrue, "ifTrue");
             RequiresCanRead(ifFalse, "ifFalse");
@@ -182,7 +182,7 @@ namespace System.Linq.Expressions {
         /// <remarks>This method allows explicitly unifying the result type of the conditional expression in cases where the types of <paramref name="ifTrue"/>
         /// and <paramref name="ifFalse"/> expressions are not equal. Types of both <paramref name="ifTrue"/> and <paramref name="ifFalse"/> must be implicitly
         /// reference assignable to the result type. The <paramref name="type"/> is allowed to be <see cref="System.Void"/>.</remarks>
-        public static ConditionalExpression Condition(Expression test, Expression ifTrue, Expression ifFalse, Type type) {
+        public static ConditionalExpression Condition (Expression test, Expression ifTrue, Expression ifFalse, Type type) {
             RequiresCanRead(test, "test");
             RequiresCanRead(ifTrue, "ifTrue");
             RequiresCanRead(ifFalse, "ifFalse");
@@ -211,7 +211,7 @@ namespace System.Linq.Expressions {
         /// <see cref="F:ExpressionType.Conditional"/> and the <see cref="P:ConditionalExpression.Test"/>, <see cref="P:ConditionalExpression.IfTrue"/>, 
         /// properties set to the specified values. The <see cref="P:ConditionalExpression.IfFalse"/> property is set to default expression and
         /// the type of the resulting <see cref="ConditionalExpression"/> returned by this method is <see cref="System.Void"/>.</returns>
-        public static ConditionalExpression IfThen(Expression test, Expression ifTrue) {
+        public static ConditionalExpression IfThen (Expression test, Expression ifTrue) {
             return Condition(test, ifTrue, Expression.Empty(), typeof(void));
         }
 
@@ -225,7 +225,7 @@ namespace System.Linq.Expressions {
         /// <see cref="F:ExpressionType.Conditional"/> and the <see cref="P:ConditionalExpression.Test"/>, <see cref="P:ConditionalExpression.IfTrue"/>, 
         /// and <see cref="P:ConditionalExpression.IfFalse"/> properties set to the specified values. The type of the resulting <see cref="ConditionalExpression"/>
         /// returned by this method is <see cref="System.Void"/>.</returns>
-        public static ConditionalExpression IfThenElse(Expression test, Expression ifTrue, Expression ifFalse) {
+        public static ConditionalExpression IfThenElse (Expression test, Expression ifTrue, Expression ifFalse) {
             return Condition(test, ifTrue, ifFalse, typeof(void));
         }
     }

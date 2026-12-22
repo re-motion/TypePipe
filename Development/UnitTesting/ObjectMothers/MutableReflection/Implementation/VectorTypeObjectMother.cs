@@ -23,9 +23,9 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
   {
     public static VectorType Create (CustomType elementType = null)
     {
-      elementType = elementType ?? CustomTypeObjectMother.Create (name: "UnspecifiedType");
+      elementType = elementType ?? CustomTypeObjectMother.Create(name: "UnspecifiedType");
 
-      return new VectorType (elementType);
+      return new VectorType(elementType);
     }
   }
 }

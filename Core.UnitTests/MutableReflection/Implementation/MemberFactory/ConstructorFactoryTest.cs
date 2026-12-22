@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       _factory = new ConstructorFactory();
 
-      _mutableType = MutableTypeObjectMother.Create ();
+      _mutableType = MutableTypeObjectMother.Create();
     }
 
     [Test]
@@ -52,35 +52,35 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var parameters =
           new[]
           {
-              ParameterDeclarationObjectMother.Create (typeof (string), "param1"),
-              ParameterDeclarationObjectMother.Create (typeof (int), "param2")
+              ParameterDeclarationObjectMother.Create(typeof(string), "param1"),
+              ParameterDeclarationObjectMother.Create(typeof(int), "param2")
           };
-      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression (typeof (object));
+      var fakeBody = ExpressionTreeObjectMother.GetSomeExpression(typeof(object));
       Func<ConstructorBodyCreationContext, Expression> bodyProvider = ctx =>
       {
-        Assert.That (ctx.This.Type, Is.SameAs (_mutableType));
-        Assert.That (ctx.IsStatic, Is.False);
-        Assert.That (ctx.Parameters.Select (p => p.Type), Is.EqualTo (new[] { typeof (string), typeof (int) }));
-        Assert.That (ctx.Parameters.Select (p => p.Name), Is.EqualTo (new[] { "param1", "param2" }));
+        Assert.That(ctx.This.Type, Is.SameAs(_mutableType));
+        Assert.That(ctx.IsStatic, Is.False);
+        Assert.That(ctx.Parameters.Select(p => p.Type), Is.EqualTo(new[] { typeof(string), typeof(int) }));
+        Assert.That(ctx.Parameters.Select(p => p.Name), Is.EqualTo(new[] { "param1", "param2" }));
 
         return fakeBody;
       };
 
-      var ctor = _factory.CreateConstructor (_mutableType, attributes, parameters.AsOneTime (), bodyProvider);
+      var ctor = _factory.CreateConstructor(_mutableType, attributes, parameters.AsOneTime(), bodyProvider);
 
-      Assert.That (ctor.DeclaringType, Is.SameAs (_mutableType));
-      Assert.That (ctor.Name, Is.EqualTo (".ctor"));
-      Assert.That (ctor.Attributes, Is.EqualTo (attributes | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName));
+      Assert.That(ctor.DeclaringType, Is.SameAs(_mutableType));
+      Assert.That(ctor.Name, Is.EqualTo(".ctor"));
+      Assert.That(ctor.Attributes, Is.EqualTo(attributes | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName));
       var expectedParameterInfos =
           new[]
           {
               new { ParameterType = parameters[0].Type },
               new { ParameterType = parameters[1].Type }
           };
-      var actualParameterInfos = ctor.GetParameters ().Select (pi => new { pi.ParameterType });
-      Assert.That (actualParameterInfos, Is.EqualTo (expectedParameterInfos));
-      var expectedBody = Expression.Block (typeof (void), fakeBody);
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, ctor.Body);
+      var actualParameterInfos = ctor.GetParameters().Select(pi => new { pi.ParameterType });
+      Assert.That(actualParameterInfos, Is.EqualTo(expectedParameterInfos));
+      var expectedBody = Expression.Block(typeof(void), fakeBody);
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, ctor.Body);
     }
 
     [Test]
@@ -89,13 +89,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var attributes = MethodAttributes.Static;
       Func<ConstructorBodyCreationContext, Expression> bodyProvider = ctx =>
       {
-        Assert.That (ctx.IsStatic, Is.True);
-        return Expression.Empty ();
+        Assert.That(ctx.IsStatic, Is.True);
+        return Expression.Empty();
       };
 
-      var ctor = _factory.CreateConstructor (_mutableType, attributes, ParameterDeclaration.None, bodyProvider);
+      var ctor = _factory.CreateConstructor(_mutableType, attributes, ParameterDeclaration.None, bodyProvider);
 
-      Assert.That (ctor.IsStatic, Is.True);
+      Assert.That(ctor.IsStatic, Is.True);
     }
 
     [Test]
@@ -105,47 +105,47 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
           "The following MethodAttributes are not supported for constructors: " +
           "Final, Virtual, CheckAccessOnOverride, Abstract, PinvokeImpl, UnmanagedExport, RequireSecObject.";
       const string paramName = "attributes";
-      Assert.That (() => CreateConstructor (_mutableType, MethodAttributes.Final), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
-      Assert.That (() => CreateConstructor (_mutableType, MethodAttributes.Virtual), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
-      Assert.That (() => CreateConstructor (_mutableType, MethodAttributes.CheckAccessOnOverride), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
-      Assert.That (() => CreateConstructor (_mutableType, MethodAttributes.Abstract), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
-      Assert.That (() => CreateConstructor (_mutableType, MethodAttributes.PinvokeImpl), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
-      Assert.That (() => CreateConstructor (_mutableType, MethodAttributes.UnmanagedExport), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
-      Assert.That (() => CreateConstructor (_mutableType, MethodAttributes.RequireSecObject), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
+      Assert.That(() => CreateConstructor(_mutableType, MethodAttributes.Final), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
+      Assert.That(() => CreateConstructor(_mutableType, MethodAttributes.Virtual), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
+      Assert.That(() => CreateConstructor(_mutableType, MethodAttributes.CheckAccessOnOverride), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
+      Assert.That(() => CreateConstructor(_mutableType, MethodAttributes.Abstract), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
+      Assert.That(() => CreateConstructor(_mutableType, MethodAttributes.PinvokeImpl), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
+      Assert.That(() => CreateConstructor(_mutableType, MethodAttributes.UnmanagedExport), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
+      Assert.That(() => CreateConstructor(_mutableType, MethodAttributes.RequireSecObject), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
     }
 
     [Test]
     public void CreateConstructor_ThrowsIfStaticAndNonEmptyParameters ()
     {
-      Assert.That (
-          () => _factory.CreateConstructor (_mutableType, MethodAttributes.Static, ParameterDeclarationObjectMother.CreateMultiple (1), ctx => null),
+      Assert.That(
+          () => _factory.CreateConstructor(_mutableType, MethodAttributes.Static, ParameterDeclarationObjectMother.CreateMultiple(1), ctx => null),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("A type initializer (static constructor) cannot have parameters.", "parameters"));
+              .With.ArgumentExceptionMessageEqualTo("A type initializer (static constructor) cannot have parameters.", "parameters"));
     }
 
     [Test]
     public void CreateConstructor_ThrowsIfAlreadyExists ()
     {
-      _mutableType.AddConstructor (parameters: ParameterDeclaration.None);
+      _mutableType.AddConstructor(parameters: ParameterDeclaration.None);
 
-      Func<ConstructorBodyCreationContext, Expression> bodyProvider = ctx => Expression.Empty ();
-      Assert.That (
-          () => _factory.CreateConstructor (_mutableType, 0, ParameterDeclarationObjectMother.CreateMultiple (2), bodyProvider),
+      Func<ConstructorBodyCreationContext, Expression> bodyProvider = ctx => Expression.Empty();
+      Assert.That(
+          () => _factory.CreateConstructor(_mutableType, 0, ParameterDeclarationObjectMother.CreateMultiple(2), bodyProvider),
           Throws.Nothing);
 
-      Assert.That (
+      Assert.That(
           () =>
-          _factory.CreateConstructor (_mutableType, MethodAttributes.Static, ParameterDeclaration.None, bodyProvider),
+          _factory.CreateConstructor(_mutableType, MethodAttributes.Static, ParameterDeclaration.None, bodyProvider),
           Throws.Nothing);
 
-      Assert.That (
-          () => _factory.CreateConstructor (_mutableType, 0, ParameterDeclaration.None, bodyProvider),
-          Throws.InvalidOperationException.With.Message.EqualTo ("Constructor with equal signature already exists."));
+      Assert.That(
+          () => _factory.CreateConstructor(_mutableType, 0, ParameterDeclaration.None, bodyProvider),
+          Throws.InvalidOperationException.With.Message.EqualTo("Constructor with equal signature already exists."));
     }
 
     private MutableConstructorInfo CreateConstructor (MutableType mutableType, MethodAttributes attributes)
     {
-      return _factory.CreateConstructor (mutableType, attributes, ParameterDeclaration.None, ctx => Expression.Empty ());
+      return _factory.CreateConstructor(mutableType, attributes, ParameterDeclaration.None, ctx => Expression.Empty());
     }
   }
 }

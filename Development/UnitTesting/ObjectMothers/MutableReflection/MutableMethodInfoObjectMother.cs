@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     public static MutableMethodInfo Create (
         MutableType declaringType = null,
         string name = "UnspecifiedMethod",
-        MethodAttributes attributes = (MethodAttributes) 7,
+        MethodAttributes attributes = (MethodAttributes)7,
         Type returnType = null,
         IEnumerable<ParameterDeclaration> parameters = null,
         MethodInfo baseMethod = null,
@@ -40,14 +40,14 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     {
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
       if (baseMethod != null)
-        attributes = attributes.Set (MethodAttributes.Virtual);
-      returnType = returnType ?? typeof (void);
+        attributes = attributes.Set(MethodAttributes.Virtual);
+      returnType = returnType ?? typeof(void);
       parameters = parameters ?? ParameterDeclaration.None;
       // baseMethod stays null.
-      body = body == null && !attributes.IsSet (MethodAttributes.Abstract) ? ExpressionTreeObjectMother.GetSomeExpression (returnType) : body;
+      body = body == null && !attributes.IsSet(MethodAttributes.Abstract) ? ExpressionTreeObjectMother.GetSomeExpression(returnType) : body;
       var genericParas = (genericParameters ?? new MutableGenericParameter[0]).ToList();
 
-      return new MutableMethodInfo (declaringType, name, attributes, genericParas, returnType, parameters, baseMethod, body);
+      return new MutableMethodInfo(declaringType, name, attributes, genericParas, returnType, parameters, baseMethod, body);
     }
   }
 }

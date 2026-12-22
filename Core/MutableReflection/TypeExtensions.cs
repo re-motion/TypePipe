@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.MutableReflection
     /// <returns><c>true</c> if the given type is an instance of <see cref="T:System.RuntimeType"/>; otherwise, <c>false</c>.</returns>
     public static bool IsRuntimeType (this Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
       // ReSharper disable PossibleMistakenCallToGetType.2
       return type.GetType().FullName == "System.RuntimeType";
@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.MutableReflection
     /// <returns><c>true</c> if the type is a generic type instantiation; otherwise, <c>false</c>.</returns>
     public static bool IsGenericTypeInstantiation (this Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
       return type.IsGenericType && !type.IsGenericTypeDefinition;
     }
@@ -66,14 +66,14 @@ namespace Remotion.TypePipe.MutableReflection
     /// <returns><c>true</c> if this type is "assignable from" the specified type; <c>false</c> otherwise.</returns>
     public static bool IsTypePipeAssignableFrom (this Type toType, Type fromType)
     {
-      ArgumentUtility.CheckNotNull (nameof(toType), toType);
+      ArgumentUtility.CheckNotNull(nameof(toType), toType);
       // fromType may be null.
 
       if (fromType == null)
         return false;
 
       // Necessary for CustomTypes (reference equality only); an optimization for RuntimeTypes.
-      if (Equals (toType, fromType))
+      if (Equals(toType, fromType))
         return true;
 
       // 1) This type may be assignable from the base type of the other type.                   (toType <- fromType)
@@ -81,12 +81,12 @@ namespace Remotion.TypePipe.MutableReflection
       // 3) This type may be assignable from an generic parameter constraint of the other type. (any: toType <- cons of fromType)
       if (toType is CustomType || fromType is CustomType)
       {
-        return toType.IsTypePipeAssignableFrom (fromType.BaseType)
-               || fromType.GetInterfaces().Any (toType.IsTypePipeAssignableFrom)
-               || fromType.IsGenericParameter && fromType.GetGenericParameterConstraints().Any (toType.IsTypePipeAssignableFrom);
+        return toType.IsTypePipeAssignableFrom(fromType.BaseType)
+               || fromType.GetInterfaces().Any(toType.IsTypePipeAssignableFrom)
+               || fromType.IsGenericParameter && fromType.GetGenericParameterConstraints().Any(toType.IsTypePipeAssignableFrom);
       }
 
-      return toType.IsAssignableFrom (fromType);
+      return toType.IsAssignableFrom(fromType);
     }
 
     /// <summary>
@@ -96,9 +96,9 @@ namespace Remotion.TypePipe.MutableReflection
     /// <returns>The appropriate type code.</returns>
     public static TypeCode GetTypePipeTypeCode (this Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      return type is CustomType ? TypeCode.Object : Type.GetTypeCode (type);
+      return type is CustomType ? TypeCode.Object : Type.GetTypeCode(type);
     }
 
     /// <summary>
@@ -110,25 +110,25 @@ namespace Remotion.TypePipe.MutableReflection
     /// <returns>The generic type instantiation.</returns>
     public static Type MakeTypePipeGenericType (this Type genericTypeDefinition, params Type[] typeArguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(typeArguments), typeArguments);
-      ArgumentUtility.CheckNotNullOrItemsNull (nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNull(nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNullOrItemsNull(nameof(typeArguments), typeArguments);
 
       if (!genericTypeDefinition.IsGenericTypeDefinition)
       {
-        var message = string.Format (
+        var message = string.Format(
             "'{0}' is not a generic type definition. {1} may only be called on a type for which Type.IsGenericTypeDefinition is true.",
             genericTypeDefinition.Name,
             MethodInfo.GetCurrentMethod().Name);
-        throw new InvalidOperationException (message);
+        throw new InvalidOperationException(message);
       }
 
       var typeParameters = genericTypeDefinition.GetGenericArguments();
-      GenericArgumentUtility.ValidateGenericArguments (typeParameters, typeArguments, genericTypeDefinition.Name);
+      GenericArgumentUtility.ValidateGenericArguments(typeParameters, typeArguments, genericTypeDefinition.Name);
 
       var instantiationContext = new TypeInstantiationContext();
-      var instantiationInfo = new TypeInstantiationInfo (genericTypeDefinition, typeArguments);
+      var instantiationInfo = new TypeInstantiationInfo(genericTypeDefinition, typeArguments);
 
-      return instantiationContext.Instantiate (instantiationInfo);
+      return instantiationContext.Instantiate(instantiationInfo);
     }
   }
 }

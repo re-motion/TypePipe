@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <typeparam name="T">The type of the delegate of the <see cref="CallSite"/>.</typeparam>
         /// <returns>The new call site.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static CallSite<T> CreateMatchmaker<T>(CallSite<T> site) where T : class {
+        public static CallSite<T> CreateMatchmaker<T> (CallSite<T> site) where T : class {
             var mm = site.CreateMatchMaker();
             CallSiteOps.ClearMatch(mm);
             return mm;
@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="site">An instance of the dynamic call site.</param>
         /// <returns>true if rule does not need updating, false otherwise.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static bool SetNotMatched(CallSite site) {
+        public static bool SetNotMatched (CallSite site) {
             var res = site._match;
             site._match = false;  //avoid branch here to make sure the method is inlined
             return res;
@@ -58,7 +58,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="site">An instance of the dynamic call site.</param>
         /// <returns>true if rule matched, false otherwise.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static bool GetMatch(CallSite site) {
+        public static bool GetMatch (CallSite site) {
             return site._match;
         }
 
@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// </summary>
         /// <param name="site">An instance of the dynamic call site.</param>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static void ClearMatch(CallSite site) {
+        public static void ClearMatch (CallSite site) {
             site._match = true;
         }
 
@@ -78,7 +78,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="site">An instance of the dynamic call site.</param>
         /// <param name="rule">An instance of the call site rule.</param>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static void AddRule<T>(CallSite<T> site, T rule) where T : class {
+        public static void AddRule<T> (CallSite<T> site, T rule) where T : class {
             site.AddRule(rule);
         }
 
@@ -89,7 +89,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="this">An instance of the dynamic call site.</param>
         /// <param name="matched">The matched rule index.</param>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static void UpdateRules<T>(CallSite<T> @this, int matched) where T : class {
+        public static void UpdateRules<T> (CallSite<T> @this, int matched) where T : class {
             if (matched > 1) {
                 @this.MoveRule(matched);
             }
@@ -102,7 +102,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="site">An instance of the dynamic call site.</param>
         /// <returns>An array of dynamic binding rules.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static T[] GetRules<T>(CallSite<T> site) where T : class {
+        public static T[] GetRules<T> (CallSite<T> site) where T : class {
             return site.Rules;
         }
 
@@ -114,7 +114,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="site">An instance of the dynamic call site.</param>
         /// <returns>The cache.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static RuleCache<T> GetRuleCache<T>(CallSite<T> site) where T : class {
+        public static RuleCache<T> GetRuleCache<T> (CallSite<T> site) where T : class {
             return site.Binder.GetRuleCache<T>();
         }
 
@@ -127,7 +127,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="rule">An instance of the call site rule.</param>
         /// <param name="i">An index of the call site rule.</param>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static void MoveRule<T>(RuleCache<T> cache, T rule, int i) where T : class {
+        public static void MoveRule<T> (RuleCache<T> cache, T rule, int i) where T : class {
             if (i > 1) {
                 cache.MoveRule(rule, i);
             }
@@ -140,7 +140,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="cache">The cache.</param>
         /// <returns>The collection of applicable rules.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static T[] GetCachedRules<T>(RuleCache<T> cache) where T : class {
+        public static T[] GetCachedRules<T> (RuleCache<T> cache) where T : class {
             return cache.GetRules();
         }
 
@@ -153,7 +153,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="args">Arguments to the call site.</param>
         /// <returns>The new call site target.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static T Bind<T>(CallSiteBinder binder, CallSite<T> site, object[] args) where T : class {
+        public static T Bind<T> (CallSiteBinder binder, CallSite<T> site, object[] args) where T : class {
             return binder.BindCore(site, args);
         }
     }

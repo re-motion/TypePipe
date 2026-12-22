@@ -36,8 +36,8 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     private readonly Dictionary<Type, Type> _parametersToArguments;
 
     public MethodInstantiation (MethodInstantiationInfo instantiationInfo)
-        : base (
-            ArgumentUtility.CheckNotNull (nameof(instantiationInfo), instantiationInfo).GenericMethodDefinition.DeclaringType,
+        : base(
+            ArgumentUtility.CheckNotNull(nameof(instantiationInfo), instantiationInfo).GenericMethodDefinition.DeclaringType,
             instantiationInfo.GenericMethodDefinition.Name,
             instantiationInfo.GenericMethodDefinition.Attributes,
             instantiationInfo.GenericMethodDefinition,
@@ -45,11 +45,11 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     {
       var genericMethodDefinition = instantiationInfo.GenericMethodDefinition;
       _parametersToArguments = genericMethodDefinition
-          .GetGenericArguments().Zip (instantiationInfo.TypeArguments, Tuple.Create).ToDictionary (t => t.Item1, t => t.Item2);
+          .GetGenericArguments().Zip(instantiationInfo.TypeArguments, Tuple.Create).ToDictionary(t => t.Item1, t => t.Item2);
 
-      _returnParameter = new MemberParameterOnInstantiation (this, genericMethodDefinition.ReturnParameter);
+      _returnParameter = new MemberParameterOnInstantiation(this, genericMethodDefinition.ReturnParameter);
       _parameters = genericMethodDefinition
-          .GetParameters().Select (p => new MemberParameterOnInstantiation (this, p)).Cast<ParameterInfo>().ToList().AsReadOnly();
+          .GetParameters().Select(p => new MemberParameterOnInstantiation(this, p)).Cast<ParameterInfo>().ToList().AsReadOnly();
     }
 
     public override ParameterInfo ReturnParameter
@@ -59,14 +59,14 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public Type SubstituteGenericParameters (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      return _instantiationContext.SubstituteGenericParameters (type, _parametersToArguments);
+      return _instantiationContext.SubstituteGenericParameters(type, _parametersToArguments);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (GetGenericMethodDefinition());
+      return TypePipeCustomAttributeData.GetCustomAttributes(GetGenericMethodDefinition());
     }
 
     public override ParameterInfo[] GetParameters ()

@@ -45,23 +45,23 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
 
     public static MethodSignature Create (MethodBase methodBase)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodBase), methodBase);
+      ArgumentUtility.CheckNotNull(nameof(methodBase), methodBase);
 
       if (methodBase.IsGenericMethod && !methodBase.IsGenericMethodDefinition)
-        throw new ArgumentException ("Closed generic methods are not supported.", nameof(methodBase));
+        throw new ArgumentException("Closed generic methods are not supported.", nameof(methodBase));
 
-      var returnType = GetReturnType (methodBase);
-      var parameterTypes = methodBase.GetParameters ().Select (p => p.ParameterType);
-      var genericParameterCount = methodBase.IsGenericMethod ? methodBase.GetGenericArguments ().Length : 0;
-      return new MethodSignature (returnType, parameterTypes, genericParameterCount);
+      var returnType = GetReturnType(methodBase);
+      var parameterTypes = methodBase.GetParameters().Select(p => p.ParameterType);
+      var genericParameterCount = methodBase.IsGenericMethod ? methodBase.GetGenericArguments().Length : 0;
+      return new MethodSignature(returnType, parameterTypes, genericParameterCount);
     }
 
     public static bool AreEqual (MethodBase method1, MethodBase method2)
     {
-      ArgumentUtility.CheckNotNull (nameof(method1), method1);
-      ArgumentUtility.CheckNotNull (nameof(method2), method2);
+      ArgumentUtility.CheckNotNull(nameof(method1), method1);
+      ArgumentUtility.CheckNotNull(nameof(method2), method2);
 
-      return Create (method1).Equals (Create (method2));
+      return Create(method1).Equals(Create(method2));
     }
 
     private static Type GetReturnType (MethodBase methodBase)
@@ -69,8 +69,8 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
       var methodInfo = methodBase as MethodInfo;
       if (methodInfo == null)
       {
-        Assertion.IsTrue (methodBase is ConstructorInfo);
-        return typeof (void);
+        Assertion.IsTrue(methodBase is ConstructorInfo);
+        return typeof(void);
       }
 
       return methodInfo.ReturnType;
@@ -87,9 +87,9 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
         int genericParameterCount,
         IMethodSignatureStringBuilderHelper methodSignatureStringBuilderHelper)
     {
-      ArgumentUtility.CheckNotNull (nameof(returnType), returnType);
-      ArgumentUtility.CheckNotNull (nameof(parameterTypes), parameterTypes);
-      ArgumentUtility.CheckNotNull (nameof(methodSignatureStringBuilderHelper), methodSignatureStringBuilderHelper);
+      ArgumentUtility.CheckNotNull(nameof(returnType), returnType);
+      ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
+      ArgumentUtility.CheckNotNull(nameof(methodSignatureStringBuilderHelper), methodSignatureStringBuilderHelper);
 
       _returnType = returnType;
       _parameterTypes = parameterTypes;
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
     }
 
     public MethodSignature (Type returnType, IEnumerable<Type> parameterTypes, int genericParameterCount)
-        : this (returnType, parameterTypes, genericParameterCount, s_helper)
+        : this(returnType, parameterTypes, genericParameterCount, s_helper)
     {
     }
 
@@ -119,38 +119,38 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
 
     public override string ToString ()
     {
-      var sb = new StringBuilder ();
+      var sb = new StringBuilder();
 
-      _signatureBuilder.AppendTypeString (sb, ReturnType);
+      _signatureBuilder.AppendTypeString(sb, ReturnType);
 
-      sb.Append ("(");
-      _signatureBuilder.AppendSeparatedTypeStrings (sb, ParameterTypes);
-      sb.Append (")");
+      sb.Append("(");
+      _signatureBuilder.AppendSeparatedTypeStrings(sb, ParameterTypes);
+      sb.Append(")");
 
       if (GenericParameterCount > 0)
-        sb.Append ("`").Append (GenericParameterCount);
+        sb.Append("`").Append(GenericParameterCount);
 
-      return sb.ToString ();
+      return sb.ToString();
     }
 
     public virtual bool Equals (MethodSignature other)
     {
-      return !ReferenceEquals (other, null) 
+      return !ReferenceEquals(other, null)
           && ToString() == other.ToString();
     }
 
     public sealed override bool Equals (object obj)
     {
-      if (obj == null || obj.GetType () != GetType ())
+      if (obj == null || obj.GetType() != GetType())
         return false;
 
-      var other = (MethodSignature) obj;
-      return Equals (other);
+      var other = (MethodSignature)obj;
+      return Equals(other);
     }
 
     bool IEquatable<IMemberSignature>.Equals (IMemberSignature other)
     {
-      return Equals (other);
+      return Equals(other);
     }
 
     public override int GetHashCode ()

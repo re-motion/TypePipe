@@ -41,11 +41,11 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     [SetUp]
     public void SetUp ()
     {
-      _typeAssemblerMock = new Mock<ITypeAssembler> (MockBehavior.Strict);
-      _assemblyContextPoolMock = new Mock<IAssemblyContextPool> (MockBehavior.Strict);
+      _typeAssemblerMock = new Mock<ITypeAssembler>(MockBehavior.Strict);
+      _assemblyContextPoolMock = new Mock<IAssemblyContextPool>(MockBehavior.Strict);
 
-      _cache = new TypeCache (_typeAssemblerMock.Object, _assemblyContextPoolMock.Object);
-      _additionalTypes = (IDictionary<object, Lazy<Type>>) PrivateInvoke.GetNonPublicField (_cache, "_additionalTypes");
+      _cache = new TypeCache(_typeAssemblerMock.Object, _assemblyContextPoolMock.Object);
+      _additionalTypes = (IDictionary<object, Lazy<Type>>)PrivateInvoke.GetNonPublicField(_cache, "_additionalTypes");
     }
 
     [Test]
@@ -53,13 +53,13 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
     {
       var additionalTypeID = new object();
       var additionalType = ReflectionObjectMother.GetSomeType();
-      _additionalTypes.Add (additionalTypeID, new Lazy<Type> (() => additionalType, LazyThreadSafetyMode.None));
+      _additionalTypes.Add(additionalTypeID, new Lazy<Type>(() => additionalType, LazyThreadSafetyMode.None));
 
-      var result = _cache.GetOrCreateAdditionalType (additionalTypeID);
+      var result = _cache.GetOrCreateAdditionalType(additionalTypeID);
 
       _typeAssemblerMock.Verify();
       _assemblyContextPoolMock.Verify();
-      Assert.That (result, Is.SameAs (additionalType));
+      Assert.That(result, Is.SameAs(additionalType));
     }
 
     [Test]
@@ -71,39 +71,39 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
 
       var isDequeued = false;
       _assemblyContextPoolMock
-          .Setup (mock => mock.Dequeue())
-          .Returns (assemblyContext)
-          .Callback (() => { isDequeued = true; })
+          .Setup(mock => mock.Dequeue())
+          .Returns(assemblyContext)
+          .Callback(() => { isDequeued = true; })
           .Verifiable();
 
       _typeAssemblerMock
-          .Setup (
-              mock => mock.AssembleAdditionalType (
+          .Setup(
+              mock => mock.AssembleAdditionalType(
                   additionalTypeID,
                   assemblyContext.ParticipantState,
                   assemblyContext.MutableTypeBatchCodeGenerator))
-          .Returns (new TypeAssemblyResult (additionalType))
-          .Callback (() => Assert.That (isDequeued, Is.True))
+          .Returns(new TypeAssemblyResult(additionalType))
+          .Callback(() => Assert.That(isDequeued, Is.True))
           .Verifiable();
 
       _assemblyContextPoolMock
-          .Setup (mock => mock.Enqueue (assemblyContext))
-          .Callback (
+          .Setup(mock => mock.Enqueue(assemblyContext))
+          .Callback(
               () =>
               {
-                Assert.That (isDequeued, Is.True);
+                Assert.That(isDequeued, Is.True);
                 isDequeued = false;
               })
           .Verifiable();
 
-      var result = _cache.GetOrCreateAdditionalType (additionalTypeID);
+      var result = _cache.GetOrCreateAdditionalType(additionalTypeID);
 
       _typeAssemblerMock.Verify();
       _assemblyContextPoolMock.Verify();
-      Assert.That (result, Is.SameAs (additionalType));
+      Assert.That(result, Is.SameAs(additionalType));
 
-      Assert.That (_additionalTypes[additionalTypeID].IsValueCreated, Is.True);
-      Assert.That (_additionalTypes[additionalTypeID].Value, Is.SameAs (additionalType));
+      Assert.That(_additionalTypes[additionalTypeID].IsValueCreated, Is.True);
+      Assert.That(_additionalTypes[additionalTypeID].Value, Is.SameAs(additionalType));
     }
 
     [Test]
@@ -117,25 +117,25 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
 
       var sequence = new VerifiableSequence();
       _assemblyContextPoolMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.Dequeue())
-          .Returns (assemblyContext);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.Dequeue())
+          .Returns(assemblyContext);
       _typeAssemblerMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.AssembleAdditionalType (It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
-          .Throws (expectedException);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.AssembleAdditionalType(It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
+          .Throws(expectedException);
       _assemblyContextPoolMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.Enqueue (assemblyContext));
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.Enqueue(assemblyContext));
       _assemblyContextPoolMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.Dequeue())
-          .Returns (assemblyContext);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.Dequeue())
+          .Returns(assemblyContext);
       _typeAssemblerMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.AssembleAdditionalType (It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
-          .Returns (new TypeAssemblyResult (additionalType))
-          .Callback (
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.AssembleAdditionalType(It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
+          .Returns(new TypeAssemblyResult(additionalType))
+          .Callback(
               () =>
               {
                 if (assembleAdditionalTypeCount == 0)
@@ -145,11 +145,11 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
                 }
               });
       _assemblyContextPoolMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.Enqueue (assemblyContext));
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.Enqueue(assemblyContext));
 
-      Assert.That (() => _cache.GetOrCreateAdditionalType (additionalTypeID), Throws.Exception.SameAs (expectedException));
-      Assert.That (_cache.GetOrCreateAdditionalType (additionalTypeID), Is.SameAs (additionalType));
+      Assert.That(() => _cache.GetOrCreateAdditionalType(additionalTypeID), Throws.Exception.SameAs(expectedException));
+      Assert.That(_cache.GetOrCreateAdditionalType(additionalTypeID), Is.SameAs(additionalType));
 
       _typeAssemblerMock.Verify();
       _assemblyContextPoolMock.Verify();
@@ -165,31 +165,31 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
 
       var isDequeued = false;
       _assemblyContextPoolMock
-          .Setup (mock => mock.Dequeue())
-          .Returns (assemblyContext)
-          .Callback (() => { isDequeued = true; })
+          .Setup(mock => mock.Dequeue())
+          .Returns(assemblyContext)
+          .Callback(() => { isDequeued = true; })
           .Verifiable();
 
       _typeAssemblerMock
-          .Setup (mock => mock.AssembleAdditionalType (It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
-          .Callback (
+          .Setup(mock => mock.AssembleAdditionalType(It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
+          .Callback(
               (object myObject, IParticipantState participantState, IMutableTypeBatchCodeGenerator mutableTypeBatchCodeGenerator) =>
-                  Assert.That (isDequeued, Is.True))
-          .Throws (expectedException);
+                  Assert.That(isDequeued, Is.True))
+          .Throws(expectedException);
 
       _assemblyContextPoolMock
-          .Setup (mock => mock.Enqueue (assemblyContext))
-          .Callback (
+          .Setup(mock => mock.Enqueue(assemblyContext))
+          .Callback(
               (AssemblyContext _) =>
               {
-                Assert.That (isDequeued, Is.True);
+                Assert.That(isDequeued, Is.True);
                 isDequeued = false;
               })
           .Verifiable();
 
-      Assert.That (
-          () => _cache.GetOrCreateAdditionalType (additionalTypeID),
-          Throws.Exception.SameAs (expectedException));
+      Assert.That(
+          () => _cache.GetOrCreateAdditionalType(additionalTypeID),
+          Throws.Exception.SameAs(expectedException));
 
       _typeAssemblerMock.Verify();
       _assemblyContextPoolMock.Verify();
@@ -204,22 +204,22 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
       var otherAdditionalTypeID = new object();
       var otherAdditionalType = ReflectionObjectMother.GetSomeType();
 
-      _assemblyContextPoolMock.Setup (mock => mock.Dequeue()).Returns (assemblyContext).Verifiable();
+      _assemblyContextPoolMock.Setup(mock => mock.Dequeue()).Returns(assemblyContext).Verifiable();
 
       _typeAssemblerMock
-          .Setup (mock => mock.AssembleAdditionalType (It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
-          .Returns (new TypeAssemblyResult (additionalType, new Dictionary<object, Type> { { otherAdditionalTypeID, otherAdditionalType } }));
+          .Setup(mock => mock.AssembleAdditionalType(It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
+          .Returns(new TypeAssemblyResult(additionalType, new Dictionary<object, Type> { { otherAdditionalTypeID, otherAdditionalType } }));
 
       _assemblyContextPoolMock
-          .Setup (mock => mock.Enqueue (assemblyContext))
-          .Callback ((AssemblyContext _) => Assert.That (_additionalTypes[otherAdditionalTypeID].Value, Is.SameAs (otherAdditionalType)))
+          .Setup(mock => mock.Enqueue(assemblyContext))
+          .Callback((AssemblyContext _) => Assert.That(_additionalTypes[otherAdditionalTypeID].Value, Is.SameAs(otherAdditionalType)))
           .Verifiable();
 
-      var result = _cache.GetOrCreateAdditionalType (additionalTypeID);
+      var result = _cache.GetOrCreateAdditionalType(additionalTypeID);
 
       _typeAssemblerMock.Verify();
       _assemblyContextPoolMock.Verify();
-      Assert.That (result, Is.SameAs (additionalType));
+      Assert.That(result, Is.SameAs(additionalType));
     }
 
     [Test]
@@ -230,23 +230,23 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
       var additionalType = ReflectionObjectMother.GetSomeType();
       var otherAdditionalTypeID = new object();
       var otherAdditionalType = ReflectionObjectMother.GetSomeType();
-      _additionalTypes.Add (otherAdditionalTypeID, new Lazy<Type> (() => null, LazyThreadSafetyMode.None));
+      _additionalTypes.Add(otherAdditionalTypeID, new Lazy<Type>(() => null, LazyThreadSafetyMode.None));
 
-      _assemblyContextPoolMock.Setup (mock => mock.Dequeue()).Returns (assemblyContext).Verifiable();
+      _assemblyContextPoolMock.Setup(mock => mock.Dequeue()).Returns(assemblyContext).Verifiable();
 
       _typeAssemblerMock
-          .Setup (mock => mock.AssembleAdditionalType (It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
-          .Returns (new TypeAssemblyResult (additionalType, new Dictionary<object, Type> { { otherAdditionalTypeID, otherAdditionalType } }));
+          .Setup(mock => mock.AssembleAdditionalType(It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
+          .Returns(new TypeAssemblyResult(additionalType, new Dictionary<object, Type> { { otherAdditionalTypeID, otherAdditionalType } }));
 
       _assemblyContextPoolMock
-          .Setup (mock => mock.Enqueue (assemblyContext))
-          .Callback ((AssemblyContext _) => Assert.That (_additionalTypes[otherAdditionalTypeID].Value, Is.SameAs (otherAdditionalType)))
+          .Setup(mock => mock.Enqueue(assemblyContext))
+          .Callback((AssemblyContext _) => Assert.That(_additionalTypes[otherAdditionalTypeID].Value, Is.SameAs(otherAdditionalType)))
           .Verifiable();
 
-      var result = _cache.GetOrCreateAdditionalType (additionalTypeID);
+      var result = _cache.GetOrCreateAdditionalType(additionalTypeID);
 
       _assemblyContextPoolMock.Verify();
-      Assert.That (result, Is.SameAs (additionalType));
+      Assert.That(result, Is.SameAs(additionalType));
     }
 
     [Test]
@@ -258,31 +258,31 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
       var otherAdditionalTypeID = new object();
       var otherAdditionalType = ReflectionObjectMother.GetSomeType();
 
-      _assemblyContextPoolMock.Setup (mock => mock.Dequeue()).Returns (assemblyContext).Verifiable();
+      _assemblyContextPoolMock.Setup(mock => mock.Dequeue()).Returns(assemblyContext).Verifiable();
 
       _typeAssemblerMock
-          .Setup (mock => mock.AssembleAdditionalType (It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
-          .Returns (
-              new TypeAssemblyResult (
+          .Setup(mock => mock.AssembleAdditionalType(It.IsAny<object>(), It.IsAny<IParticipantState>(), It.IsAny<IMutableTypeBatchCodeGenerator>()))
+          .Returns(
+              new TypeAssemblyResult(
                   additionalType,
                   new Dictionary<object, Type> { { additionalTypeID, additionalType }, { otherAdditionalTypeID, otherAdditionalType } }));
 
-      _assemblyContextPoolMock.Setup (mock => mock.Enqueue (assemblyContext)).Verifiable();
+      _assemblyContextPoolMock.Setup(mock => mock.Enqueue(assemblyContext)).Verifiable();
 
-      var result = _cache.GetOrCreateAdditionalType (additionalTypeID);
+      var result = _cache.GetOrCreateAdditionalType(additionalTypeID);
 
       _typeAssemblerMock.Verify();
       _assemblyContextPoolMock.Verify();
-      Assert.That (result, Is.SameAs (additionalType));
-      Assert.That (_additionalTypes[additionalTypeID].IsValueCreated, Is.True);
-      Assert.That (_additionalTypes[additionalTypeID].Value, Is.SameAs (additionalType));
+      Assert.That(result, Is.SameAs(additionalType));
+      Assert.That(_additionalTypes[additionalTypeID].IsValueCreated, Is.True);
+      Assert.That(_additionalTypes[additionalTypeID].Value, Is.SameAs(additionalType));
     }
 
     private AssemblyContext CreateAssemblyContext ()
     {
-      return new AssemblyContext (
-          new Mock<IMutableTypeBatchCodeGenerator> (MockBehavior.Strict).Object,
-          new Mock<IGeneratedCodeFlusher> (MockBehavior.Strict).Object);
+      return new AssemblyContext(
+          new Mock<IMutableTypeBatchCodeGenerator>(MockBehavior.Strict).Object,
+          new Mock<IGeneratedCodeFlusher>(MockBehavior.Strict).Object);
     }
   }
 }

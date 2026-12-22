@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="type">The type to convert to.</param>
         /// <param name="explicit">true if the conversion should consider explicit conversions; otherwise, false.</param>
-        protected ConvertBinder(Type type, bool @explicit) {
+        protected ConvertBinder (Type type, bool @explicit) {
             ContractUtils.RequiresNotNull(type, "type");
 
             _type = type;
@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="target">The target of the dynamic convert operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public DynamicMetaObject FallbackConvert(DynamicMetaObject target) {
+        public DynamicMetaObject FallbackConvert (DynamicMetaObject target) {
             return FallbackConvert(target, null);
         }
 
@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic convert operation.</param>
         /// <param name="errorSuggestion">The binding result to use if binding fails, or null.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public abstract DynamicMetaObject FallbackConvert(DynamicMetaObject target, DynamicMetaObject errorSuggestion);
+        public abstract DynamicMetaObject FallbackConvert (DynamicMetaObject target, DynamicMetaObject errorSuggestion);
 
         /// <summary>
         /// Performs the binding of the dynamic convert operation.
@@ -78,7 +78,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic convert operation.</param>
         /// <param name="args">An array of arguments of the dynamic convert operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public sealed override DynamicMetaObject Bind(DynamicMetaObject target, DynamicMetaObject[] args) {
+        public sealed override DynamicMetaObject Bind (DynamicMetaObject target, DynamicMetaObject[] args) {
             ContractUtils.RequiresNotNull(target, "target");
             ContractUtils.Requires(args == null || args.Length == 0, "args");
 

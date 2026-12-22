@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public CustomAttributeDataAdapter (CustomAttributeData customAttributeData)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttributeData), customAttributeData);
+      ArgumentUtility.CheckNotNull(nameof(customAttributeData), customAttributeData);
 
       _customAttributeData = customAttributeData;
     }
@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       get
       {
         return _customAttributeData.ConstructorArguments
-            .Select (CustomAttributeTypedArgumentUtility.Unwrap)
+            .Select(CustomAttributeTypedArgumentUtility.Unwrap)
             .ToList().AsReadOnly();
       }
     }
@@ -63,7 +63,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       get
       {
         return _customAttributeData.NamedArguments
-            .Select (a => new CustomAttributeNamedArgumentAdapter (a))
+            .Select(a => new CustomAttributeNamedArgumentAdapter(a))
             .Cast<ICustomAttributeNamedArgument>()
             .ToList().AsReadOnly();
       }

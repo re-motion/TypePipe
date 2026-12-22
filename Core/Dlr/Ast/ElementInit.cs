@@ -35,7 +35,7 @@ namespace System.Linq.Expressions {
         private MethodInfo _addMethod;
         private ReadOnlyCollection<Expression> _arguments;
 
-        internal ElementInit(MethodInfo addMethod, ReadOnlyCollection<Expression> arguments) {
+        internal ElementInit (MethodInfo addMethod, ReadOnlyCollection<Expression> arguments) {
             _addMethod = addMethod;
             _arguments = arguments;
         }
@@ -53,7 +53,7 @@ namespace System.Linq.Expressions {
             get { return _arguments; }
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             return _arguments[index];
         }
 
@@ -67,7 +67,7 @@ namespace System.Linq.Expressions {
         /// Creates a <see cref="String"/> representation of the node.
         /// </summary>
         /// <returns>A <see cref="String"/> representation of the node.</returns>
-        public override string ToString() {
+        public override string ToString () {
             return ExpressionStringBuilder.ElementInitBindingToString(this);
         }
 
@@ -78,7 +78,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="arguments">The <see cref="Arguments" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public ElementInit Update(IEnumerable<Expression> arguments) {
+        public ElementInit Update (IEnumerable<Expression> arguments) {
             if (arguments == Arguments) {
                 return this;
             }
@@ -94,7 +94,7 @@ namespace System.Linq.Expressions {
         /// <param name="addMethod">The <see cref="MethodInfo"/> for the list's Add method.</param>
         /// <param name="arguments">An array containing the Expressions to be used to initialize the list.</param>
         /// <returns>The created <see cref="T:ElementInit">ElementInit</see> expression.</returns>
-        public static ElementInit ElementInit(MethodInfo addMethod, params Expression[] arguments) {
+        public static ElementInit ElementInit (MethodInfo addMethod, params Expression[] arguments) {
             return ElementInit(addMethod, arguments as IEnumerable<Expression>);
         }
 
@@ -104,7 +104,7 @@ namespace System.Linq.Expressions {
         /// <param name="addMethod">The <see cref="MethodInfo"/> for the list's Add method.</param>
         /// <param name="arguments">An <see cref="IEnumerable{T}"/> containing <see cref="Expression"/> elements to initialize the list.</param>
         /// <returns>The created <see cref="T:ElementInit">ElementInit</see> expression.</returns>
-        public static ElementInit ElementInit(MethodInfo addMethod, IEnumerable<Expression> arguments) {
+        public static ElementInit ElementInit (MethodInfo addMethod, IEnumerable<Expression> arguments) {
             ContractUtils.RequiresNotNull(addMethod, "addMethod");
             ContractUtils.RequiresNotNull(arguments, "arguments");
 
@@ -116,7 +116,7 @@ namespace System.Linq.Expressions {
             return new ElementInit(addMethod, argumentsRO);
         }
 
-        private static void ValidateElementInitAddMethodInfo(MethodInfo addMethod) {
+        private static void ValidateElementInitAddMethodInfo (MethodInfo addMethod) {
             ValidateMethodInfo(addMethod);
             ParameterInfo[] pis = addMethod.GetParametersCached();
             if (pis.Length == 0) {

@@ -31,170 +31,170 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void NoChanges_BecomesConcrete ()
     {
-      var type = AssembleType<AbstractTypeWithoutMethods> (
+      var type = AssembleType<AbstractTypeWithoutMethods>(
           proxyType =>
           {
-            Assertion.IsNotNull (proxyType.BaseType);
-            Assert.That (proxyType.BaseType.IsAbstract, Is.True);
-            Assert.That (proxyType.IsAbstract, Is.False);
+            Assertion.IsNotNull(proxyType.BaseType);
+            Assert.That(proxyType.BaseType.IsAbstract, Is.True);
+            Assert.That(proxyType.IsAbstract, Is.False);
           });
 
-      Assert.That (type.IsAbstract, Is.False);
+      Assert.That(type.IsAbstract, Is.False);
       // The generated default constructor of abstract class has family visibility (protected in C#).
-      Assert.That (() => Activator.CreateInstance (type, nonPublic: true), Throws.Nothing);
+      Assert.That(() => Activator.CreateInstance(type, nonPublic: true), Throws.Nothing);
     }
 
     [Test]
     public void ImplementPartially_RemainsAbstract ()
     {
-      var type = AssembleType<AbstractTypeWithTwoMethods> (
+      var type = AssembleType<AbstractTypeWithTwoMethods>(
           proxyType =>
           {
-            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((AbstractTypeWithTwoMethods obj) => obj.Method1());
-            proxyType.GetOrAddOverride (abstractBaseMethod).SetBody (ctx => Expression.Empty());
+            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeWithTwoMethods obj) => obj.Method1());
+            proxyType.GetOrAddOverride(abstractBaseMethod).SetBody(ctx => Expression.Empty());
 
-            Assert.That (proxyType.IsAbstract, Is.True);
+            Assert.That(proxyType.IsAbstract, Is.True);
           });
 
-      Assert.That (type.IsAbstract, Is.True);
+      Assert.That(type.IsAbstract, Is.True);
     }
 
     [Test]
     public void AddAbstractMethod_BecomesAbstract ()
     {
-      var type = AssembleType<ConcreteType> (
+      var type = AssembleType<ConcreteType>(
           proxyType =>
           {
-            Assert.That (proxyType.IsAbstract, Is.False);
+            Assert.That(proxyType.IsAbstract, Is.False);
 
-            var method = proxyType.AddAbstractMethod ("Dummy", MethodAttributes.Public, typeof (int), ParameterDeclaration.None);
-            Assert.That (method.IsAbstract, Is.True);
+            var method = proxyType.AddAbstractMethod("Dummy", MethodAttributes.Public, typeof(int), ParameterDeclaration.None);
+            Assert.That(method.IsAbstract, Is.True);
 
-            Assert.That (proxyType.IsAbstract, Is.True);
+            Assert.That(proxyType.IsAbstract, Is.True);
           });
 
-      Assert.That (type.IsAbstract, Is.True);
+      Assert.That(type.IsAbstract, Is.True);
     }
 
     [Test]
     public void ImplementFully_BecomesConcrete ()
     {
-      var type = AssembleType<AbstractTypeWithOneMethod> (
+      var type = AssembleType<AbstractTypeWithOneMethod>(
           proxyType =>
           {
-            Assert.That (proxyType.IsAbstract, Is.True);
+            Assert.That(proxyType.IsAbstract, Is.True);
 
-            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((AbstractTypeWithOneMethod obj) => obj.Method ());
-            var method = proxyType.AddMethod (
+            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeWithOneMethod obj) => obj.Method());
+            var method = proxyType.AddMethod(
                 abstractBaseMethod.Name,
                 MethodAttributes.Public | MethodAttributes.Virtual,
-                MethodDeclaration.CreateEquivalent (abstractBaseMethod),
+                MethodDeclaration.CreateEquivalent(abstractBaseMethod),
                 ctx => Expression.Empty());
-            Assert.That (method.IsAbstract, Is.False);
+            Assert.That(method.IsAbstract, Is.False);
 
-            Assert.That (proxyType.IsAbstract, Is.False);
+            Assert.That(proxyType.IsAbstract, Is.False);
           });
 
-      Assert.That (type.IsAbstract, Is.False);
+      Assert.That(type.IsAbstract, Is.False);
     }
 
     [Test]
     public void ImplementFully_BySettingBody_BecomesConcrete ()
     {
-      var type = AssembleType<AbstractTypeWithOneMethod> (
+      var type = AssembleType<AbstractTypeWithOneMethod>(
           proxyType =>
           {
-            Assert.That (proxyType.IsAbstract, Is.True);
+            Assert.That(proxyType.IsAbstract, Is.True);
 
-            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((AbstractTypeWithOneMethod obj) => obj.Method());
-            var method = proxyType.GetOrAddOverride (abstractBaseMethod);
+            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeWithOneMethod obj) => obj.Method());
+            var method = proxyType.GetOrAddOverride(abstractBaseMethod);
 
-            Assert.That (method.IsAbstract, Is.True);
-            method.SetBody (ctx => Expression.Empty());
-            Assert.That (method.IsAbstract, Is.False);
+            Assert.That(method.IsAbstract, Is.True);
+            method.SetBody(ctx => Expression.Empty());
+            Assert.That(method.IsAbstract, Is.False);
 
-            Assert.That (proxyType.IsAbstract, Is.False);
+            Assert.That(proxyType.IsAbstract, Is.False);
           });
 
-      Assert.That (type.IsAbstract, Is.False);
+      Assert.That(type.IsAbstract, Is.False);
     }
 
     [Test]
     public void ImplementFully_ByExplicitOverride_BecomesConcrete ()
     {
-      var type = AssembleType<AbstractTypeWithOneMethod> (
+      var type = AssembleType<AbstractTypeWithOneMethod>(
           proxyType =>
           {
-            Assert.That (proxyType.IsAbstract, Is.True);
+            Assert.That(proxyType.IsAbstract, Is.True);
 
-            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((AbstractTypeWithOneMethod obj) => obj.Method ());
-            var method = proxyType.AddExplicitOverride (
+            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeWithOneMethod obj) => obj.Method());
+            var method = proxyType.AddExplicitOverride(
                 abstractBaseMethod,
                 ctx => Expression.Empty());
-            Assert.That (method.IsAbstract, Is.False);
+            Assert.That(method.IsAbstract, Is.False);
 
-            Assert.That (proxyType.IsAbstract, Is.False);
+            Assert.That(proxyType.IsAbstract, Is.False);
           });
 
-      Assert.That (type.IsAbstract, Is.False);
+      Assert.That(type.IsAbstract, Is.False);
     }
 
     [Test]
     public void ImplementFully_ByAddingExplicitOverride_BecomesConcrete ()
     {
-      var type = AssembleType<AbstractTypeWithOneMethod> (
+      var type = AssembleType<AbstractTypeWithOneMethod>(
           proxyType =>
           {
-            Assert.That (proxyType.IsAbstract, Is.True);
+            Assert.That(proxyType.IsAbstract, Is.True);
 
-            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((AbstractTypeWithOneMethod obj) => obj.Method ());
-            var method = proxyType.AddMethod (
+            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeWithOneMethod obj) => obj.Method());
+            var method = proxyType.AddMethod(
                "Someting",
                MethodAttributes.Public | MethodAttributes.Virtual,
-               MethodDeclaration.CreateEquivalent (abstractBaseMethod),
-               ctx => Expression.Empty ());
-            Assert.That (method.IsAbstract, Is.False);
-            method.AddExplicitBaseDefinition (abstractBaseMethod);
+               MethodDeclaration.CreateEquivalent(abstractBaseMethod),
+               ctx => Expression.Empty());
+            Assert.That(method.IsAbstract, Is.False);
+            method.AddExplicitBaseDefinition(abstractBaseMethod);
 
-            Assert.That (proxyType.IsAbstract, Is.False);
+            Assert.That(proxyType.IsAbstract, Is.False);
           });
 
-      Assert.That (type.IsAbstract, Is.False);
+      Assert.That(type.IsAbstract, Is.False);
     }
 
     [Test]
     public void Override_LeaveAbstract_ResultsInValidCode ()
     {
-      var type = AssembleType<AbstractTypeWithOneMethod> (
+      var type = AssembleType<AbstractTypeWithOneMethod>(
           proxyType =>
           {
-            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((AbstractTypeWithOneMethod obj) => obj.Method());
-            var method = proxyType.GetOrAddOverride (abstractBaseMethod);
-            Assert.That (method.IsAbstract, Is.True);
+            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeWithOneMethod obj) => obj.Method());
+            var method = proxyType.GetOrAddOverride(abstractBaseMethod);
+            Assert.That(method.IsAbstract, Is.True);
           });
 
-      Assert.That (type.IsAbstract, Is.True);
+      Assert.That(type.IsAbstract, Is.True);
     }
 
     [Test]
     public void AccessingBodyOrCallingAbstractMethod_Throws ()
     {
       var message = "An abstract method has no body.";
-      AssembleType<AbstractTypeWithOneMethod> (
+      AssembleType<AbstractTypeWithOneMethod>(
           proxyType =>
           {
-            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((AbstractTypeWithOneMethod obj) => obj.Method());
-            var method = proxyType.GetOrAddOverride (abstractBaseMethod);
+            var abstractBaseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeWithOneMethod obj) => obj.Method());
+            var method = proxyType.GetOrAddOverride(abstractBaseMethod);
 
-            Assert.That (() => method.Body, Throws.InvalidOperationException.With.Message.EqualTo (message));
-            method.SetBody (
+            Assert.That(() => method.Body, Throws.InvalidOperationException.With.Message.EqualTo(message));
+            method.SetBody(
                 ctx =>
                 {
-                  Assert.That (() => ctx.PreviousBody, Throws.InvalidOperationException.With.Message.EqualTo (message));
-                  Assert.That (() => ctx.InvokePreviousBodyWithArguments(), Throws.InvalidOperationException.With.Message.EqualTo (message));
-                  Assert.That (
-                      () => ctx.CallBase (abstractBaseMethod),
-                      Throws.ArgumentException.With.Message.StartsWith ("Cannot perform base call on abstract method."));
+                  Assert.That(() => ctx.PreviousBody, Throws.InvalidOperationException.With.Message.EqualTo(message));
+                  Assert.That(() => ctx.InvokePreviousBodyWithArguments(), Throws.InvalidOperationException.With.Message.EqualTo(message));
+                  Assert.That(
+                      () => ctx.CallBase(abstractBaseMethod),
+                      Throws.ArgumentException.With.Message.StartsWith("Cannot perform base call on abstract method."));
 
                   return Expression.Empty();
                 });

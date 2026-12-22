@@ -37,11 +37,11 @@ namespace System.Linq.Expressions {
     public class ParameterExpression : Expression {
         private readonly string _name;
 
-        internal ParameterExpression(string name) {
+        internal ParameterExpression (string name) {
             _name = name;
         }
 
-        internal static ParameterExpression Make(Type type, string name, bool isByRef) {
+        internal static ParameterExpression Make (Type type, string name, bool isByRef) {
             if (isByRef) {
                 return new ByRefParameterExpression(type, name);
             } else {
@@ -114,14 +114,14 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal virtual bool GetIsByRef() {
+        internal virtual bool GetIsByRef () {
             return false;
         }
 
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitParameter(this);
         }
     }
@@ -132,11 +132,11 @@ namespace System.Linq.Expressions {
     /// type explicitly and therefore derives from TypedParameterExpression.
     /// </summary>
     internal sealed class ByRefParameterExpression : TypedParameterExpression {
-        internal ByRefParameterExpression(Type type, string name)
+        internal ByRefParameterExpression (Type type, string name)
             : base(type, name) {
         }
 
-        internal override bool GetIsByRef() {
+        internal override bool GetIsByRef () {
             return true;
         }
     }
@@ -148,7 +148,7 @@ namespace System.Linq.Expressions {
     internal class TypedParameterExpression : ParameterExpression {
         private readonly Type _paramType;
 
-        internal TypedParameterExpression(Type type, string name)
+        internal TypedParameterExpression (Type type, string name)
             : base(name) {
             _paramType = type;
         }
@@ -163,7 +163,7 @@ namespace System.Linq.Expressions {
     /// which are commonly used.
     /// </summary>
     internal sealed class PrimitiveParameterExpression<T> : ParameterExpression {
-        internal PrimitiveParameterExpression(string name)
+        internal PrimitiveParameterExpression (string name)
             : base(name) {
         }
 
@@ -179,7 +179,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="type">The type of the parameter or variable.</param>
         /// <returns>A <see cref="ParameterExpression" /> node with the specified name and type.</returns>
-        public static ParameterExpression Parameter(Type type) {
+        public static ParameterExpression Parameter (Type type) {
             return Parameter(type, null);
         }
 
@@ -188,7 +188,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="type">The type of the parameter or variable.</param>
         /// <returns>A <see cref="ParameterExpression" /> node with the specified name and type.</returns>
-        public static ParameterExpression Variable(Type type) {
+        public static ParameterExpression Variable (Type type) {
             return Variable(type, null);
         }
 
@@ -198,7 +198,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">The type of the parameter or variable.</param>
         /// <param name="name">The name of the parameter or variable, used for debugging or pretty printing purpose only.</param>
         /// <returns>A <see cref="ParameterExpression" /> node with the specified name and type.</returns>
-        public static ParameterExpression Parameter(Type type, string name) {
+        public static ParameterExpression Parameter (Type type, string name) {
             ContractUtils.RequiresNotNull(type, "type");
 
             if (type == typeof(void)) {
@@ -219,7 +219,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">The type of the parameter or variable.</param>
         /// <param name="name">The name of the parameter or variable, used for debugging or pretty printing purpose only.</param>
         /// <returns>A <see cref="ParameterExpression" /> node with the specified name and type.</returns>
-        public static ParameterExpression Variable(Type type, string name) {
+        public static ParameterExpression Variable (Type type, string name) {
             ContractUtils.RequiresNotNull(type, "type");
             if (type == typeof(void)) throw Error.ArgumentCannotBeOfTypeVoid();
             if (type.IsByRef) throw Error.TypeMustNotBeByRef();

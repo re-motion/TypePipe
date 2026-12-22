@@ -35,6 +35,6 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="parameter">The expression tree representation of the runtime value.</param>
         /// <returns>The <see cref="DynamicMetaObject" /> to bind this object.</returns>
-        DynamicMetaObject GetMetaObject(Expression parameter);
+        DynamicMetaObject GetMetaObject (Expression parameter);
     }
 }

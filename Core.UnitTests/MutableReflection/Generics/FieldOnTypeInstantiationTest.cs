@@ -35,33 +35,33 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [SetUp]
     public void SetUp ()
     {
-      _typeParameter = typeof (GenericType<>).GetGenericArguments().Single();
+      _typeParameter = typeof(GenericType<>).GetGenericArguments().Single();
       _typeArgument = ReflectionObjectMother.GetSomeType();
-      _declaringType = TypeInstantiationObjectMother.Create (typeof (GenericType<>), new[] { _typeArgument });
+      _declaringType = TypeInstantiationObjectMother.Create(typeof(GenericType<>), new[] { _typeArgument });
     }
 
     [Test]
     public void Initialization ()
     {
-      var field = CustomFieldInfoObjectMother.Create (type: _typeParameter);
+      var field = CustomFieldInfoObjectMother.Create(type: _typeParameter);
 
-      var result = new FieldOnTypeInstantiation (_declaringType, field);
+      var result = new FieldOnTypeInstantiation(_declaringType, field);
 
-      Assert.That (result.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (result.Name, Is.EqualTo (field.Name));
-      Assert.That (result.Attributes, Is.EqualTo (field.Attributes));
-      Assert.That (result.FieldType, Is.SameAs (_typeArgument));
-      Assert.That (result.FieldOnGenericType, Is.SameAs (field));
+      Assert.That(result.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(result.Name, Is.EqualTo(field.Name));
+      Assert.That(result.Attributes, Is.EqualTo(field.Attributes));
+      Assert.That(result.FieldType, Is.SameAs(_typeArgument));
+      Assert.That(result.FieldOnGenericType, Is.SameAs(field));
     }
 
     [Test]
     public void GetCustomAttributeData ()
     {
       var customAttributes = new[] { CustomAttributeDeclarationObjectMother.Create() };
-      var field = CustomFieldInfoObjectMother.Create (customAttributes: customAttributes);
-      var fieldInstantiation = new FieldOnTypeInstantiation (_declaringType, field);
+      var field = CustomFieldInfoObjectMother.Create(customAttributes: customAttributes);
+      var fieldInstantiation = new FieldOnTypeInstantiation(_declaringType, field);
 
-      Assert.That (fieldInstantiation.GetCustomAttributeData(), Is.EqualTo (customAttributes));
+      Assert.That(fieldInstantiation.GetCustomAttributeData(), Is.EqualTo(customAttributes));
     }
 
     class GenericType<T> {}

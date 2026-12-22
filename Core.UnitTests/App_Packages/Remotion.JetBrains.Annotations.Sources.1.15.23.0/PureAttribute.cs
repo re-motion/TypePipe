@@ -51,6 +51,6 @@ namespace JetBrains.Annotations
   /// Indicates that method doesn't contain observable side effects.
   /// </summary>
   // The same as <see cref="System.Diagnostics.Contracts.PureAttribute"/>
-  [AttributeUsage (AttributeTargets.Method, Inherited = true)]
+  [AttributeUsage(AttributeTargets.Method, Inherited = true)]
   sealed partial class PureAttribute : Attribute { }
 }

@@ -29,31 +29,31 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public PropertyInfo GetBaseProperty (PropertyInfo property)
     {
-      ArgumentUtility.CheckNotNull (nameof(property), property);
+      ArgumentUtility.CheckNotNull(nameof(property), property);
 
-      Assertion.IsNotNull (property.DeclaringType);
-      var baseTypeSequence = EnumerableExtensions.CreateSequence (property.DeclaringType.BaseType, t => t.BaseType);
+      Assertion.IsNotNull(property.DeclaringType);
+      var baseTypeSequence = EnumerableExtensions.CreateSequence(property.DeclaringType.BaseType, t => t.BaseType);
       var bindingFlags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly;
       var baseProperties = from t in baseTypeSequence
-                           from p in t.GetProperties (bindingFlags)
-                           where IsBaseProperty (p, property)
+                           from p in t.GetProperties(bindingFlags)
+                           where IsBaseProperty(p, property)
                            select p;
       return baseProperties.FirstOrDefault();
     }
 
     private bool IsBaseProperty (PropertyInfo baseCandidateProperty, PropertyInfo property)
     {
-      var getter = property.GetGetMethod (true);
-      var setter = property.GetSetMethod (true);
-      var baseCandidateGetter = baseCandidateProperty.GetGetMethod (true);
-      var baseCandidateSetter = baseCandidateProperty.GetSetMethod (true);
+      var getter = property.GetGetMethod(true);
+      var setter = property.GetSetMethod(true);
+      var baseCandidateGetter = baseCandidateProperty.GetGetMethod(true);
+      var baseCandidateSetter = baseCandidateProperty.GetSetMethod(true);
 
-      return SafeHasSameBaseDefinition (getter, baseCandidateGetter) || SafeHasSameBaseDefinition (setter, baseCandidateSetter);
+      return SafeHasSameBaseDefinition(getter, baseCandidateGetter) || SafeHasSameBaseDefinition(setter, baseCandidateSetter);
     }
 
     private bool SafeHasSameBaseDefinition (MethodInfo a, MethodInfo b)
     {
-      return a != null && b != null && MethodBaseDefinitionCache.GetBaseDefinition (a) == MethodBaseDefinitionCache.GetBaseDefinition (b);
+      return a != null && b != null && MethodBaseDefinitionCache.GetBaseDefinition(a) == MethodBaseDefinitionCache.GetBaseDefinition(b);
     }
   }
 }

@@ -43,20 +43,20 @@ namespace Remotion.TypePipe.MutableReflection.Generics
         string name,
         string @namespace,
         GenericParameterAttributes genericParameterAttributes)
-        : base (name, @namespace, attributes: TypeAttributes.Public, genericTypeDefinition: null, typeArguments: EmptyTypes)
+        : base(name, @namespace, attributes: TypeAttributes.Public, genericTypeDefinition: null, typeArguments: EmptyTypes)
     {
-      Assertion.IsTrue (position >= 0);
+      Assertion.IsTrue(position >= 0);
 
       _position = position;
       _genericParameterAttributes = genericParameterAttributes;
 
-      var baseType = genericParameterAttributes.IsSet (GenericParameterAttributes.NotNullableValueTypeConstraint) ? typeof (ValueType) : typeof (object);
-      SetBaseType (baseType);
+      var baseType = genericParameterAttributes.IsSet(GenericParameterAttributes.NotNullableValueTypeConstraint) ? typeof(ValueType) : typeof(object);
+      SetBaseType(baseType);
     }
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes
@@ -91,36 +91,36 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public void InitializeDeclaringMember (MemberInfo declaringMember)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringMember), declaringMember);
-      Assertion.IsTrue (declaringMember is MutableType || declaringMember is MutableMethodInfo);
+      ArgumentUtility.CheckNotNull(nameof(declaringMember), declaringMember);
+      Assertion.IsTrue(declaringMember is MutableType || declaringMember is MutableMethodInfo);
 
       if (_declaringMember != null)
-        throw new InvalidOperationException ("InitializeDeclaringMember must be called exactly once.");
+        throw new InvalidOperationException("InitializeDeclaringMember must be called exactly once.");
 
-      SetDeclaringType (declaringMember as Type ?? declaringMember.DeclaringType);
+      SetDeclaringType(declaringMember as Type ?? declaringMember.DeclaringType);
       _declaringMember = declaringMember;
     }
 
     public void SetGenericParameterConstraints (IEnumerable<Type> constraints)
     {
-      ArgumentUtility.CheckNotNull (nameof(constraints), constraints);
+      ArgumentUtility.CheckNotNull(nameof(constraints), constraints);
 
       var cons = constraints.ToList().AsReadOnly();
 
-      if (cons.Any (c => c.IsValueType || c == typeof (ValueType)))
-        throw new ArgumentException ("A generic parameter cannot be constrained by a value type.", nameof(constraints));
+      if (cons.Any(c => c.IsValueType || c == typeof(ValueType)))
+        throw new ArgumentException("A generic parameter cannot be constrained by a value type.", nameof(constraints));
 
-      var baseTypes = cons.Where (c => c.IsClass && !c.IsGenericParameter).ToList();
+      var baseTypes = cons.Where(c => c.IsClass && !c.IsGenericParameter).ToList();
       if (baseTypes.Count > 1)
-        throw new ArgumentException ("A generic parameter cannot have multiple base constraints.", nameof(constraints));
-      var baseType = baseTypes.SingleOrDefault ();
+        throw new ArgumentException("A generic parameter cannot have multiple base constraints.", nameof(constraints));
+      var baseType = baseTypes.SingleOrDefault();
 
       if (baseType != null)
       {
-        if (_genericParameterAttributes.IsSet (GenericParameterAttributes.NotNullableValueTypeConstraint))
-          throw new ArgumentException ("A generic parameter cannot have a base constraint if the NotNullableValueTypeConstraint flag is set.", nameof(constraints));
+        if (_genericParameterAttributes.IsSet(GenericParameterAttributes.NotNullableValueTypeConstraint))
+          throw new ArgumentException("A generic parameter cannot have a base constraint if the NotNullableValueTypeConstraint flag is set.", nameof(constraints));
 
-        SetBaseType (baseType);
+        SetBaseType(baseType);
       }
 
       _constraints = cons;
@@ -133,9 +133,9 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public void AddCustomAttribute (CustomAttributeDeclaration customAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttribute), customAttribute);
+      ArgumentUtility.CheckNotNull(nameof(customAttribute), customAttribute);
 
-      _customAttributeContainer.AddCustomAttribute (customAttribute);
+      _customAttributeContainer.AddCustomAttribute(customAttribute);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
@@ -150,43 +150,43 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public override IEnumerable<Type> GetAllInterfaces ()
     {
-      Assertion.IsNotNull (BaseType);
+      Assertion.IsNotNull(BaseType);
 
-      return _constraints.Where (c => c.IsInterface).Concat (BaseType.GetInterfaces()).Distinct();
+      return _constraints.Where(c => c.IsInterface).Concat(BaseType.GetInterfaces()).Distinct();
     }
 
     public override IEnumerable<FieldInfo> GetAllFields ()
     {
-      Assertion.IsNotNull (BaseType);
+      Assertion.IsNotNull(BaseType);
 
-      return BaseType.GetFields (c_allMembers);
+      return BaseType.GetFields(c_allMembers);
     }
 
     public override IEnumerable<ConstructorInfo> GetAllConstructors ()
     {
-      if (_genericParameterAttributes.IsSet (GenericParameterAttributes.DefaultConstructorConstraint))
-        yield return new GenericParameterDefaultConstructor (this);
+      if (_genericParameterAttributes.IsSet(GenericParameterAttributes.DefaultConstructorConstraint))
+        yield return new GenericParameterDefaultConstructor(this);
     }
 
     public override IEnumerable<MethodInfo> GetAllMethods ()
     {
-      Assertion.IsNotNull (BaseType);
+      Assertion.IsNotNull(BaseType);
 
-      return BaseType.GetMethods (c_allMembers);
+      return BaseType.GetMethods(c_allMembers);
     }
 
     public override IEnumerable<PropertyInfo> GetAllProperties ()
     {
-      Assertion.IsNotNull (BaseType);
+      Assertion.IsNotNull(BaseType);
 
-      return BaseType.GetProperties (c_allMembers);
+      return BaseType.GetProperties(c_allMembers);
     }
 
     public override IEnumerable<EventInfo> GetAllEvents ()
     {
-      Assertion.IsNotNull (BaseType);
+      Assertion.IsNotNull(BaseType);
 
-      return BaseType.GetEvents (c_allMembers);
+      return BaseType.GetEvents(c_allMembers);
     }
   }
 }

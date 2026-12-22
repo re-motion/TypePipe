@@ -29,17 +29,17 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly FieldBuilder _fieldBuilder;
 
     public FieldBuilderAdapter (FieldBuilder fieldBuilder)
-        : base (ArgumentUtility.CheckNotNull (nameof(fieldBuilder), fieldBuilder).SetCustomAttribute)
+        : base(ArgumentUtility.CheckNotNull(nameof(fieldBuilder), fieldBuilder).SetCustomAttribute)
     {
       _fieldBuilder = fieldBuilder;
     }
 
     public void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableFieldInfo field)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(field), field);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(field), field);
 
-      emittableOperandProvider.AddMapping (field, _fieldBuilder);
+      emittableOperandProvider.AddMapping(field, _fieldBuilder);
     }
   }
 }

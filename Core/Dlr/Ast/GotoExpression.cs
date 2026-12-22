@@ -60,7 +60,7 @@ namespace System.Linq.Expressions {
         private readonly LabelTarget _target;
         private readonly Type _type;
 
-        internal GotoExpression(GotoExpressionKind kind, LabelTarget target, Expression value, Type type) {
+        internal GotoExpression (GotoExpressionKind kind, LabelTarget target, Expression value, Type type) {
             _kind = kind;
             _value = value;
             _target = target;
@@ -108,7 +108,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitGoto(this);
         }
 
@@ -120,7 +120,7 @@ namespace System.Linq.Expressions {
         /// <param name="target">The <see cref="Target" /> property of the result.</param>
         /// <param name="value">The <see cref="Value" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public GotoExpression Update(LabelTarget target, Expression value) {
+        public GotoExpression Update (LabelTarget target, Expression value) {
             if (target == Target && value == Value) {
                 return this;
             }
@@ -137,7 +137,7 @@ namespace System.Linq.Expressions {
         /// A <see cref="GotoExpression"/> with <see cref="P:GotoExpression.Kind"/> equal to Break, 
         /// the <see cref="P:GotoExpression.Target"/> property set to <paramref name="target"/>, and a null value to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Break(LabelTarget target) {
+        public static GotoExpression Break (LabelTarget target) {
             return MakeGoto(GotoExpressionKind.Break, target, null, typeof(void));
         }
 
@@ -151,7 +151,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:GotoExpression.Target"/> property set to <paramref name="target"/>, 
         /// and <paramref name="value"/> to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Break(LabelTarget target, Expression value) {
+        public static GotoExpression Break (LabelTarget target, Expression value) {
             return MakeGoto(GotoExpressionKind.Break, target, value, typeof(void));
         }
 
@@ -165,7 +165,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:GotoExpression.Target"/> property set to <paramref name="target"/>, 
         /// and the <see cref="P:Expression.Type"/> property set to <paramref name="type"/>.
         /// </returns>
-        public static GotoExpression Break(LabelTarget target, Type type) {
+        public static GotoExpression Break (LabelTarget target, Type type) {
             return MakeGoto(GotoExpressionKind.Break, target, null, type);
         }
 
@@ -182,7 +182,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:Expression.Type"/> property set to <paramref name="type"/>,
         /// and <paramref name="value"/> to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Break(LabelTarget target, Expression value, Type type) {
+        public static GotoExpression Break (LabelTarget target, Expression value, Type type) {
             return MakeGoto(GotoExpressionKind.Break, target, value, type);
         }
 
@@ -195,7 +195,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:GotoExpression.Target"/> property set to <paramref name="target"/>, 
         /// and a null value to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Continue(LabelTarget target) {
+        public static GotoExpression Continue (LabelTarget target) {
             return MakeGoto(GotoExpressionKind.Continue, target, null, typeof(void));
         }
 
@@ -210,7 +210,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:Expression.Type"/> property set to <paramref name="type"/>,
         /// and a null value to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Continue(LabelTarget target, Type type) {
+        public static GotoExpression Continue (LabelTarget target, Type type) {
             return MakeGoto(GotoExpressionKind.Continue, target, null, type);
         }
 
@@ -223,7 +223,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:GotoExpression.Target"/> property set to <paramref name="target"/>, 
         /// and a null value to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Return(LabelTarget target) {
+        public static GotoExpression Return (LabelTarget target) {
             return MakeGoto(GotoExpressionKind.Return, target, null, typeof(void));
         }
 
@@ -238,7 +238,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:Expression.Type"/> property set to <paramref name="type"/>,
         /// and a null value to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Return(LabelTarget target, Type type) {
+        public static GotoExpression Return (LabelTarget target, Type type) {
             return MakeGoto(GotoExpressionKind.Return, target, null, type);
         }
 
@@ -252,7 +252,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:GotoExpression.Target"/> property set to <paramref name="target"/>, 
         /// and <paramref name="value"/> to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Return(LabelTarget target, Expression value) {
+        public static GotoExpression Return (LabelTarget target, Expression value) {
             return MakeGoto(GotoExpressionKind.Return, target, value, typeof(void));
         }
 
@@ -269,10 +269,10 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:Expression.Type"/> property set to <paramref name="type"/>,
         /// and <paramref name="value"/> to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Return(LabelTarget target, Expression value, Type type) {
+        public static GotoExpression Return (LabelTarget target, Expression value, Type type) {
             return MakeGoto(GotoExpressionKind.Return, target, value, type);
         }
-        
+
         /// <summary>
         /// Creates a <see cref="GotoExpression"/> representing a goto.
         /// </summary>
@@ -282,7 +282,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:GotoExpression.Target"/> property set to the specified value, 
         /// and a null value to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Goto(LabelTarget target) {
+        public static GotoExpression Goto (LabelTarget target) {
             return MakeGoto(GotoExpressionKind.Goto, target, null, typeof(void));
         }
 
@@ -297,7 +297,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:Expression.Type"/> property set to <paramref name="type"/>,
         /// and a null value to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Goto(LabelTarget target, Type type) {
+        public static GotoExpression Goto (LabelTarget target, Type type) {
             return MakeGoto(GotoExpressionKind.Goto, target, null, type);
         }
 
@@ -311,7 +311,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:GotoExpression.Target"/> property set to <paramref name="target"/>, 
         /// and <paramref name="value"/> to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Goto(LabelTarget target, Expression value) {
+        public static GotoExpression Goto (LabelTarget target, Expression value) {
             return MakeGoto(GotoExpressionKind.Goto, target, value, typeof(void));
         }
 
@@ -328,7 +328,7 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:Expression.Type"/> property set to <paramref name="type"/>,
         /// and <paramref name="value"/> to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression Goto(LabelTarget target, Expression value, Type type) {
+        public static GotoExpression Goto (LabelTarget target, Expression value, Type type) {
             return MakeGoto(GotoExpressionKind.Goto, target, value, type);
         }
 
@@ -346,12 +346,12 @@ namespace System.Linq.Expressions {
         /// the <see cref="P:Expression.Type"/> property set to <paramref name="type"/>,
         /// and <paramref name="value"/> to be passed to the target label upon jumping.
         /// </returns>
-        public static GotoExpression MakeGoto(GotoExpressionKind kind, LabelTarget target, Expression value, Type type) {
+        public static GotoExpression MakeGoto (GotoExpressionKind kind, LabelTarget target, Expression value, Type type) {
             ValidateGoto(target, ref value, "target", "value");
             return new GotoExpression(kind, target, value, type);
         }
 
-        private static void ValidateGoto(LabelTarget target, ref Expression value, string targetParameter, string valueParameter) {
+        private static void ValidateGoto (LabelTarget target, ref Expression value, string targetParameter, string valueParameter) {
             ContractUtils.RequiresNotNull(target, targetParameter);
             if (value == null) {
                 if (target.Type != typeof(void)) throw Error.LabelMustBeVoidOrHaveExpression();
@@ -361,7 +361,7 @@ namespace System.Linq.Expressions {
         }
 
         // Standard argument validation, taken from ValidateArgumentTypes
-        private static void ValidateGotoType(Type expectedType, ref Expression value, string paramName) {
+        private static void ValidateGotoType (Type expectedType, ref Expression value, string paramName) {
             RequiresCanRead(value, paramName);
             if (expectedType != typeof(void)) {
                 if (!TypeUtils.AreReferenceAssignable(expectedType, value.Type)) {

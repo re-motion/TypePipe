@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="indexes">An array of indicies into the closure array where variables are found.</param>
         /// <returns>An interface to access variables.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static IRuntimeVariables CreateRuntimeVariables(object[] data, long[] indexes) {
+        public static IRuntimeVariables CreateRuntimeVariables (object[] data, long[] indexes) {
             return new RuntimeVariableList(data, indexes);
         }
 
@@ -48,7 +48,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// </summary>
         /// <returns>An interface to access variables.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static IRuntimeVariables CreateRuntimeVariables() {
+        public static IRuntimeVariables CreateRuntimeVariables () {
             return new EmptyRuntimeVariables();
         }
 
@@ -84,7 +84,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             // closure chain.
             private readonly long[] _indexes;
 
-            internal RuntimeVariableList(object[] data, long[] indexes) {
+            internal RuntimeVariableList (object[] data, long[] indexes) {
                 Debug.Assert(data != null);
                 Debug.Assert(indexes != null);
 
@@ -105,7 +105,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
                 }
             }
 
-            private IStrongBox GetStrongBox(int index) {
+            private IStrongBox GetStrongBox (int index) {
                 // We lookup the closure using two ints:
                 // 1. The high dword is the number of parents to go up
                 // 2. The low dword is the index into that array

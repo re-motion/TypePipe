@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void Initialization ()
     {
-      Assert.That (_container.AddedCustomAttributes, Is.Empty);
+      Assert.That(_container.AddedCustomAttributes, Is.Empty);
     }
 
     [Test]
@@ -43,28 +43,28 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var declaration = CustomAttributeDeclarationObjectMother.Create();
 
-      _container.AddCustomAttribute (declaration);
+      _container.AddCustomAttribute(declaration);
 
-      Assert.That (_container.AddedCustomAttributes, Is.EqualTo (new[] { declaration }));
+      Assert.That(_container.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
     }
 
     [Test]
     public void AddCustomAttribute_AlreadyPresent ()
     {
-      _container.AddCustomAttribute (CustomAttributeDeclarationObjectMother.Create (typeof (SingleAttribute)));
-      _container.AddCustomAttribute (CustomAttributeDeclarationObjectMother.Create (typeof (MultipleAttribute)));
+      _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof(SingleAttribute)));
+      _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof(MultipleAttribute)));
 
-      Assert.That (
-          () => _container.AddCustomAttribute (CustomAttributeDeclarationObjectMother.Create (typeof (SingleAttribute))),
-          Throws.InvalidOperationException.With.Message.EqualTo (
+      Assert.That(
+          () => _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof(SingleAttribute))),
+          Throws.InvalidOperationException.With.Message.EqualTo(
               "Attribute of type 'SingleAttribute' (with AllowMultiple = false) is already present."));
-      Assert.That (() => _container.AddCustomAttribute (CustomAttributeDeclarationObjectMother.Create (typeof (MultipleAttribute))), Throws.Nothing);
+      Assert.That(() => _container.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create(typeof(MultipleAttribute))), Throws.Nothing);
     }
 
-    [AttributeUsage (AttributeTargets.All, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = false)]
     public class SingleAttribute : Attribute { }
 
-    [AttributeUsage (AttributeTargets.All, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public class MultipleAttribute : Attribute { }
   }
 }

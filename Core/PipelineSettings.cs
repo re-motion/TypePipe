@@ -45,14 +45,14 @@ namespace Remotion.TypePipe
 
     public static Builder From (PipelineSettings settings)
     {
-      ArgumentUtility.CheckNotNull (nameof(settings), settings);
+      ArgumentUtility.CheckNotNull(nameof(settings), settings);
 
       return New()
-          .SetForceStrongNaming (settings.ForceStrongNaming)
-          .SetKeyFilePath (settings.KeyFilePath)
-          .SetAssemblyDirectory (settings.AssemblyDirectory)
-          .SetAssemblyNamePattern (settings.AssemblyNamePattern)
-          .SetDegreeOfParallelism (settings.DegreeOfParallelism);
+          .SetForceStrongNaming(settings.ForceStrongNaming)
+          .SetKeyFilePath(settings.KeyFilePath)
+          .SetAssemblyDirectory(settings.AssemblyDirectory)
+          .SetAssemblyNamePattern(settings.AssemblyNamePattern)
+          .SetDegreeOfParallelism(settings.DegreeOfParallelism);
     }
 
     private readonly bool _forceStrongNaming;
@@ -74,12 +74,12 @@ namespace Remotion.TypePipe
         string assemblyNamePattern,
         int degreeOfParallelism)
     {
-      ArgumentUtility.CheckNotNull (nameof(assemblyNamePattern), assemblyNamePattern);
+      ArgumentUtility.CheckNotNull(nameof(assemblyNamePattern), assemblyNamePattern);
       if (degreeOfParallelism < 1)
-        throw new ArgumentOutOfRangeException (nameof(degreeOfParallelism), degreeOfParallelism, "The degree of parallelism must be greater than 0.");
-      if (degreeOfParallelism > 1 && !assemblyNamePattern.Contains (CounterPattern))
+        throw new ArgumentOutOfRangeException(nameof(degreeOfParallelism), degreeOfParallelism, "The degree of parallelism must be greater than 0.");
+      if (degreeOfParallelism > 1 && !assemblyNamePattern.Contains(CounterPattern))
       {
-        throw new ArgumentException (
+        throw new ArgumentException(
             "When a degree of parallelism greater than 1 is specified, the '{counter}' placeholder must be included in the assembly name pattern.",
             nameof(assemblyNamePattern));
       }
@@ -179,7 +179,7 @@ namespace Remotion.TypePipe
         _assemblyDirectory = value;
         return this;
       }
-      
+
       public Builder SetAssemblyNamePattern ([CanBeNull]string value)
       {
         _assemblyNamePattern = value;
@@ -189,7 +189,7 @@ namespace Remotion.TypePipe
       public Builder SetDegreeOfParallelism (int value)
       {
         if (value < 1)
-          throw new ArgumentOutOfRangeException (nameof(value), value, "The degree of parallelism must be greater than 0.");
+          throw new ArgumentOutOfRangeException(nameof(value), value, "The degree of parallelism must be greater than 0.");
 
         _degreeOfParallelism = value;
         return this;
@@ -197,7 +197,7 @@ namespace Remotion.TypePipe
 
       public PipelineSettings Build ()
       {
-        return new PipelineSettings (
+        return new PipelineSettings(
             _forceStrongNaming,
             _keyFilePath,
             _assemblyDirectory,

@@ -43,21 +43,21 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var position = 7;
       var name = "abc";
       var type = ReflectionObjectMother.GetSomeType();
-      var attributes = (ParameterAttributes) 7;
+      var attributes = (ParameterAttributes)7;
 
-      var parameter = new MutableParameterInfo (member, position, name, type, attributes);
+      var parameter = new MutableParameterInfo(member, position, name, type, attributes);
 
-      CustomParameterInfoTest.CheckParameter (parameter, member, position, name, type, attributes);
+      CustomParameterInfoTest.CheckParameter(parameter, member, position, name, type, attributes);
     }
 
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create (typeof (ObsoleteAttribute));
-      _parameter.AddCustomAttribute (declaration);
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute));
+      _parameter.AddCustomAttribute(declaration);
 
-      Assert.That (_parameter.AddedCustomAttributes, Is.EqualTo (new[] { declaration }));
-      Assert.That (_parameter.GetCustomAttributeData().Select (a => a.Type), Is.EquivalentTo (new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_parameter.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
+      Assert.That(_parameter.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof(ObsoleteAttribute) }));
     }
 
     [Test]
@@ -69,7 +69,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var parameterName = _parameter.Name;
       var expected = "MutableParameter = \"" + parameterType + " " + parameterName + "\", Member = \"" + memberName + "\"";
 
-      Assert.That (_parameter.ToDebugString(), Is.EqualTo (expected));
+      Assert.That(_parameter.ToDebugString(), Is.EqualTo(expected));
     }
   }
 }

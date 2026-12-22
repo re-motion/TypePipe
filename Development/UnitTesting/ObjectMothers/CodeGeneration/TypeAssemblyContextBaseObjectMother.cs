@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.CodeGeneration
       mutableTypeFactory = mutableTypeFactory ?? new MutableTypeFactory();
       state = state ?? new ParticipantState();
 
-      return new TestableTypeAssemblyContextBase (mutableTypeFactory, participantConfigurationID, state);
+      return new TestableTypeAssemblyContextBase(mutableTypeFactory, participantConfigurationID, state);
     }
   }
 }

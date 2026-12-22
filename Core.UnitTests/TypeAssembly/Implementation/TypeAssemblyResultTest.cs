@@ -14,12 +14,12 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     public void Initialize_WithTypeAndAdditionalTypes ()
     {
       var type = ReflectionObjectMother.GetSomeClassType();
-      var additionalTypes = new Mock<IReadOnlyDictionary<object, Type>> (MockBehavior.Strict);
+      var additionalTypes = new Mock<IReadOnlyDictionary<object, Type>>(MockBehavior.Strict);
 
       var result = new TypeAssemblyResult(type, additionalTypes.Object);
 
-      Assert.That (result.Type, Is.SameAs (type));
-      Assert.That (result.AdditionalTypes, Is.SameAs (additionalTypes.Object));
+      Assert.That(result.Type, Is.SameAs(type));
+      Assert.That(result.AdditionalTypes, Is.SameAs(additionalTypes.Object));
     }
 
     [Test]
@@ -29,8 +29,8 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
 
       var result = new TypeAssemblyResult(type);
 
-      Assert.That (result.Type, Is.SameAs (type));
-      Assert.That (result.AdditionalTypes, Is.Empty);
+      Assert.That(result.Type, Is.SameAs(type));
+      Assert.That(result.AdditionalTypes, Is.Empty);
     }
   }
 }

@@ -30,68 +30,68 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void GetCustomAttributes_Inheritance ()
     {
-      var type = typeof (NonNestedDomainType);
-      var nestedType = typeof (DomainType);
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.Method());
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.Property);
-      var @event = typeof (DomainType).GetEvents().Single();
+      var type = typeof(NonNestedDomainType);
+      var nestedType = typeof(DomainType);
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.Method());
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.Property);
+      var @event = typeof(DomainType).GetEvents().Single();
 
-      CheckSimpleAttributeDataInheritance (type);
-      CheckSimpleAttributeDataInheritance (nestedType);
-      CheckSimpleAttributeDataInheritance (method);
-      CheckSimpleAttributeDataInheritance (property);
-      CheckSimpleAttributeDataInheritance (@event);
+      CheckSimpleAttributeDataInheritance(type);
+      CheckSimpleAttributeDataInheritance(nestedType);
+      CheckSimpleAttributeDataInheritance(method);
+      CheckSimpleAttributeDataInheritance(property);
+      CheckSimpleAttributeDataInheritance(@event);
     }
 
     [Test]
     public void GetCustomAttributes_AttributesOnOriginalMemberAreNotFiltered ()
     {
-      var member = NormalizingMemberInfoFromExpressionUtility.GetMember ((DomainType obj) => obj.MethodOnDomainType());
-      var customAttributes = TypePipeCustomAttributeData.GetCustomAttributes (member, true);
+      var member = NormalizingMemberInfoFromExpressionUtility.GetMember((DomainType obj) => obj.MethodOnDomainType());
+      var customAttributes = TypePipeCustomAttributeData.GetCustomAttributes(member, true);
 
-      var customAttributeTypes = customAttributes.Select (a => a.Type).ToArray();
-      Assert.That (customAttributeTypes, Is.EquivalentTo (new[] { typeof (InheritableAttribute), typeof (NonInheritableAttribute) }));
+      var customAttributeTypes = customAttributes.Select(a => a.Type).ToArray();
+      Assert.That(customAttributeTypes, Is.EquivalentTo(new[] { typeof(InheritableAttribute), typeof(NonInheritableAttribute) }));
     }
 
     [Test]
     public void GetCustomAttributes_WithAllowMultipleFiltering_AttributesOnBaseAndDerived ()
     {
-      var member = NormalizingMemberInfoFromExpressionUtility.GetMember ((DomainType obj) => obj.AttributesOnBaseAndDerived ());
+      var member = NormalizingMemberInfoFromExpressionUtility.GetMember((DomainType obj) => obj.AttributesOnBaseAndDerived());
 
-      var attributes = TypePipeCustomAttributeData.GetCustomAttributes (member, true);
+      var attributes = TypePipeCustomAttributeData.GetCustomAttributes(member, true);
 
-      var attributeTypesAndCtorArgs = attributes.Select (d => new { d.Type, Arg = (string) d.ConstructorArguments.Single () }).ToArray ();
+      var attributeTypesAndCtorArgs = attributes.Select(d => new { d.Type, Arg = (string)d.ConstructorArguments.Single() }).ToArray();
       var expectedAttributeTypesAndCtorArgs =
-          new[] 
+          new[]
           {
-              new { Type = typeof (InheritableNonMultipleAttribute), Arg = "derived" },
-              new { Type = typeof (InheritableAllowMultipleAttribute), Arg = "base" },
-              new { Type = typeof (InheritableAllowMultipleAttribute), Arg = "derived" }
+              new { Type = typeof(InheritableNonMultipleAttribute), Arg = "derived" },
+              new { Type = typeof(InheritableAllowMultipleAttribute), Arg = "base" },
+              new { Type = typeof(InheritableAllowMultipleAttribute), Arg = "derived" }
           };
-      Assert.That (attributeTypesAndCtorArgs, Is.EquivalentTo (expectedAttributeTypesAndCtorArgs));
+      Assert.That(attributeTypesAndCtorArgs, Is.EquivalentTo(expectedAttributeTypesAndCtorArgs));
     }
 
     [Test]
     public void GetCustomAttributes_WithAllowMultipleFiltering_AttributesOnBaseOnly ()
     {
-      var member = NormalizingMemberInfoFromExpressionUtility.GetMember ((DomainType obj) => obj.AttributesOnBaseOnly ());
+      var member = NormalizingMemberInfoFromExpressionUtility.GetMember((DomainType obj) => obj.AttributesOnBaseOnly());
 
-      var attributes = TypePipeCustomAttributeData.GetCustomAttributes (member, true);
+      var attributes = TypePipeCustomAttributeData.GetCustomAttributes(member, true);
 
-      var attributeTypes = attributes.Select (d => d.Type).ToArray ();
-      Assert.That (attributeTypes, Is.EquivalentTo (new[] { typeof (InheritableAllowMultipleAttribute), typeof (InheritableNonMultipleAttribute) }));
+      var attributeTypes = attributes.Select(d => d.Type).ToArray();
+      Assert.That(attributeTypes, Is.EquivalentTo(new[] { typeof(InheritableAllowMultipleAttribute), typeof(InheritableNonMultipleAttribute) }));
     }
 
     private void CheckSimpleAttributeDataInheritance (MemberInfo member)
     {
-      var customAttributesWithoutInheritance = TypePipeCustomAttributeData.GetCustomAttributes (member, false).ToArray ();
-      Assert.That (customAttributesWithoutInheritance, Is.Empty);
+      var customAttributesWithoutInheritance = TypePipeCustomAttributeData.GetCustomAttributes(member, false).ToArray();
+      Assert.That(customAttributesWithoutInheritance, Is.Empty);
 
-      var customAttributesWithInheritance = TypePipeCustomAttributeData.GetCustomAttributes (member, true).ToArray ();
-      Assert.That (customAttributesWithInheritance, Is.Not.Empty);
+      var customAttributesWithInheritance = TypePipeCustomAttributeData.GetCustomAttributes(member, true).ToArray();
+      Assert.That(customAttributesWithInheritance, Is.Not.Empty);
 
-      var customAttributeTypesWithInheritance = customAttributesWithInheritance.Select (d => d.Type).ToArray ();
-      Assert.That (customAttributeTypesWithInheritance, Is.EqualTo (new[] { typeof (InheritableAttribute) }));
+      var customAttributeTypesWithInheritance = customAttributesWithInheritance.Select(d => d.Type).ToArray();
+      Assert.That(customAttributeTypesWithInheritance, Is.EqualTo(new[] { typeof(InheritableAttribute) }));
     }
 
     [Inheritable, NonInheritable]
@@ -106,10 +106,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       [Inheritable, NonInheritable]
       public virtual event EventHandler Event;
 
-      [InheritableAllowMultiple ("base"), InheritableNonMultiple ("base")]
+      [InheritableAllowMultiple("base"), InheritableNonMultiple("base")]
       public virtual void AttributesOnBaseAndDerived () { }
 
-      [InheritableAllowMultiple ("base"), InheritableNonMultiple ("base")]
+      [InheritableAllowMultiple("base"), InheritableNonMultiple("base")]
       public virtual void AttributesOnBaseOnly () { }
     }
 
@@ -122,24 +122,24 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       [Inheritable, NonInheritable]
       public void MethodOnDomainType () { }
 
-      [InheritableAllowMultiple ("derived"), InheritableNonMultiple ("derived")]
+      [InheritableAllowMultiple("derived"), InheritableNonMultiple("derived")]
       public override void AttributesOnBaseAndDerived () { }
       public override void AttributesOnBaseOnly () { }
     }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = true)]
+    [AttributeUsage(AttributeTargets.All, Inherited = true)]
     public class InheritableAttribute : Attribute { }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = false)]
+    [AttributeUsage(AttributeTargets.All, Inherited = false)]
     public class NonInheritableAttribute : Attribute { }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = true, AllowMultiple = true)]
+    [AttributeUsage(AttributeTargets.All, Inherited = true, AllowMultiple = true)]
     public class InheritableAllowMultipleAttribute : Attribute
     {
       public InheritableAllowMultipleAttribute (string arg) { Dev.Null = arg; }
     }
 
-    [AttributeUsage (AttributeTargets.All, Inherited = true, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.All, Inherited = true, AllowMultiple = false)]
     public class InheritableNonMultipleAttribute : Attribute
     {
       public InheritableNonMultipleAttribute (string arg) { Dev.Null = arg; }

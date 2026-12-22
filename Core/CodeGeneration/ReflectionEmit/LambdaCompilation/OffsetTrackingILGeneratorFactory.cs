@@ -24,18 +24,18 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
   /// <summary>
   /// Creates an instance of <see cref="OffsetTrackingILGenerator"/>, adapted to implement <see cref="IILGenerator"/>.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public class OffsetTrackingILGeneratorFactory : IILGeneratorFactory
   {
     public IILGenerator CreateAdaptedILGenerator (ILGenerator realILGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(realILGenerator), realILGenerator);
-      
+      ArgumentUtility.CheckNotNull(nameof(realILGenerator), realILGenerator);
+
       // The OffsetTrackingILGenerator is defined by the DLR to add an ILOffsetProperty to ILGenerator under the CLR version 2 or Silverlight.
       // With .NET 4, the ILGenerator already has this property. When upgrading, we _could_ implement different ILGeneratorProvider and 
       // ILGeneratorAdapter classes that directly use ILGenerator.
-      var offsetTrackingILGenerator = new OffsetTrackingILGenerator (realILGenerator);
-      return new OffsetTrackingILGeneratorAdapter (offsetTrackingILGenerator);
+      var offsetTrackingILGenerator = new OffsetTrackingILGenerator(realILGenerator);
+      return new OffsetTrackingILGeneratorAdapter(offsetTrackingILGenerator);
     }
   }
 }

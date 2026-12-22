@@ -45,7 +45,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private AssemblyGen() {
+        private AssemblyGen () {
             var name = new AssemblyName("Snippets");
 
 #if SILVERLIGHT  // AssemblyBuilderAccess.RunAndSave, Environment.CurrentDirectory
@@ -54,16 +54,16 @@ namespace System.Linq.Expressions.Compiler {
 #else
 
             // mark the assembly transparent so that it works in partial trust:
-            var attributes = new[] { 
+            var attributes = new[] {
                 new CustomAttributeBuilder(typeof(SecurityTransparentAttribute).GetConstructor(Type.EmptyTypes), new object[0])
             };
 
-            _myAssembly = AssemblyBuilder.DefineDynamicAssembly (name, AssemblyBuilderAccess.Run, attributes);
+            _myAssembly = AssemblyBuilder.DefineDynamicAssembly(name, AssemblyBuilderAccess.Run, attributes);
 
 #if FEATURE_PDBEMIT
-            _myModule = _myAssembly.DefineDynamicModule (name.Name, false);
+            _myModule = _myAssembly.DefineDynamicModule(name.Name, false);
 #else
-            _myModule = _myAssembly.DefineDynamicModule (name.Name);
+            _myModule = _myAssembly.DefineDynamicModule(name.Name);
 #endif
 
 #if FEATURE_ASSEMBLYBUILDER_SAVE
@@ -73,7 +73,7 @@ namespace System.Linq.Expressions.Compiler {
 #endif
         }
 
-        private TypeBuilder DefineType(string name, Type parent, TypeAttributes attr) {
+        private TypeBuilder DefineType (string name, Type parent, TypeAttributes attr) {
             ContractUtils.RequiresNotNull(name, "name");
             ContractUtils.RequiresNotNull(parent, "parent");
 
@@ -93,7 +93,7 @@ namespace System.Linq.Expressions.Compiler {
             return _myModule.DefineType(name, attr, parent);
         }
 
-        internal static TypeBuilder DefineDelegateType(string name) {
+        internal static TypeBuilder DefineDelegateType (string name) {
             return Assembly.DefineType(
                 name,
                 typeof(MulticastDelegate),
@@ -107,4 +107,3 @@ namespace System.Linq.Expressions.Compiler {
             new Guid(0x5a869d0b, 0x6611, 0x11d3, 0xbd, 0x2a, 0, 0, 0xf8, 8, 0x49, 0xbd);
     }
 }
-

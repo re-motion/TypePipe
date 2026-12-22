@@ -52,7 +52,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Update the flag with a new EmitAsTailCall flag
         /// </summary>
-        private static CompilationFlags UpdateEmitAsTailCallFlag(CompilationFlags flags, CompilationFlags newValue) {
+        private static CompilationFlags UpdateEmitAsTailCallFlag (CompilationFlags flags, CompilationFlags newValue) {
             Debug.Assert(newValue == CompilationFlags.EmitAsTail || newValue == CompilationFlags.EmitAsMiddle || newValue == CompilationFlags.EmitAsNoTail);
             var oldValue = flags & CompilationFlags.EmitAsTailCallMask;
             return flags ^ oldValue | newValue;
@@ -61,7 +61,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Update the flag with a new EmitExpressionStart flag
         /// </summary>
-        private static CompilationFlags UpdateEmitExpressionStartFlag(CompilationFlags flags, CompilationFlags newValue) {
+        private static CompilationFlags UpdateEmitExpressionStartFlag (CompilationFlags flags, CompilationFlags newValue) {
             Debug.Assert(newValue == CompilationFlags.EmitExpressionStart || newValue == CompilationFlags.EmitNoExpressionStart);
             var oldValue = flags & CompilationFlags.EmitExpressionStartMask;
             return flags ^ oldValue | newValue;
@@ -70,7 +70,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Update the flag with a new EmitAsType flag
         /// </summary>
-        private static CompilationFlags UpdateEmitAsTypeFlag(CompilationFlags flags, CompilationFlags newValue) {
+        private static CompilationFlags UpdateEmitAsTypeFlag (CompilationFlags flags, CompilationFlags newValue) {
             Debug.Assert(newValue == CompilationFlags.EmitAsDefaultType || newValue == CompilationFlags.EmitAsVoidType);
             var oldValue = flags & CompilationFlags.EmitAsTypeMask;
             return flags ^ oldValue | newValue;
@@ -81,7 +81,7 @@ namespace System.Linq.Expressions.Compiler {
         /// This method will leave the value of the expression
         /// on the top of the stack typed as Type.
         /// </summary>
-        internal void EmitExpression(Expression node) {
+        internal void EmitExpression (Expression node) {
             EmitExpression(node, CompilationFlags.EmitAsNoTail | CompilationFlags.EmitExpressionStart);
         }
 
@@ -89,11 +89,11 @@ namespace System.Linq.Expressions.Compiler {
         /// Emits an expression and discards the result.  For some nodes this emits
         /// more optimial code then EmitExpression/Pop
         /// </summary>
-        private void EmitExpressionAsVoid(Expression node) {
+        private void EmitExpressionAsVoid (Expression node) {
             EmitExpressionAsVoid(node, CompilationFlags.EmitAsNoTail);
         }
 
-        private void EmitExpressionAsVoid(Expression node, CompilationFlags flags) {
+        private void EmitExpressionAsVoid (Expression node, CompilationFlags flags) {
             Debug.Assert(node != null);
 
             CompilationFlags startEmitted = EmitExpressionStart(node);
@@ -128,7 +128,7 @@ namespace System.Linq.Expressions.Compiler {
             EmitExpressionEnd(startEmitted);
         }
 
-        private void EmitExpressionAsType(Expression node, Type type, CompilationFlags flags) {
+        private void EmitExpressionAsType (Expression node, Type type, CompilationFlags flags) {
 
             if (type == typeof(void)) {
                 EmitExpressionAsVoid(node, flags);
@@ -148,14 +148,14 @@ namespace System.Linq.Expressions.Compiler {
 
         #region label block tracking
 
-        private CompilationFlags EmitExpressionStart(Expression node) {
+        private CompilationFlags EmitExpressionStart (Expression node) {
             if (TryPushLabelBlock(node)) {
                 return CompilationFlags.EmitExpressionStart;
             }
             return CompilationFlags.EmitNoExpressionStart;
         }
 
-        private void EmitExpressionEnd(CompilationFlags flags) {
+        private void EmitExpressionEnd (CompilationFlags flags) {
             if ((flags & CompilationFlags.EmitExpressionStartMask) == CompilationFlags.EmitExpressionStart) {
                 PopLabelBlock(_labelBlock.Kind);
             }
@@ -165,7 +165,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region InvocationExpression
 
-        private void EmitInvocationExpression(Expression expr, CompilationFlags flags) {
+        private void EmitInvocationExpression (Expression expr, CompilationFlags flags) {
             InvocationExpression node = (InvocationExpression)expr;
 
             // Optimization: inline code for literal lambda's directly
@@ -188,7 +188,7 @@ namespace System.Linq.Expressions.Compiler {
             EmitExpression(expr);
         }
 
-        private void EmitInlinedInvoke(InvocationExpression invoke, CompilationFlags flags) {
+        private void EmitInlinedInvoke (InvocationExpression invoke, CompilationFlags flags) {
             var lambda = invoke.LambdaOperand;
 
             // This is tricky: we need to emit the arguments outside of the
@@ -217,7 +217,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region IndexExpression
 
-        private void EmitIndexExpression(Expression expr) {
+        private void EmitIndexExpression (Expression expr) {
             var node = (IndexExpression)expr;
 
             // Emit instance, if calling an instance method
@@ -235,7 +235,7 @@ namespace System.Linq.Expressions.Compiler {
             EmitGetIndexCall(node, objectType);
         }
 
-        private void EmitIndexAssignment(BinaryExpression node, CompilationFlags flags) {
+        private void EmitIndexAssignment (BinaryExpression node, CompilationFlags flags) {
             var index = (IndexExpression)node.Left;
 
             var emitAs = flags & CompilationFlags.EmitAsTypeMask;
@@ -271,7 +271,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitGetIndexCall(IndexExpression node, Type objectType) {
+        private void EmitGetIndexCall (IndexExpression node, Type objectType) {
             if (node.Indexer != null) {
                 // For indexed properties, just call the getter
                 var method = node.Indexer.GetGetMethod(true);
@@ -285,7 +285,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitSetIndexCall(IndexExpression node, Type objectType) {
+        private void EmitSetIndexCall (IndexExpression node, Type objectType) {
             if (node.Indexer != null) {
                 // For indexed properties, just call the setter
                 var method = node.Indexer.GetSetMethod(true);
@@ -303,21 +303,21 @@ namespace System.Linq.Expressions.Compiler {
 
         #region MethodCallExpression
 
-        private void EmitMethodCallExpression(Expression expr, CompilationFlags flags) {
+        private void EmitMethodCallExpression (Expression expr, CompilationFlags flags) {
             MethodCallExpression node = (MethodCallExpression)expr;
 
             EmitMethodCall(node.Object, node.Method, node, flags);
         }
 
-        private void EmitMethodCallExpression(Expression expr) {
+        private void EmitMethodCallExpression (Expression expr) {
             EmitMethodCallExpression(expr, CompilationFlags.EmitAsNoTail);
         }
 
-        private void EmitMethodCall(Expression obj, MethodInfo method, IArgumentProvider methodCallExpr) {
+        private void EmitMethodCall (Expression obj, MethodInfo method, IArgumentProvider methodCallExpr) {
             EmitMethodCall(obj, method, methodCallExpr, CompilationFlags.EmitAsNoTail);
         }
 
-        private void EmitMethodCall(Expression obj, MethodInfo method, IArgumentProvider methodCallExpr, CompilationFlags flags) {
+        private void EmitMethodCall (Expression obj, MethodInfo method, IArgumentProvider methodCallExpr, CompilationFlags flags) {
             // Emit instance, if calling an instance method
             Type objectType = null;
             if (!method.IsStatic) {
@@ -333,12 +333,12 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // assumes 'object' of non-static call is already on stack
-        private void EmitMethodCall(MethodInfo mi, IArgumentProvider args, Type objectType) {
+        private void EmitMethodCall (MethodInfo mi, IArgumentProvider args, Type objectType) {
             EmitMethodCall(mi, args, objectType, CompilationFlags.EmitAsNoTail);
         }
 
         // assumes 'object' of non-static call is already on stack
-        private void EmitMethodCall(MethodInfo mi, IArgumentProvider args, Type objectType, CompilationFlags flags) {
+        private void EmitMethodCall (MethodInfo mi, IArgumentProvider args, Type objectType, CompilationFlags flags) {
 
             // Emit arguments
             List<WriteBack> wb = EmitArguments(mi, args);
@@ -367,7 +367,7 @@ namespace System.Linq.Expressions.Compiler {
             EmitWriteBack(wb);
         }
 
-        private static bool MethodHasByRefParameter(MethodInfo mi) {
+        private static bool MethodHasByRefParameter (MethodInfo mi) {
             foreach (var pi in mi.GetParametersCached()) {
                 if (pi.IsByRefParameter()) {
                     return true;
@@ -376,7 +376,7 @@ namespace System.Linq.Expressions.Compiler {
             return false;
         }
 
-        private void EmitCall(Type objectType, MethodInfo method) {
+        private void EmitCall (Type objectType, MethodInfo method) {
             if (method.CallingConvention == CallingConventions.VarArgs) {
                 throw Error.UnexpectedVarArgsCall(method);
             }
@@ -388,7 +388,7 @@ namespace System.Linq.Expressions.Compiler {
             _ilg.Emit(callOp, method);
         }
 
-        private static bool UseVirtual(MethodInfo mi) {
+        private static bool UseVirtual (MethodInfo mi) {
             // There are two factors: is the method static, virtual or non-virtual instance?
             // And is the object ref or value?
             // The cases are:
@@ -422,7 +422,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Emits arguments to a call, and returns an array of writebacks that
         /// should happen after the call.
         /// </summary>
-        private List<WriteBack> EmitArguments(MethodBase method, IArgumentProvider args) {
+        private List<WriteBack> EmitArguments (MethodBase method, IArgumentProvider args) {
             return EmitArguments(method, args, 0);
         }
 
@@ -431,7 +431,7 @@ namespace System.Linq.Expressions.Compiler {
         /// should happen after the call. For emitting dynamic expressions, we
         /// need to skip the first parameter of the method (the call site).
         /// </summary>
-        private List<WriteBack> EmitArguments(MethodBase method, IArgumentProvider args, int skipParameters) {
+        private List<WriteBack> EmitArguments (MethodBase method, IArgumentProvider args, int skipParameters) {
             ParameterInfo[] pis = method.GetParametersCached();
             Debug.Assert(args.ArgumentCount + skipParameters == pis.Length);
 
@@ -455,7 +455,7 @@ namespace System.Linq.Expressions.Compiler {
             return writeBacks;
         }
 
-        private static void EmitWriteBack(IList<WriteBack> writeBacks) {
+        private static void EmitWriteBack (IList<WriteBack> writeBacks) {
             foreach (WriteBack wb in writeBacks) {
                 wb();
             }
@@ -463,13 +463,13 @@ namespace System.Linq.Expressions.Compiler {
 
         #endregion
 
-        private void EmitConstantExpression(Expression expr) {
+        private void EmitConstantExpression (Expression expr) {
             ConstantExpression node = (ConstantExpression)expr;
 
             EmitConstant(node.Value, node.Type);
         }
 
-        private void EmitConstant(object value, Type type) {
+        private void EmitConstant (object value, Type type) {
             // Try to emit the constant directly into IL
             if (ILGen.CanEmitConstant(value, type)) {
                 _ilg.EmitConstant(value, type);
@@ -479,7 +479,7 @@ namespace System.Linq.Expressions.Compiler {
             _boundConstants.EmitConstant(this, value, type);
         }
 
-        private void EmitDynamicExpression(Expression expr) {
+        private void EmitDynamicExpression (Expression expr) {
             if (!(_method is DynamicMethod)) {
                 throw Error.CannotCompileDynamic();
             }
@@ -513,7 +513,7 @@ namespace System.Linq.Expressions.Compiler {
             EmitWriteBack(wb);
         }
 
-        private void EmitNewExpression(Expression expr) {
+        private void EmitNewExpression (Expression expr) {
             NewExpression node = (NewExpression)expr;
 
             if (node.Constructor != null) {
@@ -531,7 +531,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitTypeBinaryExpression(Expression expr) {
+        private void EmitTypeBinaryExpression (Expression expr) {
             TypeBinaryExpression node = (TypeBinaryExpression)expr;
 
             if (node.NodeType == ExpressionType.TypeEqual) {
@@ -583,7 +583,7 @@ namespace System.Linq.Expressions.Compiler {
             _ilg.Emit(OpCodes.Cgt_Un);
         }
 
-        private void EmitVariableAssignment(BinaryExpression node, CompilationFlags flags) {
+        private void EmitVariableAssignment (BinaryExpression node, CompilationFlags flags) {
             var variable = (ParameterExpression)node.Left;
             var emitAs = flags & CompilationFlags.EmitAsTypeMask;
 
@@ -609,11 +609,11 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitAssignBinaryExpression(Expression expr) {
+        private void EmitAssignBinaryExpression (Expression expr) {
             EmitAssign((BinaryExpression)expr, CompilationFlags.EmitAsDefaultType);
         }
 
-        private void EmitAssign(BinaryExpression node, CompilationFlags emitAs) {
+        private void EmitAssign (BinaryExpression node, CompilationFlags emitAs) {
             switch (node.Left.NodeType) {
                 case ExpressionType.Index:
                     EmitIndexAssignment(node, emitAs);
@@ -629,7 +629,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitParameterExpression(Expression expr) {
+        private void EmitParameterExpression (Expression expr) {
             ParameterExpression node = (ParameterExpression)expr;
             _scope.EmitGet(node);
             if (node.IsByRef) {
@@ -637,17 +637,17 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitLambdaExpression(Expression expr) {
+        private void EmitLambdaExpression (Expression expr) {
             LambdaExpression node = (LambdaExpression)expr;
             EmitDelegateConstruction(node);
         }
 
-        private void EmitRuntimeVariablesExpression(Expression expr) {
+        private void EmitRuntimeVariablesExpression (Expression expr) {
             RuntimeVariablesExpression node = (RuntimeVariablesExpression)expr;
             _scope.EmitVariableAccess(this, node.Variables);
         }
 
-        private void EmitMemberAssignment(BinaryExpression node, CompilationFlags flags) {
+        private void EmitMemberAssignment (BinaryExpression node, CompilationFlags flags) {
             MemberExpression lvalue = (MemberExpression)node.Left;
             MemberInfo member = lvalue.Member;
 
@@ -685,7 +685,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitMemberExpression(Expression expr) {
+        private void EmitMemberExpression (Expression expr) {
             MemberExpression node = (MemberExpression)expr;
 
             // emit "this", if any
@@ -698,7 +698,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // assumes instance is already on the stack
-        private void EmitMemberGet(MemberInfo member, Type objectType) {
+        private void EmitMemberGet (MemberInfo member, Type objectType) {
             switch (member.MemberType) {
                 case MemberTypes.Field:
                     FieldInfo fi = (FieldInfo)member;
@@ -716,7 +716,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitInstance(Expression instance, Type type, MemberInfo member) {
+        private void EmitInstance (Expression instance, Type type, MemberInfo member) {
             if (instance != null) {
                 if (type.IsGenericParameter) {
                     EmitGenericParameterInstance(instance, type, member);
@@ -729,27 +729,27 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         private void EmitGenericParameterInstance (Expression instance, Type type, MemberInfo member) {
-            Debug.Assert (member != null, "A generic parameter instance is only emitted to access a field or method on the generic parameter.");
-          
+            Debug.Assert(member != null, "A generic parameter instance is only emitted to access a field or method on the generic parameter.");
+
             if (member is FieldInfo) {
                 // We need the instance otherwise ldfld/stfld is not verifiable.
-                EmitExpression (instance);
-                _ilg.Emit (OpCodes.Box, type);
+                EmitExpression(instance);
+                _ilg.Emit(OpCodes.Box, type);
             } else {
                 // If the member isn't a field the instance will be used for a method call (e.g. accessors of properties).
                 // For method calls we need to emit the address because of: .constrained callvirt.
-                EmitAddress (instance, type);
+                EmitAddress(instance, type);
             }
         }
 
-        private void EmitNewArrayExpression(Expression expr) {
+        private void EmitNewArrayExpression (Expression expr) {
             NewArrayExpression node = (NewArrayExpression)expr;
 
             if (node.NodeType == ExpressionType.NewArrayInit) {
                 _ilg.EmitArray(
                     node.Type.GetElementType(),
                     node.Expressions.Count,
-                    delegate(int index) {
+                    delegate (int index) {
                         EmitExpression(node.Expressions[index]);
                     }
                 );
@@ -764,7 +764,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitDebugInfoExpression(Expression expr) {
+        private void EmitDebugInfoExpression (Expression expr) {
             if (!EmitDebugSymbols) {
                 return;
             }
@@ -782,30 +782,30 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "expr")]
-        private static void EmitExtensionExpression(Expression expr) {
+        private static void EmitExtensionExpression (Expression expr) {
             throw Error.ExtensionNotReduced();
         }
 
         private void EmitPrimitiveTypePipeExpression (Expression expr, CompilationFlags flags)
         {
-          var typePipeExpression = (Remotion.TypePipe.Expressions.IPrimitiveTypePipeExpression) expr;
-          var visitor = new CodeGenerationExpressionEmitter (
-              _ilg, childExpression => EmitExpression (childExpression, flags));
+          var typePipeExpression = (Remotion.TypePipe.Expressions.IPrimitiveTypePipeExpression)expr;
+          var visitor = new CodeGenerationExpressionEmitter(
+              _ilg, childExpression => EmitExpression(childExpression, flags));
 
-          typePipeExpression.Accept (visitor);
+          typePipeExpression.Accept(visitor);
         }
 
       #region ListInit, MemberInit
 
-        private void EmitListInitExpression(Expression expr) {
+        private void EmitListInitExpression (Expression expr) {
             EmitListInit((ListInitExpression)expr);
         }
 
-        private void EmitMemberInitExpression(Expression expr) {
+        private void EmitMemberInitExpression (Expression expr) {
             EmitMemberInit((MemberInitExpression)expr);
         }
 
-        private void EmitBinding(MemberBinding binding, Type objectType) {
+        private void EmitBinding (MemberBinding binding, Type objectType) {
             switch (binding.BindingType) {
                 case MemberBindingType.Assignment:
                     EmitMemberAssignment((MemberAssignment)binding, objectType);
@@ -821,7 +821,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitMemberAssignment(MemberAssignment binding, Type objectType) {
+        private void EmitMemberAssignment (MemberAssignment binding, Type objectType) {
             EmitExpression(binding.Expression);
             FieldInfo fi = binding.Member as FieldInfo;
             if (fi != null) {
@@ -836,7 +836,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitMemberMemberBinding(MemberMemberBinding binding) {
+        private void EmitMemberMemberBinding (MemberMemberBinding binding) {
             Type type = GetMemberType(binding.Member);
             if (binding.Member is PropertyInfo && type.IsValueType) {
                 throw Error.CannotAutoInitializeValueTypeMemberThroughProperty(binding.Member);
@@ -849,7 +849,7 @@ namespace System.Linq.Expressions.Compiler {
             EmitMemberInit(binding.Bindings, false, type);
         }
 
-        private void EmitMemberListBinding(MemberListBinding binding) {
+        private void EmitMemberListBinding (MemberListBinding binding) {
             Type type = GetMemberType(binding.Member);
             if (binding.Member is PropertyInfo && type.IsValueType) {
                 throw Error.CannotAutoInitializeValueTypeElementThroughProperty(binding.Member);
@@ -862,7 +862,7 @@ namespace System.Linq.Expressions.Compiler {
             EmitListInit(binding.Initializers, false, type);
         }
 
-        private void EmitMemberInit(MemberInitExpression init) {
+        private void EmitMemberInit (MemberInitExpression init) {
             EmitExpression(init.NewExpression);
             LocalBuilder loc = null;
             if (init.NewExpression.Type.IsValueType && init.Bindings.Count > 0) {
@@ -878,7 +878,7 @@ namespace System.Linq.Expressions.Compiler {
 
         // This method assumes that the instance is on the stack and is expected, based on "keepOnStack" flag
         // to either leave the instance on the stack, or pop it.
-        private void EmitMemberInit(ReadOnlyCollection<MemberBinding> bindings, bool keepOnStack, Type objectType) {
+        private void EmitMemberInit (ReadOnlyCollection<MemberBinding> bindings, bool keepOnStack, Type objectType) {
             int n = bindings.Count;
             if (n == 0) {
                 // If there are no initializers and instance is not to be kept on the stack, we must pop explicitly.
@@ -895,7 +895,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitListInit(ListInitExpression init) {
+        private void EmitListInit (ListInitExpression init) {
             EmitExpression(init.NewExpression);
             LocalBuilder loc = null;
             if (init.NewExpression.Type.IsValueType) {
@@ -911,7 +911,7 @@ namespace System.Linq.Expressions.Compiler {
 
         // This method assumes that the list instance is on the stack and is expected, based on "keepOnStack" flag
         // to either leave the list instance on the stack, or pop it.
-        private void EmitListInit(ReadOnlyCollection<ElementInit> initializers, bool keepOnStack, Type objectType) {
+        private void EmitListInit (ReadOnlyCollection<ElementInit> initializers, bool keepOnStack, Type objectType) {
             int n = initializers.Count;
 
             if (n == 0) {
@@ -934,7 +934,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private static Type GetMemberType(MemberInfo member) {
+        private static Type GetMemberType (MemberInfo member) {
             FieldInfo fi = member as FieldInfo;
             if (fi != null) return fi.FieldType;
             PropertyInfo pi = member as PropertyInfo;
@@ -946,7 +946,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region Expression helpers
 
-        internal static void ValidateLift(IList<ParameterExpression> variables, IList<Expression> arguments) {
+        internal static void ValidateLift (IList<ParameterExpression> variables, IList<Expression> arguments) {
             System.Diagnostics.Debug.Assert(variables != null);
             System.Diagnostics.Debug.Assert(arguments != null);
 
@@ -961,7 +961,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        private void EmitLift(ExpressionType nodeType, Type resultType, MethodCallExpression mc, ParameterExpression[] paramList, Expression[] argList) {
+        private void EmitLift (ExpressionType nodeType, Type resultType, MethodCallExpression mc, ParameterExpression[] paramList, Expression[] argList) {
             Debug.Assert(TypeUtils.AreEquivalent(TypeUtils.GetNonNullableType(resultType), TypeUtils.GetNonNullableType(mc.Type)));
 
             switch (nodeType) {

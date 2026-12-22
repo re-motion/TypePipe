@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
     // Miscellaneous helpers that don't belong anywhere else
     internal static class Helpers {
 
-        internal static T CommonNode<T>(T first, T second, Func<T, T> parent) where T : class {
+        internal static T CommonNode<T> (T first, T second, Func<T, T> parent) where T : class {
             var cmp = EqualityComparer<T>.Default;
             if (cmp.Equals(first, second)) {
                 return first;
@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             return null;
         }
 
-        internal static void IncrementCount<T>(T key, Dictionary<T, int> dict) {
+        internal static void IncrementCount<T> (T key, Dictionary<T, int> dict) {
             int count;
             dict.TryGetValue(key, out count);
             dict[key] = count + 1;

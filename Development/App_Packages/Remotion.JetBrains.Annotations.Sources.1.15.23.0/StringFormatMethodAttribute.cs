@@ -52,7 +52,7 @@ namespace JetBrains.Annotations
   /// Parameter, which contains format string, should be given in constructor.
   /// The format string should be in <see cref="string.Format(IFormatProvider,string,object[])"/> -like form
   /// </summary>
-  [AttributeUsage (AttributeTargets.Constructor | AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
+  [AttributeUsage(AttributeTargets.Constructor | AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
   sealed partial class StringFormatMethodAttribute : Attribute
   {
     /// <summary>

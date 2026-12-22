@@ -28,43 +28,43 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public static object[] GetCustomAttributes (ICustomAttributeDataProvider customAttributeDataProvider, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttributeDataProvider), customAttributeDataProvider);
+      ArgumentUtility.CheckNotNull(nameof(customAttributeDataProvider), customAttributeDataProvider);
 
-      return GetCustomAttributes (customAttributeDataProvider, typeof (object), inherit);
+      return GetCustomAttributes(customAttributeDataProvider, typeof(object), inherit);
     }
 
     public static object[] GetCustomAttributes (ICustomAttributeDataProvider customAttributeDataProvider, Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttributeDataProvider), customAttributeDataProvider);
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(customAttributeDataProvider), customAttributeDataProvider);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return GetCustomAttributes (customAttributeDataProvider.GetCustomAttributeData (inherit), attributeType);
+      return GetCustomAttributes(customAttributeDataProvider.GetCustomAttributeData(inherit), attributeType);
     }
 
     public static bool IsDefined (ICustomAttributeDataProvider customAttributeDataProvider, Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttributeDataProvider), customAttributeDataProvider);
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(customAttributeDataProvider), customAttributeDataProvider);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return IsDefined (customAttributeDataProvider.GetCustomAttributeData (inherit), attributeType);
+      return IsDefined(customAttributeDataProvider.GetCustomAttributeData(inherit), attributeType);
     }
 
     private static object[] GetCustomAttributes (IEnumerable<ICustomAttributeData> customAttributeDatas, Type attributeType)
     {
       var attributes = customAttributeDatas
-          .Where (a => attributeType.IsTypePipeAssignableFrom (a.Type))
-          .Select (a => a.CreateInstance())
+          .Where(a => attributeType.IsTypePipeAssignableFrom(a.Type))
+          .Select(a => a.CreateInstance())
           .ToList();
 
-      var attributeArray = (object[]) Array.CreateInstance (attributeType, attributes.Count);
-      attributes.CopyTo (attributeArray);
+      var attributeArray = (object[])Array.CreateInstance(attributeType, attributes.Count);
+      attributes.CopyTo(attributeArray);
 
       return attributeArray;
     }
 
     private static bool IsDefined (IEnumerable<ICustomAttributeData> customAttributeDatas, Type attributeType)
     {
-      return customAttributeDatas.Any (a => attributeType.IsTypePipeAssignableFrom (a.Type));
+      return customAttributeDatas.Any(a => attributeType.IsTypePipeAssignableFrom(a.Type));
     }
   }
 }

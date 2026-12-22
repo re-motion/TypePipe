@@ -33,12 +33,12 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     {
       var visitorMock = new Mock<IPrimitiveTypePipeExpressionVisitor>();
       var visitorResult = ExpressionTreeObjectMother.GetSomeExpression();
-      visitorMock.Setup (expectation).Returns (visitorResult).Verifiable();
+      visitorMock.Setup(expectation).Returns(visitorResult).Verifiable();
 
-      var result = expression.Accept (visitorMock.Object);
+      var result = expression.Accept(visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.SameAs (visitorResult));
+      Assert.That(result, Is.SameAs(visitorResult));
     }
 
     public static void CheckAccept (
@@ -47,27 +47,27 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     {
       var visitorMock = new Mock<ICodeGenerationExpressionVisitor>();
       var visitorResult = ExpressionTreeObjectMother.GetSomeExpression();
-      visitorMock.Setup (expectation).Returns (visitorResult).Verifiable();
+      visitorMock.Setup(expectation).Returns(visitorResult).Verifiable();
 
-      var result = expression.Accept (visitorMock.Object);
+      var result = expression.Accept(visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.SameAs (visitorResult));
+      Assert.That(result, Is.SameAs(visitorResult));
     }
 
     public static void CheckVisitChildren_NoChanges (Expression parentExpression, params Expression[] childExpressions)
     {
-      var expressionVisitor = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var expressionVisitor = new Mock<ExpressionVisitor>(MockBehavior.Strict);
       foreach (var childExpression in childExpressions)
       {
         var childExpressionCopy = childExpression;
-        expressionVisitor.Setup (mock => mock.Visit (childExpressionCopy)).Returns (childExpressionCopy).Verifiable();
+        expressionVisitor.Setup(mock => mock.Visit(childExpressionCopy)).Returns(childExpressionCopy).Verifiable();
       }
 
-      var result = parentExpression.Invoke ("VisitChildren", expressionVisitor.Object);
+      var result = parentExpression.Invoke("VisitChildren", expressionVisitor.Object);
 
       expressionVisitor.Verify();
-      Assert.That (result, Is.SameAs (parentExpression));
+      Assert.That(result, Is.SameAs(parentExpression));
     }
   }
 }

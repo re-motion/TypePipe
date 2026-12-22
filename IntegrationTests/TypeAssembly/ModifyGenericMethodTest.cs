@@ -30,49 +30,49 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void ExistingMethodWithGenericParameters ()
     {
-      var baseMethod = GetDeclaredMethod (typeof (DomainType), "GenericMethod");
+      var baseMethod = GetDeclaredMethod(typeof(DomainType), "GenericMethod");
 
-      var type = AssembleType<DomainType> (
+      var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var genericMethodOverride = proxyType.GetOrAddOverride (baseMethod);
-            Assert.That (genericMethodOverride.IsGenericMethod, Is.True);
-            Assert.That (genericMethodOverride.IsGenericMethodDefinition, Is.True);
+            var genericMethodOverride = proxyType.GetOrAddOverride(baseMethod);
+            Assert.That(genericMethodOverride.IsGenericMethod, Is.True);
+            Assert.That(genericMethodOverride.IsGenericMethodDefinition, Is.True);
 
             var genericParameters = genericMethodOverride.GetGenericArguments();
-            Assert.That (genericParameters.Select (t => t.Name), Is.EqualTo (new[] { "TKey", "TValue" }));
+            Assert.That(genericParameters.Select(t => t.Name), Is.EqualTo(new[] { "TKey", "TValue" }));
             var keyParameter = genericParameters[0];
             var valueParameter = genericParameters[1];
-            Assert.That (keyParameter.GenericParameterAttributes, Is.EqualTo (GenericParameterAttributes.None));
+            Assert.That(keyParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.None));
             var keyParameterConstraint = keyParameter.GetGenericParameterConstraints().Single();
-            Assert.That (keyParameterConstraint.GetGenericTypeDefinition(), Is.SameAs (typeof (IComparable<>)));
-            Assert.That (keyParameterConstraint.GetGenericArguments().Single(), Is.SameAs (keyParameter));
-            Assert.That (valueParameter.GenericParameterAttributes, Is.EqualTo (GenericParameterAttributes.ReferenceTypeConstraint));
-            Assert.That (valueParameter.GetGenericParameterConstraints(), Is.Empty);
+            Assert.That(keyParameterConstraint.GetGenericTypeDefinition(), Is.SameAs(typeof(IComparable<>)));
+            Assert.That(keyParameterConstraint.GetGenericArguments().Single(), Is.SameAs(keyParameter));
+            Assert.That(valueParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.ReferenceTypeConstraint));
+            Assert.That(valueParameter.GetGenericParameterConstraints(), Is.Empty);
 
-            genericMethodOverride.SetBody (
+            genericMethodOverride.SetBody(
                 ctx =>
                 {
-                  Assert.That (ctx.GenericParameters, Is.EqualTo (genericParameters));
-                  Assert.That (ctx.Parameters[0].Type, Is.EqualTo (typeof (IDictionary<,>).MakeTypePipeGenericType (genericParameters)), "TODO: 5452 Change to Is.SameAs");
+                  Assert.That(ctx.GenericParameters, Is.EqualTo(genericParameters));
+                  Assert.That(ctx.Parameters[0].Type, Is.EqualTo(typeof(IDictionary<,>).MakeTypePipeGenericType(genericParameters)), "TODO: 5452 Change to Is.SameAs");
 
-                  var containsKeyMethod = ctx.Parameters[0].Type.GetMethod ("ContainsKey");
-                  return Expression.Condition (
-                      Expression.Call (ctx.Parameters[0], containsKeyMethod, ctx.Parameters[1]),
+                  var containsKeyMethod = ctx.Parameters[0].Type.GetMethod("ContainsKey");
+                  return Expression.Condition(
+                      Expression.Call(ctx.Parameters[0], containsKeyMethod, ctx.Parameters[1]),
                       ctx.PreviousBody,
-                      Expression.Default (ctx.GenericParameters[1]));
+                      Expression.Default(ctx.GenericParameters[1]));
                 });
           });
 
-      var method = type.GetMethod ("GenericMethod").MakeGenericMethod (typeof (int), typeof (string));
-      var instance = (DomainType) Activator.CreateInstance (type);
+      var method = type.GetMethod("GenericMethod").MakeGenericMethod(typeof(int), typeof(string));
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       var dict = new Dictionary<int, string> { { 7, "seven" } };
-      var result1 = method.Invoke (instance, new object[] { dict, 7 });
-      var result2 = method.Invoke (instance, new object[] { dict, 8 });
+      var result1 = method.Invoke(instance, new object[] { dict, 7 });
+      var result2 = method.Invoke(instance, new object[] { dict, 8 });
 
-      Assert.That (result1, Is.EqualTo ("seven"));
-      Assert.That (result2, Is.Null);
+      Assert.That(result1, Is.EqualTo("seven"));
+      Assert.That(result2, Is.Null);
     }
 
     public class DomainType

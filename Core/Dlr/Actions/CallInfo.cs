@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="argCount">The number of arguments.</param>
         /// <param name="argNames">The argument names.</param>
         /// <returns>The new CallInfo</returns>
-        public CallInfo(int argCount, params string[] argNames)
+        public CallInfo (int argCount, params string[] argNames)
             : this(argCount, (IEnumerable<string>)argNames) {
         }
 
@@ -65,7 +65,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="argCount">The number of arguments.</param>
         /// <param name="argNames">The argument names.</param>
         /// <returns>The new CallInfo</returns>
-        public CallInfo(int argCount, IEnumerable<string> argNames) {
+        public CallInfo (int argCount, IEnumerable<string> argNames) {
             ContractUtils.RequiresNotNull(argNames, "argNames");
 
             var argNameCol = argNames.ToReadOnly();
@@ -95,7 +95,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Serves as a hash function for the current CallInfo.
         /// </summary>
         /// <returns>A hash code for the current CallInfo.</returns>
-        public override int GetHashCode() {
+        public override int GetHashCode () {
             return _argCount ^ _argNames.ListHashCode();
         }
 
@@ -104,7 +104,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="obj">The instance of CallInfo to compare with the current instance.</param>
         /// <returns>true if the specified instance is equal to the current one otherwise, false.</returns>
-        public override bool Equals(object obj) {
+        public override bool Equals (object obj) {
             var other = obj as CallInfo;
             return _argCount == other._argCount && _argNames.ListEquals(other._argNames);
         }

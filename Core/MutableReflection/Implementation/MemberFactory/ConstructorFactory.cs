@@ -36,27 +36,27 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
         IEnumerable<ParameterDeclaration> parameters,
         Func<ConstructorBodyCreationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNull (nameof(parameters), parameters);
-      ArgumentUtility.CheckNotNull (nameof(bodyProvider), bodyProvider);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
+      ArgumentUtility.CheckNotNull(nameof(bodyProvider), bodyProvider);
 
-      MemberAttributesUtility.ValidateAttributes ("constructors", MemberAttributesUtility.InvalidConstructorAttributes, attributes, "attributes");
+      MemberAttributesUtility.ValidateAttributes("constructors", MemberAttributesUtility.InvalidConstructorAttributes, attributes, "attributes");
 
-      var isStatic = attributes.IsSet (MethodAttributes.Static);
+      var isStatic = attributes.IsSet(MethodAttributes.Static);
       var paras = parameters.ToList();
       if (isStatic && paras.Count != 0)
-        throw new ArgumentException ("A type initializer (static constructor) cannot have parameters.", nameof(parameters));
+        throw new ArgumentException("A type initializer (static constructor) cannot have parameters.", nameof(parameters));
 
-      var signature = new MethodSignature (typeof (void), paras.Select (p => p.Type), 0);
-      if (declaringType.AddedConstructors.Any (ctor => ctor.IsStatic == isStatic && MethodSignature.Create (ctor).Equals (signature)))
-        throw new InvalidOperationException ("Constructor with equal signature already exists.");
+      var signature = new MethodSignature(typeof(void), paras.Select(p => p.Type), 0);
+      if (declaringType.AddedConstructors.Any(ctor => ctor.IsStatic == isStatic && MethodSignature.Create(ctor).Equals(signature)))
+        throw new InvalidOperationException("Constructor with equal signature already exists.");
 
-      var parameterExpressions = paras.Select (p => p.Expression);
-      var context = new ConstructorBodyCreationContext (declaringType, isStatic, parameterExpressions);
-      var body = BodyProviderUtility.GetTypedBody (typeof (void), bodyProvider, context);
+      var parameterExpressions = paras.Select(p => p.Expression);
+      var context = new ConstructorBodyCreationContext(declaringType, isStatic, parameterExpressions);
+      var body = BodyProviderUtility.GetTypedBody(typeof(void), bodyProvider, context);
 
-      var attr = attributes.Set (MethodAttributes.SpecialName | MethodAttributes.RTSpecialName);
-      return new MutableConstructorInfo (declaringType, attr, paras, body);
+      var attr = attributes.Set(MethodAttributes.SpecialName | MethodAttributes.RTSpecialName);
+      return new MutableConstructorInfo(declaringType, attr, paras, body);
     }
   }
 }

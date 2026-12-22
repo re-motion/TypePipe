@@ -46,19 +46,19 @@ namespace System.Linq.Expressions.Compiler {
             internal readonly object Value;
             internal readonly Type Type;
 
-            internal TypedConstant(object value, Type type) {
+            internal TypedConstant (object value, Type type) {
                 Value = value;
                 Type = type;
             }
 
-            public override int GetHashCode() {
+            public override int GetHashCode () {
                 return System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(Value) ^ Type.GetHashCode();
             }
-            public bool Equals(TypedConstant other) {
+            public bool Equals (TypedConstant other) {
                 return object.ReferenceEquals(Value, other.Value) && Type.Equals(other.Type);
             }
             [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2231:OverloadOperatorEqualsOnOverridingValueTypeEquals")]
-            public override bool Equals(object obj) {
+            public override bool Equals (object obj) {
                 return (obj is TypedConstant) && Equals((TypedConstant)obj);
             }
         }
@@ -87,7 +87,7 @@ namespace System.Linq.Expressions.Compiler {
             get { return _values.Count; }
         }
 
-        internal object[] ToArray() {
+        internal object[] ToArray () {
             return _values.ToArray();
         }
 
@@ -95,7 +95,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Called by VariableBinder. Adds the constant to the list (if needed)
         /// and increases the reference count by one
         /// </summary>
-        internal void AddReference(object value, Type type) {
+        internal void AddReference (object value, Type type) {
             if (!_indexes.ContainsKey(value)) {
                 _indexes.Add(value, _values.Count);
                 _values.Add(value);
@@ -106,7 +106,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Emits a live object as a constant
         /// </summary>
-        internal void EmitConstant(LambdaCompiler lc, object value, Type type) {
+        internal void EmitConstant (LambdaCompiler lc, object value, Type type) {
             Debug.Assert(!ILGen.CanEmitConstant(value, type));
 
             if (!lc.CanEmitBoundConstants) {
@@ -126,7 +126,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Emit code to cache frequently used constants into IL locals,
         /// instead of pulling them out of the array each time
         /// </summary>
-        internal void EmitCacheConstants(LambdaCompiler lc) {
+        internal void EmitCacheConstants (LambdaCompiler lc) {
             int count = 0;
             foreach (var reference in _references) {
                 if (!lc.CanEmitBoundConstants) {
@@ -141,7 +141,7 @@ namespace System.Linq.Expressions.Compiler {
                 return;
             }
             EmitConstantsArray(lc);
-            
+
             // The same lambda can be in multiple places in the tree, so we
             // need to clear any locals from last time.
             _cache.Clear();
@@ -160,21 +160,21 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private static bool ShouldCache(int refCount) {
+        private static bool ShouldCache (int refCount) {
             // This caching is too aggressive in the face of conditionals and
             // switch. Also, it is too conservative for variables used inside
             // of loops.
             return refCount > 2;
         }
 
-        private static void EmitConstantsArray(LambdaCompiler lc) {
+        private static void EmitConstantsArray (LambdaCompiler lc) {
             Debug.Assert(lc.CanEmitBoundConstants); // this should've been checked already
 
             lc.EmitClosureArgument();
             lc.IL.Emit(OpCodes.Ldfld, typeof(Closure).GetField("Constants"));
         }
 
-        private void EmitConstantFromArray(LambdaCompiler lc, object value, Type type) {
+        private void EmitConstantFromArray (LambdaCompiler lc, object value, Type type) {
             int index;
             if (!_indexes.TryGetValue(value, out index)) {
                 _indexes.Add(value, index = _values.Count);

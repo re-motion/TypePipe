@@ -35,14 +35,14 @@ namespace Remotion.TypePipe.Caching
 
     public AssembledTypeID (Type requestedType, object[] parts)
     {
-      ArgumentUtility.DebugCheckNotNull (nameof(requestedType), requestedType);
-      ArgumentUtility.DebugCheckNotNull (nameof(parts), parts);
+      ArgumentUtility.DebugCheckNotNull(nameof(requestedType), requestedType);
+      ArgumentUtility.DebugCheckNotNull(nameof(parts), parts);
 
       _requestedType = requestedType;
       _parts = parts;
 
       // Pre-compute hash code.
-      _hashCode = requestedType.GetHashCode() ^ EqualityUtility.GetRotatedHashCode (_parts);
+      _hashCode = requestedType.GetHashCode() ^ EqualityUtility.GetRotatedHashCode(_parts);
     }
 
     public Type RequestedType
@@ -58,7 +58,7 @@ namespace Remotion.TypePipe.Caching
     public bool Equals (AssembledTypeID other)
     {
       // Using Assertion.DebugAssert because it will be compiled away.
-      Assertion.DebugAssert (_parts.Length == other._parts.Length);
+      Assertion.DebugAssert(_parts.Length == other._parts.Length);
 
       if (_requestedType != other.RequestedType)
         return false;
@@ -66,7 +66,7 @@ namespace Remotion.TypePipe.Caching
       // ReSharper disable LoopCanBeConvertedToQuery // No LINQ for performance reasons.
       for (int i = 0; i < _parts.Length; ++i)
       {
-        if (!Equals (_parts[i], other._parts[i]))
+        if (!Equals(_parts[i], other._parts[i]))
           return false;
       }
 
@@ -75,7 +75,7 @@ namespace Remotion.TypePipe.Caching
 
     public override bool Equals (object obj)
     {
-      throw new NotSupportedException ("Should not be used for performance reasons.");
+      throw new NotSupportedException("Should not be used for performance reasons.");
     }
 
     public override int GetHashCode ()

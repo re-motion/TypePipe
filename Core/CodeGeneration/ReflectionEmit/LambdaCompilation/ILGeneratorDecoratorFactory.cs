@@ -28,17 +28,17 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
     private readonly IILGeneratorFactory _innerFactory;
     private readonly IEmittableOperandProvider _emittableOperandProvider;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ILGeneratorDecoratorFactory (IILGeneratorFactory innerFactory, IEmittableOperandProvider emittableOperandProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(innerFactory), innerFactory);
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(innerFactory), innerFactory);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
 
       _innerFactory = innerFactory;
       _emittableOperandProvider = emittableOperandProvider;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IILGeneratorFactory InnerFactory
     {
       get { return _innerFactory; }
@@ -49,13 +49,13 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
       get { return _emittableOperandProvider; }
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IILGenerator CreateAdaptedILGenerator (ILGenerator realILGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(realILGenerator), realILGenerator);
+      ArgumentUtility.CheckNotNull(nameof(realILGenerator), realILGenerator);
 
-      var innerILGenerator = _innerFactory.CreateAdaptedILGenerator (realILGenerator);
-      return new ILGeneratorDecorator (innerILGenerator, _emittableOperandProvider);
+      var innerILGenerator = _innerFactory.CreateAdaptedILGenerator(realILGenerator);
+      return new ILGeneratorDecorator(innerILGenerator, _emittableOperandProvider);
     }
   }
 }

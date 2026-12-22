@@ -25,7 +25,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
   public class AdditionalTypeAssemblyContext : TypeAssemblyContextBase, IAdditionalTypeAssemblyContext
   {
     public AdditionalTypeAssemblyContext (IMutableTypeFactory mutableTypeFactory, string participantConfigurationID, IParticipantState participantState)
-        : base (mutableTypeFactory, participantConfigurationID, participantState)
+        : base(mutableTypeFactory, participantConfigurationID, participantState)
     {
     }
   }

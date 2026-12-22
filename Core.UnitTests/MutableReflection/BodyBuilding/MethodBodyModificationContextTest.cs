@@ -48,75 +48,75 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     [SetUp]
     public void SetUp ()
     {
-      _declaringType = MutableTypeObjectMother.Create ();
+      _declaringType = MutableTypeObjectMother.Create();
       _isStatic = BooleanObjectMother.GetRandomBoolean();
-      _parameters = new[] { Expression.Parameter (typeof (int)), Expression.Parameter (typeof (object)) };
+      _parameters = new[] { Expression.Parameter(typeof(int)), Expression.Parameter(typeof(object)) };
       _baseMethod = ReflectionObjectMother.GetSomeMethod();
       _genericParameters = new[] { ReflectionObjectMother.GetSomeGenericParameter() };
       _returnType = ReflectionObjectMother.GetSomeType();
-      _previousBody = Expression.Block (_parameters[0], _parameters[1]);
+      _previousBody = Expression.Block(_parameters[0], _parameters[1]);
 
-      _context = new MethodBodyModificationContext (
+      _context = new MethodBodyModificationContext(
           _declaringType, _isStatic, _parameters.AsOneTime(), _genericParameters.AsOneTime(), _returnType, _baseMethod, _previousBody);
-      _contextWithoutPreviousBody = new MethodBodyModificationContext (
+      _contextWithoutPreviousBody = new MethodBodyModificationContext(
           _declaringType, _isStatic, _parameters, _genericParameters, _returnType, _baseMethod, null);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_context.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_context.IsStatic, Is.EqualTo (_isStatic));
-      Assert.That (_context.Parameters, Is.EqualTo (_parameters));
-      Assert.That (_context.GenericParameters, Is.EqualTo (_genericParameters));
-      Assert.That (_context.ReturnType, Is.SameAs (_returnType));
-      Assert.That (_context.BaseMethod, Is.SameAs (_baseMethod));
-      Assert.That (_context.PreviousBody, Is.SameAs (_previousBody));
+      Assert.That(_context.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_context.IsStatic, Is.EqualTo(_isStatic));
+      Assert.That(_context.Parameters, Is.EqualTo(_parameters));
+      Assert.That(_context.GenericParameters, Is.EqualTo(_genericParameters));
+      Assert.That(_context.ReturnType, Is.SameAs(_returnType));
+      Assert.That(_context.BaseMethod, Is.SameAs(_baseMethod));
+      Assert.That(_context.PreviousBody, Is.SameAs(_previousBody));
     }
 
     [Test]
     public void HasPreviousBody_False ()
     {
-      Assert.That (_contextWithoutPreviousBody.HasPreviousBody, Is.False);
+      Assert.That(_contextWithoutPreviousBody.HasPreviousBody, Is.False);
     }
-      
+
     [Test]
     public void PreviousBody_ThrowsForNoPreviousBody ()
     {
-      Assert.That (
+      Assert.That(
           () => Dev.Null = _contextWithoutPreviousBody.PreviousBody,
           Throws.InvalidOperationException
-              .With.Message.EqualTo ("An abstract method has no body."));
+              .With.Message.EqualTo("An abstract method has no body."));
     }
 
     [Test]
     public void InvokePreviousBodyWithArguments_Params ()
     {
-      var arg1 = ExpressionTreeObjectMother.GetSomeExpression (_parameters[0].Type);
-      var arg2 = ExpressionTreeObjectMother.GetSomeExpression (_parameters[1].Type);
+      var arg1 = ExpressionTreeObjectMother.GetSomeExpression(_parameters[0].Type);
+      var arg2 = ExpressionTreeObjectMother.GetSomeExpression(_parameters[1].Type);
 
-      var invokedBody = _context.InvokePreviousBodyWithArguments (arg1, arg2);
+      var invokedBody = _context.InvokePreviousBodyWithArguments(arg1, arg2);
 
-      var expectedBody = Expression.Block (arg1, arg2);
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, invokedBody);
+      var expectedBody = Expression.Block(arg1, arg2);
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, invokedBody);
     }
 
     [Test]
     public void InvokePreviousBodyWithArguments_Enumerable ()
     {
-      var invokedBody = _context.InvokePreviousBodyWithArguments (_parameters.Cast<Expression> ().AsOneTime ());
+      var invokedBody = _context.InvokePreviousBodyWithArguments(_parameters.Cast<Expression>().AsOneTime());
 
-      var expectedBody = Expression.Block (_parameters[0], _parameters[1]);
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, invokedBody);
+      var expectedBody = Expression.Block(_parameters[0], _parameters[1]);
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, invokedBody);
     }
 
     [Test]
     public void InvokePreviousBodyWithArguments_Params_ThrowsForNoPreviousBody ()
     {
-      Assert.That (
+      Assert.That(
           () => _contextWithoutPreviousBody.InvokePreviousBodyWithArguments(),
           Throws.InvalidOperationException
-              .With.Message.EqualTo ("An abstract method has no body."));
+              .With.Message.EqualTo("An abstract method has no body."));
     }
   }
 }

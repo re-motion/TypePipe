@@ -30,30 +30,30 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (MemberInfo member)
     {
-      ArgumentUtility.CheckNotNull (nameof(member), member);
+      ArgumentUtility.CheckNotNull(nameof(member), member);
 
-      return RetrieveCustomAttributes (CustomAttributeData.GetCustomAttributes, member);
+      return RetrieveCustomAttributes(CustomAttributeData.GetCustomAttributes, member);
     }
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (ParameterInfo parameter)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameter), parameter);
+      ArgumentUtility.CheckNotNull(nameof(parameter), parameter);
 
-      return RetrieveCustomAttributes (CustomAttributeData.GetCustomAttributes, parameter);
+      return RetrieveCustomAttributes(CustomAttributeData.GetCustomAttributes, parameter);
     }
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (Assembly assembly)
     {
-      ArgumentUtility.CheckNotNull (nameof(assembly), assembly);
+      ArgumentUtility.CheckNotNull(nameof(assembly), assembly);
 
-      return RetrieveCustomAttributes (CustomAttributeData.GetCustomAttributes, assembly);
+      return RetrieveCustomAttributes(CustomAttributeData.GetCustomAttributes, assembly);
     }
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (Module module)
     {
-      ArgumentUtility.CheckNotNull (nameof(module), module);
+      ArgumentUtility.CheckNotNull(nameof(module), module);
 
-      return RetrieveCustomAttributes (CustomAttributeData.GetCustomAttributes, module);
+      return RetrieveCustomAttributes(CustomAttributeData.GetCustomAttributes, module);
     }
 
     private IEnumerable<ICustomAttributeData> RetrieveCustomAttributes<T> (Func<T, IEnumerable<CustomAttributeData>> customAttributeProvider, T info)
@@ -62,7 +62,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       if (typePipeCustomAttributeProvider != null)
         return typePipeCustomAttributeProvider.GetCustomAttributeData();
       else
-        return customAttributeProvider (info).Select (a => new CustomAttributeDataAdapter (a)).Cast<ICustomAttributeData>();
+        return customAttributeProvider(info).Select(a => new CustomAttributeDataAdapter(a)).Cast<ICustomAttributeData>();
     }
   }
 }

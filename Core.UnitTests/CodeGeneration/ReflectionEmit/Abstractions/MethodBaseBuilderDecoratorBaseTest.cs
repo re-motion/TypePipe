@@ -39,40 +39,40 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [SetUp]
     public void SetUp ()
     {
-      _innerMock = new Mock<IMethodBaseBuilder> (MockBehavior.Strict);
-      _operandProvider = new Mock<IEmittableOperandProvider> (MockBehavior.Strict);
+      _innerMock = new Mock<IMethodBaseBuilder>(MockBehavior.Strict);
+      _operandProvider = new Mock<IEmittableOperandProvider>(MockBehavior.Strict);
 
-      _decorator = new Mock<MethodBaseBuilderDecoratorBase> (_innerMock.Object, _operandProvider.Object) { CallBase = true };
+      _decorator = new Mock<MethodBaseBuilderDecoratorBase>(_innerMock.Object, _operandProvider.Object) { CallBase = true };
     }
 
     [Test]
     public void DefineParameter ()
     {
       var iSequence = 7;
-      var attributes = (ParameterAttributes) 7;
+      var attributes = (ParameterAttributes)7;
       var parameterName = "parameter";
 
       var fakeParameterBuilder = new Mock<IParameterBuilder>();
-      _innerMock.Setup (mock => mock.DefineParameter (iSequence, attributes, parameterName)).Returns (fakeParameterBuilder.Object).Verifiable();
+      _innerMock.Setup(mock => mock.DefineParameter(iSequence, attributes, parameterName)).Returns(fakeParameterBuilder.Object).Verifiable();
 
-      var result = _decorator.Object.DefineParameter (iSequence, attributes, parameterName);
+      var result = _decorator.Object.DefineParameter(iSequence, attributes, parameterName);
 
       _innerMock.Verify();
-      Assert.That (result, Is.TypeOf<ParameterBuilderDecorator>());
+      Assert.That(result, Is.TypeOf<ParameterBuilderDecorator>());
       // Use field from base class 'BuilderDecoratorBase'.
-      Assert.That (PrivateInvoke.GetNonPublicField (result, "_customAttributeTargetBuilder"), Is.SameAs (fakeParameterBuilder.Object));
+      Assert.That(PrivateInvoke.GetNonPublicField(result, "_customAttributeTargetBuilder"), Is.SameAs(fakeParameterBuilder.Object));
     }
 
     [Test]
     public void DelegatingMembers ()
     {
-      var lambdaExpression = Expression.Lambda (Expression.Empty());
+      var lambdaExpression = Expression.Lambda(Expression.Empty());
       var ilGeneratorFactoryStub = new Mock<IILGeneratorFactory>();
       var debugInfoGenerator = new Mock<DebugInfoGenerator>();
 
-      var helper = new DecoratorTestHelper<IMethodBaseBuilder> (_decorator.Object, _innerMock);
+      var helper = new DecoratorTestHelper<IMethodBaseBuilder>(_decorator.Object, _innerMock);
 
-      helper.CheckDelegation (d => d.SetBody (lambdaExpression, ilGeneratorFactoryStub.Object, debugInfoGenerator.Object));
+      helper.CheckDelegation(d => d.SetBody(lambdaExpression, ilGeneratorFactoryStub.Object, debugInfoGenerator.Object));
     }
   }
 }

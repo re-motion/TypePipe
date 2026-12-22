@@ -25,7 +25,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     {
       elementType = elementType ?? CustomTypeObjectMother.Create(name: "UnspecifiedType");
 
-      return new ByRefType (elementType);
+      return new ByRefType(elementType);
     }
   }
 }

@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     private int _state;
     private CodeGenerationContext _context;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public MutableTypeCodeGenerator (
         MutableType mutableType,
         IMutableNestedTypeCodeGeneratorFactory nestedTypeCodeGeneratorFactory,
@@ -50,12 +50,12 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
         IMemberEmitter memberEmitter,
         IInitializationBuilder initializationBuilder)
     {
-      ArgumentUtility.CheckNotNull (nameof(mutableType), mutableType);
-      ArgumentUtility.CheckNotNull (nameof(nestedTypeCodeGeneratorFactory), nestedTypeCodeGeneratorFactory);
-      ArgumentUtility.CheckNotNull (nameof(codeGenerator), codeGenerator);
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(memberEmitter), memberEmitter);
-      ArgumentUtility.CheckNotNull (nameof(initializationBuilder), initializationBuilder);
+      ArgumentUtility.CheckNotNull(nameof(mutableType), mutableType);
+      ArgumentUtility.CheckNotNull(nameof(nestedTypeCodeGeneratorFactory), nestedTypeCodeGeneratorFactory);
+      ArgumentUtility.CheckNotNull(nameof(codeGenerator), codeGenerator);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(memberEmitter), memberEmitter);
+      ArgumentUtility.CheckNotNull(nameof(initializationBuilder), initializationBuilder);
 
       _mutableType = mutableType;
       _nestedTypeCodeGeneratorFactory = nestedTypeCodeGeneratorFactory;
@@ -72,72 +72,72 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public void DeclareType ()
     {
-      EnsureState (0);
+      EnsureState(0);
 
-      var typeBuilder = DefineType (_codeGenerator, _emittableOperandProvider);
-      typeBuilder.RegisterWith (_emittableOperandProvider, _mutableType);
+      var typeBuilder = DefineType(_codeGenerator, _emittableOperandProvider);
+      typeBuilder.RegisterWith(_emittableOperandProvider, _mutableType);
 
-      _context = new CodeGenerationContext (_mutableType, typeBuilder, _codeGenerator.DebugInfoGenerator, _emittableOperandProvider);
+      _context = new CodeGenerationContext(_mutableType, typeBuilder, _codeGenerator.DebugInfoGenerator, _emittableOperandProvider);
     }
 
     public IEnumerable<IMutableTypeCodeGenerator> CreateNestedTypeGenerators ()
     {
-      EnsureState (1);
+      EnsureState(1);
 
       foreach (var nestedType in _mutableType.AddedNestedTypes)
-        yield return _nestedTypeCodeGeneratorFactory.Create (_context.TypeBuilder, nestedType);
+        yield return _nestedTypeCodeGeneratorFactory.Create(_context.TypeBuilder, nestedType);
     }
 
     public void DefineTypeFacets ()
     {
-      EnsureState (2);
+      EnsureState(2);
 
       if (_mutableType.BaseType != null)
-        _context.TypeBuilder.SetParent (_mutableType.BaseType);
-      
+        _context.TypeBuilder.SetParent(_mutableType.BaseType);
+
       if (_mutableType.MutableTypeInitializer != null)
-        _memberEmitter.AddConstructor (_context, _mutableType.MutableTypeInitializer);
+        _memberEmitter.AddConstructor(_context, _mutableType.MutableTypeInitializer);
 
       // Creation of initialization members must happen before interfaces, fields or methods are added.
-      var initializationMembers = _initializationBuilder.CreateInitializationMembers (_mutableType);
+      var initializationMembers = _initializationBuilder.CreateInitializationMembers(_mutableType);
 
       foreach (var attribute in _mutableType.AddedCustomAttributes)
-        _context.TypeBuilder.SetCustomAttribute (attribute);
+        _context.TypeBuilder.SetCustomAttribute(attribute);
       foreach (var ifc in _mutableType.AddedInterfaces)
-        _context.TypeBuilder.AddInterfaceImplementation (ifc);
+        _context.TypeBuilder.AddInterfaceImplementation(ifc);
       foreach (var field in _mutableType.AddedFields)
-        _memberEmitter.AddField (_context, field);
+        _memberEmitter.AddField(_context, field);
       foreach (var ctor in _mutableType.AddedConstructors)
-        WireAndAddConstructor (_memberEmitter, _context, ctor, initializationMembers);
+        WireAndAddConstructor(_memberEmitter, _context, ctor, initializationMembers);
       foreach (var method in _mutableType.AddedMethods)
-        _memberEmitter.AddMethod (_context, method);
+        _memberEmitter.AddMethod(_context, method);
       // Note that accessor methods must be added before their associated properties and events.
       foreach (var property in _mutableType.AddedProperties)
-        _memberEmitter.AddProperty (_context, property);
+        _memberEmitter.AddProperty(_context, property);
       foreach (var evt in _mutableType.AddedEvents)
-        _memberEmitter.AddEvent (_context, evt);
+        _memberEmitter.AddEvent(_context, evt);
     }
 
     public Type CreateType ()
     {
-      EnsureState (3);
+      EnsureState(3);
 
       _context.PostDeclarationsActionManager.ExecuteAllActions();
 
       return _context.TypeBuilder.CreateType();
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual ITypeBuilder DefineType (IReflectionEmitCodeGenerator codeGenerator, IEmittableOperandProvider emittableOperandProvider)
     {
-      return codeGenerator.DefineType (_mutableType.FullName, _mutableType.Attributes, emittableOperandProvider);
+      return codeGenerator.DefineType(_mutableType.FullName, _mutableType.Attributes, emittableOperandProvider);
     }
 
     private void WireAndAddConstructor (
         IMemberEmitter member, CodeGenerationContext context, MutableConstructorInfo constructor, Tuple<FieldInfo, MethodInfo> initializationMembers)
     {
-      _initializationBuilder.WireConstructorWithInitialization (constructor, initializationMembers);
-      member.AddConstructor (context, constructor);
+      _initializationBuilder.WireConstructorWithInitialization(constructor, initializationMembers);
+      member.AddConstructor(context, constructor);
     }
 
     [AssertionMethod]
@@ -145,7 +145,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     {
       if (_state != expectedState)
       {
-        throw new InvalidOperationException (
+        throw new InvalidOperationException(
             "Methods DeclareType, CreateNestedTypeGenerators, DefineTypeFacets and CreateType must be called exactly once and in the correct order.");
       }
 

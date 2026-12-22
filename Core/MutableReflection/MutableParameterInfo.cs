@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.MutableReflection
     private readonly CustomAttributeContainer _customAttributeContainer = new CustomAttributeContainer();
 
     public MutableParameterInfo (MemberInfo declaringMember, int position, string name, Type type, ParameterAttributes attributes)
-        : base (declaringMember, position, name, type, attributes)
+        : base(declaringMember, position, name, type, attributes)
     {
     }
 
@@ -43,9 +43,9 @@ namespace Remotion.TypePipe.MutableReflection
 
     public void AddCustomAttribute (CustomAttributeDeclaration customAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttribute), customAttribute);
+      ArgumentUtility.CheckNotNull(nameof(customAttribute), customAttribute);
 
-      _customAttributeContainer.AddCustomAttribute (customAttribute);
+      _customAttributeContainer.AddCustomAttribute(customAttribute);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()

@@ -29,236 +29,236 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void OverrideExplicitly ()
     {
-      var overriddenMethod = GetDeclaredMethod (typeof (A), "OverridableMethod");
-      var type = AssembleType<B> (
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableMethod");
+      var type = AssembleType<B>(
           proxyType =>
           {
-            var mutableMethod = proxyType.AddMethod (
+            var mutableMethod = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  return ExpressionHelper.StringConcat (ctx.CallBase (overriddenMethod), Expression.Constant (" explicitly overridden"));
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  return ExpressionHelper.StringConcat(ctx.CallBase(overriddenMethod), Expression.Constant(" explicitly overridden"));
                 });
-            mutableMethod.AddExplicitBaseDefinition (overriddenMethod);
-            Assert.That (mutableMethod.AddedExplicitBaseDefinitions, Is.EqualTo (new[] { overriddenMethod }));
-            Assert.That (mutableMethod.BaseMethod, Is.Null);
-            Assert.That (mutableMethod.GetBaseDefinition(), Is.EqualTo (mutableMethod));
+            mutableMethod.AddExplicitBaseDefinition(overriddenMethod);
+            Assert.That(mutableMethod.AddedExplicitBaseDefinitions, Is.EqualTo(new[] { overriddenMethod }));
+            Assert.That(mutableMethod.BaseMethod, Is.Null);
+            Assert.That(mutableMethod.GetBaseDefinition(), Is.EqualTo(mutableMethod));
 
-            mutableMethod.SetBody (
+            mutableMethod.SetBody(
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  Assert.That (() => ctx.BaseMethod, Throws.TypeOf<NotSupportedException>());
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  Assert.That(() => ctx.BaseMethod, Throws.TypeOf<NotSupportedException>());
                   return ctx.PreviousBody;
                 });
 
-            var allMethods = proxyType.GetMethods (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            Assert.That (allMethods, Has.Member (typeof (B).GetMethod ("OverridableMethod")));
-            Assert.That (allMethods, Has.Member (mutableMethod));
+            var allMethods = proxyType.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.That(allMethods, Has.Member(typeof(B).GetMethod("OverridableMethod")));
+            Assert.That(allMethods, Has.Member(mutableMethod));
           });
 
-      A instance = (B) Activator.CreateInstance (type);
-      var method = GetDeclaredMethod (type, "DifferentName");
+      A instance = (B)Activator.CreateInstance(type);
+      var method = GetDeclaredMethod(type, "DifferentName");
 
       // Reflection doesn't handle explicit overrides in GetBaseDefinition.
       // If this changes, MutableMethodInfo.GetBaseDefinition() must be changed as well.
-      Assert.That (method.GetBaseDefinition(), Is.EqualTo (method));
+      Assert.That(method.GetBaseDefinition(), Is.EqualTo(method));
 
-      var result = method.Invoke (instance, null);
-      Assert.That (result, Is.EqualTo ("A explicitly overridden"));
-      Assert.That (instance.OverridableMethod(), Is.EqualTo ("A explicitly overridden"));
+      var result = method.Invoke(instance, null);
+      Assert.That(result, Is.EqualTo("A explicitly overridden"));
+      Assert.That(instance.OverridableMethod(), Is.EqualTo("A explicitly overridden"));
     }
 
     [Test]
     public void OverrideExplicitly_WithNewSlotMethod ()
     {
-      var overriddenMethod = GetDeclaredMethod (typeof (A), "OverridableMethod");
-      var type = AssembleType<B> (
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableMethod");
+      var type = AssembleType<B>(
           proxyType =>
           {
-            var mutableMethodInfo = proxyType.AddMethod (
+            var mutableMethodInfo = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual | MethodAttributes.NewSlot,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
-                ctx => ExpressionHelper.StringConcat (ctx.CallBase (overriddenMethod), Expression.Constant (" explicitly overridden")));
+                ctx => ExpressionHelper.StringConcat(ctx.CallBase(overriddenMethod), Expression.Constant(" explicitly overridden")));
 
-            mutableMethodInfo.AddExplicitBaseDefinition (overriddenMethod);
+            mutableMethodInfo.AddExplicitBaseDefinition(overriddenMethod);
           });
 
-      A instance = (B) Activator.CreateInstance (type);
-      var method = GetDeclaredMethod (type, "DifferentName");
-      Assert.That (method.Attributes & MethodAttributes.VtableLayoutMask, Is.EqualTo (MethodAttributes.NewSlot));
+      A instance = (B)Activator.CreateInstance(type);
+      var method = GetDeclaredMethod(type, "DifferentName");
+      Assert.That(method.Attributes & MethodAttributes.VtableLayoutMask, Is.EqualTo(MethodAttributes.NewSlot));
 
-      Assert.That (instance.OverridableMethod (), Is.EqualTo ("A explicitly overridden"));
+      Assert.That(instance.OverridableMethod(), Is.EqualTo("A explicitly overridden"));
     }
 
     [Test]
     public void OverrideMultipleExplicitly ()
     {
-      var overriddenMethod = GetDeclaredMethod (typeof (A), "OverridableMethod");
-      var otherOverriddenMetod = GetDeclaredMethod (typeof (A), "OverridableMethodWithSameSignature");
-      var type = AssembleType<B> (
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableMethod");
+      var otherOverriddenMetod = GetDeclaredMethod(typeof(A), "OverridableMethodWithSameSignature");
+      var type = AssembleType<B>(
           proxyType =>
           {
-            var mutableMethodInfo = proxyType.AddMethod (
+            var mutableMethodInfo = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  return ExpressionHelper.StringConcat (ctx.CallBase (overriddenMethod), Expression.Constant (" explicitly overridden"));
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  return ExpressionHelper.StringConcat(ctx.CallBase(overriddenMethod), Expression.Constant(" explicitly overridden"));
                 });
-            mutableMethodInfo.AddExplicitBaseDefinition (overriddenMethod);
-            mutableMethodInfo.AddExplicitBaseDefinition (otherOverriddenMetod);
-            Assert.That (mutableMethodInfo.AddedExplicitBaseDefinitions, Is.EquivalentTo (new[] { overriddenMethod, otherOverriddenMetod }));
+            mutableMethodInfo.AddExplicitBaseDefinition(overriddenMethod);
+            mutableMethodInfo.AddExplicitBaseDefinition(otherOverriddenMetod);
+            Assert.That(mutableMethodInfo.AddedExplicitBaseDefinitions, Is.EquivalentTo(new[] { overriddenMethod, otherOverriddenMetod }));
           });
 
-      A instance = (B) Activator.CreateInstance (type);
-      var method = GetDeclaredMethod (type, "DifferentName");
+      A instance = (B)Activator.CreateInstance(type);
+      var method = GetDeclaredMethod(type, "DifferentName");
 
-      var result = method.Invoke (instance, null);
-      Assert.That (result, Is.EqualTo ("A explicitly overridden"));
-      Assert.That (instance.OverridableMethod (), Is.EqualTo ("A explicitly overridden"));
-      Assert.That (instance.OverridableMethodWithSameSignature (), Is.EqualTo ("A explicitly overridden"));
+      var result = method.Invoke(instance, null);
+      Assert.That(result, Is.EqualTo("A explicitly overridden"));
+      Assert.That(instance.OverridableMethod(), Is.EqualTo("A explicitly overridden"));
+      Assert.That(instance.OverridableMethodWithSameSignature(), Is.EqualTo("A explicitly overridden"));
     }
 
     [Test]
     public void TurnExistingMethodIntoOverrideForBaseMethod ()
     {
-      var overriddenMethod = GetDeclaredMethod (typeof (A), "OverridableMethod");
-      var type = AssembleType<B> (
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableMethod");
+      var type = AssembleType<B>(
           proxyType =>
           {
-            var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((B obj) => obj.UnrelatedMethod());
-            var overridingMethod = proxyType.GetOrAddOverride (baseMethod);
-            overridingMethod.AddExplicitBaseDefinition (overriddenMethod);
-            Assert.That (overridingMethod.AddedExplicitBaseDefinitions, Is.EqualTo (new[] { overriddenMethod }));
+            var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((B obj) => obj.UnrelatedMethod());
+            var overridingMethod = proxyType.GetOrAddOverride(baseMethod);
+            overridingMethod.AddExplicitBaseDefinition(overriddenMethod);
+            Assert.That(overridingMethod.AddedExplicitBaseDefinitions, Is.EqualTo(new[] { overriddenMethod }));
           });
 
-      A instance = (B) Activator.CreateInstance (type);
+      A instance = (B)Activator.CreateInstance(type);
 
-      Assert.That (instance.OverridableMethod (), Is.EqualTo ("B unrelated"));
+      Assert.That(instance.OverridableMethod(), Is.EqualTo("B unrelated"));
     }
 
     [Test]
     public void OverrideShadowedMethod_AndShadowingMethod ()
     {
-      var overriddenShadowedMethod = GetDeclaredMethod (typeof (A), "MethodShadowedByB");
-      var overriddenShadowingMethod = GetDeclaredMethod (typeof (B), "MethodShadowedByB");
+      var overriddenShadowedMethod = GetDeclaredMethod(typeof(A), "MethodShadowedByB");
+      var overriddenShadowingMethod = GetDeclaredMethod(typeof(B), "MethodShadowedByB");
 
-      var type = AssembleType<C> (
+      var type = AssembleType<C>(
           proxyType =>
           {
-            proxyType.AddMethod (
+            proxyType.AddMethod(
                 "MethodShadowedByB",
                 MethodAttributes.Public | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.True);
-                  Assert.That (ctx.BaseMethod, Is.EqualTo (overriddenShadowingMethod));
-                  return ExpressionHelper.StringConcat (ctx.CallBase (ctx.BaseMethod), Expression.Constant (" implicitly overridden"));
+                  Assert.That(ctx.HasBaseMethod, Is.True);
+                  Assert.That(ctx.BaseMethod, Is.EqualTo(overriddenShadowingMethod));
+                  return ExpressionHelper.StringConcat(ctx.CallBase(ctx.BaseMethod), Expression.Constant(" implicitly overridden"));
                 });
-            var overrideForShadowedMethod = proxyType.AddMethod (
+            var overrideForShadowedMethod = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  return ExpressionHelper.StringConcat (ctx.CallBase (overriddenShadowedMethod), Expression.Constant (" explicitly overridden"));
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  return ExpressionHelper.StringConcat(ctx.CallBase(overriddenShadowedMethod), Expression.Constant(" explicitly overridden"));
                 });
-            overrideForShadowedMethod.AddExplicitBaseDefinition (overriddenShadowedMethod);
+            overrideForShadowedMethod.AddExplicitBaseDefinition(overriddenShadowedMethod);
           });
 
-      var instance = (C) Activator.CreateInstance (type);
+      var instance = (C)Activator.CreateInstance(type);
 
-      Assert.That (instance.MethodShadowedByB (), Is.EqualTo ("B implicitly overridden"));
-      Assert.That (((A) instance).MethodShadowedByB (), Is.EqualTo ("A explicitly overridden"));
+      Assert.That(instance.MethodShadowedByB(), Is.EqualTo("B implicitly overridden"));
+      Assert.That(((A)instance).MethodShadowedByB(), Is.EqualTo("A explicitly overridden"));
     }
 
     [Test]
     public void OverrideAbstractShadowedMethod ()
     {
-      var shadowedMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((AbstractTypeBase obj) => obj.AbstractShadowedMethod());
+      var shadowedMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeBase obj) => obj.AbstractShadowedMethod());
 
-      var type = AssembleType<AbstractType> (
+      var type = AssembleType<AbstractType>(
           proxyType =>
           {
-            /*var shadowingMethod = */proxyType.AddMethod (
+            /*var shadowingMethod = */proxyType.AddMethod(
                 "AbstractShadowedMethod",
                 MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.NewSlot,
-                typeof (string),
+                typeof(string),
                 ParameterDeclaration.None,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  return Expression.Constant ("shadowing method");
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  return Expression.Constant("shadowing method");
                 });
             // TODO 5059: Uncomment
             //Assert.That (MutableType.GetMethod ("AbstractShadowedMethod"), Is.SameAs (shadowingMethod));
-            Assert.That (proxyType.IsAbstract, Is.True);
+            Assert.That(proxyType.IsAbstract, Is.True);
 
-            var overrideForAbstractShadowedMethod = proxyType.GetOrAddOverride (shadowedMethod);
-            overrideForAbstractShadowedMethod.SetBody (
+            var overrideForAbstractShadowedMethod = proxyType.GetOrAddOverride(shadowedMethod);
+            overrideForAbstractShadowedMethod.SetBody(
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  Assert.That (ctx.HasPreviousBody, Is.False);
-                  return Expression.Constant ("override");
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  Assert.That(ctx.HasPreviousBody, Is.False);
+                  return Expression.Constant("override");
                 });
-            Assert.That (proxyType.IsAbstract, Is.False);
+            Assert.That(proxyType.IsAbstract, Is.False);
           });
 
-      var instance = (AbstractType) Activator.CreateInstance (type, nonPublic: true);
+      var instance = (AbstractType)Activator.CreateInstance(type, nonPublic: true);
 
-      Assert.That (instance.AbstractShadowedMethod(), Is.EqualTo ("override"));
+      Assert.That(instance.AbstractShadowedMethod(), Is.EqualTo("override"));
     }
 
     [Test]
     public void OverrideGenericMethodExplicitly ()
     {
-      var overriddenMethod = GetDeclaredMethod (typeof (A), "OverridableGenericMethod");
-      var type = AssembleType<B> (
+      var overriddenMethod = GetDeclaredMethod(typeof(A), "OverridableGenericMethod");
+      var type = AssembleType<B>(
           proxyType =>
           {
-            var mutableMethod = proxyType.AddMethod (
+            var mutableMethod = proxyType.AddMethod(
                 "DifferentName",
                 MethodAttributes.Private | MethodAttributes.Virtual,
-                new[] { new GenericParameterDeclaration ("T") },
-                ctx => typeof (string),
+                new[] { new GenericParameterDeclaration("T") },
+                ctx => typeof(string),
                 ctx => ParameterDeclaration.None,
                 ctx =>
                 {
-                  Assert.That (ctx.HasBaseMethod, Is.False);
-                  var instantiatedBaseMethod = overriddenMethod.MakeTypePipeGenericMethod (ctx.GenericParameters[0]);
-                  return ExpressionHelper.StringConcat (ctx.CallBase (instantiatedBaseMethod), Expression.Constant (" explicitly overridden"));
+                  Assert.That(ctx.HasBaseMethod, Is.False);
+                  var instantiatedBaseMethod = overriddenMethod.MakeTypePipeGenericMethod(ctx.GenericParameters[0]);
+                  return ExpressionHelper.StringConcat(ctx.CallBase(instantiatedBaseMethod), Expression.Constant(" explicitly overridden"));
                 });
-            mutableMethod.AddExplicitBaseDefinition (overriddenMethod);
-            Assert.That (mutableMethod.AddedExplicitBaseDefinitions, Is.EqualTo (new[] { overriddenMethod }));
-            Assert.That (mutableMethod.BaseMethod, Is.Null);
-            Assert.That (mutableMethod.GetBaseDefinition(), Is.EqualTo (mutableMethod));
+            mutableMethod.AddExplicitBaseDefinition(overriddenMethod);
+            Assert.That(mutableMethod.AddedExplicitBaseDefinitions, Is.EqualTo(new[] { overriddenMethod }));
+            Assert.That(mutableMethod.BaseMethod, Is.Null);
+            Assert.That(mutableMethod.GetBaseDefinition(), Is.EqualTo(mutableMethod));
 
-            var allMethods = proxyType.GetMethods (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            Assert.That (allMethods, Has.Member (typeof (B).GetMethod ("OverridableMethod")));
-            Assert.That (allMethods, Has.Member (mutableMethod));
+            var allMethods = proxyType.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.That(allMethods, Has.Member(typeof(B).GetMethod("OverridableMethod")));
+            Assert.That(allMethods, Has.Member(mutableMethod));
           });
 
-      A instance = (B) Activator.CreateInstance (type);
-      var method = GetDeclaredMethod (type, "DifferentName").MakeGenericMethod (typeof (string));
+      A instance = (B)Activator.CreateInstance(type);
+      var method = GetDeclaredMethod(type, "DifferentName").MakeGenericMethod(typeof(string));
 
-      var result = method.Invoke (instance, null);
-      Assert.That (result, Is.EqualTo ("A String explicitly overridden"));
-      Assert.That (instance.OverridableGenericMethod<int>(), Is.EqualTo ("A Int32 explicitly overridden"));
+      var result = method.Invoke(instance, null);
+      Assert.That(result, Is.EqualTo("A String explicitly overridden"));
+      Assert.That(instance.OverridableGenericMethod<int>(), Is.EqualTo("A Int32 explicitly overridden"));
     }
 
 // ReSharper disable VirtualMemberNeverOverriden.Global
@@ -281,7 +281,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       public virtual string OverridableGenericMethod<T> ()
       {
-        return "A " + typeof (T).Name;
+        return "A " + typeof(T).Name;
       }
     }
 

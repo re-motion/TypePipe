@@ -27,8 +27,8 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
   {
     public static FieldSignature Create (FieldInfo fieldInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(fieldInfo), fieldInfo);
-      return new FieldSignature (fieldInfo.FieldType);
+      ArgumentUtility.CheckNotNull(nameof(fieldInfo), fieldInfo);
+      return new FieldSignature(fieldInfo.FieldType);
     }
 
     private readonly Type _fieldType;
@@ -50,27 +50,27 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
 
     public virtual bool Equals (FieldSignature other)
     {
-      return !ReferenceEquals (other, null)
+      return !ReferenceEquals(other, null)
           && FieldType == other.FieldType;
     }
 
     public sealed override bool Equals (object obj)
     {
-      if (obj == null || obj.GetType () != GetType ())
+      if (obj == null || obj.GetType() != GetType())
         return false;
 
-      var other = (FieldSignature) obj;
-      return Equals (other);
+      var other = (FieldSignature)obj;
+      return Equals(other);
     }
 
     bool IEquatable<IMemberSignature>.Equals (IMemberSignature other)
     {
-      return Equals (other);
+      return Equals(other);
     }
 
     public override int GetHashCode ()
     {
-      return FieldType.GetHashCode ();
+      return FieldType.GetHashCode();
     }
   }
 }

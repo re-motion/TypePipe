@@ -44,46 +44,46 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     {
       _declaringType = MutableTypeObjectMother.Create();
       _isStatic = BooleanObjectMother.GetRandomBoolean();
-      _parameters = new List<ParameterExpression> { Expression.Parameter (typeof (int)), Expression.Parameter (typeof (object)) };
-      _previousBody = Expression.Block (_parameters[0], _parameters[1]);
+      _parameters = new List<ParameterExpression> { Expression.Parameter(typeof(int)), Expression.Parameter(typeof(object)) };
+      _previousBody = Expression.Block(_parameters[0], _parameters[1]);
 
-      _context = new ConstructorBodyModificationContext (_declaringType, _isStatic, _parameters, _previousBody);
+      _context = new ConstructorBodyModificationContext(_declaringType, _isStatic, _parameters, _previousBody);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_context.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_context.IsStatic, Is.EqualTo (_isStatic));
-      Assert.That (_context.Parameters, Is.EqualTo (_parameters));
-      Assert.That (_context.PreviousBody, Is.SameAs (_previousBody));
+      Assert.That(_context.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_context.IsStatic, Is.EqualTo(_isStatic));
+      Assert.That(_context.Parameters, Is.EqualTo(_parameters));
+      Assert.That(_context.PreviousBody, Is.SameAs(_previousBody));
     }
 
     [Test]
     public void PreviousBody ()
     {
-      Assert.That (_context.PreviousBody, Is.SameAs (_previousBody));
+      Assert.That(_context.PreviousBody, Is.SameAs(_previousBody));
     }
 
     [Test]
     public void InvokePreviousBodyWithArguments_Params ()
     {
-      var arg1 = ExpressionTreeObjectMother.GetSomeExpression (_parameters[0].Type);
-      var arg2 = ExpressionTreeObjectMother.GetSomeExpression (_parameters[1].Type);
+      var arg1 = ExpressionTreeObjectMother.GetSomeExpression(_parameters[0].Type);
+      var arg2 = ExpressionTreeObjectMother.GetSomeExpression(_parameters[1].Type);
 
-      var invokedBody = _context.InvokePreviousBodyWithArguments (arg1, arg2);
+      var invokedBody = _context.InvokePreviousBodyWithArguments(arg1, arg2);
 
-      var expectedBody = Expression.Block (arg1, arg2);
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, invokedBody);
+      var expectedBody = Expression.Block(arg1, arg2);
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, invokedBody);
     }
 
     [Test]
     public void InvokePreviousBodyWithArguments_Enumerable ()
     {
-      var invokedBody = _context.InvokePreviousBodyWithArguments (_parameters.Cast<Expression> ().AsOneTime ());
+      var invokedBody = _context.InvokePreviousBodyWithArguments(_parameters.Cast<Expression>().AsOneTime());
 
-      var expectedBody = Expression.Block (_parameters[0], _parameters[1]);
-      ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, invokedBody);
+      var expectedBody = Expression.Block(_parameters[0], _parameters[1]);
+      ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, invokedBody);
     }
   }
 }

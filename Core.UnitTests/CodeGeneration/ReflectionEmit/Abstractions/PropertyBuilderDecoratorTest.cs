@@ -36,21 +36,21 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [SetUp]
     public void SetUp ()
     {
-      _innerMock = new Mock<IPropertyBuilder> (MockBehavior.Strict);
-      _operandProviderMock = new Mock<IEmittableOperandProvider> (MockBehavior.Strict);
+      _innerMock = new Mock<IPropertyBuilder>(MockBehavior.Strict);
+      _operandProviderMock = new Mock<IEmittableOperandProvider>(MockBehavior.Strict);
 
-      _decorator = new PropertyBuilderDecorator (_innerMock.Object, _operandProviderMock.Object);
+      _decorator = new PropertyBuilderDecorator(_innerMock.Object, _operandProviderMock.Object);
 
       _decoratedMethodBuilder = new Mock<IMethodBuilder>().Object;
-      _methodBuilderDecorator = new MethodBuilderDecorator (_decoratedMethodBuilder, _operandProviderMock.Object);
+      _methodBuilderDecorator = new MethodBuilderDecorator(_decoratedMethodBuilder, _operandProviderMock.Object);
     }
 
     [Test]
     public void SetGetMethod ()
     {
-      _innerMock.Setup (mock => mock.SetGetMethod (_decoratedMethodBuilder)).Verifiable();
+      _innerMock.Setup(mock => mock.SetGetMethod(_decoratedMethodBuilder)).Verifiable();
 
-      _decorator.SetGetMethod (_methodBuilderDecorator);
+      _decorator.SetGetMethod(_methodBuilderDecorator);
 
       _innerMock.Verify();
     }
@@ -58,9 +58,9 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [Test]
     public void SetSetMethod ()
     {
-      _innerMock.Setup (mock => mock.SetSetMethod (_decoratedMethodBuilder)).Verifiable();
+      _innerMock.Setup(mock => mock.SetSetMethod(_decoratedMethodBuilder)).Verifiable();
 
-      _decorator.SetSetMethod (_methodBuilderDecorator);
+      _decorator.SetSetMethod(_methodBuilderDecorator);
 
       _innerMock.Verify();
     }

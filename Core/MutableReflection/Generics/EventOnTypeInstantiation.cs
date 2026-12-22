@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
         MethodOnTypeInstantiation addMethod,
         MethodOnTypeInstantiation removeMethod,
         MethodOnTypeInstantiation raiseMethod)
-        : base (declaringType, event_.Name, event_.Attributes, addMethod, removeMethod, raiseMethod)
+        : base(declaringType, event_.Name, event_.Attributes, addMethod, removeMethod, raiseMethod)
     {
       _event = event_;
     }
@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (_event);
+      return TypePipeCustomAttributeData.GetCustomAttributes(_event);
     }
   }
 }

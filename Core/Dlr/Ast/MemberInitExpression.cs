@@ -35,7 +35,7 @@ namespace System.Linq.Expressions {
         private readonly NewExpression _newExpression;
         private readonly ReadOnlyCollection<MemberBinding> _bindings;
 
-        internal MemberInitExpression(NewExpression newExpression, ReadOnlyCollection<MemberBinding> bindings) {
+        internal MemberInitExpression (NewExpression newExpression, ReadOnlyCollection<MemberBinding> bindings) {
             _newExpression = newExpression;
             _bindings = bindings;
         }
@@ -81,7 +81,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitMemberInit(this);
         }
 
@@ -92,11 +92,11 @@ namespace System.Linq.Expressions {
         /// must be reduced.
         /// </summary>
         /// <returns>The reduced expression.</returns>
-        public override Expression Reduce() {
+        public override Expression Reduce () {
             return ReduceMemberInit(_newExpression, _bindings, true);
         }
 
-        internal static Expression ReduceMemberInit(Expression objExpression, ReadOnlyCollection<MemberBinding> bindings, bool keepOnStack) {
+        internal static Expression ReduceMemberInit (Expression objExpression, ReadOnlyCollection<MemberBinding> bindings, bool keepOnStack) {
             var objVar = Expression.Variable(objExpression.Type, null);
             int count = bindings.Count;
             var block = new Expression[count + 2];
@@ -108,7 +108,7 @@ namespace System.Linq.Expressions {
             return Expression.Block(new TrueReadOnlyCollection<Expression>(block));
         }
 
-        internal static Expression ReduceListInit(Expression listExpression, ReadOnlyCollection<ElementInit> initializers, bool keepOnStack) {
+        internal static Expression ReduceListInit (Expression listExpression, ReadOnlyCollection<ElementInit> initializers, bool keepOnStack) {
             var listVar = Expression.Variable(listExpression.Type, null);
             int count = initializers.Count;
             var block = new Expression[count + 2];
@@ -121,7 +121,7 @@ namespace System.Linq.Expressions {
             return Expression.Block(new TrueReadOnlyCollection<Expression>(block));
         }
 
-        internal static Expression ReduceMemberBinding(ParameterExpression objVar, MemberBinding binding) {
+        internal static Expression ReduceMemberBinding (ParameterExpression objVar, MemberBinding binding) {
             MemberExpression member = Expression.MakeMemberAccess(objVar, binding.Member);
             switch (binding.BindingType) {
                 case MemberBindingType.Assignment:
@@ -142,7 +142,7 @@ namespace System.Linq.Expressions {
         /// <param name="newExpression">The <see cref="NewExpression" /> property of the result.</param>
         /// <param name="bindings">The <see cref="Bindings" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public MemberInitExpression Update(NewExpression newExpression, IEnumerable<MemberBinding> bindings) {
+        public MemberInitExpression Update (NewExpression newExpression, IEnumerable<MemberBinding> bindings) {
             if (newExpression == NewExpression && bindings == Bindings) {
                 return this;
             }
@@ -158,7 +158,7 @@ namespace System.Linq.Expressions {
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="newExpression" /> or <paramref name="bindings" /> is null.</exception>
         ///<exception cref="T:System.ArgumentException">The <see cref="P:System.Linq.Expressions.MemberBinding.Member" /> property of an element of <paramref name="bindings" /> does not represent a member of the type that <paramref name="newExpression" />.Type represents.</exception>
-        public static MemberInitExpression MemberInit(NewExpression newExpression, params MemberBinding[] bindings) {
+        public static MemberInitExpression MemberInit (NewExpression newExpression, params MemberBinding[] bindings) {
             return MemberInit(newExpression, (IEnumerable<MemberBinding>)bindings);
         }
 
@@ -169,7 +169,7 @@ namespace System.Linq.Expressions {
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="newExpression" /> or <paramref name="bindings" /> is null.</exception>
         ///<exception cref="T:System.ArgumentException">The <see cref="P:System.Linq.Expressions.MemberBinding.Member" /> property of an element of <paramref name="bindings" /> does not represent a member of the type that <paramref name="newExpression" />.Type represents.</exception>
-        public static MemberInitExpression MemberInit(NewExpression newExpression, IEnumerable<MemberBinding> bindings) {
+        public static MemberInitExpression MemberInit (NewExpression newExpression, IEnumerable<MemberBinding> bindings) {
             ContractUtils.RequiresNotNull(newExpression, "newExpression");
             ContractUtils.RequiresNotNull(bindings, "bindings");
             var roBindings = bindings.ToReadOnly();

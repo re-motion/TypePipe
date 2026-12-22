@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public MethodTrampolineProvider (IMemberEmitter memberEmitter)
     {
-      ArgumentUtility.CheckNotNull (nameof(memberEmitter), memberEmitter);
+      ArgumentUtility.CheckNotNull(nameof(memberEmitter), memberEmitter);
 
       _memberEmitter = memberEmitter;
     }
@@ -47,15 +47,15 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public MethodInfo GetNonVirtualCallTrampoline (CodeGenerationContext context, MethodInfo method)
     {
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
       MethodInfo trampoline;
-      if (!context.TrampolineMethods.TryGetValue (method, out trampoline))
+      if (!context.TrampolineMethods.TryGetValue(method, out trampoline))
       {
-        var name = string.Format ("{0}.{1}_NonVirtualCallTrampoline", method.DeclaringType.FullName, method.Name);
-        trampoline = CreateNonVirtualCallTrampoline (context, method, name);
-        context.TrampolineMethods.Add (method, trampoline);
+        var name = string.Format("{0}.{1}_NonVirtualCallTrampoline", method.DeclaringType.FullName, method.Name);
+        trampoline = CreateNonVirtualCallTrampoline(context, method, name);
+        context.TrampolineMethods.Add(method, trampoline);
       }
 
       return trampoline;
@@ -63,14 +63,14 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     private MethodInfo CreateNonVirtualCallTrampoline (CodeGenerationContext context, MethodInfo method, string trampolineName)
     {
-      var methodDeclaration = MethodDeclaration.CreateEquivalent (method);
-      var trampoline = context.MutableType.AddMethod (
+      var methodDeclaration = MethodDeclaration.CreateEquivalent(method);
+      var trampoline = context.MutableType.AddMethod(
           trampolineName,
           MethodAttributes.Private,
           methodDeclaration,
-          ctx => Expression.Call (ctx.This, NonVirtualCallMethodInfoAdapter.Adapt (method), ctx.Parameters.Cast<Expression>()));
+          ctx => Expression.Call(ctx.This, NonVirtualCallMethodInfoAdapter.Adapt(method), ctx.Parameters.Cast<Expression>()));
 
-      _memberEmitter.AddMethod (context, trampoline);
+      _memberEmitter.AddMethod(context, trampoline);
 
       return trampoline;
     }

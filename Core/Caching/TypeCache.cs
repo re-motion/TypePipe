@@ -43,8 +43,8 @@ namespace Remotion.TypePipe.Caching
 
     public TypeCache (ITypeAssembler typeAssembler, IAssemblyContextPool assemblyContextPool)
     {
-      ArgumentUtility.CheckNotNull (nameof(typeAssembler), typeAssembler);
-      ArgumentUtility.CheckNotNull (nameof(assemblyContextPool), assemblyContextPool);
+      ArgumentUtility.CheckNotNull(nameof(typeAssembler), typeAssembler);
+      ArgumentUtility.CheckNotNull(nameof(assemblyContextPool), assemblyContextPool);
 
       _typeAssembler = typeAssembler;
       _assemblyContextPool = assemblyContextPool;
@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.Caching
 
     public Type GetOrCreateType (AssembledTypeID typeID)
     {
-      var lazyType = _assembledTypes.GetOrAdd (typeID, _createAssembledTypeFunc);
+      var lazyType = _assembledTypes.GetOrAdd(typeID, _createAssembledTypeFunc);
 
       try
       {
@@ -66,30 +66,30 @@ namespace Remotion.TypePipe.Caching
         // Lazy<T> with ExecutionAndPublication and a create-function caches the exception. 
         // In order to renew the Lazy for another attempt, a replace of the Lazy-object is performed, but only if the _assembledTypes dictionary
         // still holds the original Lazy (that cached the exception). This avoids a race with a parallel thread that requested the same type.
-        if (_assembledTypes.TryUpdate (typeID, _createAssembledTypeFunc (typeID), lazyType))
+        if (_assembledTypes.TryUpdate(typeID, _createAssembledTypeFunc(typeID), lazyType))
           throw;
 
         // Can theoretically cause a StackOverflowException in case of starvation. We are ignoring this very remote possiblity.
         // This code path cannot be tested.
-        return GetOrCreateType (typeID);
+        return GetOrCreateType(typeID);
       }
     }
 
     private Lazy<Type> CreateAssembledType (AssembledTypeID typeID)
     {
-      return new Lazy<Type> (
+      return new Lazy<Type>(
           () =>
           {
             var assemblyContext = _assemblyContextPool.Dequeue();
             try
             {
-              var result = _typeAssembler.AssembleType (typeID, assemblyContext.ParticipantState, assemblyContext.MutableTypeBatchCodeGenerator);
+              var result = _typeAssembler.AssembleType(typeID, assemblyContext.ParticipantState, assemblyContext.MutableTypeBatchCodeGenerator);
               AddAdditionalTypesToCache(result.AdditionalTypes);
               return result.Type;
             }
             finally
             {
-              _assemblyContextPool.Enqueue (assemblyContext);
+              _assemblyContextPool.Enqueue(assemblyContext);
             }
           },
           LazyThreadSafetyMode.ExecutionAndPublication);
@@ -97,9 +97,9 @@ namespace Remotion.TypePipe.Caching
 
     public Type GetOrCreateAdditionalType (object additionalTypeID)
     {
-      ArgumentUtility.CheckNotNull (nameof(additionalTypeID), additionalTypeID);
+      ArgumentUtility.CheckNotNull(nameof(additionalTypeID), additionalTypeID);
 
-      var lazyType = _additionalTypes.GetOrAdd (additionalTypeID, _createAdditionalTypeFunc);
+      var lazyType = _additionalTypes.GetOrAdd(additionalTypeID, _createAdditionalTypeFunc);
 
       try
       {
@@ -110,35 +110,35 @@ namespace Remotion.TypePipe.Caching
         // Lazy<T> with ExecutionAndPublication and a create-function caches the exception. 
         // In order to renew the Lazy for another attempt, a replace of the Lazy-object is performed, but only if the _additionalTypes dictionary
         // still holds the original Lazy (that cached the exception). This avoids a race with a parallel thread that requested the same type.
-        if (_additionalTypes.TryUpdate (additionalTypeID, _createAdditionalTypeFunc (additionalTypeID), lazyType))
+        if (_additionalTypes.TryUpdate(additionalTypeID, _createAdditionalTypeFunc(additionalTypeID), lazyType))
           throw;
 
         // Can theoretically cause a StackOverflowException in case of starvation. We are ignoring this very remote possiblity.
         // This code path cannot be tested.
-        return GetOrCreateAdditionalType (additionalTypeID);
+        return GetOrCreateAdditionalType(additionalTypeID);
       }
     }
 
     private Lazy<Type> CreateAdditionalType (object additionalTypeID)
     {
-      return new Lazy<Type> (
+      return new Lazy<Type>(
           () =>
           {
             var assemblyContext = _assemblyContextPool.Dequeue();
             try
             {
-              var result = _typeAssembler.AssembleAdditionalType (
+              var result = _typeAssembler.AssembleAdditionalType(
                   additionalTypeID,
                   assemblyContext.ParticipantState,
                   assemblyContext.MutableTypeBatchCodeGenerator);
 
-              AddAdditionalTypesToCache (result.AdditionalTypes.Where (kvp => !kvp.Key.Equals (additionalTypeID)));
+              AddAdditionalTypesToCache(result.AdditionalTypes.Where(kvp => !kvp.Key.Equals(additionalTypeID)));
 
               return result.Type;
             }
             finally
             {
-              _assemblyContextPool.Enqueue (assemblyContext);
+              _assemblyContextPool.Enqueue(assemblyContext);
             }
           },
           LazyThreadSafetyMode.ExecutionAndPublication);
@@ -146,7 +146,7 @@ namespace Remotion.TypePipe.Caching
 
     public void LoadTypes (IEnumerable<Type> generatedTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(generatedTypes), generatedTypes);
+      ArgumentUtility.CheckNotNull(nameof(generatedTypes), generatedTypes);
 
       // Dequeuing all assembly contexts is not required for consistent loading of types 
       // but helps to ensure that the pre-generated types are preferred.
@@ -155,50 +155,50 @@ namespace Remotion.TypePipe.Caching
       {
         generatedTypes
             .AsParallel()
-            .WithDegreeOfParallelism (assemblyContexts.Length)
-            .ForAll (
+            .WithDegreeOfParallelism(assemblyContexts.Length)
+            .ForAll(
                 type =>
                 {
-                  if (_typeAssembler.IsAssembledType (type))
-                    LoadAssembledType (type);
+                  if (_typeAssembler.IsAssembledType(type))
+                    LoadAssembledType(type);
                   else
-                    LoadAdditionalType (type);
+                    LoadAdditionalType(type);
                 });
       }
       finally
       {
         foreach (var assemblyContext in assemblyContexts)
-          _assemblyContextPool.Enqueue (assemblyContext);
+          _assemblyContextPool.Enqueue(assemblyContext);
       }
     }
 
     private void LoadAssembledType (Type assembledType)
     {
-      var typeID = _typeAssembler.ExtractTypeID (assembledType);
-      _assembledTypes.TryAdd (typeID, GetLazyType (assembledType));
+      var typeID = _typeAssembler.ExtractTypeID(assembledType);
+      _assembledTypes.TryAdd(typeID, GetLazyType(assembledType));
     }
 
     private void LoadAdditionalType (Type additionalType)
     {
-      var additionalTypeID = _typeAssembler.GetAdditionalTypeID (additionalType);
+      var additionalTypeID = _typeAssembler.GetAdditionalTypeID(additionalType);
       if (additionalTypeID == null)
         return;
 
-      _additionalTypes.TryAdd (additionalTypeID, GetLazyType (additionalType));
+      _additionalTypes.TryAdd(additionalTypeID, GetLazyType(additionalType));
     }
 
     private void AddAdditionalTypesToCache (IEnumerable<KeyValuePair<object, Type>> additionalTypes)
     {
       foreach (var kvp in additionalTypes)
       {
-        var lazyValue = GetLazyType (kvp.Value);
-        _additionalTypes.AddOrUpdate (kvp.Key, lazyValue, (o, lazy) => lazyValue);
+        var lazyValue = GetLazyType(kvp.Value);
+        _additionalTypes.AddOrUpdate(kvp.Key, lazyValue, (o, lazy) => lazyValue);
       }
     }
 
     private Lazy<Type> GetLazyType (Type type)
     {
-      return new Lazy<Type> (() => type, LazyThreadSafetyMode.PublicationOnly);
+      return new Lazy<Type>(() => type, LazyThreadSafetyMode.PublicationOnly);
     }
   }
 }

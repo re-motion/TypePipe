@@ -41,7 +41,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Initializes a new instance of <see cref="ExpressionVisitor"/>.
         /// </summary>
-        protected ExpressionVisitor() {
+        protected ExpressionVisitor () {
         }
 
         /// <summary>
@@ -50,7 +50,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        public virtual Expression Visit(Expression node) {
+        public virtual Expression Visit (Expression node) {
             if (node != null) {
                 return node.Accept(this);
             }
@@ -63,7 +63,7 @@ namespace System.Linq.Expressions {
         /// <param name="nodes">The expressions to visit.</param>
         /// <returns>The modified expression list, if any of the elements were modified;
         /// otherwise, returns the original expression list.</returns>
-        public ReadOnlyCollection<Expression> Visit(ReadOnlyCollection<Expression> nodes) {
+        public ReadOnlyCollection<Expression> Visit (ReadOnlyCollection<Expression> nodes) {
             Expression[] newNodes = null;
             for (int i = 0, n = nodes.Count; i < n; i++) {
                 Expression node = Visit(nodes[i]);
@@ -84,7 +84,7 @@ namespace System.Linq.Expressions {
             return new TrueReadOnlyCollection<Expression>(newNodes);
         }
 
-        internal Expression[] VisitArguments(IArgumentProvider nodes) {
+        internal Expression[] VisitArguments (IArgumentProvider nodes) {
             Expression[] newNodes = null;
             for (int i = 0, n = nodes.ArgumentCount; i < n; i++) {
                 Expression curNode = nodes.GetArgument(i);
@@ -112,7 +112,7 @@ namespace System.Linq.Expressions {
         /// optionally replacing it with a new element.</param>
         /// <returns>The modified node list, if any of the elements were modified;
         /// otherwise, returns the original node list.</returns>
-        public static ReadOnlyCollection<T> Visit<T>(ReadOnlyCollection<T> nodes, Func<T, T> elementVisitor) {
+        public static ReadOnlyCollection<T> Visit<T> (ReadOnlyCollection<T> nodes, Func<T, T> elementVisitor) {
             T[] newNodes = null;
             for (int i = 0, n = nodes.Count; i < n; i++) {
                 T node = elementVisitor(nodes[i]);
@@ -141,7 +141,7 @@ namespace System.Linq.Expressions {
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
         /// <exception cref="InvalidOperationException">The visit method for this node returned a different type.</exception>
-        public T VisitAndConvert<T>(T node, string callerName) where T : Expression {
+        public T VisitAndConvert<T> (T node, string callerName) where T : Expression {
             if (node == null) {
                 return null;
             }
@@ -161,7 +161,7 @@ namespace System.Linq.Expressions {
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
         /// <exception cref="InvalidOperationException">The visit method for this node returned a different type.</exception>
-        public ReadOnlyCollection<T> VisitAndConvert<T>(ReadOnlyCollection<T> nodes, string callerName) where T : Expression {
+        public ReadOnlyCollection<T> VisitAndConvert<T> (ReadOnlyCollection<T> nodes, string callerName) where T : Expression {
             T[] newNodes = null;
             for (int i = 0, n = nodes.Count; i < n; i++) {
                 T node = Visit(nodes[i]) as T;
@@ -191,7 +191,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitBinary(BinaryExpression node) {
+        protected internal virtual Expression VisitBinary (BinaryExpression node) {
             // Walk children in evaluation order: left, conversion, right
             return ValidateBinary(
                 node,
@@ -209,7 +209,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitBlock(BlockExpression node) {
+        protected internal virtual Expression VisitBlock (BlockExpression node) {
             int count = node.ExpressionCount;
             Expression[] nodes = null;
             for (int i = 0; i < count; i++) {
@@ -244,7 +244,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitConditional(ConditionalExpression node) {
+        protected internal virtual Expression VisitConditional (ConditionalExpression node) {
             return node.Update(Visit(node.Test), Visit(node.IfTrue), Visit(node.IfFalse));
         }
 
@@ -254,7 +254,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitConstant(ConstantExpression node) {
+        protected internal virtual Expression VisitConstant (ConstantExpression node) {
             return node;
         }
 
@@ -264,7 +264,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitDebugInfo(DebugInfoExpression node) {
+        protected internal virtual Expression VisitDebugInfo (DebugInfoExpression node) {
             return node;
         }
 
@@ -274,7 +274,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitDynamic(DynamicExpression node) {
+        protected internal virtual Expression VisitDynamic (DynamicExpression node) {
             Expression[] a = VisitArguments((IArgumentProvider)node);
             if (a == null) {
                 return node;
@@ -289,7 +289,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitDefault(DefaultExpression node) {
+        protected internal virtual Expression VisitDefault (DefaultExpression node) {
             return node;
         }
 
@@ -305,7 +305,7 @@ namespace System.Linq.Expressions {
         /// which gives the node a chance to walk its children. By default,
         /// <see cref="Expression.VisitChildren" /> will try to reduce the node.
         /// </remarks>
-        protected internal virtual Expression VisitExtension(Expression node) {
+        protected internal virtual Expression VisitExtension (Expression node) {
             return node.VisitChildren(this);
         }
 
@@ -315,7 +315,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitGoto(GotoExpression node) {
+        protected internal virtual Expression VisitGoto (GotoExpression node) {
             return node.Update(VisitLabelTarget(node.Target), Visit(node.Value));
         }
 
@@ -325,7 +325,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitInvocation(InvocationExpression node) {
+        protected internal virtual Expression VisitInvocation (InvocationExpression node) {
             Expression e = Visit(node.Expression);
             Expression[] a = VisitArguments(node);
             if (e == node.Expression && a == null) {
@@ -341,7 +341,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected virtual LabelTarget VisitLabelTarget(LabelTarget node) {
+        protected virtual LabelTarget VisitLabelTarget (LabelTarget node) {
             return node;
         }
 
@@ -351,7 +351,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitLabel(LabelExpression node) {
+        protected internal virtual Expression VisitLabel (LabelExpression node) {
             return node.Update(VisitLabelTarget(node.Target), Visit(node.DefaultValue));
         }
 
@@ -361,7 +361,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitLambda(LambdaExpression node) {
+        protected internal virtual Expression VisitLambda (LambdaExpression node) {
             return node.Update(Visit(node.Body), VisitAndConvert(node.Parameters, "VisitLambda"));
         }
 
@@ -371,7 +371,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitLoop(LoopExpression node) {
+        protected internal virtual Expression VisitLoop (LoopExpression node) {
             return node.Update(VisitLabelTarget(node.BreakLabel), VisitLabelTarget(node.ContinueLabel), Visit(node.Body));
         }
 
@@ -381,7 +381,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitMember(MemberExpression node) {
+        protected internal virtual Expression VisitMember (MemberExpression node) {
             return node.Update(Visit(node.Expression));
         }
 
@@ -391,7 +391,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitIndex(IndexExpression node) {
+        protected internal virtual Expression VisitIndex (IndexExpression node) {
             Expression o = Visit(node.Object);
             Expression[] a = VisitArguments(node);
             if (o == node.Object && a == null) {
@@ -407,7 +407,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitMethodCall(MethodCallExpression node) {
+        protected internal virtual Expression VisitMethodCall (MethodCallExpression node) {
             Expression o = Visit(node.Object);
             Expression[] a = VisitArguments((IArgumentProvider)node);
             if (o == node.Object && a == null) {
@@ -423,7 +423,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitNewArray(NewArrayExpression node) {
+        protected internal virtual Expression VisitNewArray (NewArrayExpression node) {
             return node.Update(Visit(node.Expressions));
         }
 
@@ -434,7 +434,7 @@ namespace System.Linq.Expressions {
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Naming", "CA1711:IdentifiersShouldNotHaveIncorrectSuffix")]
-        protected internal virtual Expression VisitNew(NewExpression node) {
+        protected internal virtual Expression VisitNew (NewExpression node) {
             return node.Update(Visit(node.Arguments));
         }
 
@@ -444,7 +444,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitParameter(ParameterExpression node) {
+        protected internal virtual Expression VisitParameter (ParameterExpression node) {
             return node;
         }
 
@@ -454,7 +454,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitRuntimeVariables(RuntimeVariablesExpression node) {
+        protected internal virtual Expression VisitRuntimeVariables (RuntimeVariablesExpression node) {
             return node.Update(VisitAndConvert(node.Variables, "VisitRuntimeVariables"));
         }
 
@@ -464,7 +464,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected virtual SwitchCase VisitSwitchCase(SwitchCase node) {
+        protected virtual SwitchCase VisitSwitchCase (SwitchCase node) {
             return node.Update(Visit(node.TestValues), Visit(node.Body));
         }
 
@@ -474,7 +474,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitSwitch(SwitchExpression node) {
+        protected internal virtual Expression VisitSwitch (SwitchExpression node) {
             return ValidateSwitch(
                 node,
                 node.Update(
@@ -491,7 +491,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected virtual CatchBlock VisitCatchBlock(CatchBlock node) {
+        protected virtual CatchBlock VisitCatchBlock (CatchBlock node) {
             return node.Update(VisitAndConvert(node.Variable, "VisitCatchBlock"), Visit(node.Filter), Visit(node.Body));
         }
 
@@ -501,7 +501,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitTry(TryExpression node) {
+        protected internal virtual Expression VisitTry (TryExpression node) {
             return node.Update(
                 Visit(node.Body),
                 Visit(node.Handlers, VisitCatchBlock),
@@ -516,7 +516,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitTypeBinary(TypeBinaryExpression node) {
+        protected internal virtual Expression VisitTypeBinary (TypeBinaryExpression node) {
             return node.Update(Visit(node.Expression));
         }
 
@@ -526,7 +526,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitUnary(UnaryExpression node) {
+        protected internal virtual Expression VisitUnary (UnaryExpression node) {
             return ValidateUnary(node, node.Update(Visit(node.Operand)));
         }
 
@@ -536,7 +536,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitMemberInit(MemberInitExpression node) {
+        protected internal virtual Expression VisitMemberInit (MemberInitExpression node) {
             return node.Update(
                 VisitAndConvert(node.NewExpression, "VisitMemberInit"),
                 Visit(node.Bindings, VisitMemberBinding)
@@ -549,7 +549,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected internal virtual Expression VisitListInit(ListInitExpression node) {
+        protected internal virtual Expression VisitListInit (ListInitExpression node) {
             return node.Update(
                 VisitAndConvert(node.NewExpression, "VisitListInit"),
                 Visit(node.Initializers, VisitElementInit)
@@ -562,7 +562,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected virtual ElementInit VisitElementInit(ElementInit node) {
+        protected virtual ElementInit VisitElementInit (ElementInit node) {
             return node.Update(Visit(node.Arguments));
         }
 
@@ -572,7 +572,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected virtual MemberBinding VisitMemberBinding(MemberBinding node) {
+        protected virtual MemberBinding VisitMemberBinding (MemberBinding node) {
             switch (node.BindingType) {
                 case MemberBindingType.Assignment:
                     return VisitMemberAssignment((MemberAssignment)node);
@@ -591,7 +591,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected virtual MemberAssignment VisitMemberAssignment(MemberAssignment node) {
+        protected virtual MemberAssignment VisitMemberAssignment (MemberAssignment node) {
             return node.Update(Visit(node.Expression));
         }
 
@@ -601,7 +601,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected virtual MemberMemberBinding VisitMemberMemberBinding(MemberMemberBinding node) {
+        protected virtual MemberMemberBinding VisitMemberMemberBinding (MemberMemberBinding node) {
             return node.Update(Visit(node.Bindings, VisitMemberBinding));
         }
 
@@ -611,7 +611,7 @@ namespace System.Linq.Expressions {
         /// <param name="node">The expression to visit.</param>
         /// <returns>The modified expression, if it or any subexpression was modified;
         /// otherwise, returns the original expression.</returns>
-        protected virtual MemberListBinding VisitMemberListBinding(MemberListBinding node) {
+        protected virtual MemberListBinding VisitMemberListBinding (MemberListBinding node) {
             return node.Update(Visit(node.Initializers, VisitElementInit));
         }
 
@@ -624,7 +624,7 @@ namespace System.Linq.Expressions {
         // require derived classes to be explicit about what they want to do if
         // types change.
         //
-        private static UnaryExpression ValidateUnary(UnaryExpression before, UnaryExpression after) {
+        private static UnaryExpression ValidateUnary (UnaryExpression before, UnaryExpression after) {
             if (before != after && before.Method == null) {
                 if (after.Method != null) {
                     throw Error.MustRewriteWithoutMethod(after.Method, "VisitUnary");
@@ -638,7 +638,7 @@ namespace System.Linq.Expressions {
             return after;
         }
 
-        private static BinaryExpression ValidateBinary(BinaryExpression before, BinaryExpression after) {
+        private static BinaryExpression ValidateBinary (BinaryExpression before, BinaryExpression after) {
             if (before != after && before.Method == null) {
                 if (after.Method != null) {
                     throw Error.MustRewriteWithoutMethod(after.Method, "VisitBinary");
@@ -651,7 +651,7 @@ namespace System.Linq.Expressions {
         }
 
         // We wouldn't need this if switch didn't infer the method.
-        private static SwitchExpression ValidateSwitch(SwitchExpression before, SwitchExpression after) {
+        private static SwitchExpression ValidateSwitch (SwitchExpression before, SwitchExpression after) {
             // If we did not have a method, we don't want to bind to one,
             // it might not be the right thing.
             if (before.Comparison == null && after.Comparison != null) {
@@ -662,7 +662,7 @@ namespace System.Linq.Expressions {
 
         // Value types must stay as the same type, otherwise it's now a
         // different operation, e.g. adding two doubles vs adding two ints.
-        private static void ValidateChildType(Type before, Type after, string methodName) {
+        private static void ValidateChildType (Type before, Type after, string methodName) {
             if (before.IsValueType) {
                 if (TypeUtils.AreEquivalent(before, after)) {
                     // types are the same value type

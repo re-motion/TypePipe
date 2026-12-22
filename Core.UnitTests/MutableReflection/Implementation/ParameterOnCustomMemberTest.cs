@@ -40,25 +40,25 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _position = 7;
       _name = "Parameter name";
       _type = ReflectionObjectMother.GetSomeType();
-      _attributes = (ParameterAttributes) 7;
+      _attributes = (ParameterAttributes)7;
 
-      _parameter = new ParameterOnCustomMember (_declaringMember, _position, _name, _type, _attributes);
+      _parameter = new ParameterOnCustomMember(_declaringMember, _position, _name, _type, _attributes);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_parameter.Member, Is.SameAs (_declaringMember));
-      Assert.That (_parameter.Position, Is.EqualTo (_position));
-      Assert.That (_parameter.Name, Is.EqualTo (_name));
-      Assert.That (_parameter.ParameterType, Is.SameAs (_type));
-      Assert.That (_parameter.Attributes, Is.EqualTo (_attributes));
+      Assert.That(_parameter.Member, Is.SameAs(_declaringMember));
+      Assert.That(_parameter.Position, Is.EqualTo(_position));
+      Assert.That(_parameter.Name, Is.EqualTo(_name));
+      Assert.That(_parameter.ParameterType, Is.SameAs(_type));
+      Assert.That(_parameter.Attributes, Is.EqualTo(_attributes));
     }
 
     [Test]
     public void GetCustomAttributeData ()
     {
-      Assert.That (_parameter.GetCustomAttributeData(), Is.Empty);
+      Assert.That(_parameter.GetCustomAttributeData(), Is.Empty);
     }
   }
 }

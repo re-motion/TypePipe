@@ -39,22 +39,22 @@ namespace Remotion.TypePipe.MutableReflection
 
     public MutableConstructorInfo (
         MutableType declaringType, MethodAttributes attributes, IEnumerable<ParameterDeclaration> parameters, Expression body)
-        : base (declaringType, attributes)
+        : base(declaringType, attributes)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameters), parameters);
-      ArgumentUtility.CheckNotNull (nameof(body), body);
-      Assertion.IsTrue (body.Type == typeof (void));
+      ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
+      ArgumentUtility.CheckNotNull(nameof(body), body);
+      Assertion.IsTrue(body.Type == typeof(void));
 
       var paras = parameters.ToList();
 
-      _parameters = paras.Select ((p, i) => new MutableParameterInfo (this, i, p.Name, p.Type, p.Attributes)).ToList().AsReadOnly();
-      _parameterExpressions = paras.Select (p => p.Expression).ToList().AsReadOnly();
+      _parameters = paras.Select((p, i) => new MutableParameterInfo(this, i, p.Name, p.Type, p.Attributes)).ToList().AsReadOnly();
+      _parameterExpressions = paras.Select(p => p.Expression).ToList().AsReadOnly();
       _body = body;
     }
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes
@@ -79,10 +79,10 @@ namespace Remotion.TypePipe.MutableReflection
 
     public void SetBody (Func<ConstructorBodyModificationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(bodyProvider), bodyProvider);
+      ArgumentUtility.CheckNotNull(nameof(bodyProvider), bodyProvider);
 
-      var context = new ConstructorBodyModificationContext ((MutableType) DeclaringType, IsStatic, ParameterExpressions, _body);
-      _body = BodyProviderUtility.GetTypedBody (typeof (void), bodyProvider, context);
+      var context = new ConstructorBodyModificationContext((MutableType)DeclaringType, IsStatic, ParameterExpressions, _body);
+      _body = BodyProviderUtility.GetTypedBody(typeof(void), bodyProvider, context);
     }
 
     public override ParameterInfo[] GetParameters ()
@@ -92,9 +92,9 @@ namespace Remotion.TypePipe.MutableReflection
 
     public void AddCustomAttribute (CustomAttributeDeclaration customAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttribute), customAttribute);
+      ArgumentUtility.CheckNotNull(nameof(customAttribute), customAttribute);
 
-      _customAttributeContainer.AddCustomAttribute (customAttribute);
+      _customAttributeContainer.AddCustomAttribute(customAttribute);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()

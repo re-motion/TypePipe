@@ -35,11 +35,11 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
       // ReSharper disable ConditionIsAlwaysTrueOrFalse
       // ReSharper disable HeuristicUnreachableCode
       if (type.IsGenericParameter && type.DeclaringMethod == null && type.DeclaringType == null)
-        sb.Append ("[").Append (type.GenericParameterPosition).Append ("]");
+        sb.Append("[").Append(type.GenericParameterPosition).Append("]");
       // ReSharper restore HeuristicUnreachableCode
       // ReSharper restore ConditionIsAlwaysTrueOrFalse
       else
-        base.AppendTypeString (sb, type);
+        base.AppendTypeString(sb, type);
     }
   }
 }

@@ -40,7 +40,7 @@ namespace System.Linq.Expressions {
         private readonly Expression _body;
         private readonly Expression _filter;
 
-        internal CatchBlock(Type test, ParameterExpression variable, Expression body, Expression filter) {
+        internal CatchBlock (Type test, ParameterExpression variable, Expression body, Expression filter) {
             _test = test;
             _var = variable;
             _body = body;
@@ -81,7 +81,7 @@ namespace System.Linq.Expressions {
         /// Returns a <see cref="String"/> that represents the current <see cref="Object"/>. 
         /// </summary>
         /// <returns>A <see cref="String"/> that represents the current <see cref="Object"/>. </returns>
-        public override string ToString() {
+        public override string ToString () {
             return ExpressionStringBuilder.CatchBlockToString(this);
         }
 
@@ -94,7 +94,7 @@ namespace System.Linq.Expressions {
         /// <param name="filter">The <see cref="Filter" /> property of the result.</param>
         /// <param name="body">The <see cref="Body" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public CatchBlock Update(ParameterExpression variable, Expression filter, Expression body) {
+        public CatchBlock Update (ParameterExpression variable, Expression filter, Expression body) {
             if (variable == Variable && filter == Filter && body == Body) {
                 return this;
             }
@@ -111,7 +111,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">The <see cref="Type"/> of <see cref="Exception"/> this <see cref="CatchBlock"/> will handle.</param>
         /// <param name="body">The body of the catch statement.</param>
         /// <returns>The created <see cref="CatchBlock"/>.</returns>
-        public static CatchBlock Catch(Type type, Expression body) {
+        public static CatchBlock Catch (Type type, Expression body) {
             return MakeCatchBlock(type, null, body, null);
         }
 
@@ -121,7 +121,7 @@ namespace System.Linq.Expressions {
         /// <param name="variable">A <see cref="ParameterExpression"/> representing a reference to the <see cref="Exception"/> object caught by this handler.</param>
         /// <param name="body">The body of the catch statement.</param>
         /// <returns>The created <see cref="CatchBlock"/>.</returns>
-        public static CatchBlock Catch(ParameterExpression variable, Expression body) {
+        public static CatchBlock Catch (ParameterExpression variable, Expression body) {
             ContractUtils.RequiresNotNull(variable, "variable");
             return MakeCatchBlock(variable.Type, variable, body, null);
         }
@@ -134,7 +134,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">The body of the catch statement.</param>
         /// <param name="filter">The body of the <see cref="Exception"/> filter.</param>
         /// <returns>The created <see cref="CatchBlock"/>.</returns>
-        public static CatchBlock Catch(Type type, Expression body, Expression filter) {
+        public static CatchBlock Catch (Type type, Expression body, Expression filter) {
             return MakeCatchBlock(type, null, body, filter);
         }
 
@@ -146,7 +146,7 @@ namespace System.Linq.Expressions {
         /// <param name="body">The body of the catch statement.</param>
         /// <param name="filter">The body of the <see cref="Exception"/> filter.</param>
         /// <returns>The created <see cref="CatchBlock"/>.</returns>
-        public static CatchBlock Catch(ParameterExpression variable, Expression body, Expression filter) {
+        public static CatchBlock Catch (ParameterExpression variable, Expression body, Expression filter) {
             ContractUtils.RequiresNotNull(variable, "variable");
             return MakeCatchBlock(variable.Type, variable, body, filter);
         }
@@ -160,7 +160,7 @@ namespace System.Linq.Expressions {
         /// <param name="filter">The body of the <see cref="Exception"/> filter.</param>
         /// <returns>The created <see cref="CatchBlock"/>.</returns>
         /// <remarks><paramref name="type"/> must be non-null and match the type of <paramref name="variable"/> (if it is supplied).</remarks>
-        public static CatchBlock MakeCatchBlock(Type type, ParameterExpression variable, Expression body, Expression filter) {
+        public static CatchBlock MakeCatchBlock (Type type, ParameterExpression variable, Expression body, Expression filter) {
             ContractUtils.RequiresNotNull(type, "type");
             ContractUtils.Requires(variable == null || TypeUtils.AreEquivalent(variable.Type, type), "variable");
             if (variable != null && variable.IsByRef) {

@@ -49,87 +49,87 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     {
       _declaringType = MutableTypeObjectMother.Create();
       _isStatic = BooleanObjectMother.GetRandomBoolean();
-      _parameters = new[] { Expression.Parameter (typeof (string)) };
+      _parameters = new[] { Expression.Parameter(typeof(string)) };
       _genericParameters = new[] { ReflectionObjectMother.GetSomeGenericParameter() };
       _returnType = ReflectionObjectMother.GetSomeType();
       _baseMethod = ReflectionObjectMother.GetSomeMethod();
 
-      _context = new TestableMethodBodyContextBase (
+      _context = new TestableMethodBodyContextBase(
           _declaringType, _isStatic, _parameters.AsOneTime(), _genericParameters.AsOneTime(), _returnType, _baseMethod);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_context.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_context.IsStatic, Is.EqualTo (_isStatic));
-      Assert.That (_context.Parameters, Is.EqualTo (_parameters));
-      Assert.That (_context.GenericParameters, Is.EqualTo (_genericParameters));
-      Assert.That (_context.ReturnType, Is.SameAs (_returnType));
-      Assert.That (_context.BaseMethod, Is.SameAs (_baseMethod));
+      Assert.That(_context.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_context.IsStatic, Is.EqualTo(_isStatic));
+      Assert.That(_context.Parameters, Is.EqualTo(_parameters));
+      Assert.That(_context.GenericParameters, Is.EqualTo(_genericParameters));
+      Assert.That(_context.ReturnType, Is.SameAs(_returnType));
+      Assert.That(_context.BaseMethod, Is.SameAs(_baseMethod));
     }
 
     [Test]
     public void HasBaseMethod ()
     {
-      Assert.That (_context.HasBaseMethod, Is.True);
+      Assert.That(_context.HasBaseMethod, Is.True);
 
-      var context = MethodBodyContextBaseObjectMother.Create (baseMethod: null);
-      Assert.That (context.HasBaseMethod, Is.False);
+      var context = MethodBodyContextBaseObjectMother.Create(baseMethod: null);
+      Assert.That(context.HasBaseMethod, Is.False);
     }
 
     [Test]
     public void BaseMethod ()
     {
-      Assert.That (_context.BaseMethod, Is.SameAs (_baseMethod));
+      Assert.That(_context.BaseMethod, Is.SameAs(_baseMethod));
 
-      var context = MethodBodyContextBaseObjectMother.Create (baseMethod: null);
-      Assert.That (
-          () => context.BaseMethod, Throws.TypeOf<NotSupportedException>().With.Message.EqualTo ("This method does not override another method."));
+      var context = MethodBodyContextBaseObjectMother.Create(baseMethod: null);
+      Assert.That(
+          () => context.BaseMethod, Throws.TypeOf<NotSupportedException>().With.Message.EqualTo("This method does not override another method."));
     }
 
     [Test]
     public void DelegateTo_Instance_WithParameters ()
     {
-      var context = MethodBodyContextBaseObjectMother.Create (parameterExpressions: _parameters);
-      var instance = Expression.Default (typeof (object));
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((object o) => o.Equals (null));
+      var context = MethodBodyContextBaseObjectMother.Create(parameterExpressions: _parameters);
+      var instance = Expression.Default(typeof(object));
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((object o) => o.Equals(null));
 
-      var result = context.DelegateTo (instance, method);
+      var result = context.DelegateTo(instance, method);
 
-      Assert.That (result.Object, Is.SameAs (instance));
-      Assert.That (result.Method, Is.SameAs (method));
-      Assert.That (result.Arguments, Is.EqualTo (_parameters));
+      Assert.That(result.Object, Is.SameAs(instance));
+      Assert.That(result.Method, Is.SameAs(method));
+      Assert.That(result.Arguments, Is.EqualTo(_parameters));
     }
 
     [Test]
     public void DelegateTo_Static_WithGenericParameters ()
     {
-      var context = MethodBodyContextBaseObjectMother.Create (genericParameters: _genericParameters);
-      var method = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (() => Enumerable.Empty<Dev.T>());
+      var context = MethodBodyContextBaseObjectMother.Create(genericParameters: _genericParameters);
+      var method = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => Enumerable.Empty<Dev.T>());
 
-      var result = context.DelegateTo (null, method);
+      var result = context.DelegateTo(null, method);
 
-      Assert.That (result.Object, Is.Null);
-      Assert.That (result.Method, Is.SameAs (method.MakeTypePipeGenericMethod (_genericParameters)));
+      Assert.That(result.Object, Is.Null);
+      Assert.That(result.Method, Is.SameAs(method.MakeTypePipeGenericMethod(_genericParameters)));
     }
 
     [Test]
     public void DelegateToBase ()
     {
-      var declaringType = MutableTypeObjectMother.Create (typeof (BaseType));
-      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition ((BaseType o) => o.BaseMethod<Dev.T> (null));
-      var parameters = new[] { Expression.Parameter (_genericParameters[0]) };
-      var context = MethodBodyContextBaseObjectMother.Create (
+      var declaringType = MutableTypeObjectMother.Create(typeof(BaseType));
+      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition((BaseType o) => o.BaseMethod<Dev.T>(null));
+      var parameters = new[] { Expression.Parameter(_genericParameters[0]) };
+      var context = MethodBodyContextBaseObjectMother.Create(
           declaringType, genericParameters: _genericParameters, parameterExpressions: parameters, baseMethod: baseMethod);
 
-      var result = context.DelegateToBase (baseMethod);
+      var result = context.DelegateToBase(baseMethod);
 
-      var expected = Expression.Call (
-          new ThisExpression (declaringType),
-          new NonVirtualCallMethodInfoAdapter (baseMethod.MakeTypePipeGenericMethod (_genericParameters)),
+      var expected = Expression.Call(
+          new ThisExpression(declaringType),
+          new NonVirtualCallMethodInfoAdapter(baseMethod.MakeTypePipeGenericMethod(_genericParameters)),
           parameters.Cast<Expression>());
-      ExpressionTreeComparer.CheckAreEqualTrees (expected, result);
+      ExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 
     public class BaseType

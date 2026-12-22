@@ -30,12 +30,12 @@ namespace System.Linq.Expressions.Compiler {
         private const MethodAttributes InvokeAttributes = MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.NewSlot | MethodAttributes.Virtual;
         private static readonly Type[] _DelegateCtorSignature = new Type[] { typeof(object), typeof(IntPtr) };
 
-        private static Type MakeNewCustomDelegate(Type[] types) {
+        private static Type MakeNewCustomDelegate (Type[] types) {
             Type returnType = types[types.Length - 1];
             Type[] parameters = types.RemoveLast();
 
-            if (types.Any (t => t is Remotion.TypePipe.MutableReflection.Implementation.CustomType))
-                return new DelegateTypePlaceholder (returnType, parameters);
+            if (types.Any(t => t is Remotion.TypePipe.MutableReflection.Implementation.CustomType))
+                return new DelegateTypePlaceholder(returnType, parameters);
 
             TypeBuilder builder = AssemblyGen.DefineDelegateType("Delegate" + types.Length);
             builder.DefineConstructor(CtorAttributes, CallingConventions.Standard, _DelegateCtorSignature).SetImplementationFlags(ImplAttributes);

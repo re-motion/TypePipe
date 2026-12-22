@@ -38,10 +38,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [SetUp]
     public void SetUp ()
     {
-      _typeAnalyzerMock = new Mock<ITypeAnalyzer> (MockBehavior.Strict);
-      _innerMock = new Mock<IEmittableOperandProvider> (MockBehavior.Strict);
+      _typeAnalyzerMock = new Mock<ITypeAnalyzer>(MockBehavior.Strict);
+      _innerMock = new Mock<IEmittableOperandProvider>(MockBehavior.Strict);
 
-      _decorator = new StrongNameCheckingEmittableOperandProviderDecorator (_innerMock.Object, _typeAnalyzerMock.Object);
+      _decorator = new StrongNameCheckingEmittableOperandProviderDecorator(_innerMock.Object, _typeAnalyzerMock.Object);
     }
 
     [Test]
@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var type = ReflectionObjectMother.GetSomeType();
       var emittableType = ReflectionObjectMother.GetSomeType();
 
-      CheckGetEmittable (p => p.GetEmittableType (type), emittableType, emittableType);
+      CheckGetEmittable(p => p.GetEmittableType(type), emittableType, emittableType);
     }
 
     [Test]
@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var field = ReflectionObjectMother.GetSomeField();
       var emittableField = ReflectionObjectMother.GetSomeField();
 
-      CheckGetEmittable (p => p.GetEmittableField (field), emittableField, emittableField.DeclaringType);
+      CheckGetEmittable(p => p.GetEmittableField(field), emittableField, emittableField.DeclaringType);
     }
 
     [Test]
@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var constructor = ReflectionObjectMother.GetSomeConstructor();
       var emittableConstructor = ReflectionObjectMother.GetSomeConstructor();
 
-      CheckGetEmittable (p => p.GetEmittableConstructor (constructor), emittableConstructor, emittableConstructor.DeclaringType);
+      CheckGetEmittable(p => p.GetEmittableConstructor(constructor), emittableConstructor, emittableConstructor.DeclaringType);
     }
 
     [Test]
@@ -77,22 +77,22 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var method = ReflectionObjectMother.GetSomeMethod();
       var emittableMethod = ReflectionObjectMother.GetSomeNonGenericMethod();
 
-      CheckGetEmittable (p => p.GetEmittableMethod (method), emittableMethod, emittableMethod.DeclaringType);
+      CheckGetEmittable(p => p.GetEmittableMethod(method), emittableMethod, emittableMethod.DeclaringType);
     }
 
     [Test]
     public void GetEmittableMethod_GenericArguments ()
     {
       var method = ReflectionObjectMother.GetSomeMethod();
-      var emittableMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod (() => GenericMethod<int>());
-      _innerMock.Setup (stub => stub.GetEmittableMethod (method)).Returns (emittableMethod);
-      _typeAnalyzerMock.Setup (mock => mock.IsStrongNamed (emittableMethod.DeclaringType)).Returns (true).Verifiable();
-      _typeAnalyzerMock.Setup (mock => mock.IsStrongNamed (typeof (int))).Returns (true).Verifiable();
+      var emittableMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => GenericMethod<int>());
+      _innerMock.Setup(stub => stub.GetEmittableMethod(method)).Returns(emittableMethod);
+      _typeAnalyzerMock.Setup(mock => mock.IsStrongNamed(emittableMethod.DeclaringType)).Returns(true).Verifiable();
+      _typeAnalyzerMock.Setup(mock => mock.IsStrongNamed(typeof(int))).Returns(true).Verifiable();
 
-      var result = _decorator.GetEmittableMethod (method);
+      var result = _decorator.GetEmittableMethod(method);
 
       _typeAnalyzerMock.Verify();
-      Assert.That (result, Is.SameAs (emittableMethod));
+      Assert.That(result, Is.SameAs(emittableMethod));
     }
 
     [Test]
@@ -103,14 +103,14 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
 #if NETFRAMEWORK
       // MethodBuilder in .NET Framework returns null for non-generic types.
       // MethodInfo returns empty, same as MethodInfo and MethodBuilder do in .NET 5.
-      Assert.That (emittableMethod.GetGenericArguments(), Is.Null);
+      Assert.That(emittableMethod.GetGenericArguments(), Is.Null);
 #else
-      Assert.That (emittableMethod.GetGenericArguments(), Is.Empty);
+      Assert.That(emittableMethod.GetGenericArguments(), Is.Empty);
 #endif
-      _innerMock.Setup (stub => stub.GetEmittableMethod (method)).Returns (emittableMethod);
-      _typeAnalyzerMock.Setup (stub => stub.IsStrongNamed (emittableMethod.DeclaringType)).Returns (true);
+      _innerMock.Setup(stub => stub.GetEmittableMethod(method)).Returns(emittableMethod);
+      _typeAnalyzerMock.Setup(stub => stub.IsStrongNamed(emittableMethod.DeclaringType)).Returns(true);
 
-      Assert.That (() => _decorator.GetEmittableMethod (method), Throws.Nothing);
+      Assert.That(() => _decorator.GetEmittableMethod(method), Throws.Nothing);
     }
 
     [Test]
@@ -128,33 +128,33 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var emittableConstructor = ReflectionObjectMother.GetSomeConstructor();
       var emittableMethod = ReflectionObjectMother.GetSomeMethod();
 
-      var helper = new DecoratorTestHelper<IEmittableOperandProvider> (_decorator, _innerMock);
+      var helper = new DecoratorTestHelper<IEmittableOperandProvider>(_decorator, _innerMock);
 
-      helper.CheckDelegation (d => d.AddMapping (mappedType, emittableType));
-      helper.CheckDelegation (d => d.AddMapping (mappedGenericParameter, emittableGenericParameter));
-      helper.CheckDelegation (d => d.AddMapping (mappedField, emittableField));
-      helper.CheckDelegation (d => d.AddMapping (mappedConstructor, emittableConstructor));
-      helper.CheckDelegation (d => d.AddMapping (mappedMethod, emittableMethod));
+      helper.CheckDelegation(d => d.AddMapping(mappedType, emittableType));
+      helper.CheckDelegation(d => d.AddMapping(mappedGenericParameter, emittableGenericParameter));
+      helper.CheckDelegation(d => d.AddMapping(mappedField, emittableField));
+      helper.CheckDelegation(d => d.AddMapping(mappedConstructor, emittableConstructor));
+      helper.CheckDelegation(d => d.AddMapping(mappedMethod, emittableMethod));
     }
 
     private void CheckGetEmittable<T> (System.Linq.Expressions.Expression<Func<IEmittableOperandProvider, T>> getEmittableOperandExpression, T emittableOperand, Type checkedType)
     {
-      _innerMock.Setup (getEmittableOperandExpression).Returns (emittableOperand).Verifiable();
-      _typeAnalyzerMock.Setup (mock => mock.IsStrongNamed (checkedType)).Returns (true).Verifiable();
+      _innerMock.Setup(getEmittableOperandExpression).Returns(emittableOperand).Verifiable();
+      _typeAnalyzerMock.Setup(mock => mock.IsStrongNamed(checkedType)).Returns(true).Verifiable();
 
       var compiledGetEmittableOperandExpression = getEmittableOperandExpression.Compile();
-      var result = compiledGetEmittableOperandExpression.Invoke (_decorator);
+      var result = compiledGetEmittableOperandExpression.Invoke(_decorator);
 
       _innerMock.Verify();
       _typeAnalyzerMock.Verify();
-      Assert.That (result, Is.SameAs (emittableOperand));
+      Assert.That(result, Is.SameAs(emittableOperand));
 
-      _innerMock.Setup (getEmittableOperandExpression).Returns (emittableOperand).Verifiable();
-      _typeAnalyzerMock.Setup (mock => mock.IsStrongNamed (checkedType)).Returns (false).Verifiable();
+      _innerMock.Setup(getEmittableOperandExpression).Returns(emittableOperand).Verifiable();
+      _typeAnalyzerMock.Setup(mock => mock.IsStrongNamed(checkedType)).Returns(false).Verifiable();
 
       var message = "Strong-naming is enabled but a participant used the type '" + checkedType.FullName + "' which comes from the unsigned assembly '"
                     + checkedType.Assembly.GetName().Name + "'.";
-      Assert.That (() => compiledGetEmittableOperandExpression.Invoke (_decorator), Throws.InvalidOperationException.With.Message.EqualTo (message));
+      Assert.That(() => compiledGetEmittableOperandExpression.Invoke(_decorator), Throws.InvalidOperationException.With.Message.EqualTo(message));
       _innerMock.Verify();
       _typeAnalyzerMock.Verify();
     }

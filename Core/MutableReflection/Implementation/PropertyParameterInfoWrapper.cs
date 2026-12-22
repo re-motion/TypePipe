@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (_parameter);
+      return TypePipeCustomAttributeData.GetCustomAttributes(_parameter);
     }
   }
 }

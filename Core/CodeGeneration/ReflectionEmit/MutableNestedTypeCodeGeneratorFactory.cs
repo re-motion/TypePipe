@@ -31,17 +31,17 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     private readonly IMemberEmitter _memberEmitter;
     private readonly IInitializationBuilder _initializationBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public MutableNestedTypeCodeGeneratorFactory (
         IReflectionEmitCodeGenerator reflectionEmitCodeGenerator,
         IEmittableOperandProvider emittableOperandProvider,
         IMemberEmitter memberEmitter,
         IInitializationBuilder initializationBuilder)
     {
-      ArgumentUtility.CheckNotNull (nameof(reflectionEmitCodeGenerator), reflectionEmitCodeGenerator);
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(memberEmitter), memberEmitter);
-      ArgumentUtility.CheckNotNull (nameof(initializationBuilder), initializationBuilder);
+      ArgumentUtility.CheckNotNull(nameof(reflectionEmitCodeGenerator), reflectionEmitCodeGenerator);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(memberEmitter), memberEmitter);
+      ArgumentUtility.CheckNotNull(nameof(initializationBuilder), initializationBuilder);
 
       _reflectionEmitCodeGenerator = reflectionEmitCodeGenerator;
       _emittableOperandProvider = emittableOperandProvider;
@@ -49,13 +49,13 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       _initializationBuilder = initializationBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IMutableTypeCodeGenerator Create (ITypeBuilder enclosingTypeBuilder, MutableType nestedType)
     {
-      ArgumentUtility.CheckNotNull (nameof(enclosingTypeBuilder), enclosingTypeBuilder);
-      ArgumentUtility.CheckNotNull (nameof(nestedType), nestedType);
+      ArgumentUtility.CheckNotNull(nameof(enclosingTypeBuilder), enclosingTypeBuilder);
+      ArgumentUtility.CheckNotNull(nameof(nestedType), nestedType);
 
-      return new MutableNestedTypeCodeGenerator (
+      return new MutableNestedTypeCodeGenerator(
           enclosingTypeBuilder,
           nestedType,
           this,

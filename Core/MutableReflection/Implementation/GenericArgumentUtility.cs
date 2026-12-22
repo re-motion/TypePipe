@@ -28,19 +28,19 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public static void ValidateGenericArguments (Type[] typeParameters, Type[] typeArguments, string typeOrMethodName)
     {
-      ArgumentUtility.CheckNotNull (nameof(typeParameters), typeParameters);
-      ArgumentUtility.CheckNotNull (nameof(typeArguments), typeArguments);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(typeOrMethodName), typeOrMethodName);
+      ArgumentUtility.CheckNotNull(nameof(typeParameters), typeParameters);
+      ArgumentUtility.CheckNotNull(nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(typeOrMethodName), typeOrMethodName);
 
       if (typeParameters.Length != typeArguments.Length)
       {
-        var message = string.Format (
+        var message = string.Format(
             "The generic definition '{0}' has {1} generic parameter(s), but {2} generic argument(s) were provided. "
             + "A generic argument must be provided for each generic parameter.",
             typeOrMethodName,
             typeParameters.Length,
             typeArguments.Length);
-        throw new ArgumentException (message, nameof(typeArguments));
+        throw new ArgumentException(message, nameof(typeArguments));
       }
 
       for (int i = 0; i < typeParameters.Length; i++)
@@ -48,15 +48,15 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
         var parameter = typeParameters[i];
         var argument = typeArguments[i];
 
-        if (!IsValidGenericArgument (parameter, argument))
+        if (!IsValidGenericArgument(parameter, argument))
         {
-          var message = string.Format (
+          var message = string.Format(
               "Generic argument '{0}' at position {1} on '{2}' violates a constraint of type parameter '{3}'.",
               argument.Name,
               i,
               typeOrMethodName,
               parameter.Name);
-          throw new ArgumentException (message, nameof(typeArguments));
+          throw new ArgumentException(message, nameof(typeArguments));
         }
       }
     }
@@ -65,20 +65,20 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     {
       var attr = parameter.GenericParameterAttributes;
       return
-          (!attr.IsSet (GenericParameterAttributes.DefaultConstructorConstraint) || HasPublicDefaultCtor (argument) || argument.IsValueType)
-          && (!attr.IsSet (GenericParameterAttributes.ReferenceTypeConstraint) || argument.IsClass)
-          && (!attr.IsSet (GenericParameterAttributes.NotNullableValueTypeConstraint) || IsNotNullableValueType (argument))
-          && parameter.GetGenericParameterConstraints().All (constraint => SkipValidation (constraint) || constraint.IsTypePipeAssignableFrom (argument));
+          (!attr.IsSet(GenericParameterAttributes.DefaultConstructorConstraint) || HasPublicDefaultCtor(argument) || argument.IsValueType)
+          && (!attr.IsSet(GenericParameterAttributes.ReferenceTypeConstraint) || argument.IsClass)
+          && (!attr.IsSet(GenericParameterAttributes.NotNullableValueTypeConstraint) || IsNotNullableValueType(argument))
+          && parameter.GetGenericParameterConstraints().All(constraint => SkipValidation(constraint) || constraint.IsTypePipeAssignableFrom(argument));
     }
 
     private static bool HasPublicDefaultCtor (Type argument)
     {
-      return argument.GetConstructor (Type.EmptyTypes) != null;
+      return argument.GetConstructor(Type.EmptyTypes) != null;
     }
 
     private static bool IsNotNullableValueType (Type argument)
     {
-      return argument.IsValueType && Nullable.GetUnderlyingType (argument) == null;
+      return argument.IsValueType && Nullable.GetUnderlyingType(argument) == null;
     }
 
     private static bool SkipValidation (Type constraint)

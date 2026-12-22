@@ -33,18 +33,18 @@ namespace Remotion.TypePipe.Expressions
     /// <param name="expressionVisitorDelegate">The expression delegate.</param>
     public DelegateBasedExpressionVisitor (Func<Expression, Expression> expressionVisitorDelegate)
     {
-      ArgumentUtility.CheckNotNull (nameof(expressionVisitorDelegate), expressionVisitorDelegate);
+      ArgumentUtility.CheckNotNull(nameof(expressionVisitorDelegate), expressionVisitorDelegate);
 
       _expressionVisitorDelegate = expressionVisitorDelegate;
     }
 
     public override Expression Visit (Expression node)
     {
-      var newNode = base.Visit (node);
+      var newNode = base.Visit(node);
       if (newNode == null)
         return null;
 
-      return _expressionVisitorDelegate (newNode);
+      return _expressionVisitorDelegate(newNode);
     }
   }
 }

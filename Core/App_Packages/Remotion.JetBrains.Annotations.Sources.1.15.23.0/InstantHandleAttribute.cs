@@ -52,6 +52,6 @@ namespace JetBrains.Annotations
   /// If the parameter is delegate, indicates that delegate is executed while the method is executed.
   /// If the parameter is enumerable, indicates that it is enumerated while the method is executed.
   /// </summary>
-  [AttributeUsage (AttributeTargets.Parameter, Inherited = true)]
+  [AttributeUsage(AttributeTargets.Parameter, Inherited = true)]
   sealed partial class InstantHandleAttribute : Attribute { }
 }

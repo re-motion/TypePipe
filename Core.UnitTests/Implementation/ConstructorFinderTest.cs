@@ -36,54 +36,54 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       _finder = new ConstructorFinder();
 
-      _requestedType = typeof (RequestedType);
-      _assembledType = typeof (AssembledType);
+      _requestedType = typeof(RequestedType);
+      _assembledType = typeof(AssembledType);
     }
 
     [Test]
     public void GetConstructor ()
     {
-      var parameterTypes = new[] { typeof (string), typeof (int) };
+      var parameterTypes = new[] { typeof(string), typeof(int) };
 
-      var result = _finder.GetConstructor (_requestedType, parameterTypes, false, _assembledType);
+      var result = _finder.GetConstructor(_requestedType, parameterTypes, false, _assembledType);
 
-      var expectedConstructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new AssembledType ("", 0));
-      Assert.That (result, Is.EqualTo (expectedConstructor));
+      var expectedConstructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new AssembledType("", 0));
+      Assert.That(result, Is.EqualTo(expectedConstructor));
     }
 
     [Test]
     public void GetConstructor_NonPublicOnRequestedType_PublicOnAssembledType ()
     {
       var parameterTypes = Type.EmptyTypes;
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new RequestedType());
-      Assert.That (constructor.IsPublic, Is.False);
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new RequestedType());
+      Assert.That(constructor.IsPublic, Is.False);
 
-      var result = _finder.GetConstructor (_requestedType, parameterTypes, true, _assembledType);
+      var result = _finder.GetConstructor(_requestedType, parameterTypes, true, _assembledType);
 
-      var expectedConstructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new AssembledType());
-      Assert.That (result, Is.EqualTo (expectedConstructor));
+      var expectedConstructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new AssembledType());
+      Assert.That(result, Is.EqualTo(expectedConstructor));
     }
 
     [Test]
     public void GetConstructor_NonPublicOnRequestedType_AssembledTypeIsRequestedType ()
     {
       var parameterTypes = Type.EmptyTypes;
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new RequestedType ());
-      Assert.That (constructor.IsPublic, Is.False);
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new RequestedType());
+      Assert.That(constructor.IsPublic, Is.False);
 
-      var result = _finder.GetConstructor (_requestedType, parameterTypes, true, _requestedType);
+      var result = _finder.GetConstructor(_requestedType, parameterTypes, true, _requestedType);
 
-      var expectedConstructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new RequestedType ());
-      Assert.That (result, Is.EqualTo (expectedConstructor));
+      var expectedConstructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new RequestedType());
+      Assert.That(result, Is.EqualTo(expectedConstructor));
     }
 
     [Test]
     public void GetConstructor_ThrowsForMissingMember ()
     {
-      Assert.That (
-          () => _finder.GetConstructor (_requestedType, new[] { typeof (IDisposable), typeof (string) }, false, _assembledType),
+      Assert.That(
+          () => _finder.GetConstructor(_requestedType, new[] { typeof(IDisposable), typeof(string) }, false, _assembledType),
           Throws.InstanceOf<MissingMethodException>()
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "Type 'Remotion.TypePipe.UnitTests.Implementation.ConstructorFinderTest+RequestedType' does not contain a constructor with the following "
                   + "signature: (IDisposable, String)."));
     }
@@ -91,10 +91,10 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void GetConstructor_ThrowsForNonPublic ()
     {
-      Assert.That (
-          () => _finder.GetConstructor (_requestedType, Type.EmptyTypes, false, _assembledType),
+      Assert.That(
+          () => _finder.GetConstructor(_requestedType, Type.EmptyTypes, false, _assembledType),
           Throws.InstanceOf<MissingMethodException>()
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "Type 'Remotion.TypePipe.UnitTests.Implementation.ConstructorFinderTest+RequestedType' contains a constructor with the required signature, "
                   + "but it is not public (and the allowNonPublic flag is not set)."));
     }
@@ -104,9 +104,9 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     {
       var parameterTypes = Type.EmptyTypes;
 
-      Assert.That (
-          () => _finder.GetConstructor (_requestedType, parameterTypes, true, typeof (AbstractAssembledType)),
-          Throws.InvalidOperationException.With.Message.EqualTo (
+      Assert.That(
+          () => _finder.GetConstructor(_requestedType, parameterTypes, true, typeof(AbstractAssembledType)),
+          Throws.InvalidOperationException.With.Message.EqualTo(
               "The type 'Remotion.TypePipe.UnitTests.Implementation.ConstructorFinderTest+RequestedType' cannot be constructed because the "
               + "assembled type is abstract."));
     }
@@ -125,7 +125,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
 
     class AssembledType : RequestedType
     {
-      public AssembledType (string s1, int i2) : base (s1, i2) {}
+      public AssembledType (string s1, int i2) : base(s1, i2) {}
       public AssembledType () {}
     }
 

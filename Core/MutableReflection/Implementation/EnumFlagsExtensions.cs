@@ -26,60 +26,60 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public static bool IsSet (this Enum attributes, Enum flags)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributes), attributes);
-      ArgumentUtility.CheckNotNull (nameof(flags), flags);
+      ArgumentUtility.CheckNotNull(nameof(attributes), attributes);
+      ArgumentUtility.CheckNotNull(nameof(flags), flags);
 
-      Assertion.DebugAssert (attributes.GetType() == flags.GetType());
+      Assertion.DebugAssert(attributes.GetType() == flags.GetType());
 
-      var attributesAsInt = (int) (object) attributes;
-      var flagsAsInt = (int) (object) flags;
-      Assertion.IsTrue (flagsAsInt != 0);
+      var attributesAsInt = (int)(object)attributes;
+      var flagsAsInt = (int)(object)flags;
+      Assertion.IsTrue(flagsAsInt != 0);
 
       return (attributesAsInt & flagsAsInt) == flagsAsInt;
     }
 
     public static bool IsSet<T> (this Enum attributes, T mask, T flags)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributes), attributes);
-      ArgumentUtility.CheckNotNull (nameof(mask), mask);
-      ArgumentUtility.CheckNotNull (nameof(flags), flags);
+      ArgumentUtility.CheckNotNull(nameof(attributes), attributes);
+      ArgumentUtility.CheckNotNull(nameof(mask), mask);
+      ArgumentUtility.CheckNotNull(nameof(flags), flags);
 
-      Assertion.DebugAssert (attributes.GetType () == typeof (T));
+      Assertion.DebugAssert(attributes.GetType() == typeof(T));
 
-      var attributesAsInt = (int) (object) attributes;
-      var maskAsInt = (int) (object) mask;
-      var flagsAsInt = (int) (object) flags;
-      Assertion.IsTrue (maskAsInt != 0);
+      var attributesAsInt = (int)(object)attributes;
+      var maskAsInt = (int)(object)mask;
+      var flagsAsInt = (int)(object)flags;
+      Assertion.IsTrue(maskAsInt != 0);
 
       return (attributesAsInt & maskAsInt) == flagsAsInt;
     }
 
     public static bool IsUnset (this Enum attributes, Enum flags)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributes), attributes);
-      ArgumentUtility.CheckNotNull (nameof(flags), flags);
+      ArgumentUtility.CheckNotNull(nameof(attributes), attributes);
+      ArgumentUtility.CheckNotNull(nameof(flags), flags);
 
-      return !IsSet (attributes, flags);
+      return !IsSet(attributes, flags);
     }
 
     public static T Set<T> (this Enum attributes, T flags)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributes), attributes);
-      ArgumentUtility.CheckNotNull (nameof(flags), flags);
+      ArgumentUtility.CheckNotNull(nameof(attributes), attributes);
+      ArgumentUtility.CheckNotNull(nameof(flags), flags);
 
-      Assertion.DebugAssert (attributes.GetType () == typeof (T));
+      Assertion.DebugAssert(attributes.GetType() == typeof(T));
 
-      return (T) (object) ((int) (object) attributes | (int) (object) flags);
+      return (T)(object)((int)(object)attributes | (int)(object)flags);
     }
 
     public static T Unset<T> (this Enum attributes, T flags)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributes), attributes);
-      ArgumentUtility.CheckNotNull (nameof(flags), flags);
+      ArgumentUtility.CheckNotNull(nameof(attributes), attributes);
+      ArgumentUtility.CheckNotNull(nameof(flags), flags);
 
-      Assertion.DebugAssert (attributes.GetType () == typeof (T));
+      Assertion.DebugAssert(attributes.GetType() == typeof(T));
 
-      return (T) (object) ((int) (object) attributes & ~(int) (object) flags);
+      return (T)(object)((int)(object)attributes & ~(int)(object)flags);
     }
   }
 }

@@ -28,11 +28,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     public static MethodInstantiation Create (MethodInfo genericMethodDefinition = null, IEnumerable<Type> typeArguments = null)
     {
       genericMethodDefinition = genericMethodDefinition
-                                ?? NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (() => GenericMethod (7));
-      typeArguments = typeArguments ?? genericMethodDefinition.GetGenericArguments().Select (a => ReflectionObjectMother.GetSomeType());
-      var instantiationInfo = new MethodInstantiationInfo (genericMethodDefinition, typeArguments);
+                                ?? NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => GenericMethod(7));
+      typeArguments = typeArguments ?? genericMethodDefinition.GetGenericArguments().Select(a => ReflectionObjectMother.GetSomeType());
+      var instantiationInfo = new MethodInstantiationInfo(genericMethodDefinition, typeArguments);
 
-      return new MethodInstantiation (instantiationInfo);
+      return new MethodInstantiation(instantiationInfo);
     }
 
     private static void GenericMethod<T> (T t) {}

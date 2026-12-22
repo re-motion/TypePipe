@@ -37,28 +37,28 @@ namespace Remotion.TypePipe.MutableReflection
         MutableMethodInfo addMethod,
         MutableMethodInfo removeMethod,
         MutableMethodInfo raiseMethod)
-        : base (declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
+        : base(declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
     {
     }
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public MutableMethodInfo MutableAddMethod
     {
-      get { return (MutableMethodInfo) GetAddMethod (true); }
+      get { return (MutableMethodInfo)GetAddMethod(true); }
     }
 
     public MutableMethodInfo MutableRemoveMethod
     {
-      get { return (MutableMethodInfo) GetRemoveMethod (true); }
+      get { return (MutableMethodInfo)GetRemoveMethod(true); }
     }
 
     public MutableMethodInfo MutableRaiseMethod
     {
-      get { return GetRaiseMethod (true) as MutableMethodInfo; }
+      get { return GetRaiseMethod(true) as MutableMethodInfo; }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes
@@ -68,9 +68,9 @@ namespace Remotion.TypePipe.MutableReflection
 
     public void AddCustomAttribute (CustomAttributeDeclaration customAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttribute), customAttribute);
+      ArgumentUtility.CheckNotNull(nameof(customAttribute), customAttribute);
 
-      _customAttributeContainer.AddCustomAttribute (customAttribute);
+      _customAttributeContainer.AddCustomAttribute(customAttribute);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()

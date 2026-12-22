@@ -32,15 +32,15 @@ namespace Remotion.TypePipe.Caching
 
     public ConstructorForAssembledTypeCacheKey (Type assembledType, Type delegateType, bool allowNonPublic)
     {
-      ArgumentUtility.DebugCheckNotNull (nameof(assembledType), assembledType);
-      ArgumentUtility.DebugCheckNotNull (nameof(delegateType), delegateType);
+      ArgumentUtility.DebugCheckNotNull(nameof(assembledType), assembledType);
+      ArgumentUtility.DebugCheckNotNull(nameof(delegateType), delegateType);
 
       _assembledType = assembledType;
       _delegateType = delegateType;
       _allowNonPublic = allowNonPublic;
 
       // Pre-compute hash code.
-      _hashCode = EqualityUtility.GetRotatedHashCode (_assembledType.GetHashCode(), delegateType, allowNonPublic);
+      _hashCode = EqualityUtility.GetRotatedHashCode(_assembledType.GetHashCode(), delegateType, allowNonPublic);
     }
 
     public Type AssembledType
@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.Caching
 
     public override bool Equals (object obj)
     {
-      throw new NotSupportedException ("Should not be used for performance reasons.");
+      throw new NotSupportedException("Should not be used for performance reasons.");
     }
 
     public override int GetHashCode ()

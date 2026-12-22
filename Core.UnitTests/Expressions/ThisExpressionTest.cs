@@ -33,25 +33,25 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     {
       _type = ReflectionObjectMother.GetSomeType();
 
-      _expression = new ThisExpression (_type);
+      _expression = new ThisExpression(_type);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_expression.Type, Is.SameAs (_type));
+      Assert.That(_expression.Type, Is.SameAs(_type));
     }
 
     [Test]
     public void Accept ()
     {
-      ExpressionTestHelper.CheckAccept (_expression, mock => mock.VisitThis (_expression));
+      ExpressionTestHelper.CheckAccept(_expression, mock => mock.VisitThis(_expression));
     }
 
     [Test]
     public void VisitChildren ()
     {
-      ExpressionTestHelper.CheckVisitChildren_NoChanges (_expression);
+      ExpressionTestHelper.CheckVisitChildren_NoChanges(_expression);
     }
   }
 }

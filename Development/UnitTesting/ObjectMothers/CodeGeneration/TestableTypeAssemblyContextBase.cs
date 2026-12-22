@@ -25,7 +25,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.CodeGeneration
   {
     public TestableTypeAssemblyContextBase (
         IMutableTypeFactory mutableTypeFactory, string participantConfigurationID, IParticipantState participantState)
-        : base (mutableTypeFactory, participantConfigurationID, participantState)
+        : base(mutableTypeFactory, participantConfigurationID, participantState)
     {
     }
   }

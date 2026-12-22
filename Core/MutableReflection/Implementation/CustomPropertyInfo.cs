@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   /// implementation. Note that the equality members <see cref="object.Equals(object)"/> and <see cref="object.GetHashCode"/> are implemented for
   /// reference equality.
   /// </summary>
-  [DebuggerDisplay ("{ToDebugString(),nq}")]
+  [DebuggerDisplay("{ToDebugString(),nq}")]
   public abstract class CustomPropertyInfo : PropertyInfo, ICustomAttributeDataProvider
   {
     private readonly CustomType _declaringType;
@@ -42,14 +42,14 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     protected CustomPropertyInfo (
         CustomType declaringType, string name, PropertyAttributes attributes, CustomMethodInfo getMethod, CustomMethodInfo setMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       // Getter may be null.
       // Setter may be null.
-      Assertion.IsTrue (getMethod != null || setMethod != null);
-      Assertion.IsTrue (getMethod == null || setMethod == null || getMethod.IsStatic == setMethod.IsStatic);
-      Assertion.IsTrue (getMethod == null || getMethod.ReturnType != typeof (void));
-      Assertion.IsTrue (setMethod == null || setMethod.ReturnType == typeof (void));
+      Assertion.IsTrue(getMethod != null || setMethod != null);
+      Assertion.IsTrue(getMethod == null || setMethod == null || getMethod.IsStatic == setMethod.IsStatic);
+      Assertion.IsTrue(getMethod == null || getMethod.ReturnType != typeof(void));
+      Assertion.IsTrue(setMethod == null || setMethod.ReturnType == typeof(void));
 
       _declaringType = declaringType;
       _name = name;
@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       var getParameters = getMethod != null ? getMethod.GetParameters().Select(p => p.ParameterType).ToList() : null;
       var setParameters = setMethod != null ? setMethod.GetParameters().Select(p => p.ParameterType).ToList() : null;
       if (getMethod != null && setMethod != null)
-        Assertion.IsTrue (getParameters.Concat (new[] { getMethod.ReturnType }).SequenceEqual (setParameters));
+        Assertion.IsTrue(getParameters.Concat(new[] { getMethod.ReturnType }).SequenceEqual(setParameters));
 
       _type = getMethod != null ? getMethod.ReturnType : setParameters.Last();
     }
@@ -100,51 +100,51 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override MethodInfo GetGetMethod (bool nonPublic)
     {
-      return GetAccessorOrNull (_getMethod, nonPublic);
+      return GetAccessorOrNull(_getMethod, nonPublic);
     }
 
     public override MethodInfo GetSetMethod (bool nonPublic)
     {
-      return GetAccessorOrNull (_setMethod, nonPublic);
+      return GetAccessorOrNull(_setMethod, nonPublic);
     }
 
     public override MethodInfo[] GetAccessors (bool nonPublic)
     {
-      return new[] { GetGetMethod (nonPublic), GetSetMethod (nonPublic) }.Where (a => a != null).ToArray();
+      return new[] { GetGetMethod(nonPublic), GetSetMethod(nonPublic) }.Where(a => a != null).ToArray();
     }
 
     public IEnumerable<ICustomAttributeData> GetCustomAttributeData (bool inherit)
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (this, inherit);
+      return TypePipeCustomAttributeData.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (bool inherit)
     {
-      return CustomAttributeFinder.GetCustomAttributes (this, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, inherit);
     }
 
     public override object[] GetCustomAttributes (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.GetCustomAttributes (this, attributeType, inherit);
+      return CustomAttributeFinder.GetCustomAttributes(this, attributeType, inherit);
     }
 
     public override bool IsDefined (Type attributeType, bool inherit)
     {
-      ArgumentUtility.CheckNotNull (nameof(attributeType), attributeType);
+      ArgumentUtility.CheckNotNull(nameof(attributeType), attributeType);
 
-      return CustomAttributeFinder.IsDefined (this, attributeType, inherit);
+      return CustomAttributeFinder.IsDefined(this, attributeType, inherit);
     }
 
     public override string ToString ()
     {
-      return SignatureDebugStringGenerator.GetPropertySignature (this);
+      return SignatureDebugStringGenerator.GetPropertySignature(this);
     }
 
     public string ToDebugString ()
     {
-      return string.Format ("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType ().Name.Replace ("Info", ""), ToString (), DeclaringType);
+      return string.Format("{0} = \"{1}\", DeclaringType = \"{2}\"", GetType().Name.Replace("Info", ""), ToString(), DeclaringType);
     }
 
     private MethodInfo GetAccessorOrNull (MethodInfo accessor, bool nonPublic)
@@ -156,17 +156,17 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override Type ReflectedType
     {
-      get { throw new NotSupportedException ("Property ReflectedType is not supported."); }
+      get { throw new NotSupportedException("Property ReflectedType is not supported."); }
     }
 
     public override void SetValue (object obj, object value, BindingFlags invokeAttr, Binder binder, object[] index, CultureInfo culture)
     {
-      throw new NotSupportedException ("Method SetValue is not supported.");
+      throw new NotSupportedException("Method SetValue is not supported.");
     }
 
     public override object GetValue (object obj, BindingFlags invokeAttr, Binder binder, object[] index, CultureInfo culture)
     {
-      throw new NotSupportedException ("Method GetValue is not supported.");
+      throw new NotSupportedException("Method GetValue is not supported.");
     }
 
     #endregion

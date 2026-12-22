@@ -36,8 +36,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Expressions
     [SetUp]
     public void SetUp ()
     {
-      _operand = ExpressionTreeObjectMother.GetSomeExpression ();
-      _type = ReflectionObjectMother.GetSomeType ();
+      _operand = ExpressionTreeObjectMother.GetSomeExpression();
+      _type = ReflectionObjectMother.GetSomeType();
 
       _expression = new BoxAndCastExpression(_operand, _type);
     }
@@ -45,14 +45,14 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Expressions
     [Test]
     public void Initialization ()
     {
-      Assert.That (_expression.Operand, Is.SameAs (_operand));
-      Assert.That (_expression.Type, Is.SameAs (_type));
+      Assert.That(_expression.Operand, Is.SameAs(_operand));
+      Assert.That(_expression.Type, Is.SameAs(_type));
     }
 
     [Test]
     public void Accept ()
     {
-      ExpressionTestHelper.CheckAccept (_expression, mock => mock.VisitBox (_expression));
+      ExpressionTestHelper.CheckAccept(_expression, mock => mock.VisitBox(_expression));
     }
 
     [Test]
@@ -60,11 +60,11 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Expressions
     {
       var newOperand = ExpressionTreeObjectMother.GetSomeExpression();
 
-      var result = _expression.Invoke<UnaryExpressionBase> ("CreateSimiliar", newOperand);
+      var result = _expression.Invoke<UnaryExpressionBase>("CreateSimiliar", newOperand);
 
-      Assert.That (result, Is.TypeOf<BoxAndCastExpression>());
-      Assert.That (result.Type, Is.SameAs (_expression.Type));
-      Assert.That (result.Operand, Is.SameAs ((newOperand)));
+      Assert.That(result, Is.TypeOf<BoxAndCastExpression>());
+      Assert.That(result.Type, Is.SameAs(_expression.Type));
+      Assert.That(result.Operand, Is.SameAs((newOperand)));
     }
   }
 }

@@ -31,20 +31,20 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     [SetUp]
     public void SetUp ()
     {
-      _mutableTypeBatchCodeGenerator = new Mock<IMutableTypeBatchCodeGenerator> (MockBehavior.Strict);
-      _generatedCodeFlusher = new Mock<IGeneratedCodeFlusher> (MockBehavior.Strict);
+      _mutableTypeBatchCodeGenerator = new Mock<IMutableTypeBatchCodeGenerator>(MockBehavior.Strict);
+      _generatedCodeFlusher = new Mock<IGeneratedCodeFlusher>(MockBehavior.Strict);
 
-      _assemblyContext = new AssemblyContext (_mutableTypeBatchCodeGenerator.Object, _generatedCodeFlusher.Object);
+      _assemblyContext = new AssemblyContext(_mutableTypeBatchCodeGenerator.Object, _generatedCodeFlusher.Object);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_assemblyContext.ParticipantState, Is.Not.Null);
-      Assert.That (_assemblyContext.ParticipantState, Is.SameAs (_assemblyContext.ParticipantState));
+      Assert.That(_assemblyContext.ParticipantState, Is.Not.Null);
+      Assert.That(_assemblyContext.ParticipantState, Is.SameAs(_assemblyContext.ParticipantState));
 
-      Assert.That (_assemblyContext.MutableTypeBatchCodeGenerator, Is.SameAs (_mutableTypeBatchCodeGenerator.Object));
-      Assert.That (_assemblyContext.GeneratedCodeFlusher, Is.SameAs (_generatedCodeFlusher.Object));
+      Assert.That(_assemblyContext.MutableTypeBatchCodeGenerator, Is.SameAs(_mutableTypeBatchCodeGenerator.Object));
+      Assert.That(_assemblyContext.GeneratedCodeFlusher, Is.SameAs(_generatedCodeFlusher.Object));
     }
 
     [Test]
@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     {
       var participantState = _assemblyContext.ParticipantState;
       _assemblyContext.ResetParticipantState();
-      Assert.That (_assemblyContext.ParticipantState, Is.Not.SameAs (participantState));
+      Assert.That(_assemblyContext.ParticipantState, Is.Not.SameAs(participantState));
     }
   }
 }

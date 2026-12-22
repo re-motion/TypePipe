@@ -35,27 +35,27 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [Test]
     public void CreateMemberEmitter ()
     {
-      var emittableOperandProvider = new EmittableOperandProvider (new DelegateProvider());
+      var emittableOperandProvider = new EmittableOperandProvider(new DelegateProvider());
 
-      var result = _factory.CreateMemberEmitter (emittableOperandProvider);
+      var result = _factory.CreateMemberEmitter(emittableOperandProvider);
 
-      Assert.That (result, Is.TypeOf<MemberEmitter>());
-      var memberEmitter = (MemberEmitter) result;
+      Assert.That(result, Is.TypeOf<MemberEmitter>());
+      var memberEmitter = (MemberEmitter)result;
 
-      Assert.That (memberEmitter.ILGeneratorFactory, Is.TypeOf<ILGeneratorDecoratorFactory>());
-      var ilGeneratorDecoratorFactory = (ILGeneratorDecoratorFactory) memberEmitter.ILGeneratorFactory;
-      Assert.That (ilGeneratorDecoratorFactory.InnerFactory, Is.TypeOf<OffsetTrackingILGeneratorFactory>());
-      Assert.That (ilGeneratorDecoratorFactory.EmittableOperandProvider, Is.SameAs (emittableOperandProvider));
+      Assert.That(memberEmitter.ILGeneratorFactory, Is.TypeOf<ILGeneratorDecoratorFactory>());
+      var ilGeneratorDecoratorFactory = (ILGeneratorDecoratorFactory)memberEmitter.ILGeneratorFactory;
+      Assert.That(ilGeneratorDecoratorFactory.InnerFactory, Is.TypeOf<OffsetTrackingILGeneratorFactory>());
+      Assert.That(ilGeneratorDecoratorFactory.EmittableOperandProvider, Is.SameAs(emittableOperandProvider));
 
-      Assert.That (memberEmitter.ExpressionPreparer, Is.TypeOf<ExpressionPreparer>());
-      var expressionPreparer = (ExpressionPreparer) memberEmitter.ExpressionPreparer;
-      Assert.That (expressionPreparer.MethodTrampolineProvider, Is.TypeOf<MethodTrampolineProvider>());
-      var methodTrampolineProvider = (MethodTrampolineProvider) expressionPreparer.MethodTrampolineProvider;
+      Assert.That(memberEmitter.ExpressionPreparer, Is.TypeOf<ExpressionPreparer>());
+      var expressionPreparer = (ExpressionPreparer)memberEmitter.ExpressionPreparer;
+      Assert.That(expressionPreparer.MethodTrampolineProvider, Is.TypeOf<MethodTrampolineProvider>());
+      var methodTrampolineProvider = (MethodTrampolineProvider)expressionPreparer.MethodTrampolineProvider;
 
-      Assert.That (methodTrampolineProvider.MemberEmitter, Is.TypeOf<MemberEmitter>());
-      var nonPreparingMemberEmitter = (MemberEmitter) methodTrampolineProvider.MemberEmitter;
-      Assert.That (nonPreparingMemberEmitter.ILGeneratorFactory, Is.SameAs (memberEmitter.ILGeneratorFactory));
-      Assert.That (nonPreparingMemberEmitter.ExpressionPreparer, Is.TypeOf<NullExpressionPreparer>());
+      Assert.That(methodTrampolineProvider.MemberEmitter, Is.TypeOf<MemberEmitter>());
+      var nonPreparingMemberEmitter = (MemberEmitter)methodTrampolineProvider.MemberEmitter;
+      Assert.That(nonPreparingMemberEmitter.ILGeneratorFactory, Is.SameAs(memberEmitter.ILGeneratorFactory));
+      Assert.That(nonPreparingMemberEmitter.ExpressionPreparer, Is.TypeOf<NullExpressionPreparer>());
     }
   }
 }

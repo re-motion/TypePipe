@@ -28,23 +28,23 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   public class MultiDimensionalArrayType : ArrayTypeBase
   {
     public MultiDimensionalArrayType (CustomType elementType, int rank)
-        : base (elementType, rank)
+        : base(elementType, rank)
     {
     }
 
     protected override IEnumerable<Type> CreateInterfaces (CustomType elementType)
     {
-      return typeof (Array).GetInterfaces();
+      return typeof(Array).GetInterfaces();
     }
 
     protected override IEnumerable<ConstructorInfo> CreateConstructors (int rank)
     {
       var attributes = MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
-      var lengthParameters = Enumerable.Range (0, rank).Select (i => new ParameterDeclaration (typeof (int), "length" + i)).ToList();
-      var lowerBoundParameters = Enumerable.Range (0, rank).Select (i => new ParameterDeclaration (typeof (int), "lowerBound" + i));
+      var lengthParameters = Enumerable.Range(0, rank).Select(i => new ParameterDeclaration(typeof(int), "length" + i)).ToList();
+      var lowerBoundParameters = Enumerable.Range(0, rank).Select(i => new ParameterDeclaration(typeof(int), "lowerBound" + i));
 
-      yield return new ConstructorOnCustomType (this, attributes, lengthParameters);
-      yield return new ConstructorOnCustomType (this, attributes, EnumerableExtensions.Interleave (lowerBoundParameters, lengthParameters));
+      yield return new ConstructorOnCustomType(this, attributes, lengthParameters);
+      yield return new ConstructorOnCustomType(this, attributes, EnumerableExtensions.Interleave(lowerBoundParameters, lengthParameters));
     }
   }
 }

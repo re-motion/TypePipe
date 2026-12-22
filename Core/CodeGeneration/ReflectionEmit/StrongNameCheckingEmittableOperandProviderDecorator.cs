@@ -33,8 +33,8 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public StrongNameCheckingEmittableOperandProviderDecorator (IEmittableOperandProvider emittableOperandProvider, ITypeAnalyzer typeAnalyzer)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(typeAnalyzer), typeAnalyzer);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(typeAnalyzer), typeAnalyzer);
 
       _emittableOperandProvider = emittableOperandProvider;
       _typeAnalyzer = typeAnalyzer;
@@ -47,70 +47,70 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public void AddMapping (MutableType mappedType, Type emittableType)
     {
-      _emittableOperandProvider.AddMapping (mappedType, emittableType);
+      _emittableOperandProvider.AddMapping(mappedType, emittableType);
     }
 
     public void AddMapping (MutableGenericParameter mappedGenericParameter, Type emittableGenericParameter)
     {
-      _emittableOperandProvider.AddMapping (mappedGenericParameter, emittableGenericParameter);
+      _emittableOperandProvider.AddMapping(mappedGenericParameter, emittableGenericParameter);
     }
 
     public void AddMapping (MutableFieldInfo mappedField, FieldInfo emittableField)
     {
-      _emittableOperandProvider.AddMapping (mappedField, emittableField);
+      _emittableOperandProvider.AddMapping(mappedField, emittableField);
     }
 
     public void AddMapping (MutableConstructorInfo mappedConstructor, ConstructorInfo emittableConstructor)
     {
-      _emittableOperandProvider.AddMapping (mappedConstructor, emittableConstructor);
+      _emittableOperandProvider.AddMapping(mappedConstructor, emittableConstructor);
     }
 
     public void AddMapping (MutableMethodInfo mappedMethod, MethodInfo emittableMethod)
     {
-      _emittableOperandProvider.AddMapping (mappedMethod, emittableMethod);
+      _emittableOperandProvider.AddMapping(mappedMethod, emittableMethod);
     }
 
     public Type GetEmittableType (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      var emittableType = _emittableOperandProvider.GetEmittableType (type);
-      CheckStrongNameCompatibility (emittableType);
+      var emittableType = _emittableOperandProvider.GetEmittableType(type);
+      CheckStrongNameCompatibility(emittableType);
 
       return emittableType;
     }
 
     public FieldInfo GetEmittableField (FieldInfo field)
     {
-      ArgumentUtility.CheckNotNull (nameof(field), field);
+      ArgumentUtility.CheckNotNull(nameof(field), field);
 
-      var emittableField = _emittableOperandProvider.GetEmittableField (field);
-      CheckStrongNameCompatibility (emittableField.DeclaringType);
+      var emittableField = _emittableOperandProvider.GetEmittableField(field);
+      CheckStrongNameCompatibility(emittableField.DeclaringType);
 
       return emittableField;
     }
 
     public ConstructorInfo GetEmittableConstructor (ConstructorInfo constructor)
     {
-      ArgumentUtility.CheckNotNull (nameof(constructor), constructor);
+      ArgumentUtility.CheckNotNull(nameof(constructor), constructor);
 
-      var emittableConstructor = _emittableOperandProvider.GetEmittableConstructor (constructor);
-      CheckStrongNameCompatibility (emittableConstructor.DeclaringType);
+      var emittableConstructor = _emittableOperandProvider.GetEmittableConstructor(constructor);
+      CheckStrongNameCompatibility(emittableConstructor.DeclaringType);
 
       return emittableConstructor;
     }
 
     public MethodInfo GetEmittableMethod (MethodInfo method)
     {
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
-      var emittableMethod = _emittableOperandProvider.GetEmittableMethod (method);
+      var emittableMethod = _emittableOperandProvider.GetEmittableMethod(method);
 
-      CheckStrongNameCompatibility (emittableMethod.DeclaringType);
+      CheckStrongNameCompatibility(emittableMethod.DeclaringType);
       if (emittableMethod.IsGenericMethod)
       {
         foreach (var genericArgument in emittableMethod.GetGenericArguments())
-          CheckStrongNameCompatibility (genericArgument);
+          CheckStrongNameCompatibility(genericArgument);
       }
 
       return emittableMethod;
@@ -118,13 +118,13 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     private void CheckStrongNameCompatibility (Type type)
     {
-      if (!_typeAnalyzer.IsStrongNamed (type))
+      if (!_typeAnalyzer.IsStrongNamed(type))
       {
-        var message = string.Format (
+        var message = string.Format(
             "Strong-naming is enabled but a participant used the type '{0}' which comes from the unsigned assembly '{1}'.",
             type.FullName,
             type.Assembly.GetName().Name);
-        throw new InvalidOperationException (message);
+        throw new InvalidOperationException(message);
       }
     }
   }
