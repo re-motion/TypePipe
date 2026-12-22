@@ -1097,4 +1097,3 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         }
     }
 }
-
