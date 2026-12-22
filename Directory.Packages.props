@@ -10,6 +10,7 @@
     <PackageVersion Include="Moq.VerifiableSequence" Version="4.16.1.2" />
     <PackageVersion Include="NUNit" Version="4.2.2" />
     <PackageVersion Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageVersion Include="Remotion.Infrastructure.Styles.Analyzer" Version="1.1.3" />
   </ItemGroup>
 
 </Project>
