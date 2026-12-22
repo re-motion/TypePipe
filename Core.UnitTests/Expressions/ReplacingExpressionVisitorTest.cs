@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
       var replacedExpr = Expression.Constant("I am not present in the original tree.");
       var replacementExpr = Expression.Constant("I are baboon!");
       var visitor = CreateVisitor(replacedExpr, replacementExpr);
-      
+
       var originalTree = Expression.Block(Expression.Constant("test"), Expression.Constant(7));
 
       var actualTree = visitor.Visit(originalTree);

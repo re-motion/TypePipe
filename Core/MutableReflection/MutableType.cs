@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.MutableReflection
     public IReadOnlyCollection<MutableType> AddedNestedTypes
     {
       get { return _addedNestedTypes.AsReadOnly(); }
-    } 
+    }
 
     public MutableConstructorInfo MutableTypeInitializer
     {
@@ -199,7 +199,7 @@ namespace Remotion.TypePipe.MutableReflection
 
       var nestedType = _mutableMemberFactory.CreateNestedType(this, typeName, attributes, baseType);
       _addedNestedTypes.Add(nestedType);
-      
+
       return nestedType;
     }
 

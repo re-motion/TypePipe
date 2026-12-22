@@ -65,7 +65,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     {
       return TypePipeCustomAttributeData.GetCustomAttributes(_method);
     }
-    
+
     public override ParameterInfo[] GetParameters ()
     {
       return _parameters.ToArray();

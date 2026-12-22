@@ -118,7 +118,7 @@ namespace Remotion.TypePipe.IntegrationTests
           "The PipelineRegistry has not been reset using PipelineRegistryTestHelper.ResetPipelineRegistry().");
     }
 
-    protected void EnableSavingAndPeVerification () 
+    protected void EnableSavingAndPeVerification ()
     {
       _skipSavingAndVerification = false;
     }
@@ -144,8 +144,8 @@ namespace Remotion.TypePipe.IntegrationTests
     }
 
     protected IPipeline CreatePipelineWithIntegrationTestAssemblyLocation (
-        string participantConfigurationID, 
-        PipelineSettings settings, 
+        string participantConfigurationID,
+        PipelineSettings settings,
         params IParticipant[] participants)
     {
       var customSettings = PipelineSettings.From(settings)

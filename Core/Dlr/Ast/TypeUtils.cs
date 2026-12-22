@@ -251,7 +251,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             // Variant delegate conversion
             if (IsLegalExplicitVariantDelegateConversion(source, dest))
                 return true;
-                
+
             // Object conversion
             if (source == typeof(object) || dest == typeof(object)) {
                 return true;
@@ -321,13 +321,13 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
                 Type destArgument = destArguments[iParam];
 
                 Debug.Assert(sourceArgument != null && destArgument != null);
-               
+
                 // If the arguments are identical then this one is automatically good, so skip it.
                 if (AreEquivalent(sourceArgument, destArgument))
                 {
                     continue;
                 }
-                
+
                 Type genericParameter = genericParameters[iParam];
 
                 Debug.Assert(genericParameter != null);
@@ -336,7 +336,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
                 {
                     return false;
                 }
-        
+
                 if (IsCovariant(genericParameter))
                 {
                     if (!HasReferenceConversion(sourceArgument, destArgument))

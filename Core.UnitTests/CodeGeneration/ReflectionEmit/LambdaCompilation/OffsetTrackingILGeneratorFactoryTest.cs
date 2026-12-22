@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
     {
       var factory = new OffsetTrackingILGeneratorFactory();
       var realILGenerator = ILGeneratorObjectMother.Create();
-      
+
       var result = factory.CreateAdaptedILGenerator(realILGenerator);
 
       Assert.That(result, Is.TypeOf<OffsetTrackingILGeneratorAdapter>());

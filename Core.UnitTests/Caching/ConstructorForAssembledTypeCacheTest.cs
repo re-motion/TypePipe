@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.UnitTests.Caching
   {
     private Mock<ITypeAssembler> _typeAssemblerMock;
     private Mock<IConstructorDelegateFactory> _constructorDelegateFactoryMock;
-    
+
     private ConstructorForAssembledTypeCache _cache;
 
     private IDictionary<ConstructorForAssembledTypeCacheKey, Delegate> _constructorCalls;
@@ -84,7 +84,7 @@ namespace Remotion.TypePipe.UnitTests.Caching
 
       _constructorDelegateFactoryMock.Verify();
       Assert.That(result, Is.SameAs(_generatedCtorCall));
-      
+
       var reverseConstructionKey = new ConstructorForAssembledTypeCacheKey(_assembledType, _delegateType, _allowNonPublic);
       Assert.That(_constructorCalls[reverseConstructionKey], Is.SameAs(_generatedCtorCall));
     }

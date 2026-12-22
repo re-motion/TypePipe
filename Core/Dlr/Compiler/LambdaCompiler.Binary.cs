@@ -173,7 +173,7 @@ namespace System.Linq.Expressions.Compiler {
                 case ExpressionType.Add:
                     _ilg.Emit(OpCodes.Add);
                     break;
-                case ExpressionType.AddChecked: 
+                case ExpressionType.AddChecked:
                     if (TypeUtils.IsFloatingPoint(leftType)) {
                         _ilg.Emit(OpCodes.Add);
                     } else if (TypeUtils.IsUnsigned(leftType)) {
@@ -517,7 +517,7 @@ namespace System.Linq.Expressions.Compiler {
                 _ilg.EmitHasValue(rightType);
                 _ilg.Emit(OpCodes.Brfalse_S, labIfNull);
             }
-            
+
             // do op on values
             if (leftIsNullable) {
                 _ilg.Emit(OpCodes.Ldloca, locLeft);

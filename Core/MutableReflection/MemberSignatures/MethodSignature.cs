@@ -135,7 +135,7 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
 
     public virtual bool Equals (MethodSignature other)
     {
-      return !ReferenceEquals(other, null) 
+      return !ReferenceEquals(other, null)
           && ToString() == other.ToString();
     }
 

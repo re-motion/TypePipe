@@ -89,7 +89,7 @@ namespace Remotion.TypePipe.MutableReflection
     public IReadOnlyList<MutableGenericParameter> MutableGenericParameters
     {
       get { return _genericParameters; }
-    } 
+    }
 
     public override Type ReturnType
     {

@@ -52,7 +52,7 @@ namespace System.Linq.Expressions.Compiler {
             if (_inQuote) {
                 return node;
             }
-            
+
             // Constants that can be emitted into IL don't need to be stored on
             // the delegate
             if (ILGen.CanEmitConstant(node.Value, node.Type)) {

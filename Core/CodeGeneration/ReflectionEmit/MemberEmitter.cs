@@ -97,7 +97,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
       methodBuilder.SetReturnType(method.ReturnType);
       methodBuilder.SetParameters(GetParameterTypes(method));
-      
+
       DefineParameter(methodBuilder, method.MutableReturnParameter);
       DefineParameters(methodBuilder, method);
       DefineCustomAttributes(methodBuilder, method);

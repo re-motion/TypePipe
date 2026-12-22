@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     private static readonly Dictionary<Type, PropertyInfo> s_propertiesByType =
         typeof(ClassWithMembers).GetProperties().ToDictionary(pi => pi.PropertyType);
 
-    private static readonly Dictionary<Type, FieldInfo> s_fieldsByType = 
+    private static readonly Dictionary<Type, FieldInfo> s_fieldsByType =
         typeof(ClassWithMembers).GetFields().ToDictionary(fi => fi.FieldType);
 
     public static PropertyInfo GetPropertyWithType (Type propertyType)

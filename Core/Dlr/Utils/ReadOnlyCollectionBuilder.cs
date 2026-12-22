@@ -139,7 +139,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="item">The object to insert into the <see cref="ReadOnlyCollectionBuilder{T}"/>.</param>
         public void Insert (int index, T item) {
             ContractUtils.Requires(index <= _size, "index");
-            
+
             if (_size == _items.Length) {
                 EnsureCapacity(_size + 1);
             }

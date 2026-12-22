@@ -96,7 +96,7 @@ namespace System.Linq.Expressions {
         /// <returns>The created <see cref="T:SwitchCase">SwitchCase</see>.</returns>
         public static SwitchCase SwitchCase (Expression body, IEnumerable<Expression> testValues) {
             RequiresCanRead(body, "body");
-            
+
             var values = testValues.ToReadOnly();
             RequiresCanRead(values, "testValues");
             ContractUtils.RequiresNotEmpty(values, "testValues");

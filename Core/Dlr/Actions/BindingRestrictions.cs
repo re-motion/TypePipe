@@ -43,7 +43,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         private const int TypeRestrictionHash = 0x10000000;
         private const int InstanceRestrictionHash = 0x20000000;
         private const int CustomRestrictionHash = 0x40000000;
-        
+
         private BindingRestrictions () {
         }
 

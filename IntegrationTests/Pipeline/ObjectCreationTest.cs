@@ -160,7 +160,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
     public class DomainType
     {
-      public readonly object Obj;      
+      public readonly object Obj;
       public readonly string String;
       public readonly IEnumerable<char> Enumerable;
       public readonly char[] CharArray;

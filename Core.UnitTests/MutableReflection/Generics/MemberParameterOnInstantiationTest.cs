@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
   public class MemberParameterOnInstantiationTest
   {
     private Type _typeArgument;
-    
+
     private Type _genericTypeParameter;
     private TypeInstantiation _declaringType;
     private MemberInfo _memberOnTypeInstantiation;

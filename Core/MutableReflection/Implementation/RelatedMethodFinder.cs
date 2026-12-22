@@ -68,8 +68,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       ArgumentUtility.CheckNotNull(nameof(baseDefinition), baseDefinition);
       ArgumentUtility.CheckNotNull(nameof(typeToStartSearch), typeToStartSearch);
       Assertion.DebugAssert(s_memberInfoEqualityComparer.Equals(baseDefinition, MethodBaseDefinitionCache.GetBaseDefinition(baseDefinition)));
-      
-      Func<MethodInfo, bool> predicate = m => 
+
+      Func<MethodInfo, bool> predicate = m =>
           s_memberInfoEqualityComparer.Equals(baseDefinition, MethodBaseDefinitionCache.GetBaseDefinition(m));
       return FirstOrDefaultFromOrderedBaseMethods(typeToStartSearch, predicate);
     }

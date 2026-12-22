@@ -404,7 +404,7 @@ namespace Remotion.FunctionalProgramming
         return element;
       }
     }
-    
+
     /// <summary>
     /// Works like <see cref="Enumerable.SingleOrDefault{TSource}(System.Collections.Generic.IEnumerable{TSource},System.Func{TSource,bool})"/>
     /// but throws a custom exception if the sequence contains more than one matching element.
@@ -422,7 +422,7 @@ namespace Remotion.FunctionalProgramming
       ArgumentUtility.CheckNotNull(nameof(source), source);
       ArgumentUtility.CheckNotNull(nameof(predicate), predicate);
       ArgumentUtility.CheckNotNull(nameof(createMultipleMatchingElementsException), createMultipleMatchingElementsException);
-      
+
       return SingleOrDefault(source.Where(predicate), createMultipleMatchingElementsException);
     }
 

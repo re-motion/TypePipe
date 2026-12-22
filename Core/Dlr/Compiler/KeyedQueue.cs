@@ -25,7 +25,7 @@ namespace Remotion.TypePipe.Dlr.Ast.Compiler {
 #else
 namespace System.Linq.Expressions.Compiler {
 #endif
-    
+
     /// <summary>
     /// A simple dictionary of queues, keyed off a particular type
     /// This is useful for storing free lists of variables

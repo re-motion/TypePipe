@@ -226,7 +226,7 @@ namespace System.Linq.Expressions.Compiler {
         #endregion
 
         #region Exception Handling
-        
+
         private enum ExceptionState {
             Try = 0,
             Filter = 1,

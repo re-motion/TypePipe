@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         }
 
         private static readonly CacheDict<MethodBase, ParameterInfo[]> _ParamInfoCache = new CacheDict<MethodBase, ParameterInfo[]>(75);
-        
+
         internal static ParameterInfo[] GetParametersCached (this MethodBase method) {
             ParameterInfo[] pis;
             lock (_ParamInfoCache) {
@@ -76,7 +76,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             Binder binder,
             Type[] types,
             ParameterModifier[] modifiers) {
-            
+
             var method = type.GetMethod(name, bindingAttr, binder, types, modifiers);
 
             return method.MatchesArgumentTypes(types) ? method : null;

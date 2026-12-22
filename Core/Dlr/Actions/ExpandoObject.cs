@@ -100,7 +100,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             value = temp;
             return true;
         }
-        
+
         /// <summary>
         /// Sets the data for the specified class at the specified index.  If the class has
         /// changed then a full look for the slot will be performed.  If the new class does
@@ -731,7 +731,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 ContractUtils.RequiresNotNull(binder, "binder");
                 return BindGetOrInvokeMember(
                     binder,
-                    binder.Name, 
+                    binder.Name,
                     binder.IgnoreCase,
                     binder.FallbackGetMember(this),
                     null
@@ -742,7 +742,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 ContractUtils.RequiresNotNull(binder, "binder");
                 return BindGetOrInvokeMember(
                     binder,
-                    binder.Name, 
+                    binder.Name,
                     binder.IgnoreCase,
                     binder.FallbackInvokeMember(this, args),
                     value => binder.FallbackInvoke(value, args, null)
@@ -877,7 +877,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 } else {
                     klass = originalClass;
                     return null;
-                }                
+                }
             }
 
             /// <summary>
@@ -910,7 +910,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         #endregion
 
         #region ExpandoData
-        
+
         /// <summary>
         /// Stores the class and the data associated with the class as one atomic
         /// pair.  This enables us to do a class check in a thread safe manner w/o
@@ -1007,7 +1007,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         }
 
         #endregion            
-    
+
         #region INotifyPropertyChanged Members
 
         event PropertyChangedEventHandler INotifyPropertyChanged.PropertyChanged {

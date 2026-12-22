@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
     private Mock<IEmittableOperandProvider> _emittableOperandProviderStub;
 
     private ILGeneratorDecorator _decorator;
-    
+
     [SetUp]
     public void SetUp ()
     {
@@ -94,7 +94,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
       var constructor = ReflectionObjectMother.GetSomeConstructor();
       var fakeEmittableOperand = new Mock<ConstructorInfo>().Object;
       _emittableOperandProviderStub.Setup(stub => stub.GetEmittableConstructor(constructor)).Returns(fakeEmittableOperand);
-      
+
       _innerILGeneratorMock.Setup(mock => mock.Emit(OpCodes.Call, fakeEmittableOperand)).Verifiable();
 
       _decorator.Emit(OpCodes.Call, constructor);
@@ -138,7 +138,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
       _emittableOperandProviderStub.Setup(stub => stub.GetEmittableMethod(method)).Returns(fakeEmittableOperand);
 
       _innerILGeneratorMock.Setup(mock => mock.Emit(OpCodes.Call, fakeEmittableOperand)).Verifiable();
-      
+
       _decorator.Emit(OpCodes.Call, method);
 
       _innerILGeneratorMock.Verify();
@@ -167,7 +167,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
       _emittableOperandProviderStub.Setup(stub => stub.GetEmittableMethod(method)).Returns(fakeEmittableOperand);
 
       _innerILGeneratorMock.Setup(mock => mock.Emit(OpCodes.Call, fakeEmittableOperand)).Verifiable();
-      
+
       var baseAdaptedMethod = new NonVirtualCallMethodInfoAdapter(method);
       _decorator.Emit(OpCodes.Call, baseAdaptedMethod);
 

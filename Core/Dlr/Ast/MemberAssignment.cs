@@ -91,7 +91,7 @@ namespace System.Linq.Expressions {
             ValidateMethodInfo(propertyAccessor);
             return Bind(GetProperty(propertyAccessor), expression);
         }
-        
+
 
         private static void ValidateSettableFieldOrPropertyMember (MemberInfo member, out Type memberType) {
             FieldInfo fi = member as FieldInfo;

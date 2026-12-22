@@ -121,7 +121,7 @@ namespace System.Linq.Expressions {
             get { return ExpressionType.NewArrayBounds; }
         }
     }
-    
+
     public partial class Expression {
 
         #region NewArrayInit

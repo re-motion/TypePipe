@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     }
 
     public IEnumerable<ICustomAttributeData> CustomAttributeDatas;
-    public IEnumerable<Type> NestedTypes; 
+    public IEnumerable<Type> NestedTypes;
     public IEnumerable<Type> Interfaces;
     public IEnumerable<FieldInfo> Fields;
     public IEnumerable<ConstructorInfo> Constructors;

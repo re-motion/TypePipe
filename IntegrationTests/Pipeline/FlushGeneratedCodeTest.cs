@@ -185,7 +185,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       Assert.That(File.Exists(assemblyPath), Is.True);
 
       var assembly = AssemblyLoader.LoadWithoutLocking(assemblyPath);
-      var typePipeAssemblyAttribute = 
+      var typePipeAssemblyAttribute =
           (TypePipeAssemblyAttribute) assembly.GetCustomAttributes(typeof(TypePipeAssemblyAttribute), false).SingleOrDefault();
       Assert.That(typePipeAssemblyAttribute, Is.Not.Null);
       Assert.That(typePipeAssemblyAttribute.ParticipantConfigurationID, Is.EqualTo(participantConfigurationID));

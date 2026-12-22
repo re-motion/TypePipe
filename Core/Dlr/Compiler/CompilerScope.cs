@@ -160,7 +160,7 @@ namespace System.Linq.Expressions.Compiler {
                     storage.FreeLocal();
                 }
             }
-            
+
             // Clear state that is associated with this parent
             // (because the scope can be reused in another context)
             CompilerScope parent = _parent;
@@ -188,7 +188,7 @@ namespace System.Linq.Expressions.Compiler {
                         locals = locals.Parent;
                         Debug.Assert(locals != null);
                     }
-                    
+
                     // combine the number of parents we walked, with the
                     // real index of variable to get the index to emit.
                     ulong index = (parents << 32) | (uint)locals.Indexes[variable];
@@ -276,7 +276,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         #endregion
-        
+
         private void SetParent (LambdaCompiler lc, CompilerScope parent) {
             Debug.Assert(_parent == null && parent != this);
             _parent = parent;

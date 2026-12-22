@@ -43,7 +43,7 @@ namespace Remotion.TypePipe.Implementation
     /// <returns>The requested type for the assembled type.</returns>
     /// <exception cref="ArgumentException">If the argument type is not an assembled type.</exception>
     Type GetRequestedType ([NotNull] Type assembledType);
-    
+
     /// <summary>
     /// Gets the <see cref="AssembledTypeID"/> for the specified requested type.
     /// </summary>

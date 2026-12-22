@@ -64,6 +64,6 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       Assert.That(result1, Is.SameAs(fakeMethodDefinition));
       Assert.That(result2, Is.SameAs(fakeMethodDefinition));
-    } 
+    }
   }
 }

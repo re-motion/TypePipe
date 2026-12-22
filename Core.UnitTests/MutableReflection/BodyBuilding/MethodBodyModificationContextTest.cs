@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     {
       Assert.That(_contextWithoutPreviousBody.HasPreviousBody, Is.False);
     }
-      
+
     [Test]
     public void PreviousBody_ThrowsForNoPreviousBody ()
     {

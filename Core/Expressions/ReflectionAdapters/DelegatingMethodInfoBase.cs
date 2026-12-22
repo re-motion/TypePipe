@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
     }
 
     public abstract override Type ReturnType { get; }
-    
+
     protected TMethodBase InnerMethod
     {
       get { return _innerMethod; }

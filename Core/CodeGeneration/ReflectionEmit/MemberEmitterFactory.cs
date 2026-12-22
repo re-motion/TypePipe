@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     public IMemberEmitter CreateMemberEmitter (IEmittableOperandProvider emittableOperandProvider)
     {
       ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
-      
+
       var ilGeneratorFactory = new ILGeneratorDecoratorFactory(new OffsetTrackingILGeneratorFactory(), emittableOperandProvider);
 
       // The trampoline provider is part of the preparation stage and as such only generates expressions that are already prepared.

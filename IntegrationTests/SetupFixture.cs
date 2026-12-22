@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.IntegrationTests
       get
       {
         Assertion.IsNotNull(s_generatedFileDirectory, "GeneratedFileDirectory can only be called after SetUp has run.");
-        return s_generatedFileDirectory; 
+        return s_generatedFileDirectory;
       }
     }
 
@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.IntegrationTests
     {
       s_generatedFileDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GeneratedAssemblies");
       _copiedFileNames = new HashSet<string>();
-      
+
       PrepareOutputDirectory();
     }
 

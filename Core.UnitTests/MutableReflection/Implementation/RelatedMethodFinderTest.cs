@@ -266,7 +266,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void IsShadowed_OverridingMethod ()
     {
       var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainTypeBase obj) => obj.OverridingMethod());
-      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));      
+      var shadowingCandidates = GetDeclaredMethods(typeof(DomainType));
 
       var result = _finder.IsShadowed(baseDefinition, shadowingCandidates);
 
@@ -418,7 +418,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       public new virtual void VirtualMethodShadowingBaseMethod () { }
       public new void NonVirtualMethodShadowingBaseMethod () { }
-      
+
       public virtual void UnrelatedMethod () { }
     }
 

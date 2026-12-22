@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       {
         if (!HasPreviousBody)
           throw new InvalidOperationException("An abstract method has no body.");
-        
+
         return _previousBody; }
     }
 

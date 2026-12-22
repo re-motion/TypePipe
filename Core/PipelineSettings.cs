@@ -179,7 +179,7 @@ namespace Remotion.TypePipe
         _assemblyDirectory = value;
         return this;
       }
-      
+
       public Builder SetAssemblyNamePattern ([CanBeNull]string value)
       {
         _assemblyNamePattern = value;

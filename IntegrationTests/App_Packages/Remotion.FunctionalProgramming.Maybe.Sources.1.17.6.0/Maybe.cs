@@ -272,7 +272,7 @@ namespace Remotion.FunctionalProgramming
     /// </code>
     /// </example>
     /// </remarks>
-    public Maybe<TResult> SelectMany<TOther, TResult> (Func<T, Maybe<TOther>> otherMaybeSelector, Func<T, TOther, TResult> resultSelector) 
+    public Maybe<TResult> SelectMany<TOther, TResult> (Func<T, Maybe<TOther>> otherMaybeSelector, Func<T, TOther, TResult> resultSelector)
     {
       if (!_hasValue)
         return Maybe<TResult>.Nothing;
@@ -283,7 +283,7 @@ namespace Remotion.FunctionalProgramming
 
       return Maybe.ForValue(resultSelector(_value, otherMaybe._value));
     }
-   
+
 
     /// <summary>
     /// Selects a nullable value from this instance. If this instance does not have a value, the selected value is <see cref="Nothing"/>.

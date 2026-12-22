@@ -54,7 +54,7 @@ namespace System.Linq.Expressions.Compiler {
 #else
 
             // mark the assembly transparent so that it works in partial trust:
-            var attributes = new[] { 
+            var attributes = new[] {
                 new CustomAttributeBuilder(typeof(SecurityTransparentAttribute).GetConstructor(Type.EmptyTypes), new object[0])
             };
 

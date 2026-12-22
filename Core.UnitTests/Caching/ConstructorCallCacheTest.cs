@@ -14,7 +14,7 @@ namespace Remotion.TypePipe.UnitTests.Caching
 {
   [TestFixture]
   public class ConstructorCallCacheTest
-  {   
+  {
     private Mock<ITypeCache> _typeCacheMock;
     private Mock<IConstructorDelegateFactory> _constructorDelegateFactoryMock;
 
@@ -78,6 +78,6 @@ namespace Remotion.TypePipe.UnitTests.Caching
       Assert.That(_constructorCalls[key], Is.SameAs(_generatedCtorCall));
     }
 
-    private class AssembledType {}  
+    private class AssembledType {}
   }
 }

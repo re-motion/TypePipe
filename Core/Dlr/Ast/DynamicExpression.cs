@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.Dlr.Ast {
 #else
 namespace System.Linq.Expressions {
 #endif
-  
+
   /// <summary>
     /// Represents a dynamic operation.
     /// </summary>

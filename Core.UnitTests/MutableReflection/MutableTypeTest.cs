@@ -809,7 +809,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       Assert.That(proxyType.IsAbstract, Is.True);
 
       proxyType.AddExplicitOverride(
-          NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeBase t) => t.AbstractMethod1()), 
+          NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeBase t) => t.AbstractMethod1()),
           c => Expression.Default(c.ReturnType));
       Assert.That(proxyType.IsAbstract, Is.False);
     }

@@ -40,7 +40,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     public void AppendTypeString_SimpleType ()
     {
       _helper.AppendTypeString(_sb, typeof(void));
-      
+
       Assert.That(_sb.ToString(), Is.EqualTo("System.Void"));
     }
 

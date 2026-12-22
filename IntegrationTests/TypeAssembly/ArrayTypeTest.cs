@@ -244,7 +244,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           {
             var overriddenMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType dt) => dt.TransformByteMultiDimensionalArray(null));
             var multiplyMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod(() => DomainType.MultiplyByteMultiDimensionalArray(null, 0));
-            
+
             var mutableMethod = typeContext.ProxyType.GetOrAddOverride(overriddenMethod);
             mutableMethod.SetBody(ctx => Expression.Call(multiplyMethod, ctx.PreviousBody, Expression.Constant(2)));
           });
@@ -304,7 +304,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     {
       public virtual T[] CreateGenericVector<T> () { return null; }
       public virtual T[] CopyGenericListToArray<T> (List<T[]> list) { return null; }
-      
+
       public virtual byte[][] TransformByteVectorVector (byte[][] vector)
       {
         var result = new byte[vector.Length][];

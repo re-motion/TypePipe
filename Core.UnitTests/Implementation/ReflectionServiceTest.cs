@@ -138,7 +138,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
 
       _typeCacheMock.Verify();
       Assert.That(result, Is.SameAs(fakeAdditionalType));
-    }    
+    }
 
     [Test]
     public void InstantiateAssembledType_WithAssembledTypeID ()
@@ -177,7 +177,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
       _typeCacheMock.Verify();
       Assert.That(result, Is.EqualTo("blub"));
     }
-    
+
     [Test]
     public void PrepareAssembledTypeInstance_Initializable ()
     {

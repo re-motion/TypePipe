@@ -94,7 +94,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
       if (_mutableType.BaseType != null)
         _context.TypeBuilder.SetParent(_mutableType.BaseType);
-      
+
       if (_mutableType.MutableTypeInitializer != null)
         _memberEmitter.AddConstructor(_context, _mutableType.MutableTypeInitializer);
 

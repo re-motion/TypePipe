@@ -183,7 +183,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         #region Compiler entry points
-        
+
         /// <summary>
         /// Compiler entry point
         /// </summary>
@@ -195,7 +195,7 @@ namespace System.Linq.Expressions.Compiler {
             AnalyzedTree tree = AnalyzeLambda(ref lambda);
 
             tree.DebugInfoGenerator = debugInfoGenerator;
-            
+
             // 2. Create lambda compiler
             LambdaCompiler c = new LambdaCompiler(tree, lambda);
 
@@ -217,7 +217,7 @@ namespace System.Linq.Expressions.Compiler {
             AnalyzedTree tree = AnalyzeLambda(ref lambda);
 
             tree.DebugInfoGenerator = debugInfoGenerator;
-            
+
             // 2. Create lambda compiler
             LambdaCompiler c = new LambdaCompiler(tree, lambda, method);
 

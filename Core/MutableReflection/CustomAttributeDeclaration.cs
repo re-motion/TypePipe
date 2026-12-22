@@ -74,7 +74,7 @@ namespace Remotion.TypePipe.MutableReflection
     private ICustomAttributeNamedArgument CopyNamedArgument (ICustomAttributeNamedArgument namedArgument)
     {
       var copiedValue = DeepCopyArrays(namedArgument.Value);
-      
+
       if (namedArgument.MemberInfo is PropertyInfo)
         return new NamedArgumentDeclaration(((PropertyInfo) namedArgument.MemberInfo), copiedValue);
       else

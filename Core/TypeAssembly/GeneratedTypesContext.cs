@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.TypeAssembly
 
       _mapping = mutableToGeneratedTypeMapping.ToDictionary(t => (IMutableMember) t.Key, t => (MemberInfo) t.Value);
     }
-    
+
     /// <summary>
     /// Retrieves the generated <see cref="MemberInfo"/> for the specified <see cref="IMutableMember"/>.
     /// </summary>
@@ -74,7 +74,7 @@ namespace Remotion.TypePipe.TypeAssembly
       var generatedMembers = generatedType.GetMembers(c_allDeclared);
       var generatedMembersByNameAndSig = generatedMembers.ToDictionary(m => Tuple.Create(m.Name, MemberSignatureProvider.GetMemberSignature(m)));
 
-      var addedMembers = 
+      var addedMembers =
           new IMutableMember[] { mutableType.MutableTypeInitializer }.Where(m => m != null)
           .Concat(mutableType.AddedNestedTypes.Cast<IMutableMember>())
           .Concat(mutableType.AddedFields.Cast<IMutableMember>())

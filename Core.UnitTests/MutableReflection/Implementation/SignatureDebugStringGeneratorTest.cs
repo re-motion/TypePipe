@@ -136,7 +136,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       {
         i++;
         Dev.Null = dictionary;
-        return ""; 
+        return "";
       }
 
       public void GenericMethod<T1, T2> () {}

@@ -272,7 +272,7 @@ namespace System.Linq.Expressions {
         public static GotoExpression Return (LabelTarget target, Expression value, Type type) {
             return MakeGoto(GotoExpressionKind.Return, target, value, type);
         }
-        
+
         /// <summary>
         /// Creates a <see cref="GotoExpression"/> representing a goto.
         /// </summary>

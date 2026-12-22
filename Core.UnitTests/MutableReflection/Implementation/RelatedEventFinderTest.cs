@@ -96,7 +96,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       public override event EventHandler OverridingEvent { add { Dev.Null = value; } remove { Dev.Null = value; } }
       public virtual event EventHandler ShadowingEvent { add { Dev.Null = value; } remove { Dev.Null = value; } }
-      
+
       internal virtual event EventHandler NonPublicOverridingEvent { add { Dev.Null = value; } remove { Dev.Null = value; } }
     }
 

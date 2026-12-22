@@ -62,7 +62,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       var attributeTypesAndCtorArgs = attributes.Select(d => new { d.Type, Arg = (string) d.ConstructorArguments.Single() }).ToArray();
       var expectedAttributeTypesAndCtorArgs =
-          new[] 
+          new[]
           {
               new { Type = typeof(InheritableNonMultipleAttribute), Arg = "derived" },
               new { Type = typeof(InheritableAllowMultipleAttribute), Arg = "base" },

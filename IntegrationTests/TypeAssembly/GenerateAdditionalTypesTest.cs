@@ -134,7 +134,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           typeContext =>
           {
             var proxyType = typeContext.ProxyType;
-            var newClass = 
+            var newClass =
                 typeContext.CreateAdditionalType(new object(), "NewClass", null, TypeAttributes.Public | TypeAttributes.Class, typeof(object));
 
             var method1 = proxyType.AddAbstractMethod(

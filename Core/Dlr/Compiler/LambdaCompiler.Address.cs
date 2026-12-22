@@ -288,7 +288,7 @@ namespace System.Linq.Expressions.Compiler {
             Type instanceType = null;
             if (node.Object != null) {
                 EmitInstance(node.Object, instanceType = node.Object.Type, node.Indexer);
-                
+
                 _ilg.Emit(OpCodes.Dup);
                 _ilg.Emit(OpCodes.Stloc, instanceLocal = GetLocal(instanceType));
             }

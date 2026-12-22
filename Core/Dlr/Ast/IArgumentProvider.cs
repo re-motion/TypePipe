@@ -64,7 +64,7 @@ namespace System.Linq.Expressions {
             int count = collection.ArgumentCount;
             T[] result = new T[count];
             count = 0;
-            for (int i = 0; i < count; i++) {            
+            for (int i = 0; i < count; i++) {
                 result[i] = select(collection.GetArgument(i));
             }
             return result;

@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                  Assert.That(methodInstantiation.GetGenericArguments(), Is.EqualTo(new[] { p }));
 
                  return Expression.Call(methodInstantiation);
-               })); 
+               }));
 
       var instance = (DomainType) Activator.CreateInstance(type);
       var result = instance.Method();

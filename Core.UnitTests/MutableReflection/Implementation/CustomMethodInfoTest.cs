@@ -222,7 +222,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
     public class DomainType<T>
     {
-      public void Method (T arg) { } 
+      public void Method (T arg) { }
     }
   }
 }

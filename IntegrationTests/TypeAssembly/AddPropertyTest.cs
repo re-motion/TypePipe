@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 "Property",
                 typeof(string),
                 ParameterDeclaration.None,
-                MethodAttributes.Public, 
+                MethodAttributes.Public,
                 getBodyProvider: ctx => Expression.Field(ctx.This, field),
                 setBodyProvider: ctx => Expression.Assign(Expression.Field(ctx.This, field), ctx.Parameters[0]));
           });

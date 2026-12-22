@@ -119,10 +119,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       public override string OverridingProperty { get; set; }
       public virtual string ShadowingProperty { get; set; }
-      
+
       internal virtual string NonPublicOverridingProperty { get; set; }
       public virtual string OnlySetterOverridingProperty { set { Dev.Null = value; } }
-      internal virtual string OnlyNonPublicSetterOverridingProperty { set { Dev.Null = value; } } 
+      internal virtual string OnlyNonPublicSetterOverridingProperty { set { Dev.Null = value; } }
     }
 
     public class DomainType : BaseType

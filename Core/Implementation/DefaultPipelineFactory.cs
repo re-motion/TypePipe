@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.Implementation
       public ReflectionEmitCodeGeneratorDecoratorWithGeneratedCodeFlusherSemantics (ReflectionEmitCodeGenerator reflectionEmitCodeGenerator)
       {
         ArgumentUtility.CheckNotNull(nameof(reflectionEmitCodeGenerator), reflectionEmitCodeGenerator);
-        
+
         _reflectionEmitCodeGenerator = reflectionEmitCodeGenerator;
       }
 
@@ -150,7 +150,7 @@ namespace Remotion.TypePipe.Implementation
           settings.KeyFilePath,
           settings.AssemblyDirectory,
           settings.AssemblyNamePattern);
-      
+
       var mutableTypeBatchCodeGenerator = NewMutableTypeBatchCodeGenerator(reflectionEmitCodeGenerator);
 
       return new AssemblyContext(mutableTypeBatchCodeGenerator, reflectionEmitCodeGenerator);

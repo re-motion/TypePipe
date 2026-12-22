@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainTypeWithWeirdCtor>((MutableType p) => { });
 
       Assert.That(GetCtorSignatures(type), Is.EquivalentTo(new[] { ".ctor(Int32 ByRef, System.String ByRef)" }));
-      
+
       var ctor = type.GetConstructors().Single();
       var parameters = new object[] { null, "in" };
       var instance = ctor.Invoke(parameters);

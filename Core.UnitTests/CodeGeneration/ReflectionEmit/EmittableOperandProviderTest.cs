@@ -127,7 +127,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       Assert.That(_provider.GetEmittableConstructor(ctor), Is.SameAs(ctor));
       Assert.That(_provider.GetEmittableMethod(method), Is.SameAs(method));
     }
-    
+
     [Test]
     public void GetEmittableXXX_NoMapping ()
     {
@@ -163,7 +163,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var emittableGenericArgument = result.GetGenericArguments().Single().GetGenericArguments().Single();
       Assert.That(emittableGenericArgument, Is.SameAs(_emittableType));
     }
-    
+
     [Test]
     public void GetEmittableType_DelegateTypePlaceholder ()
     {

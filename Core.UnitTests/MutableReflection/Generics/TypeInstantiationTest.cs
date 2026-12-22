@@ -310,7 +310,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
       var genericRuntimeType = typeof(RecursiveGenericType<int>);
       var genericBaseRuntimeType = typeof(BaseType<RecursiveGenericType<int>>);
       Assert.That(genericRuntimeType, Is.SameAs(genericBaseRuntimeType.GetGenericArguments().Single()), "Assert original reflection behavior.");
-      
+
       var genericTypeDefinition = typeof(RecursiveGenericType<>);
       var typeArguments = new Type[] { _customType };
       var info = new TypeInstantiationInfo(genericTypeDefinition, typeArguments);

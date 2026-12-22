@@ -51,7 +51,7 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
 
     public virtual bool Equals (EventSignature other)
     {
-      return !ReferenceEquals(other, null) 
+      return !ReferenceEquals(other, null)
           && EventHandlerType == other.EventHandlerType;
     }
 

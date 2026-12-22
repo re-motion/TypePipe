@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           {
             var shadowedMethod = typeof(DomainType).GetMethod("OverridableMethod");
             var mutableMethodInfo = AddEquivalentMethod(
-                proxyType, 
+                proxyType,
                 shadowedMethod,
                 MethodAttributes.Public,
                 ctx =>

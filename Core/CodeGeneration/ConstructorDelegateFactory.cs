@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.CodeGeneration
     public ConstructorDelegateFactory (IConstructorFinder constructorFinder)
     {
       ArgumentUtility.CheckNotNull(nameof(constructorFinder), constructorFinder);
-      
+
       _constructorFinder = constructorFinder;
     }
 

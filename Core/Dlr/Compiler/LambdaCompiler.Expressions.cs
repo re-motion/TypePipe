@@ -730,7 +730,7 @@ namespace System.Linq.Expressions.Compiler {
 
         private void EmitGenericParameterInstance (Expression instance, Type type, MemberInfo member) {
             Debug.Assert(member != null, "A generic parameter instance is only emitted to access a field or method on the generic parameter.");
-          
+
             if (member is FieldInfo) {
                 // We need the instance otherwise ldfld/stfld is not verifiable.
                 EmitExpression(instance);

@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         private const int EmptyHashCode = 6551;                     // hash code of the empty ExpandoClass.
 
         internal static ExpandoClass Empty = new ExpandoClass();    // The empty Expando class - all Expando objects start off w/ this class.
-        
+
         /// <summary>
         /// Constructs the empty ExpandoClass.  This is the class used when an
         /// empty Expando object is initially constructed.

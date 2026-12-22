@@ -293,7 +293,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                         "TryGetMember",
                         new GetBinderAdapter(binder),
                         NoArgs,
-                        fallback(null), 
+                        fallback(null),
                         (e) => binder.FallbackInvoke(e, args, null)
                     ),
                     null
@@ -448,7 +448,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 DynamicMetaObject fallbackResult = fallback(null);
 
                 var callDynamic = BuildCallMethodWithResult(methodName, binder, args, fallbackResult, fallbackInvoke);
-                
+
                 //
                 // Now, call fallback again using our new MO as the error
                 // When we do this, one of two things can happen:

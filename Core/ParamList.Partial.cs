@@ -30,11 +30,11 @@ namespace Remotion.TypePipe
     /// <summary>
     /// Represents an empty parameter list. This is equivalent to calling the <see cref="Create()"/> overload without parameters.
     /// </summary>
-    public static ParamList Empty 
-    { 
+    public static ParamList Empty
+    {
       // Must be a property rather than a static field 
       // stupid exception messages!
-      get { return _empty; } 
+      get { return _empty; }
     }
 
     /// <summary>

@@ -116,7 +116,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
           () => ExpressionTypeUtility.EnsureCorrectType(expression, expectedType),
           Throws.InvalidOperationException
               .With.Message.EqualTo(
-                  "Type 'System.String' cannot be implicitly converted to type 'System.Collections.Generic.List`1[System.Int32]'. " 
+                  "Type 'System.String' cannot be implicitly converted to type 'System.Collections.Generic.List`1[System.Int32]'. "
                   + "Use Expression.Convert or Expression.ConvertChecked to make the conversion explicit."));
     }
 
@@ -129,7 +129,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
           () => ExpressionTypeUtility.EnsureCorrectType(expression, expectedType),
           Throws.InvalidOperationException
               .With.Message.EqualTo(
-                  "Type 'System.Object' cannot be implicitly converted to type 'System.String'. " 
+                  "Type 'System.Object' cannot be implicitly converted to type 'System.String'. "
                   + "Use Expression.Convert or Expression.ConvertChecked to make the conversion explicit."));
     }
 
@@ -142,7 +142,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
           () => ExpressionTypeUtility.EnsureCorrectType(expression, expectedType),
           Throws.InvalidOperationException
               .With.Message.EqualTo(
-                  "Type 'System.Int64' cannot be implicitly converted to type 'System.Int32'. " 
+                  "Type 'System.Int64' cannot be implicitly converted to type 'System.Int32'. "
                   + "Use Expression.Convert or Expression.ConvertChecked to make the conversion explicit."));
     }
 

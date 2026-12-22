@@ -84,7 +84,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       Assert.That(paramExpressions, Has.Count.EqualTo(2));
       Assert.That(paramExpressions[0], Has.Property("Name").EqualTo(parameters[0].Name).And.Property("Type").SameAs(parameters[0].Type));
       Assert.That(paramExpressions[1], Has.Property("Name").EqualTo(parameters[1].Name).And.Property("Type").SameAs(parameters[1].Type));
-      
+
       Assert.That(method.BaseMethod, Is.SameAs(baseMethod));
       Assert.That(method.Body, Is.SameAs(body));
     }
@@ -324,7 +324,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       var oldBody = method.Body;
       var newBody = ExpressionTreeObjectMother.GetSomeExpression(method.ReturnType);
-      
+
       method.SetBody(ctx => newBody);
 
       Assert.That(actualArgs, Is.Not.Null);

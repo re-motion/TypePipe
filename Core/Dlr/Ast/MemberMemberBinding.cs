@@ -66,7 +66,7 @@ namespace System.Linq.Expressions {
             return Expression.MemberBind(Member, bindings);
         }
     }
-    
+
 
     public partial class Expression {
         /// <summary>
@@ -80,7 +80,7 @@ namespace System.Linq.Expressions {
             ContractUtils.RequiresNotNull(bindings, "bindings");
             return MemberBind(member, (IEnumerable<MemberBinding>)bindings);
         }
-        
+
         /// <summary>
         /// Creates a <see cref="MemberMemberBinding"/> that represents the recursive initialization of members of a field or property. 
         /// </summary>
@@ -142,7 +142,7 @@ namespace System.Linq.Expressions {
                 memberType = fi.FieldType;
             }
         }
-        
+
         private static void ValidateMemberInitArgs (Type type, ReadOnlyCollection<MemberBinding> bindings) {
             for (int i = 0, n = bindings.Count; i < n; i++) {
                 MemberBinding b = bindings[i];

@@ -406,7 +406,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
                     Expression.Call(
                         typeof(CallSiteOps),
                         "CreateMatchmaker",
-                        typeArgs, 
+                        typeArgs,
                         @this
                     )
                 )

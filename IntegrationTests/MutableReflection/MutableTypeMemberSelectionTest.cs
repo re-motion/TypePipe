@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     private MethodInfo _publicMethodWithOverloadInt;
     private PropertyInfo _publicProperty;
     private PropertyInfo _publicPropertyWithIndexParameter;
-    
+
 
     [SetUp]
     public void SetUp ()

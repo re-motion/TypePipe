@@ -64,8 +64,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var existingField = typeof(OriginalType).GetField("OriginalField", nonPublicInstanceFlags);
       Assert.That(existingField, Is.Not.Null);
 
-      var type = AssembleType<DerivedType>(proxyType => 
-      { 
+      var type = AssembleType<DerivedType>(proxyType =>
+      {
         var addedField = proxyType.AddField(existingField.Name, FieldAttributes.Family, existingField.FieldType);
 
         Assert.That(

@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
   public class MemberSelectorTest
   {
     private Mock<IBindingFlagsEvaluator> _bindingFlagsEvaluatorMock;
-    
+
     private MemberSelector _selector;
 
     private Type _someDeclaringType;

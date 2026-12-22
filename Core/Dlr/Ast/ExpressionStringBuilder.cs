@@ -583,7 +583,7 @@ namespace System.Linq.Expressions {
                     Out(", ");
                 }
                 if (members != null) {
-                    string name = members[i].Name;                    
+                    string name = members[i].Name;
 #if SILVERLIGHT
                     // Members can be the get/set methods rather than the fields/properties
                     PropertyInfo pi = null;

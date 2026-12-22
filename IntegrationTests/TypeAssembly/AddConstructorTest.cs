@@ -31,8 +31,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     {
       var type = AssembleType<DomainType>(
           proxyType => proxyType.AddConstructor(
-              MethodAttributes.Public, 
-              new[] { new ParameterDeclaration(typeof(int), "i") }, 
+              MethodAttributes.Public,
+              new[] { new ParameterDeclaration(typeof(int), "i") },
               context => Expression.Block(
                   context.CallThisConstructor(Expression.Call(context.Parameters[0], "ToString", Type.EmptyTypes)),
                   Expression.Assign(Expression.Field(context.This, "_addedConstructorInitializedValue"), Expression.Constant("hello")))));

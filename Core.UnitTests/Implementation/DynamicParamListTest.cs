@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
           new[]
           {
               typeof(int), typeof(string), typeof(double), typeof(bool), typeof(bool),
-              typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool), 
+              typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool),
               typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool),
               typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(byte)
           },

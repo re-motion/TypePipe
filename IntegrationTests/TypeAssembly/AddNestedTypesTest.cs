@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     public void AddSimpleType ()
     {
       var type = AssembleType<DomainType>(p => p.AddNestedType("NestedType", TypeAttributes.NestedPublic, typeof(BaseType)));
-    
+
       var addedNestedType = type.GetNestedTypes().Single();
       Assert.That(addedNestedType.Name, Is.EqualTo("NestedType"));
       Assert.That(addedNestedType.FullName, Is.EqualTo("Remotion.TypePipe.IntegrationTests.TypeAssembly.DomainType_AssembledTypeProxy_1+NestedType"));

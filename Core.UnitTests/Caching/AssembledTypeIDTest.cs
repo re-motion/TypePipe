@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.UnitTests.Caching
           () => Dev.Null = _id1.Equals(null),
           Throws.InstanceOf<NotSupportedException>());
     }
-    
+
     [Test]
     public new void GetHashCode ()
     {

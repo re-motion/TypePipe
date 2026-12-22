@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       _typeBuilder.AddInterfaceImplementation(emittableInterfaceType);
     }
 
-    [CLSCompliant (false)]    
+    [CLSCompliant (false)]
     public ITypeBuilder DefineNestedType (string name, TypeAttributes attributes)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
@@ -89,7 +89,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       return new FieldBuilderDecorator(fieldBuilder, EmittableOperandProvider);
     }
 
-    [CLSCompliant (false)]    
+    [CLSCompliant (false)]
     public IConstructorBuilder DefineConstructor (MethodAttributes attributes, CallingConventions callingConvention, Type[] parameterTypes)
     {
       ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);

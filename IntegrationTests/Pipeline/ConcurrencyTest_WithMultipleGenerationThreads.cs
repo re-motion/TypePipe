@@ -78,7 +78,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       base.TearDown();
     }
-    
+
     [Test]
     public void CodeGenerationIsParallelInSeparateAssemblies_WithDegreeOfParallelismNotExceeded_CodeGenerationDoesNotBlock ()
     {

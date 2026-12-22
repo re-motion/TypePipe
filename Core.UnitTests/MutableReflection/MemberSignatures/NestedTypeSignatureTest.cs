@@ -85,6 +85,6 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
 
     public class NestedType {}
     public class NestedType<T> {}
-    
+
   }
 }

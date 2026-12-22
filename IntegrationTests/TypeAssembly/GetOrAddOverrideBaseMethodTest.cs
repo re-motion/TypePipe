@@ -178,14 +178,14 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
             mutableShadowingMethod.SetBody(
                 ctx => ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" made mutable implicitly")));
-            
+
           });
 
       var explicitOverride = GetDeclaredExplicitOverrideMethod(type, shadowedMethod);
       var implicitOverride = GetDeclaredMethod(type, shadowedMethod.Name);
 
       var instance = (DomainType) Activator.CreateInstance(type);
-      
+
       var explicitOverrideResult = explicitOverride.Invoke(instance, null);
       Assert.That(explicitOverrideResult, Is.EqualTo("BaseBase (shadowed) made mutable explicitly"));
 

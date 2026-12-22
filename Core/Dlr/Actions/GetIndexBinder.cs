@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
 
             return target.BindGetIndex(this, args);
         }
-        
+
         // this is a standard DynamicMetaObjectBinder
         internal override sealed bool IsStandardBinder {
             get {

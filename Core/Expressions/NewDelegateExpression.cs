@@ -43,7 +43,7 @@ namespace Remotion.TypePipe.Expressions
 
       if (!method.IsStatic && target == null)
         throw new ArgumentException("Instance method requires target.", nameof(target));
-      
+
       if (method.IsStatic && target != null)
         throw new ArgumentException("Static method must not have target.", nameof(target));
 
@@ -81,7 +81,7 @@ namespace Remotion.TypePipe.Expressions
       var newTarget = visitor.Visit(_target);
       if (newTarget == _target)
         return this;
-      
+
       return new NewDelegateExpression(Type, newTarget, _method);
     }
   }

@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             // no idea why this warning is here
             [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1823:AvoidUnusedPrivateFields")]
             private readonly ICollection<T> _collection;
-            
+
             internal ReadOnlyWrapper (ICollection<T> collection) {
                 _collection = collection;
             }

@@ -52,7 +52,7 @@ namespace System.Linq.Expressions.Compiler {
                 _ilg.Emit(OpCodes.Stsfld, fb);
                 _ilg.MarkLabel(l);
                 _ilg.Emit(OpCodes.Ldsfld, fb);
-            } else { 
+            } else {
                 _ilg.EmitArray(array);
             }
         }

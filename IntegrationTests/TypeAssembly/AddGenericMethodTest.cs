@@ -185,7 +185,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 // TODO 5480: Remove conversion and inline.
                 var newInstance = Expression.New(ctx.GenericParameters[0]);
                 var castedInstance = Expression.Convert(newInstance, typeof(BaseType));
-                return Expression.Call(castedInstance, "BaseMethod", Type.EmptyTypes); 
+                return Expression.Call(castedInstance, "BaseMethod", Type.EmptyTypes);
               }));
 
       var genericMethod = type.GetMethod("GenericMethod");

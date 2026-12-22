@@ -64,7 +64,7 @@ namespace System.Linq.Expressions {
             } else {
                 PropertyInfo pi = (PropertyInfo)member;
                 return new PropertyExpression(expression, pi);
-            }            
+            }
         }
 
         /// <summary>

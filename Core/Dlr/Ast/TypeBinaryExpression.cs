@@ -143,7 +143,7 @@ namespace System.Linq.Expressions {
             return Expression.AndAlso(
                 Expression.ReferenceNotEqual(value, Expression.Constant(null)),
                 Expression.ReferenceEqual(
-                    getType, 
+                    getType,
                     Expression.Constant(_typeOperand.GetNonNullableType(), typeof(Type))
                 )
             );

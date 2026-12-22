@@ -111,7 +111,7 @@ namespace Remotion.Utilities
     public int GetHashCode (T memberInfo)
     {
       ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo);
- 
+
       // DeclaringType can return null, even if ReSharper thinks otherwise.
       // ReSharper disable ConditionIsAlwaysTrueOrFalse
       if (memberInfo.DeclaringType != null && memberInfo.DeclaringType.IsArray)

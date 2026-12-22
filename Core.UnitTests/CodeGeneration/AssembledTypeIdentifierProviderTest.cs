@@ -129,7 +129,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
       var expectedIdPartExpression = Expression.Constant(null);
       CheckTypeIDInitialization(proxyType, typeID.RequestedType, expectedIdPartExpression);
     }
-    
+
     [Test]
     public void ExtractTypeID ()
     {
