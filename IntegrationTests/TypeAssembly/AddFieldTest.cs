@@ -99,7 +99,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var customAttributes = field.GetCustomAttributes(false);
       Assert.That(customAttributes, Has.Length.EqualTo(1));
 
-      var customAttribute = (AddedAttribute) customAttributes.Single();
+      var customAttribute = (AddedAttribute)customAttributes.Single();
       Assert.That(customAttribute.CtorArg, Is.EqualTo("ctorArg"));
       Assert.That(customAttribute.NamedPropertyArg, Is.EqualTo(7));
       Assert.That(customAttribute.NamedFieldArg, Is.EqualTo(new[] { MyEnum.Other, MyEnum.Default }));

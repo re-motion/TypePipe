@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes

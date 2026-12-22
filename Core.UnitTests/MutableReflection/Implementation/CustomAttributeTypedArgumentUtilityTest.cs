@@ -69,7 +69,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var result = CustomAttributeTypedArgumentUtility.Unwrap(typedArgument);
 
       Assert.That(result, Is.TypeOf<object[]>());
-      var array = ((object[]) result);
+      var array = ((object[])result);
       Assert.That(array[2], Is.TypeOf<MyEnum[]>());
       Assert.That(array[4], Is.TypeOf<int[]>());
       Assert.That(array, Is.EqualTo(new object[] { "s", 7, new[] { MyEnum.B, MyEnum.A }, typeof(int), new[] { 4, 5 } }));

@@ -47,7 +47,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var result = _provider.GetExpression(id: null);
 
       Assert.That(result, Is.TypeOf<ConstantExpression>());
-      var constantExpression = (ConstantExpression) result;
+      var constantExpression = (ConstantExpression)result;
       Assert.That(constantExpression.Type, Is.SameAs(typeof(object)));
       Assert.That(constantExpression.Value, Is.Null);
     }

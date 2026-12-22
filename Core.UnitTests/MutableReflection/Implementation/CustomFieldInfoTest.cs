@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _declaringType = CustomTypeObjectMother.Create();
       _name = "abc";
       _type = ReflectionObjectMother.GetSomeType();
-      _attributes = (FieldAttributes) 7;
+      _attributes = (FieldAttributes)7;
 
       _field = new TestableCustomFieldInfo(_declaringType, _name, _type, _attributes);
     }

@@ -63,7 +63,7 @@ namespace Remotion.TypePipe.Implementation
         var message = string.Format(
             "Type '{0}' does not contain a constructor with the following signature: ({1}).",
             requestedType.FullName,
-            String.Join((string) ", ", (IEnumerable<string>) parameterTypes.Select(pt => pt.Name)));
+            String.Join((string)", ", (IEnumerable<string>)parameterTypes.Select(pt => pt.Name)));
         throw new MissingMethodException(message);
       }
 

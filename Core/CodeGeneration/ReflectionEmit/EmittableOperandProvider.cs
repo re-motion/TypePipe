@@ -126,7 +126,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       if (emittable != null)
         return emittable;
 
-      return GetEmittableMemberInstantiation((FieldOnTypeInstantiation) field, fi => fi.FieldOnGenericType, TypeBuilder.GetField);
+      return GetEmittableMemberInstantiation((FieldOnTypeInstantiation)field, fi => fi.FieldOnGenericType, TypeBuilder.GetField);
     }
 
     public ConstructorInfo GetEmittableConstructor (ConstructorInfo constructor)
@@ -137,7 +137,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       if (emittable != null)
         return emittable;
 
-      return GetEmittableMemberInstantiation((ConstructorOnTypeInstantiation) constructor, ci => ci.ConstructorOnGenericType, TypeBuilder.GetConstructor);
+      return GetEmittableMemberInstantiation((ConstructorOnTypeInstantiation)constructor, ci => ci.ConstructorOnGenericType, TypeBuilder.GetConstructor);
     }
 
     public MethodInfo GetEmittableMethod (MethodInfo method)
@@ -152,7 +152,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
       if (methodInstantiation != null)
         return GetEmittableMethodInstantiation(methodInstantiation);
       else
-        return GetEmittableMemberInstantiation((MethodOnTypeInstantiation) method, mi => mi.MethodOnGenericType, TypeBuilder.GetMethod);
+        return GetEmittableMemberInstantiation((MethodOnTypeInstantiation)method, mi => mi.MethodOnGenericType, TypeBuilder.GetMethod);
     }
 
     private static void AddMapping<TMutable, T> (Dictionary<TMutable, T> mapping, TMutable key, T value)
@@ -213,7 +213,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
         where T : MemberInfo
         where TInstantiation : T
     {
-      var emittableDeclaringType = GetEmittableTypeInstantiation((TypeInstantiation) memberInstantiation.DeclaringType);
+      var emittableDeclaringType = GetEmittableTypeInstantiation((TypeInstantiation)memberInstantiation.DeclaringType);
       var genericMember = genericMemberProvider(memberInstantiation);
 
       return emittableMemberInstantiationProvider(emittableDeclaringType, genericMember);

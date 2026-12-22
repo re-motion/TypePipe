@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     [Test]
     public void NodeType ()
     {
-      Assert.That(_expressionPartialMock.Object.NodeType, Is.EqualTo((ExpressionType) 1337));
+      Assert.That(_expressionPartialMock.Object.NodeType, Is.EqualTo((ExpressionType)1337));
     }
 
     [Test]

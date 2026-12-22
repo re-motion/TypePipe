@@ -48,7 +48,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 });
           });
 
-      var instance = (IAddedInterface) Activator.CreateInstance(type);
+      var instance = (IAddedInterface)Activator.CreateInstance(type);
 
       Assert.That(instance.AddedMethod(), Is.EqualTo("implemented"));
     }
@@ -88,7 +88,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EquivalentTo(new[] { typeof(object), typeof(IDisposable) }));
       Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
 
-      var instance = (IAddedInterfaceWithGenericMethod) Activator.CreateInstance(type);
+      var instance = (IAddedInterfaceWithGenericMethod)Activator.CreateInstance(type);
       Assert.That(instance.GenericAddedMethod<MemoryStream>(), Is.EqualTo("implemented"));
     }
 
@@ -130,7 +130,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           p => p.GetOrAddImplementation(interfaceMethod)
                 .SetBody(ctx => ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" modified"))));
 
-      var instance = (IDomainInterface) Activator.CreateInstance(type);
+      var instance = (IDomainInterface)Activator.CreateInstance(type);
 
       Assert.That(instance.Method(), Is.EqualTo("DomainType.Method modified"));
     }
@@ -143,7 +143,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           p => p.GetOrAddImplementation(interfaceMethod)
                 .SetBody(ctx => ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" modified"))));
 
-      var instance = (IDomainInterface) Activator.CreateInstance(type);
+      var instance = (IDomainInterface)Activator.CreateInstance(type);
 
       Assert.That(instance.GenericMethod<string>(), Is.EqualTo("DomainType.GenericMethod String modified"));
     }
@@ -163,7 +163,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                      .SetBody(ctx => ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" modified")));
           });
 
-      var instance = (IDomainInterface) Activator.CreateInstance(type);
+      var instance = (IDomainInterface)Activator.CreateInstance(type);
 
       Assert.That(instance.Method(), Is.EqualTo("DomainType.UnrelatedMethod modified"));
     }
@@ -203,7 +203,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                       return ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" implicitly overridden"));
                     }));
 
-      var instance = (IBaseInterface) Activator.CreateInstance(type);
+      var instance = (IBaseInterface)Activator.CreateInstance(type);
 
       Assert.That(instance.BaseMethod(), Is.EqualTo("DomainTypeBase.BaseMethod implicitly overridden"));
     }
@@ -222,7 +222,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                       return ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" implicitly overridden"));
                     }));
 
-      var instance = (IBaseInterface) Activator.CreateInstance(type);
+      var instance = (IBaseInterface)Activator.CreateInstance(type);
 
       Assert.That(instance.GenericBaseMethod<int>(), Is.EqualTo("DomainType.GenericBaseMethod Int32 implicitly overridden"));
     }
@@ -243,7 +243,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 });
           });
 
-      var instance = (IBaseInterface) Activator.CreateInstance(type);
+      var instance = (IBaseInterface)Activator.CreateInstance(type);
 
       Assert.That(instance.ShadowedBaseMethod(), Is.EqualTo("DomainTypeBase.ShadowedBaseMethod explicitly overridden"));
     }

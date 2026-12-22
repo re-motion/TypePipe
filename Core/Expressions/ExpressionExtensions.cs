@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.Expressions
 
       var matchingExpressions = predicate == null
                             ? Collect(expression, expr => expr is T)
-                            : Collect(expression, expr => expr is T && predicate((T) expr));
+                            : Collect(expression, expr => expr is T && predicate((T)expr));
 
       return matchingExpressions.Cast<T>();
     }

@@ -51,8 +51,8 @@ namespace Remotion.TypePipe.UnitTests.Caching.TypeCacheTests
 
       _cache = new TypeCache(_typeAssemblerMock.Object, _assemblyContextPoolMock.Object);
 
-      _assembledTypes = (IDictionary<AssembledTypeID, Lazy<Type>>) PrivateInvoke.GetNonPublicField(_cache, "_assembledTypes");
-      _additionalTypes = (IDictionary<object, Lazy<Type>>) PrivateInvoke.GetNonPublicField(_cache, "_additionalTypes");
+      _assembledTypes = (IDictionary<AssembledTypeID, Lazy<Type>>)PrivateInvoke.GetNonPublicField(_cache, "_assembledTypes");
+      _additionalTypes = (IDictionary<object, Lazy<Type>>)PrivateInvoke.GetNonPublicField(_cache, "_additionalTypes");
     }
 
     [Test]

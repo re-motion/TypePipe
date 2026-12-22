@@ -77,7 +77,7 @@ namespace Remotion.TypePipe.Implementation
     public T Create<T> (ParamList constructorArguments = null, bool allowNonPublicConstructor = false)
         where T : class
     {
-      return (T) Create(typeof(T), constructorArguments, allowNonPublicConstructor);
+      return (T)Create(typeof(T), constructorArguments, allowNonPublicConstructor);
     }
 
     public object Create (Type requestedType, ParamList constructorArguments = null, bool allowNonPublicConstructor = false)

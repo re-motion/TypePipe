@@ -107,7 +107,7 @@ namespace Remotion.FunctionalProgramming
     /// <returns>An enumerable sequence containing all non-<see langword="null" /> values</returns>
     public static IEnumerable<T> EnumerateValues<T> (params Maybe<T>[] maybeValues)
     {
-      return EnumerateValues((IEnumerable<Maybe<T>>) maybeValues);
+      return EnumerateValues((IEnumerable<Maybe<T>>)maybeValues);
     }
   }
 

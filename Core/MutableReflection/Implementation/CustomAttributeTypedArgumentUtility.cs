@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
       if (typedArgument.ArgumentType.IsArray)
       {
-        var wrappedValues = (IList<CustomAttributeTypedArgument>) typedArgument.Value;
+        var wrappedValues = (IList<CustomAttributeTypedArgument>)typedArgument.Value;
         var array = Array.CreateInstance(typedArgument.ArgumentType.GetElementType(), wrappedValues.Count);
         for (int i = 0; i < wrappedValues.Count; i++)
           array.SetValue(Unwrap(wrappedValues[i]), i);

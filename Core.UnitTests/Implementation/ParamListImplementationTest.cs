@@ -56,16 +56,16 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void InvokeFunc ()
     {
       var ret = "ret";
-      Assert.That(_implementation0.InvokeFunc(((Func<object>) (() => ret))), Is.SameAs(ret));
-      Assert.That(_implementation1.InvokeFunc(((Func<int, object>) (i => i + ret))), Is.EqualTo(1 + ret));
-      Assert.That(_implementation3.InvokeFunc(((Func<int, string, double, object>) ((i, s, d) => i + s + d + ret))), Is.EqualTo(1 + "2" + 3.0 + ret));
+      Assert.That(_implementation0.InvokeFunc(((Func<object>)(() => ret))), Is.SameAs(ret));
+      Assert.That(_implementation1.InvokeFunc(((Func<int, object>)(i => i + ret))), Is.EqualTo(1 + ret));
+      Assert.That(_implementation3.InvokeFunc(((Func<int, string, double, object>)((i, s, d) => i + s + d + ret))), Is.EqualTo(1 + "2" + 3.0 + ret));
     }
 
     [Test]
     public void InvokeFunc_WithException ()
     {
       Assert.That(
-          () => _implementation0.InvokeFunc(((Func<object>) (() => { throw new InvalidOperationException("Test"); }))),
+          () => _implementation0.InvokeFunc(((Func<object>)(() => { throw new InvalidOperationException("Test"); }))),
           Throws.InvalidOperationException
               .With.Message.EqualTo("Test"));
     }
@@ -74,7 +74,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void InvokeFunc_InvalidDelegate ()
     {
       Assert.That(
-          () => _implementation0.InvokeFunc(((Func<int>) (() => 5))),
+          () => _implementation0.InvokeFunc(((Func<int>)(() => 5))),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Parameter 'func' has type 'System.Func`1[System.Int32]' when type 'System.Func`1[System.Object]' was expected.", "func"));
@@ -84,13 +84,13 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void InvokeAction ()
     {
       string result = null;
-      _implementation0.InvokeAction(((Action) (delegate { result = "done"; })));
+      _implementation0.InvokeAction(((Action)(delegate { result = "done"; })));
       Assert.That(result, Is.EqualTo("done"));
 
-      _implementation1.InvokeAction(((Action<int>) (delegate (int i) { result = "done" + i; })));
+      _implementation1.InvokeAction(((Action<int>)(delegate (int i) { result = "done" + i; })));
       Assert.That(result, Is.EqualTo("done1"));
 
-      _implementation3.InvokeAction(((Action<int, string, double>) (delegate (int i, string s, double d) { result = "done" + i + s + d; })));
+      _implementation3.InvokeAction(((Action<int, string, double>)(delegate (int i, string s, double d) { result = "done" + i + s + d; })));
       Assert.That(result, Is.EqualTo("done123"));
     }
 
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void InvokeAction_WithException ()
     {
       Assert.That(
-          () => _implementation0.InvokeAction(((Action) (() => { throw new InvalidOperationException("Test"); }))),
+          () => _implementation0.InvokeAction(((Action)(() => { throw new InvalidOperationException("Test"); }))),
           Throws.InvalidOperationException
               .With.Message.EqualTo("Test"));
     }
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void InvokeAction_InvalidDelegate ()
     {
       Assert.That(
-          () => _implementation0.InvokeAction(((Action<int>) (i => { }))),
+          () => _implementation0.InvokeAction(((Action<int>)(i => { }))),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Parameter 'action' has type 'System.Action`1[System.Int32]' when type 'System.Action' was expected.", "action"));

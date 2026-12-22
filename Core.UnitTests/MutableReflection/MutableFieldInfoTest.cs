@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var declaringType = MutableTypeObjectMother.Create();
       var name = "abc";
       var type = ReflectionObjectMother.GetSomeType();
-      var attributes = (FieldAttributes) 7;
+      var attributes = (FieldAttributes)7;
 
       var field = new MutableFieldInfo(declaringType, name, type, attributes);
 

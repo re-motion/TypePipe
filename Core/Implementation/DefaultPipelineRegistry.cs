@@ -80,7 +80,7 @@ namespace Remotion.TypePipe.Implementation
 
       // ReSharper disable once InconsistentlySynchronizedField
       // _pipeline is a Hashtable. Hashtable is threadsafe for multi-readers / single-writer.
-      var pipeline = (IPipeline) _pipelines[participantConfigurationID];
+      var pipeline = (IPipeline)_pipelines[participantConfigurationID];
 
       if (pipeline == null)
         throw new InvalidOperationException($"No pipeline registered for identifier '{participantConfigurationID}'.");

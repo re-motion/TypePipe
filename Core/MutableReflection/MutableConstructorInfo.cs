@@ -54,7 +54,7 @@ namespace Remotion.TypePipe.MutableReflection
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes
@@ -81,7 +81,7 @@ namespace Remotion.TypePipe.MutableReflection
     {
       ArgumentUtility.CheckNotNull(nameof(bodyProvider), bodyProvider);
 
-      var context = new ConstructorBodyModificationContext((MutableType) DeclaringType, IsStatic, ParameterExpressions, _body);
+      var context = new ConstructorBodyModificationContext((MutableType)DeclaringType, IsStatic, ParameterExpressions, _body);
       _body = BodyProviderUtility.GetTypedBody(typeof(void), bodyProvider, context);
     }
 

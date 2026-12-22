@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
 
       var attributes = mutableInfo.GetCustomAttributes(typeof(DomainAttribute), false);
 
-      var attribute = (DomainAttribute) attributes.Single();
+      var attribute = (DomainAttribute)attributes.Single();
       Assert.That(attribute.CtorArg, Is.EqualTo(new object[] { "ctorArg", 7, null, typeof(double), MyEnum.B, new[] { 1, 2 } }));
       Assert.That(attribute.Field, Is.EqualTo("named arg"));
       Assert.That(attribute.Property, Is.EqualTo(new object[] { "named arg", 8, typeof(int), MyEnum.C, new[] { 3, 4 } }));
@@ -205,7 +205,7 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
       mutableInfo.AddCustomAttribute(CreateAttribute<NonInheritableAllowMultipleAttribute>(new object[] { "derived2" }));
 
       var filterType = typeof(AllowMultipleBaseAttribute);
-      var actualAttributes = (AllowMultipleBaseAttribute[]) mutableInfo.GetCustomAttributes(filterType, true);
+      var actualAttributes = (AllowMultipleBaseAttribute[])mutableInfo.GetCustomAttributes(filterType, true);
 
       Assert.That(actualAttributes.Select(a => a.CtorArg), Is.EquivalentTo(new[] { "derived1", "derived2", "base1" }));
     }

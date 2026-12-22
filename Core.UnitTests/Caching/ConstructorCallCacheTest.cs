@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.UnitTests.Caching
       _constructorDelegateFactoryMock = new Mock<IConstructorDelegateFactory>(MockBehavior.Strict);
 
       _constructorCallCache = new ConstructorCallCache(_typeCacheMock.Object, _constructorDelegateFactoryMock.Object);
-      _constructorCalls = (ConcurrentDictionary<ConstructionKey, Delegate>) PrivateInvoke.GetNonPublicField(_constructorCallCache, "_constructorCalls");
+      _constructorCalls = (ConcurrentDictionary<ConstructionKey, Delegate>)PrivateInvoke.GetNonPublicField(_constructorCallCache, "_constructorCalls");
 
       _delegateType = ReflectionObjectMother.GetSomeDelegateType();
       _allowNonPublic = BooleanObjectMother.GetRandomBoolean();

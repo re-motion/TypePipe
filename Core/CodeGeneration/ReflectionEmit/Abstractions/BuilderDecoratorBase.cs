@@ -73,8 +73,8 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       var emittableValue = MakeAttributeArgumentEmittable(customAttributeNamedArgument.Value);
 
       return member is FieldInfo
-                 ? new NamedArgumentDeclaration((FieldInfo) member, emittableValue)
-                 : new NamedArgumentDeclaration((PropertyInfo) member, emittableValue);
+                 ? new NamedArgumentDeclaration((FieldInfo)member, emittableValue)
+                 : new NamedArgumentDeclaration((PropertyInfo)member, emittableValue);
     }
   }
 }

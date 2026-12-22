@@ -43,7 +43,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var position = 7;
       var name = "abc";
       var type = ReflectionObjectMother.GetSomeType();
-      var attributes = (ParameterAttributes) 7;
+      var attributes = (ParameterAttributes)7;
 
       var parameter = new MutableParameterInfo(member, position, name, type, attributes);
 

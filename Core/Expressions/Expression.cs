@@ -71,7 +71,7 @@ namespace Remotion.TypePipe.Dlr.Ast
       ArgumentUtility.CheckNotNull(nameof(expressionsOrEmpty), expressionsOrEmpty);
       var expressions = expressionsOrEmpty.ToList();
 
-      return expressions.Count == 0 ? (Expression) Expression.Empty() : Expression.Block(expressions);
+      return expressions.Count == 0 ? (Expression)Expression.Empty() : Expression.Block(expressions);
     }
   }
 }

@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
     {
       ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return CallBaseConstructor((IEnumerable<Expression>) arguments);
+      return CallBaseConstructor((IEnumerable<Expression>)arguments);
     }
 
     public MethodCallExpression CallBaseConstructor (IEnumerable<Expression> arguments)
@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
     {
       ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return CallThisConstructor(((IEnumerable<Expression>) arguments));
+      return CallThisConstructor(((IEnumerable<Expression>)arguments));
     }
 
     public MethodCallExpression CallThisConstructor (IEnumerable<Expression> arguments)
@@ -80,7 +80,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       if (constructor == null)
       {
         var message = String.Format(
-            "Could not find an instance constructor with signature ({0}) on type '{1}'.", string.Join(", ", (IEnumerable<Type>) argumentTypes), type.Name);
+            "Could not find an instance constructor with signature ({0}) on type '{1}'.", string.Join(", ", (IEnumerable<Type>)argumentTypes), type.Name);
         throw new MissingMemberException(message);
       }
 

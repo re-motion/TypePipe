@@ -46,7 +46,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             proxyType.GetOrAddOverride(method6).SetBody(ctx => Expression.Default(ctx.GenericParameters[0]));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       Assert.That(instance.ReferenceType(), Is.Null);
       Assert.That(instance.Unconstrained<string>(), Is.Null);

@@ -62,15 +62,15 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void HasRightAttributes_AssertThatFieldAttributesHaveSameValuesAsMethodAttributes ()
     {
-      Assert.That((int) FieldAttributes.Public, Is.EqualTo((int) MethodAttributes.Public));
-      Assert.That((int) FieldAttributes.FamORAssem, Is.EqualTo((int) MethodAttributes.FamORAssem));
-      Assert.That((int) FieldAttributes.Family, Is.EqualTo((int) MethodAttributes.Family));
-      Assert.That((int) FieldAttributes.Assembly, Is.EqualTo((int) MethodAttributes.Assembly));
-      Assert.That((int) FieldAttributes.FamANDAssem, Is.EqualTo((int) MethodAttributes.FamANDAssem));
-      Assert.That((int) FieldAttributes.Private, Is.EqualTo((int) MethodAttributes.Private));
-      Assert.That((int) FieldAttributes.PrivateScope, Is.EqualTo((int) MethodAttributes.PrivateScope));
+      Assert.That((int)FieldAttributes.Public, Is.EqualTo((int)MethodAttributes.Public));
+      Assert.That((int)FieldAttributes.FamORAssem, Is.EqualTo((int)MethodAttributes.FamORAssem));
+      Assert.That((int)FieldAttributes.Family, Is.EqualTo((int)MethodAttributes.Family));
+      Assert.That((int)FieldAttributes.Assembly, Is.EqualTo((int)MethodAttributes.Assembly));
+      Assert.That((int)FieldAttributes.FamANDAssem, Is.EqualTo((int)MethodAttributes.FamANDAssem));
+      Assert.That((int)FieldAttributes.Private, Is.EqualTo((int)MethodAttributes.Private));
+      Assert.That((int)FieldAttributes.PrivateScope, Is.EqualTo((int)MethodAttributes.PrivateScope));
 
-      Assert.That((int) FieldAttributes.Static, Is.EqualTo((int) MethodAttributes.Static));
+      Assert.That((int)FieldAttributes.Static, Is.EqualTo((int)MethodAttributes.Static));
     }
 
     [Test]

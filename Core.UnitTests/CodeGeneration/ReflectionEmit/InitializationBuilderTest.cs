@@ -53,8 +53,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
 
       var result = _builder.CreateInitializationMembers(_mutableType);
 
-      var counter = (MutableFieldInfo) result.Item1;
-      var initMethod = (MutableMethodInfo) result.Item2;
+      var counter = (MutableFieldInfo)result.Item1;
+      var initMethod = (MutableMethodInfo)result.Item2;
 
       // Interface added.
       Assert.That(_mutableType.AddedInterfaces, Is.EqualTo(new[] { typeof(IInitializableObject) }));

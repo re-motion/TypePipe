@@ -48,7 +48,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void Initialization ()
     {
       var name = "parameter";
-      var attributes = (GenericParameterAttributes) 7;
+      var attributes = (GenericParameterAttributes)7;
       Func<GenericParameterContext, IEnumerable<Type>> constraintProvider = ctx => null;
 
       var declaration = new GenericParameterDeclaration(name, attributes, constraintProvider);

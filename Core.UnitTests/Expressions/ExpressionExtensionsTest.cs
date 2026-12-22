@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
       var nonDistinct = expr3;
       var tree = Expression.Block(expr1, expr2, expr3, nonDistinct);
 
-      var result = tree.Collect(exp => exp is ConstantExpression && ((ConstantExpression) exp).Value.ToString().Contains("a"));
+      var result = tree.Collect(exp => exp is ConstantExpression && ((ConstantExpression)exp).Value.ToString().Contains("a"));
 
       Assert.That(result, Is.EquivalentTo(new[] { expr1, expr3 }));
     }

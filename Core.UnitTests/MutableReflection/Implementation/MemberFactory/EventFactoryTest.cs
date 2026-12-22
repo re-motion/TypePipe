@@ -54,7 +54,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateEvent_Providers ()
     {
       var name = "Event";
-      var accessorAttributes = (MethodAttributes) 7;
+      var accessorAttributes = (MethodAttributes)7;
       var handlerType = typeof(SomeDelegate);
       var handlerReturnType = typeof(string);
       Func<MethodBodyCreationContext, Expression> addBodyProvider = ctx => null;
@@ -243,7 +243,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateEvent_Accessors ()
     {
       var name = "Event";
-      var attributes = (EventAttributes) 7;
+      var attributes = (EventAttributes)7;
       var argumentType = ReflectionObjectMother.GetSomeType();
       var returnType = ReflectionObjectMother.GetSomeOtherType();
       var addRemoveParameters = new[] { new ParameterDeclaration(typeof(Func<,>).MakeGenericType(argumentType, returnType), "handler") };

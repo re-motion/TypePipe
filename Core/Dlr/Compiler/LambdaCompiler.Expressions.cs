@@ -788,7 +788,7 @@ namespace System.Linq.Expressions.Compiler {
 
         private void EmitPrimitiveTypePipeExpression (Expression expr, CompilationFlags flags)
         {
-          var typePipeExpression = (Remotion.TypePipe.Expressions.IPrimitiveTypePipeExpression) expr;
+          var typePipeExpression = (Remotion.TypePipe.Expressions.IPrimitiveTypePipeExpression)expr;
           var visitor = new CodeGenerationExpressionEmitter(
               _ilg, childExpression => EmitExpression(childExpression, flags));
 

@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         Type declaringType = null,
         string name = "CustomType",
         string @namespace = null,
-        TypeAttributes attributes = (TypeAttributes) 7,
+        TypeAttributes attributes = (TypeAttributes)7,
         IEnumerable<ICustomAttributeData> customAttributeDatas = null,
         IEnumerable<Type> nestedTypes = null,
         IEnumerable<Type> interfaces = null,

@@ -100,7 +100,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(singleParameter.Name, Is.EqualTo("parameterName"));
       Assert.That(singleParameter.Attributes, Is.EqualTo(ParameterAttributes.None));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var arguments = new object[] { "test string" };
       addedMethod.Invoke(instance, arguments);
 

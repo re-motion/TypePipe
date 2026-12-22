@@ -61,8 +61,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
 
     private static bool IsSet<T> (T actual, T expected)
     {
-      var f1 = (int) (object) actual;
-      var f2 = (int) (object) expected;
+      var f1 = (int)(object)actual;
+      var f2 = (int)(object)expected;
 
       return (f1 & f2) == f2;
     }

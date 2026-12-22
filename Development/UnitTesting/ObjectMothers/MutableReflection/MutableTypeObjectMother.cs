@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     private static void CopyConstructors (Type baseType, MutableType proxyType)
     {
       var proxyTypeModelFactory = new MutableTypeFactory();
-      var result = (IEnumerable<Expression>) PrivateInvoke.InvokeNonPublicMethod(proxyTypeModelFactory, "CopyConstructors", baseType, proxyType);
+      var result = (IEnumerable<Expression>)PrivateInvoke.InvokeNonPublicMethod(proxyTypeModelFactory, "CopyConstructors", baseType, proxyType);
       // ReSharper disable ReturnValueOfPureMethodIsNotUsed
       result.ToArray();
       // ReSharper restore ReturnValueOfPureMethodIsNotUsed

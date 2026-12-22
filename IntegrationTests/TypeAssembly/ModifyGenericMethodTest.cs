@@ -65,7 +65,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
 
       var method = type.GetMethod("GenericMethod").MakeGenericMethod(typeof(int), typeof(string));
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       var dict = new Dictionary<int, string> { { 7, "seven" } };
       var result1 = method.Invoke(instance, new object[] { dict, 7 });

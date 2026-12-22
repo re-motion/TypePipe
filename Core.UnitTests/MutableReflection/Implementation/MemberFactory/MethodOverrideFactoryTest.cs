@@ -212,7 +212,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var baseMethod = baseDefinition;
 
       _relatedMethodFinderMock
-          .Setup(mock => mock.GetOverride(baseDefinition, _mutableType.AddedMethods)).Returns((MutableMethodInfo) null).Verifiable();
+          .Setup(mock => mock.GetOverride(baseDefinition, _mutableType.AddedMethods)).Returns((MutableMethodInfo)null).Verifiable();
       _relatedMethodFinderMock
           .Setup(mock => mock.GetMostDerivedOverride(baseDefinition, _mutableType.BaseType)).Returns(baseMethod).Verifiable();
       _relatedMethodFinderMock
@@ -436,7 +436,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       mutableType = mutableType ?? _mutableType;
 
       _relatedMethodFinderMock
-          .Setup(mock => mock.GetOverride(baseDefinition, mutableType.AddedMethods)).Returns((MutableMethodInfo) null).Verifiable();
+          .Setup(mock => mock.GetOverride(baseDefinition, mutableType.AddedMethods)).Returns((MutableMethodInfo)null).Verifiable();
       _relatedMethodFinderMock
           .Setup(mock => mock.GetMostDerivedOverride(baseDefinition, mutableType.BaseType)).Returns(baseMethod).Verifiable();
       _relatedMethodFinderMock
@@ -507,9 +507,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   return;
                 var body = bodyProvider(CreateMethodBodyCreationContext(baseMethod));
                 Assert.That(body, Is.InstanceOf<MethodCallExpression>());
-                var methodCallExpression = (MethodCallExpression) body;
+                var methodCallExpression = (MethodCallExpression)body;
                 Assert.That(methodCallExpression.Method, Is.TypeOf<NonVirtualCallMethodInfoAdapter>());
-                var baceCallMethodInfoAdapter = (NonVirtualCallMethodInfoAdapter) methodCallExpression.Method;
+                var baceCallMethodInfoAdapter = (NonVirtualCallMethodInfoAdapter)methodCallExpression.Method;
                 Assert.That(baceCallMethodInfoAdapter.AdaptedMethod, Is.SameAs(baseMethod));
               })
           .Returns(fakeResult)

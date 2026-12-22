@@ -40,7 +40,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                    // TODO 4744: Use Expression.Property (ctx.This, "SettableProperty")
                    Expression.Assign(Expression.Property(ctx.This, typeof(DomainType).GetProperty("SettableProperty")), ctx.Parameters[0]))));
 
-      var instance = (DomainType) Activator.CreateInstance(type, "ab");
+      var instance = (DomainType)Activator.CreateInstance(type, "ab");
 
       Assert.That(instance.ctorArg, Is.EqualTo("ab cd"));
       Assert.That(instance.SettableProperty, Is.EqualTo("ab"));
@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             addedCtor.SetBody(ctx => ctx.CallThisConstructor(Expression.Constant("modified added")));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       Assert.That(instance.ctorArg, Is.EqualTo("modified added"));
     }
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             ctor.SetBody(ctx => ctx.InvokePreviousBodyWithArguments(Expression.Constant("modified existing")));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       Assert.That(instance.ctorArg, Is.EqualTo("modified existing"));
     }
@@ -102,7 +102,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                     Expression.Assign(Expression.Property(ctx.This, typeof(DomainType).GetProperty("SettableProperty")), ctx.Parameters[1])));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type, "ignored", "modified existing");
+      var instance = (DomainType)Activator.CreateInstance(type, "ignored", "modified existing");
 
       Assert.That(instance.ctorArg, Is.EqualTo("added"));
       Assert.That(instance.SettableProperty, Is.EqualTo("modified existing"));

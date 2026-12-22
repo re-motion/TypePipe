@@ -37,7 +37,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SetUp ()
     {
       _declaringType = CustomTypeObjectMother.Create();
-      _attributes = (MethodAttributes) 7 | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
+      _attributes = (MethodAttributes)7 | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
       _parameters = ParameterDeclarationObjectMother.CreateMultiple(2);
 
       _constructor = new ConstructorOnCustomType(_declaringType, _attributes, _parameters);

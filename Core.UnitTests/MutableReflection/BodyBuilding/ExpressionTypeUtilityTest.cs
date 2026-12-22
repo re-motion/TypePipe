@@ -101,7 +101,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
       var result = ExpressionTypeUtility.EnsureCorrectType(expression, expectedType);
 
       Assert.That(result, Is.AssignableTo<BlockExpression>());
-      var blockExpression = (BlockExpression) result;
+      var blockExpression = (BlockExpression)result;
 
       Assert.That(blockExpression.Type, Is.SameAs(expectedType));
       Assert.That(blockExpression.Expressions, Is.EqualTo(new[] { expression }));
@@ -162,7 +162,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
     private void CheckExpressionIsConverted (Expression expectedConvertedExpression, Type expectedType, Expression actualExpression)
     {
       Assert.That(actualExpression.NodeType, Is.EqualTo(ExpressionType.Convert));
-      var unaryExpression = (UnaryExpression) actualExpression;
+      var unaryExpression = (UnaryExpression)actualExpression;
       Assert.That(unaryExpression.Operand, Is.SameAs(expectedConvertedExpression));
       Assert.That(unaryExpression.Type, Is.SameAs(expectedType));
     }

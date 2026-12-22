@@ -82,7 +82,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
           _mutableType,
           typeof(IExistingInterface),
           Tuple.Create(_existingInterfaceMethod1, implicitImplementation1),
-          Tuple.Create(_existingInterfaceMethod2, (MethodInfo) explicitImplementation));
+          Tuple.Create(_existingInterfaceMethod2, (MethodInfo)explicitImplementation));
     }
 
     [Test]
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
           _mutableType,
           typeof(IExistingInterface),
           Tuple.Create(_existingInterfaceMethod1, implicitImplementation1),
-          Tuple.Create(_existingInterfaceMethod2, (MethodInfo) baseImplementationOverride));
+          Tuple.Create(_existingInterfaceMethod2, (MethodInfo)baseImplementationOverride));
     }
 
     [Test]
@@ -130,8 +130,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       CallComputeMappingAndCheckResult(
           _mutableType,
           typeof(IAddedInterface),
-          Tuple.Create(_addedInterfaceMethod1, (MethodInfo) explicitImplementation),
-          Tuple.Create(_addedInterfaceMethod2, (MethodInfo) implicitImplementation2),
+          Tuple.Create(_addedInterfaceMethod1, (MethodInfo)explicitImplementation),
+          Tuple.Create(_addedInterfaceMethod2, (MethodInfo)implicitImplementation2),
           Tuple.Create(_addedInterfaceMethod3, implicitImplementation3));
     }
 
@@ -164,7 +164,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _mutableType.AddInterface(typeof(IDisposable));
       var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDisposable obj) => obj.Dispose());
 
-      CallComputeMappingAndCheckResult(_mutableType, typeof(IDisposable), Tuple.Create(interfaceMethod, (MethodInfo) null));
+      CallComputeMappingAndCheckResult(_mutableType, typeof(IDisposable), Tuple.Create(interfaceMethod, (MethodInfo)null));
     }
 
     [Test]
@@ -188,8 +188,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       CallComputeMappingAndCheckResult(
           _mutableType,
           typeof(IImplementationCandidates),
-          Tuple.Create(interfaceMethod1, (MethodInfo) null),
-          Tuple.Create(interfaceMethod2, (MethodInfo) null));
+          Tuple.Create(interfaceMethod1, (MethodInfo)null),
+          Tuple.Create(interfaceMethod2, (MethodInfo)null));
     }
 
     [Test]

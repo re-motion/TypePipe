@@ -73,72 +73,72 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public static TypeBuilder GetSomeTypeBuilder ()
     {
 #if NETFRAMEWORK
-      return (TypeBuilder) FormatterServices.GetUninitializedObject(c_typeBuilderType.Value);
+      return (TypeBuilder)FormatterServices.GetUninitializedObject(c_typeBuilderType.Value);
 #else
-      return (TypeBuilder) RuntimeHelpers.GetUninitializedObject(c_typeBuilderType.Value);
+      return (TypeBuilder)RuntimeHelpers.GetUninitializedObject(c_typeBuilderType.Value);
 #endif
     }
 
     public static GenericTypeParameterBuilder GetSomeGenericTypeParameterBuilder ()
     {
 #if NETFRAMEWORK
-      return (GenericTypeParameterBuilder) FormatterServices.GetUninitializedObject(typeof(GenericTypeParameterBuilder));
+      return (GenericTypeParameterBuilder)FormatterServices.GetUninitializedObject(typeof(GenericTypeParameterBuilder));
 #else
-      return (GenericTypeParameterBuilder) RuntimeHelpers.GetUninitializedObject(typeof(GenericTypeParameterBuilder));
+      return (GenericTypeParameterBuilder)RuntimeHelpers.GetUninitializedObject(typeof(GenericTypeParameterBuilder));
 #endif
     }
 
     public static FieldBuilder GetSomeFieldBuilder ()
     {
 #if NETFRAMEWORK
-      return (FieldBuilder) FormatterServices.GetUninitializedObject(typeof(FieldBuilder));
+      return (FieldBuilder)FormatterServices.GetUninitializedObject(typeof(FieldBuilder));
 #else
-      return (FieldBuilder) RuntimeHelpers.GetUninitializedObject(typeof(FieldBuilder));
+      return (FieldBuilder)RuntimeHelpers.GetUninitializedObject(typeof(FieldBuilder));
 #endif
     }
 
     public static ConstructorBuilder GetSomeConstructorBuilder ()
     {
 #if NETFRAMEWORK
-      return (ConstructorBuilder) FormatterServices.GetUninitializedObject(typeof(ConstructorBuilder));
+      return (ConstructorBuilder)FormatterServices.GetUninitializedObject(typeof(ConstructorBuilder));
 #else
-      return (ConstructorBuilder) RuntimeHelpers.GetUninitializedObject(typeof(ConstructorBuilder));
+      return (ConstructorBuilder)RuntimeHelpers.GetUninitializedObject(typeof(ConstructorBuilder));
 #endif
     }
 
     public static MethodBuilder GetSomeMethodBuilder ()
     {
 #if NETFRAMEWORK
-      return (MethodBuilder) FormatterServices.GetUninitializedObject(typeof(MethodBuilder));
+      return (MethodBuilder)FormatterServices.GetUninitializedObject(typeof(MethodBuilder));
 #else
-      return (MethodBuilder) RuntimeHelpers.GetUninitializedObject(typeof(MethodBuilder));
+      return (MethodBuilder)RuntimeHelpers.GetUninitializedObject(typeof(MethodBuilder));
 #endif
     }
 
     public static PropertyBuilder GetSomePropertyBuilder ()
     {
 #if NETFRAMEWORK
-      return (PropertyBuilder) FormatterServices.GetUninitializedObject(typeof(PropertyBuilder));
+      return (PropertyBuilder)FormatterServices.GetUninitializedObject(typeof(PropertyBuilder));
 #else
-      return (PropertyBuilder) RuntimeHelpers.GetUninitializedObject(typeof(PropertyBuilder));
+      return (PropertyBuilder)RuntimeHelpers.GetUninitializedObject(typeof(PropertyBuilder));
 #endif
     }
 
     public static EventBuilder GetSomeEventBuilder ()
     {
 #if NETFRAMEWORK
-      return (EventBuilder) FormatterServices.GetUninitializedObject(typeof(EventBuilder));
+      return (EventBuilder)FormatterServices.GetUninitializedObject(typeof(EventBuilder));
 #else
-      return (EventBuilder) RuntimeHelpers.GetUninitializedObject(typeof(EventBuilder));
+      return (EventBuilder)RuntimeHelpers.GetUninitializedObject(typeof(EventBuilder));
 #endif
     }
 
     public static LocalBuilder GetSomeLocalBuilder ()
     {
 #if NETFRAMEWORK
-      return (LocalBuilder) FormatterServices.GetUninitializedObject(c_localBuilderType.Value);
+      return (LocalBuilder)FormatterServices.GetUninitializedObject(c_localBuilderType.Value);
 #else
-      return (LocalBuilder) RuntimeHelpers.GetUninitializedObject(c_localBuilderType.Value);
+      return (LocalBuilder)RuntimeHelpers.GetUninitializedObject(c_localBuilderType.Value);
 #endif
     }
 

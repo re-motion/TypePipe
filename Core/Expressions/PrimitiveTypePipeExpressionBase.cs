@@ -25,7 +25,7 @@ namespace Remotion.TypePipe.Expressions
   /// </summary>
   public abstract class PrimitiveTypePipeExpressionBase : Expression, IPrimitiveTypePipeExpression
   {
-    public const ExpressionType TypePipeExpressionType = (ExpressionType) 1337;
+    public const ExpressionType TypePipeExpressionType = (ExpressionType)1337;
 
     private readonly Type _type;
 

@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.Expressions
       if (expected is Expression)
       {
         Assert.IsInstanceOf<Expression>(actual, GetMessage(expected, actual, "NodeType"));
-        CheckAreEqualExpressionTypes((Expression) expected, (Expression) actual);
+        CheckAreEqualExpressionTypes((Expression)expected, (Expression)actual);
       }
       else
         Assert.AreEqual(expected.GetType(), actual.GetType(), GetMessage(expected, actual, "GetType()"));
@@ -98,8 +98,8 @@ namespace Remotion.TypePipe.Development.UnitTesting.Expressions
       var structurallyComparedTypes = new[] { typeof(MemberBinding), typeof(ElementInit) };
       if (typeof(Expression).IsAssignableFrom(valueType))
       {
-        Expression subNode1 = (Expression) value1;
-        Expression subNode2 = (Expression) value2;
+        Expression subNode1 = (Expression)value1;
+        Expression subNode2 = (Expression)value2;
         CheckAreEqualNodes(subNode1, subNode2);
       }
       else if (structurallyComparedTypes.Any(t => t.IsAssignableFrom(valueType)))
@@ -108,8 +108,8 @@ namespace Remotion.TypePipe.Development.UnitTesting.Expressions
       }
       else if (typeof(IList).IsAssignableFrom(valueType))
       {
-        IList list1 = (IList) value1;
-        IList list2 = (IList) value2;
+        IList list1 = (IList)value1;
+        IList list2 = (IList)value2;
         if (list1 == null || list2 == null)
         {
           Assert.AreEqual(list1, list2, "One of the lists in " + property.Name + " is null.");
@@ -156,8 +156,8 @@ namespace Remotion.TypePipe.Development.UnitTesting.Expressions
       }
       else if (value1 is NonVirtualCallMethodInfoAdapter && value2 is NonVirtualCallMethodInfoAdapter)
       {
-        var adapter1 = (NonVirtualCallMethodInfoAdapter) value1;
-        var adapter2 = (NonVirtualCallMethodInfoAdapter) value2;
+        var adapter1 = (NonVirtualCallMethodInfoAdapter)value1;
+        var adapter2 = (NonVirtualCallMethodInfoAdapter)value2;
         var ctorAdapter1 = adapter1.AdaptedMethod as ConstructorAsMethodInfoAdapter;
         var ctorAdapter2 = adapter2.AdaptedMethod as ConstructorAsMethodInfoAdapter;
 
@@ -171,7 +171,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.Expressions
       {
         Assert.AreEqual(
             true,
-            MemberInfoEqualityComparer<MemberInfo>.Instance.Equals((MemberInfo) value1, (MemberInfo) value2),
+            MemberInfoEqualityComparer<MemberInfo>.Instance.Equals((MemberInfo)value1, (MemberInfo)value2),
             GetMessage(value1, value2, "MemberInfos"));
       }
       else

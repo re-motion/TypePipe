@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.Implementation
       Action castAction;
       try
       {
-        castAction = (Action) action;
+        castAction = (Action)action;
       }
       catch (InvalidCastException)
       {
@@ -66,7 +66,7 @@ namespace Remotion.TypePipe.Implementation
       Func<object> castFunc;
       try
       {
-        castFunc = (Func<object>) func;
+        castFunc = (Func<object>)func;
       }
       catch (InvalidCastException)
       {
@@ -117,7 +117,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1> castAction;
       try
       {
-        castAction = (Action<A1>) action;
+        castAction = (Action<A1>)action;
       }
       catch (InvalidCastException)
       {
@@ -134,7 +134,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, object> castFunc;
       try
       {
-        castFunc = (Func<A1, object>) func;
+        castFunc = (Func<A1, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -187,7 +187,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2> castAction;
       try
       {
-        castAction = (Action<A1, A2>) action;
+        castAction = (Action<A1, A2>)action;
       }
       catch (InvalidCastException)
       {
@@ -204,7 +204,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, object>) func;
+        castFunc = (Func<A1, A2, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -259,7 +259,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3>) action;
+        castAction = (Action<A1, A2, A3>)action;
       }
       catch (InvalidCastException)
       {
@@ -276,7 +276,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, object>) func;
+        castFunc = (Func<A1, A2, A3, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -333,7 +333,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4>) action;
+        castAction = (Action<A1, A2, A3, A4>)action;
       }
       catch (InvalidCastException)
       {
@@ -350,7 +350,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -409,7 +409,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5>) action;
+        castAction = (Action<A1, A2, A3, A4, A5>)action;
       }
       catch (InvalidCastException)
       {
@@ -426,7 +426,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -487,7 +487,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6>)action;
       }
       catch (InvalidCastException)
       {
@@ -504,7 +504,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -567,7 +567,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7>)action;
       }
       catch (InvalidCastException)
       {
@@ -584,7 +584,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -649,7 +649,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8>)action;
       }
       catch (InvalidCastException)
       {
@@ -666,7 +666,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -733,7 +733,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9>)action;
       }
       catch (InvalidCastException)
       {
@@ -750,7 +750,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -819,7 +819,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10>)action;
       }
       catch (InvalidCastException)
       {
@@ -836,7 +836,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -907,7 +907,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11>)action;
       }
       catch (InvalidCastException)
       {
@@ -924,7 +924,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -997,7 +997,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12>)action;
       }
       catch (InvalidCastException)
       {
@@ -1014,7 +1014,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -1089,7 +1089,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13>)action;
       }
       catch (InvalidCastException)
       {
@@ -1106,7 +1106,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -1183,7 +1183,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14>)action;
       }
       catch (InvalidCastException)
       {
@@ -1200,7 +1200,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -1279,7 +1279,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15>)action;
       }
       catch (InvalidCastException)
       {
@@ -1296,7 +1296,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -1377,7 +1377,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16>)action;
       }
       catch (InvalidCastException)
       {
@@ -1394,7 +1394,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -1477,7 +1477,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17>)action;
       }
       catch (InvalidCastException)
       {
@@ -1494,7 +1494,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -1579,7 +1579,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18>)action;
       }
       catch (InvalidCastException)
       {
@@ -1596,7 +1596,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -1683,7 +1683,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19>)action;
       }
       catch (InvalidCastException)
       {
@@ -1700,7 +1700,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, object>)func;
       }
       catch (InvalidCastException)
       {
@@ -1789,7 +1789,7 @@ namespace Remotion.TypePipe.Implementation
       Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20> castAction;
       try
       {
-        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20>) action;
+        castAction = (Action<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20>)action;
       }
       catch (InvalidCastException)
       {
@@ -1806,7 +1806,7 @@ namespace Remotion.TypePipe.Implementation
       Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, object> castFunc;
       try
       {
-        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, object>) func;
+        castFunc = (Func<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, object>)func;
       }
       catch (InvalidCastException)
       {

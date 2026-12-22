@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
       if (obj == null || obj.GetType() != GetType())
         return false;
 
-      var other = (FieldSignature) obj;
+      var other = (FieldSignature)obj;
       return Equals(other);
     }
 

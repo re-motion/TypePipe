@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           proxyType =>
           {
-            var abcdefghi = methodWithManyArguments.GetParameters().Select((p, i) => "" + (char) ('a' + i)).Select(Expression.Constant);
+            var abcdefghi = methodWithManyArguments.GetParameters().Select((p, i) => "" + (char)('a' + i)).Select(Expression.Constant);
             proxyType.AddMethod(
                 "Method",
                 MethodAttributes.Public,
@@ -51,7 +51,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(modifiedMethodBody.MaxStackSize, Is.EqualTo(10));
       // This reference + 9 arguments = 10.
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = method.Invoke(instance, null);
 
       Assert.That(result, Is.EqualTo("abcdefghi"));

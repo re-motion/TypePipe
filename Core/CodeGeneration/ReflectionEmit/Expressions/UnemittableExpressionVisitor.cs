@@ -143,7 +143,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
         var methodCall = expr as MethodCallExpression;
         if (methodCall != null && methodCall.Method is NonVirtualCallMethodInfoAdapter)
         {
-          var method = ((NonVirtualCallMethodInfoAdapter) methodCall.Method).AdaptedMethod;
+          var method = ((NonVirtualCallMethodInfoAdapter)methodCall.Method).AdaptedMethod;
           var trampolineMethod = _methodTrampolineProvider.GetNonVirtualCallTrampoline(_context, method);
           return Expression.Call(thisClosureVariable, trampolineMethod, methodCall.Arguments);
         }
@@ -171,13 +171,13 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Expressions
       var operandProvider = _context.EmittableOperandProvider;
 
       if (value is Type)
-        return operandProvider.GetEmittableType((Type) value);
+        return operandProvider.GetEmittableType((Type)value);
       if (value is FieldInfo)
-        return operandProvider.GetEmittableField((FieldInfo) value);
+        return operandProvider.GetEmittableField((FieldInfo)value);
       if (value is ConstructorInfo)
-        return operandProvider.GetEmittableConstructor((ConstructorInfo) value);
+        return operandProvider.GetEmittableConstructor((ConstructorInfo)value);
       if (value is MethodInfo)
-        return operandProvider.GetEmittableMethod((MethodInfo) value);
+        return operandProvider.GetEmittableMethod((MethodInfo)value);
 
       return value;
     }

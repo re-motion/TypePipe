@@ -51,7 +51,7 @@ namespace Remotion.TypePipe.UnitTests.Caching
 
       _cache = new ConstructorForAssembledTypeCache(_typeAssemblerMock.Object, _constructorDelegateFactoryMock.Object);
 
-      _constructorCalls = (ConcurrentDictionary<ConstructorForAssembledTypeCacheKey, Delegate>) PrivateInvoke.GetNonPublicField(_cache, "_constructorCalls");
+      _constructorCalls = (ConcurrentDictionary<ConstructorForAssembledTypeCacheKey, Delegate>)PrivateInvoke.GetNonPublicField(_cache, "_constructorCalls");
 
       _assembledType = ReflectionObjectMother.GetSomeType();
       _delegateType = ReflectionObjectMother.GetSomeDelegateType();

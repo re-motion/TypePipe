@@ -90,10 +90,10 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     {
       var proxyType = MutableTypeObjectMother.Create(typeof(DomainType));
 
-      Assert.That(_mutableType.Equals((object) _mutableType), Is.True);
-      Assert.That(_mutableType.Equals((object) proxyType), Is.False);
-      Assert.That(_mutableType.Equals((object) typeof(DomainType)), Is.False);
-      Assert.That(typeof(DomainType).Equals((object) _mutableType), Is.False);
+      Assert.That(_mutableType.Equals((object)_mutableType), Is.True);
+      Assert.That(_mutableType.Equals((object)proxyType), Is.False);
+      Assert.That(_mutableType.Equals((object)typeof(DomainType)), Is.False);
+      Assert.That(typeof(DomainType).Equals((object)_mutableType), Is.False);
     }
 
     [Test]

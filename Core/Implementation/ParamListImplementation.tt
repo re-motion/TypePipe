@@ -68,7 +68,7 @@ for (int i = 0; i <= parameterCount; i++)
       Action<#= typeArgumentsForAction #> castAction;
       try
       {
-        castAction = (Action<#= typeArgumentsForAction #>) action;
+        castAction = (Action<#= typeArgumentsForAction #>)action;
       }
       catch (InvalidCastException)
       {
@@ -85,7 +85,7 @@ for (int i = 0; i <= parameterCount; i++)
       Func<#= typeArgumentsForFunc #> castFunc;
       try
       {
-        castFunc = (Func<#= typeArgumentsForFunc #>) func;
+        castFunc = (Func<#= typeArgumentsForFunc #>)func;
       }
       catch (InvalidCastException)
       {

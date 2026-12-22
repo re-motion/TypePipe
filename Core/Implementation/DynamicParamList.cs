@@ -186,12 +186,12 @@ namespace Remotion.TypePipe.Implementation
 
     public override Type[] GetParameterTypes ()
     {
-      return (Type[]) _parameterTypes.Clone();
+      return (Type[])_parameterTypes.Clone();
     }
 
     public override object[] GetParameterValues ()
     {
-      return (object[]) _parameterValues.Clone();
+      return (object[])_parameterValues.Clone();
     }
 
     private ArgumentException CreateActionTypeException (Delegate action)

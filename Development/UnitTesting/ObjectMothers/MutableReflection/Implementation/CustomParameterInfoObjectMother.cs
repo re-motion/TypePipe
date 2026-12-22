@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         int position = 7,
         string name = "param",
         Type type = null,
-        ParameterAttributes attributes = (ParameterAttributes) 7,
+        ParameterAttributes attributes = (ParameterAttributes)7,
         IEnumerable<ICustomAttributeData> customAttributes = null)
     {
       member = member ?? NormalizingMemberInfoFromExpressionUtility.GetMethod(() => UnspecifiedMember());

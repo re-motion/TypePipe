@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       _declaringType = MutableTypeObjectMother.Create();
       _name = "Event";
-      _attributes = (EventAttributes) 7;
+      _attributes = (EventAttributes)7;
       _argumentType = ReflectionObjectMother.GetSomeType();
       _returnType = ReflectionObjectMother.GetSomeOtherType();
       _handlerType = typeof(Func<,>).MakeGenericType(_argumentType, _returnType);

@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Expression.Property(castedParameter, property));
       }));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var arg = new Constraint();
 
       var result = instance.GenericMethod(arg, "abc");
@@ -74,7 +74,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             return Expression.Call(castedParameter, virtualMethod, ctx.Parameters[1]);
           }));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var arg = new Constraint();
 
       var result = instance.GenericMethod(arg, "abc");
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                     Expression.Field(castedInstance, "Field"));
               }));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var arg = new Constraint();
 
       var result = instance.GenericMethod(arg, "field on reference type");

@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     public void DefineParameter ()
     {
       var iSequence = 7;
-      var attributes = (ParameterAttributes) 7;
+      var attributes = (ParameterAttributes)7;
       var parameterName = "parameter";
 
       var fakeParameterBuilder = new Mock<IParameterBuilder>();

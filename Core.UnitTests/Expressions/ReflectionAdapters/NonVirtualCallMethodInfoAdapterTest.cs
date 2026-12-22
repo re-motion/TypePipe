@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions.ReflectionAdapters
       var adapter = NonVirtualCallMethodInfoAdapter.Adapt(ctor);
 
       Assert.That(adapter.AdaptedMethod, Is.TypeOf<ConstructorAsMethodInfoAdapter>());
-      var constructorAsMethodInfoAdapter = (ConstructorAsMethodInfoAdapter) adapter.AdaptedMethod;
+      var constructorAsMethodInfoAdapter = (ConstructorAsMethodInfoAdapter)adapter.AdaptedMethod;
       Assert.That(constructorAsMethodInfoAdapter.AdaptedConstructor, Is.SameAs(ctor));
     }
   }

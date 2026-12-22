@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         int position = 7,
         string name = "param",
         Type type = null,
-        ParameterAttributes attributes = (ParameterAttributes) 7)
+        ParameterAttributes attributes = (ParameterAttributes)7)
     {
       member = member ?? NormalizingMemberInfoFromExpressionUtility.GetMethod(() => UnspecifiedMember());
       type = type ?? ReflectionObjectMother.GetSomeType();

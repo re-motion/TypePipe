@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(methods, Has.No.Member(typeof(DerivedType).GetMethod("OverridableMethod")));
           });
 
-      var instance = (DerivedType) Activator.CreateInstance(type);
+      var instance = (DerivedType)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "OverridableMethod");
 
       Assert.That(method.GetBaseDefinition(), Is.EqualTo(overriddenMethod));
@@ -92,7 +92,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(methods, Has.No.Member(typeof(DerivedType).GetMethod("OverridableMethodWithParameters")));
           });
 
-      var instance = (DerivedType) Activator.CreateInstance(type);
+      var instance = (DerivedType)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "OverridableMethodWithParameters");
 
       Assert.That(method.GetBaseDefinition(), Is.EqualTo(overriddenMethod));
@@ -126,7 +126,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(mutableMethod.GetBaseDefinition(), Is.EqualTo(overriddenMethodInBase));
           });
 
-      var instance = (DerivedType) Activator.CreateInstance(type);
+      var instance = (DerivedType)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "MethodOverriddenInDerived");
 
       Assert.That(method.GetBaseDefinition(), Is.EqualTo(overriddenMethodInBase));
@@ -143,7 +143,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       var type = AssembleType<DerivedType>(p => p.GetOrAddOverride(overriddenMethod));
 
-      var instance = (DerivedType) Activator.CreateInstance(type);
+      var instance = (DerivedType)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "MethodWithOutAndRefParameters");
 
       Assert.That(method.GetBaseDefinition(), Is.EqualTo(overriddenMethod));
@@ -192,7 +192,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(genericMethod.GetBaseDefinition(), Is.EqualTo(overriddenMethod));
       Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.ReferenceTypeConstraint));
 
-      var instance = (DerivedType) Activator.CreateInstance(type);
+      var instance = (DerivedType)Activator.CreateInstance(type);
       Assert.That(instance.OverridableGenericMethod("test"), Is.EqualTo("BaseType test overridden"));
     }
 
@@ -212,7 +212,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var genericParameter = genericMethod.GetGenericArguments().Single();
       Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.None));
 
-      var instance = (DerivedType) Activator.CreateInstance(type);
+      var instance = (DerivedType)Activator.CreateInstance(type);
       Assert.That(instance.OverridableGenericMethod("test"), Is.EqualTo("overridden (no base call) test"));
     }
 

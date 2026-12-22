@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 Is.EquivalentTo(new[] { mutableMethodInfo, typeof(DomainType).GetMethod("OverridableMethod") }));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "OverridableMethod");
 
       Assert.That(method.GetBaseDefinition(), Is.SameAs(method));
@@ -91,7 +91,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 Is.EquivalentTo(new[] { mutableMethodInfo, typeof(DomainType).GetMethod("OverridableMethod") }));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "OverridableMethod");
 
       Assert.That(method.GetBaseDefinition(), Is.SameAs(method));
@@ -127,7 +127,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 Is.EquivalentTo(new[] { mutableMethod, typeof(DomainType).GetMethod("OverridableGenericMethod") }));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var genericMethod = GetDeclaredMethod(type, "OverridableGenericMethod");
 
       Assert.That(genericMethod.GetBaseDefinition(), Is.SameAs(genericMethod));

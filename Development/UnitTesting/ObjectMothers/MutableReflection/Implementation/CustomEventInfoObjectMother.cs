@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     public static CustomEventInfo Create (
         CustomType declaringType = null,
         string name = "Event",
-        EventAttributes attributes = (EventAttributes) 7,
+        EventAttributes attributes = (EventAttributes)7,
         MethodInfo addMethod = null,
         MethodInfo removeMethod = null,
         MethodInfo raiseMethod = null,

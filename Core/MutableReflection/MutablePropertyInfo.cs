@@ -50,17 +50,17 @@ namespace Remotion.TypePipe.MutableReflection
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public MutableMethodInfo MutableGetMethod
     {
-      get { return (MutableMethodInfo) GetGetMethod(true); }
+      get { return (MutableMethodInfo)GetGetMethod(true); }
     }
 
     public MutableMethodInfo MutableSetMethod
     {
-      get { return (MutableMethodInfo) GetSetMethod(true); }
+      get { return (MutableMethodInfo)GetSetMethod(true); }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes

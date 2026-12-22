@@ -290,7 +290,7 @@ namespace System.Linq.Expressions.Compiler {
         private Delegate CreateDelegate () {
             Debug.Assert(_method is DynamicMethod);
 
-            return ((MethodInfo) _method).CreateDelegate(_lambda.Type, new Closure(_boundConstants.ToArray(), null));
+            return ((MethodInfo)_method).CreateDelegate(_lambda.Type, new Closure(_boundConstants.ToArray(), null));
         }
 
         private FieldBuilder CreateStaticField (string name, Type type) {

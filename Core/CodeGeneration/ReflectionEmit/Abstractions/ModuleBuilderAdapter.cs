@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       Assertion.IsTrue(moduleBuilder.Assembly is AssemblyBuilder);
 
       _moduleBuilder = moduleBuilder;
-      _assemblyBuilder = new AssemblyBuilderAdapter(((AssemblyBuilder) moduleBuilder.Assembly), moduleBuilder);
+      _assemblyBuilder = new AssemblyBuilderAdapter(((AssemblyBuilder)moduleBuilder.Assembly), moduleBuilder);
     }
 
     [CLSCompliant (false)]

@@ -96,7 +96,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
       var typeIDField = assembledType.GetField(c_typeIDFieldName, BindingFlags.NonPublic | BindingFlags.Static);
       Assertion.IsNotNull(typeIDField);
 
-      return (AssembledTypeID) typeIDField.GetValue(null);
+      return (AssembledTypeID)typeIDField.GetValue(null);
     }
 
     private Expression CreateNewTypeIDExpression (

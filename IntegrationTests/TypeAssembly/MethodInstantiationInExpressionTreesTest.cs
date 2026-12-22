@@ -54,7 +54,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                  return Expression.Call(methodInstantiation);
                }));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = instance.Method();
 
       Assert.That(result, Is.InstanceOf<IEnumerable<DomainType>>());
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 });
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = instance.Method();
 
       Assert.That(result, Is.InstanceOf<IEnumerable<DomainType>>());

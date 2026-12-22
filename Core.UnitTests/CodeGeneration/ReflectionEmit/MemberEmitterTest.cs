@@ -205,7 +205,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
 
       var genericParameter = MutableGenericParameterObjectMother.Create(
           name: "TParam",
-          genericParameterAttributes: (GenericParameterAttributes) 7,
+          genericParameterAttributes: (GenericParameterAttributes)7,
           constraints: new[] { baseTypeConstraint, interfaceConstraint });
       var method = MutableMethodInfoObjectMother.Create(
           genericParameters: new[] { genericParameter },
@@ -219,7 +219,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var genericParameterBuilderMock = new Mock<IGenericTypeParameterBuilder>(MockBehavior.Strict);
       methodBuilderMock.Setup(mock => mock.DefineGenericParameters(new[] { "TParam" })).Returns(new[] { genericParameterBuilderMock.Object }).Verifiable();
       genericParameterBuilderMock.Setup(mock => mock.RegisterWith(_emittableOperandProviderMock.Object, genericParameter)).Verifiable();
-      genericParameterBuilderMock.Setup(mock => mock.SetGenericParameterAttributes((GenericParameterAttributes) 7)).Verifiable();
+      genericParameterBuilderMock.Setup(mock => mock.SetGenericParameterAttributes((GenericParameterAttributes)7)).Verifiable();
       genericParameterBuilderMock.Setup(mock => mock.SetBaseTypeConstraint(baseTypeConstraint)).Verifiable();
       genericParameterBuilderMock.Setup(mock => mock.SetInterfaceConstraints(new[] { interfaceConstraint })).Verifiable();
       SetupDefineCustomAttribute(genericParameterBuilderMock, genericParameter);
@@ -269,7 +269,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public void AddProperty ()
     {
       var name = "Property";
-      var attributes = (PropertyAttributes) 7;
+      var attributes = (PropertyAttributes)7;
       var returnType = ReflectionObjectMother.GetSomeType();
       var parameters = ParameterDeclarationObjectMother.CreateMultiple(2);
       var setMethodParameters = parameters.Concat(new[] { ParameterDeclarationObjectMother.Create(returnType) });
@@ -350,7 +350,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public void AddEvent ()
     {
       var name = "Event";
-      var attributes = (EventAttributes) 7;
+      var attributes = (EventAttributes)7;
       var handlerType = typeof(Func<int, string>);
       var addMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType) });
       var removeMethod = MutableMethodInfoObjectMother.Create(parameters: new[] { ParameterDeclarationObjectMother.Create(handlerType) });

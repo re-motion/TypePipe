@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
       _position = 7;
       _name = "_parameter";
       _namespace = "namespace";
-      _genericParameterAttributes = (GenericParameterAttributes) 7;
+      _genericParameterAttributes = (GenericParameterAttributes)7;
 
       _parameter = new MutableGenericParameter(_position, _name, _namespace, _genericParameterAttributes);
 

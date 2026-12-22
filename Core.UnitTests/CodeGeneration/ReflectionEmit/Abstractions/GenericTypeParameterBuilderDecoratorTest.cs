@@ -80,7 +80,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
       var helper = new DecoratorTestHelper<IGenericTypeParameterBuilder>(_decorator, _innerMock);
 
       helper.CheckDelegation(d => d.RegisterWith(emittableOperandProvider.Object, genericParameter));
-      helper.CheckDelegation(d => d.SetGenericParameterAttributes((GenericParameterAttributes) 7));
+      helper.CheckDelegation(d => d.SetGenericParameterAttributes((GenericParameterAttributes)7));
     }
   }
 }

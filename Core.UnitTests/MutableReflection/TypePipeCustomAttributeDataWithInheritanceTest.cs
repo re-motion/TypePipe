@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       var attributes = TypePipeCustomAttributeData.GetCustomAttributes(member, true);
 
-      var attributeTypesAndCtorArgs = attributes.Select(d => new { d.Type, Arg = (string) d.ConstructorArguments.Single() }).ToArray();
+      var attributeTypesAndCtorArgs = attributes.Select(d => new { d.Type, Arg = (string)d.ConstructorArguments.Single() }).ToArray();
       var expectedAttributeTypesAndCtorArgs =
           new[]
           {

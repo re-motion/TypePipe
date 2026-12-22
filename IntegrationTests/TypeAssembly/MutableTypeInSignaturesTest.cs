@@ -182,7 +182,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       AppDomain.CurrentDomain.AssemblyResolve += resolver;
       try
       {
-        var attribute = (AbcAttribute) customAttributeProvider.GetCustomAttributes(typeof(AbcAttribute), false).Single();
+        var attribute = (AbcAttribute)customAttributeProvider.GetCustomAttributes(typeof(AbcAttribute), false).Single();
         Assert.That(attribute.Type, Is.SameAs(expectedType));
       }
       finally

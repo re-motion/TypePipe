@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       _declaringType = MutableTypeObjectMother.Create();
       _name = "Property";
-      _attributes = (PropertyAttributes) 7;
+      _attributes = (PropertyAttributes)7;
       _type = ReflectionObjectMother.GetSomeType();
       _indexParameters = ParameterDeclarationObjectMother.CreateMultiple(2);
       _getMethod = MutableMethodInfoObjectMother.Create(returnType: _type, parameters: _indexParameters);

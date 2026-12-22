@@ -184,7 +184,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
           CreateParticipant(
               additionalTypeFunc: (id, ctx) =>
               {
-                if ((string) id == c_additionalTypeID)
+                if ((string)id == c_additionalTypeID)
                   return ctx.CreateAdditionalType(c_additionalTypeID, "AdditionalType", "MyNs", TypeAttributes.Class, typeof(object));
                 return null;
               });

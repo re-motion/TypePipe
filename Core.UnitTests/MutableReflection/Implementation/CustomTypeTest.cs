@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       _name = "TypeName";
       _namespace = "MyNamespace";
-      _attributes = (TypeAttributes) 7;
+      _attributes = (TypeAttributes)7;
 
       _customType = new TestableCustomType(
           _name,
@@ -257,8 +257,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var customType2 = CustomTypeObjectMother.Create(name: "Proxy");
 
       // Equals compares references and does not use the UnderlyingSystemType property.
-      Assert.That(customType1.Equals((object) customType1), Is.True);
-      Assert.That(customType1.Equals((object) customType2), Is.False);
+      Assert.That(customType1.Equals((object)customType1), Is.True);
+      Assert.That(customType1.Equals((object)customType2), Is.False);
       Assert.That(customType1.Equals(customType1), Is.True);
       Assert.That(customType1.Equals(customType2), Is.False);
     }
@@ -486,7 +486,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
           .Verifiable();
 
       var arguments = new object[] { bindingAttr, inputBinder, callingConvention, typesOrNull, modifiersOrNull };
-      var result = (ConstructorInfo) PrivateInvoke.InvokeNonPublicMethod(_customType, "GetConstructorImpl", arguments);
+      var result = (ConstructorInfo)PrivateInvoke.InvokeNonPublicMethod(_customType, "GetConstructorImpl", arguments);
 
       _memberSelectorMock.Verify();
       Assert.That(result, Is.SameAs(fakeResult));
@@ -510,7 +510,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
           .Verifiable();
 
       var arguments = new object[] { name, bindingAttr, inputBinder, callingConvention, typesOrNull, modifiersOrNull };
-      var result = (MethodInfo) PrivateInvoke.InvokeNonPublicMethod(_customType, "GetMethodImpl", arguments);
+      var result = (MethodInfo)PrivateInvoke.InvokeNonPublicMethod(_customType, "GetMethodImpl", arguments);
 
       _memberSelectorMock.Verify();
       Assert.That(result, Is.SameAs(fakeResult));
@@ -543,7 +543,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
           .Verifiable();
 
       var arguments = new object[] { name, bindingAttr, inputBinder, returnTypeOrNull, typesOrNull, modifiersOrNull };
-      var result = (PropertyInfo) PrivateInvoke.InvokeNonPublicMethod(_customType, "GetPropertyImpl", arguments);
+      var result = (PropertyInfo)PrivateInvoke.InvokeNonPublicMethod(_customType, "GetPropertyImpl", arguments);
 
       _memberSelectorMock.Verify();
       Assert.That(result, Is.SameAs(fakeResult));

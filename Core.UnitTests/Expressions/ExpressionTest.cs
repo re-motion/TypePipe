@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
       var result = Expression.ArrayConstant(constantValues.AsOneTime());
 
       Assert.That(result.Type, Is.SameAs(typeof(IComparable[])));
-      var constantValue = (ConstantExpression) result.Expressions.Single();
+      var constantValue = (ConstantExpression)result.Expressions.Single();
       Assert.That(constantValue.Type, Is.SameAs(typeof(IComparable)));
       Assert.That(constantValue.Value, Is.EqualTo("7"));
     }
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
 
       var result = Expression.BlockOrEmpty(expressions.AsOneTime());
 
-      var block = (BlockExpression) result;
+      var block = (BlockExpression)result;
       Assert.That(block.Expressions, Is.EqualTo(expressions));
     }
 

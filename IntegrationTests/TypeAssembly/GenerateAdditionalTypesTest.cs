@@ -77,8 +77,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
 
       var proxyProxyType = type.Assembly.GetType(newClassName, throwOnError: true);
-      var proxyInstance = (DomainType) Activator.CreateInstance(type);
-      var proxyProxyInstance = (DomainType) Activator.CreateInstance(proxyProxyType);
+      var proxyInstance = (DomainType)Activator.CreateInstance(type);
+      var proxyProxyInstance = (DomainType)Activator.CreateInstance(proxyProxyType);
 
       Assert.That(proxyInstance.Method(), Is.EqualTo("DomainType Proxy"));
       Assert.That(proxyProxyInstance.Method(), Is.EqualTo("DomainType Proxy ProxyProxy"));

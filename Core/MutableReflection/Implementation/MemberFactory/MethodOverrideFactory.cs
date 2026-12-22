@@ -109,7 +109,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
 
       var baseImplementation = GetOrCreateImplementationMethod(declaringType, interfaceMethod, out isNewlyCreated);
       if (baseImplementation is MutableMethodInfo)
-        return (MutableMethodInfo) baseImplementation;
+        return (MutableMethodInfo)baseImplementation;
 
       Assertion.IsTrue(baseImplementation.IsVirtual, "It is not possible to get an interface implementation that is not virtual (in verifiable code).");
 

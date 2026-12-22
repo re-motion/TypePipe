@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
           .Select(a => a.CreateInstance())
           .ToList();
 
-      var attributeArray = (object[]) Array.CreateInstance(attributeType, attributes.Count);
+      var attributeArray = (object[])Array.CreateInstance(attributeType, attributes.Count);
       attributes.CopyTo(attributeArray);
 
       return attributeArray;

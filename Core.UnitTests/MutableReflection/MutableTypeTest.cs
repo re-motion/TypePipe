@@ -71,7 +71,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var baseType = ReflectionObjectMother.GetSomeSubclassableType();
       var name = "MyType";
       var @namespace = "MyNs";
-      var attributes = (TypeAttributes) 7;
+      var attributes = (TypeAttributes)7;
 
       var mutableType = new MutableType(
           declaringType, baseType, name, @namespace, attributes, _interfaceMappingComputerMock.Object, _mutableMemberFactoryMock.Object);
@@ -352,7 +352,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       var name = "_newField";
       var type = ReflectionObjectMother.GetSomeType();
-      var attributes = (FieldAttributes) 7;
+      var attributes = (FieldAttributes)7;
       var fakeField = MutableFieldInfoObjectMother.Create(_mutableType);
       _mutableMemberFactoryMock.Setup(mock => mock.CreateField(_mutableType, name, type, attributes)).Returns(fakeField).Verifiable();
 
@@ -366,7 +366,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void AddConstructor ()
     {
-      var attributes = (MethodAttributes) 7;
+      var attributes = (MethodAttributes)7;
       var parameters = ParameterDeclarationObjectMother.CreateMultiple(2);
       Func<ConstructorBodyCreationContext, Expression> bodyProvider = ctx => null;
       var fakeConstructor = MutableConstructorInfoObjectMother.Create();
@@ -406,7 +406,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void AddMethod ()
     {
       var name = "GenericMethod";
-      var attributes = (MethodAttributes) 7;
+      var attributes = (MethodAttributes)7;
       var genericParameterDeclarations = new[] { GenericParameterDeclarationObjectMother.Create() };
       Func<GenericParameterContext, Type> returnTypeProvider = ctx => null;
       Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider = ctx => null;
@@ -524,7 +524,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var name = "Property";
       var type = ReflectionObjectMother.GetSomeType();
       var indexParameters = ParameterDeclarationObjectMother.CreateMultiple(2);
-      var accessorAttributes = (MethodAttributes) 7;
+      var accessorAttributes = (MethodAttributes)7;
       Func<MethodBodyCreationContext, Expression> getBodyProvider = ctx => null;
       Func<MethodBodyCreationContext, Expression> setBodyProvider = ctx => null;
       var fakeProperty = MutablePropertyInfoObjectMother.CreateReadWrite();
@@ -581,7 +581,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public void AddProperty_Complex ()
     {
       var name = "Property";
-      var attributes = (PropertyAttributes) 7;
+      var attributes = (PropertyAttributes)7;
       var getMethod = MutableMethodInfoObjectMother.Create(attributes: MethodAttributes.Static);
       var setMethod = MutableMethodInfoObjectMother.Create(attributes: MethodAttributes.Static);
       var fakeProperty = MutablePropertyInfoObjectMother.Create();
@@ -602,7 +602,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       var name = "Event";
       var handlerType = ReflectionObjectMother.GetSomeType();
-      var accessorAttributes = (MethodAttributes) 7;
+      var accessorAttributes = (MethodAttributes)7;
       Func<MethodBodyCreationContext, Expression> addBodyProvider = ctx => null;
       Func<MethodBodyCreationContext, Expression> removeBodyProvider = ctx => null;
       Func<MethodBodyCreationContext, Expression> raiseBodyProvider = ctx => null;

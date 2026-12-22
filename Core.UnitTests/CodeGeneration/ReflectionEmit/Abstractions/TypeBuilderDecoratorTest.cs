@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     public void DefineNestedType ()
     {
       var name = "type";
-      var attributes = (TypeAttributes) 7;
+      var attributes = (TypeAttributes)7;
 
       var fakeTypeBuilder = new Mock<ITypeBuilder>().Object;
       _innerMock.Setup(mock => mock.DefineNestedType(name, attributes)).Returns(fakeTypeBuilder).Verifiable();
@@ -97,7 +97,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     {
       var name = "field";
       var type = ReflectionObjectMother.GetSomeType();
-      var attributes = (FieldAttributes) 7;
+      var attributes = (FieldAttributes)7;
 
       var emittableType = ReflectionObjectMother.GetSomeOtherType();
       var fakeFieldBuilder = new Mock<IFieldBuilder>().Object;
@@ -116,8 +116,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     public void DefineConstructor ()
     {
       var parameterType = ReflectionObjectMother.GetSomeType();
-      var attributes = (MethodAttributes) 7;
-      var callingConvention = (CallingConventions) 7;
+      var attributes = (MethodAttributes)7;
+      var callingConvention = (CallingConventions)7;
 
       var emittableParameterType = ReflectionObjectMother.GetSomeOtherType();
       var fakeConstructorBuilder = new Mock<IConstructorBuilder>().Object;
@@ -136,7 +136,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     public void DefineMethod ()
     {
       var name = "method";
-      var attributes = (MethodAttributes) 7;
+      var attributes = (MethodAttributes)7;
 
       var fakeMethodBuilder = new Mock<IMethodBuilder>().Object;
       _innerMock.Setup(mock => mock.DefineMethod(name, attributes)).Returns(fakeMethodBuilder).Verifiable();
@@ -170,8 +170,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     public void DefineProperty ()
     {
       var name = "property";
-      var attributes = (PropertyAttributes) 7;
-      var callingConventions = (CallingConventions) 8;
+      var attributes = (PropertyAttributes)7;
+      var callingConventions = (CallingConventions)8;
       var returnType = typeof(int);
       var parameterType = typeof(string);
 
@@ -197,7 +197,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     public void DefineEvent ()
     {
       var name = "event";
-      var attributes = (EventAttributes) 7;
+      var attributes = (EventAttributes)7;
       var eventType = typeof(Action<string, int>);
 
       var emittableEventType = ReflectionObjectMother.GetSomeType();

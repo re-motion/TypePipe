@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
   public static class ExpressionHelper
   {
     public static readonly MethodInfo StringConcatMethod =
-        NormalizingMemberInfoFromExpressionUtility.GetMethod(() => string.Concat((object) null, null));
+        NormalizingMemberInfoFromExpressionUtility.GetMethod(() => string.Concat((object)null, null));
 
     public static BinaryExpression StringConcat (Expression left, Expression right)
     {

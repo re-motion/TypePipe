@@ -76,7 +76,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       Assert.That(constructor.Attributes, Is.EqualTo(expectedVisibility | additionalMethodAttributes));
 
-      var instance = (DomainType) constructor.Invoke(ctorArguments);
+      var instance = (DomainType)constructor.Invoke(ctorArguments);
 
       Assert.That(instance, Is.Not.Null);
       Assert.That(instance.GetType(), Is.SameAs(generatedType));

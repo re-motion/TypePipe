@@ -90,11 +90,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       Assert.That(result.ConstructorArguments, Is.Not.SameAs(result.ConstructorArguments));
       Assert.That(result.ConstructorArguments.Single(), Is.Not.SameAs(result.ConstructorArguments.Single()));
-      Assert.That(((object[]) result.ConstructorArguments.Single())[1], Is.Not.SameAs(((object[]) result.ConstructorArguments.Single())[1]));
+      Assert.That(((object[])result.ConstructorArguments.Single())[1], Is.Not.SameAs(((object[])result.ConstructorArguments.Single())[1]));
 
       Assert.That(result.NamedArguments, Is.Not.SameAs(result.NamedArguments));
       Assert.That(result.NamedArguments.Single().Value, Is.Not.SameAs(result.NamedArguments.Single()));
-      Assert.That(((object[]) result.NamedArguments.Single().Value)[0], Is.Not.SameAs(((object[]) result.NamedArguments.Single().Value)[0]));
+      Assert.That(((object[])result.NamedArguments.Single().Value)[0], Is.Not.SameAs(((object[])result.NamedArguments.Single().Value)[0]));
     }
 
     private CustomAttributeDataAdapter GetCustomAttributeDataAdapter (MethodBase testMethod)

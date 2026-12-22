@@ -57,9 +57,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void Initialization ()
     {
-      var property = new TestableCustomPropertyInfo(_declaringType, "Property", (PropertyAttributes) 7, _getMethod, _setMethod);
+      var property = new TestableCustomPropertyInfo(_declaringType, "Property", (PropertyAttributes)7, _getMethod, _setMethod);
 
-      Assert.That(property.Attributes, Is.EqualTo((PropertyAttributes) 7));
+      Assert.That(property.Attributes, Is.EqualTo((PropertyAttributes)7));
       Assert.That(property.DeclaringType, Is.EqualTo(_declaringType));
       Assert.That(property.Name, Is.EqualTo("Property"));
       Assert.That(property.GetGetMethod(), Is.SameAs(_getMethod));

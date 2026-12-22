@@ -34,9 +34,9 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       _member = customAttributeNamedArgument.MemberInfo;
 
       if (customAttributeNamedArgument.MemberInfo is FieldInfo)
-        _memberType = ((FieldInfo) customAttributeNamedArgument.MemberInfo).FieldType;
+        _memberType = ((FieldInfo)customAttributeNamedArgument.MemberInfo).FieldType;
       else if (customAttributeNamedArgument.MemberInfo is PropertyInfo)
-        _memberType = ((PropertyInfo) customAttributeNamedArgument.MemberInfo).PropertyType;
+        _memberType = ((PropertyInfo)customAttributeNamedArgument.MemberInfo).PropertyType;
       else
         throw new InvalidOperationException( "customAttributeNamedArgument.MemberInfo can only be FieldInfo or PropertyInfo.");
 

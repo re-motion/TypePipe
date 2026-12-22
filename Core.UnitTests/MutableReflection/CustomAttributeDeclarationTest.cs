@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType) null));
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType)null));
       var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainAttribute obj) => obj.Property);
       var field = NormalizingMemberInfoFromExpressionUtility.GetField((DomainAttribute obj) => obj.Field);
 
@@ -48,8 +48,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var expectedNamedArguments =
           new[]
           {
-              new { MemberInfo = (MemberInfo) property, Value = (object) 7 },
-              new { MemberInfo = (MemberInfo) field, Value = (object) "value" }
+              new { MemberInfo = (MemberInfo)property, Value = (object)7 },
+              new { MemberInfo = (MemberInfo)field, Value = (object)"value" }
           };
       Assert.That(actualNamedArguments, Is.EqualTo(expectedNamedArguments));
     }
@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_WithNullArgument ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType) null));
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType)null));
 
       var declaration = new CustomAttributeDeclaration(constructor, new object[] { null });
 
@@ -121,7 +121,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_InvalidConstructorArgumentCount ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType) null));
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType)null));
       Assert.That(
           () => new CustomAttributeDeclaration(constructor, new object[] { 7, 8 }),
           Throws.ArgumentException
@@ -131,7 +131,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_InvalidConstructorArgumentType ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType) null));
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((ValueType)null));
       Assert.That(
           () => new CustomAttributeDeclaration(constructor, new object[] { "string" }),
           Throws.ArgumentException
@@ -168,7 +168,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void PropertiesCreateNewInstances ()
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((object) null));
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainAttribute((object)null));
       var field = NormalizingMemberInfoFromExpressionUtility.GetField((DomainAttribute obj) => obj.ObjectField);
 
       var declaration = new CustomAttributeDeclaration(
@@ -178,11 +178,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
 
       Assert.That(declaration.ConstructorArguments, Is.Not.SameAs(declaration.ConstructorArguments));
       Assert.That(declaration.ConstructorArguments.Single(), Is.Not.SameAs(declaration.ConstructorArguments.Single()));
-      Assert.That(((object[]) declaration.ConstructorArguments.Single())[1], Is.Not.SameAs(((object[]) declaration.ConstructorArguments.Single())[1]));
+      Assert.That(((object[])declaration.ConstructorArguments.Single())[1], Is.Not.SameAs(((object[])declaration.ConstructorArguments.Single())[1]));
 
       Assert.That(declaration.NamedArguments, Is.Not.SameAs(declaration.NamedArguments));
       Assert.That(declaration.NamedArguments.Single().Value, Is.Not.SameAs(declaration.NamedArguments.Single()));
-      Assert.That(((object[]) declaration.NamedArguments.Single().Value)[0], Is.Not.SameAs(((object[]) declaration.NamedArguments.Single().Value)[0]));
+      Assert.That(((object[])declaration.NamedArguments.Single().Value)[0], Is.Not.SameAs(((object[])declaration.NamedArguments.Single().Value)[0]));
     }
 
     public class DomainAttribute : Attribute

@@ -76,9 +76,9 @@ namespace Remotion.TypePipe.MutableReflection
       var copiedValue = DeepCopyArrays(namedArgument.Value);
 
       if (namedArgument.MemberInfo is PropertyInfo)
-        return new NamedArgumentDeclaration(((PropertyInfo) namedArgument.MemberInfo), copiedValue);
+        return new NamedArgumentDeclaration(((PropertyInfo)namedArgument.MemberInfo), copiedValue);
       else
-        return new NamedArgumentDeclaration(((FieldInfo) namedArgument.MemberInfo), copiedValue);
+        return new NamedArgumentDeclaration(((FieldInfo)namedArgument.MemberInfo), copiedValue);
     }
 
     private object DeepCopyArrays (object value)
@@ -86,7 +86,7 @@ namespace Remotion.TypePipe.MutableReflection
       var array = value as Array;
       if (array != null)
       {
-        var copy = (Array) array.Clone();
+        var copy = (Array)array.Clone();
         for (int i = 0; i < array.Length; i++)
           copy.SetValue(DeepCopyArrays(array.GetValue(i)), i);
 

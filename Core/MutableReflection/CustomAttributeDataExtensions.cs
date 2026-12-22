@@ -34,9 +34,9 @@ namespace Remotion.TypePipe.MutableReflection
       foreach (var namedArgument in customAttributeData.NamedArguments)
       {
         if (namedArgument.MemberInfo is FieldInfo)
-          ((FieldInfo) namedArgument.MemberInfo).SetValue(instance, namedArgument.Value);
+          ((FieldInfo)namedArgument.MemberInfo).SetValue(instance, namedArgument.Value);
         else if (namedArgument.MemberInfo is PropertyInfo)
-          ((PropertyInfo) namedArgument.MemberInfo).SetValue(instance, namedArgument.Value, new object[0]);
+          ((PropertyInfo)namedArgument.MemberInfo).SetValue(instance, namedArgument.Value, new object[0]);
         else
           throw new InvalidOperationException("customAttributeNamedArgument.MemberInfo can only be FieldInfo or PropertyInfo.");
       }

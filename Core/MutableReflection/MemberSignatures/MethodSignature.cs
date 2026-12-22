@@ -144,7 +144,7 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
       if (obj == null || obj.GetType() != GetType())
         return false;
 
-      var other = (MethodSignature) obj;
+      var other = (MethodSignature)obj;
       return Equals(other);
     }
 

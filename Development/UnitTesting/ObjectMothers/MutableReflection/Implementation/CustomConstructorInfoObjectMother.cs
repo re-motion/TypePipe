@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
   {
     public static CustomConstructorInfo Create (
         CustomType declaringType = null,
-        MethodAttributes attributes = (MethodAttributes) 7,
+        MethodAttributes attributes = (MethodAttributes)7,
         IEnumerable<ParameterInfo> parameters = null,
         IEnumerable<ICustomAttributeData> customAttributes = null)
     {

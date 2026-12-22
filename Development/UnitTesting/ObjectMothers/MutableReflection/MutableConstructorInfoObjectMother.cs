@@ -26,7 +26,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
   {
     public static MutableConstructorInfo Create (
         MutableType declaringType = null,
-        MethodAttributes attributes = (MethodAttributes) 7,
+        MethodAttributes attributes = (MethodAttributes)7,
         IEnumerable<ParameterDeclaration> parameters = null,
         Expression body = null)
     {

@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(allMethods, Has.Member(mutableMethod));
           });
 
-      A instance = (B) Activator.CreateInstance(type);
+      A instance = (B)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "DifferentName");
 
       // Reflection doesn't handle explicit overrides in GetBaseDefinition.
@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             mutableMethodInfo.AddExplicitBaseDefinition(overriddenMethod);
           });
 
-      A instance = (B) Activator.CreateInstance(type);
+      A instance = (B)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "DifferentName");
       Assert.That(method.Attributes & MethodAttributes.VtableLayoutMask, Is.EqualTo(MethodAttributes.NewSlot));
 
@@ -120,7 +120,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(mutableMethodInfo.AddedExplicitBaseDefinitions, Is.EquivalentTo(new[] { overriddenMethod, otherOverriddenMetod }));
           });
 
-      A instance = (B) Activator.CreateInstance(type);
+      A instance = (B)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "DifferentName");
 
       var result = method.Invoke(instance, null);
@@ -142,7 +142,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(overridingMethod.AddedExplicitBaseDefinitions, Is.EqualTo(new[] { overriddenMethod }));
           });
 
-      A instance = (B) Activator.CreateInstance(type);
+      A instance = (B)Activator.CreateInstance(type);
 
       Assert.That(instance.OverridableMethod(), Is.EqualTo("B unrelated"));
     }
@@ -180,10 +180,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             overrideForShadowedMethod.AddExplicitBaseDefinition(overriddenShadowedMethod);
           });
 
-      var instance = (C) Activator.CreateInstance(type);
+      var instance = (C)Activator.CreateInstance(type);
 
       Assert.That(instance.MethodShadowedByB(), Is.EqualTo("B implicitly overridden"));
-      Assert.That(((A) instance).MethodShadowedByB(), Is.EqualTo("A explicitly overridden"));
+      Assert.That(((A)instance).MethodShadowedByB(), Is.EqualTo("A explicitly overridden"));
     }
 
     [Test]
@@ -219,7 +219,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(proxyType.IsAbstract, Is.False);
           });
 
-      var instance = (AbstractType) Activator.CreateInstance(type, nonPublic: true);
+      var instance = (AbstractType)Activator.CreateInstance(type, nonPublic: true);
 
       Assert.That(instance.AbstractShadowedMethod(), Is.EqualTo("override"));
     }
@@ -253,7 +253,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(allMethods, Has.Member(mutableMethod));
           });
 
-      A instance = (B) Activator.CreateInstance(type);
+      A instance = (B)Activator.CreateInstance(type);
       var method = GetDeclaredMethod(type, "DifferentName").MakeGenericMethod(typeof(string));
 
       var result = method.Invoke(instance, null);

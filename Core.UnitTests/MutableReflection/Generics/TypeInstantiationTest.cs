@@ -266,10 +266,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
       var instantiation1 = new TypeInstantiation(info1, new TypeInstantiationContext());
       var instantiation2 = new TypeInstantiation(info2, new TypeInstantiationContext());
 
-      Assert.That(_instantiation.Equals((object) null), Is.False);
+      Assert.That(_instantiation.Equals((object)null), Is.False);
       Assert.That(_instantiation.Equals(new object()), Is.False);
-      Assert.That(_instantiation.Equals((object) instantiation1), Is.False);
-      Assert.That(_instantiation.Equals((object) instantiation2), Is.True);
+      Assert.That(_instantiation.Equals((object)instantiation1), Is.False);
+      Assert.That(_instantiation.Equals((object)instantiation2), Is.True);
     }
 
     [Test]

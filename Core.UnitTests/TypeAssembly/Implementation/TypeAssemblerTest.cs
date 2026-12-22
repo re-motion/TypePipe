@@ -158,7 +158,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       participantMock2
           .InVerifiableSequence(sequence)
           .SetupGet(mock => mock.PartialTypeIdentifierProvider)
-          .Returns((ITypeIdentifierProvider) null);
+          .Returns((ITypeIdentifierProvider)null);
 
       var proxyType = MutableTypeObjectMother.Create();
       var typeModificationTrackerMock = new Mock<ITypeModificationTracker>(MockBehavior.Strict);
@@ -206,7 +206,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       assembledTypeIdentifierProviderMock
           .InVerifiableSequence(sequence)
           .Setup(mock => mock.GetPart(It.Is(typeID, EqualityComparer<AssembledTypeID>.Default), participantMock2.Object))
-          .Returns((object) null);
+          .Returns((object)null);
       participantMock2
           .InVerifiableSequence(sequence)
           .Setup(mock => mock.Participate(null, It.IsAny<IProxyTypeAssemblyContext>()))
@@ -372,7 +372,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       participantMock1
           .InVerifiableSequence(sequence)
           .Setup(mock => mock.GetOrCreateAdditionalType(additionalTypeID, It.IsAny<IAdditionalTypeAssemblyContext>()))
-          .Returns((Type) null)
+          .Returns((Type)null)
           .Callback(
               (object _, IAdditionalTypeAssemblyContext additionalTypeAssemblyContext) =>
               {

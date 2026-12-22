@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       var replacements = parameterCollection
           .Select((p, i) => new { Parameter = p, Index = i })
           .Zip(argumentCollection, (t, a) => new { t.Parameter, Argument = EnsureCorrectType(a, t.Parameter.Type, t.Index, "arguments") })
-          .ToDictionary(t => (Expression) t.Parameter, t => t.Argument);
+          .ToDictionary(t => (Expression)t.Parameter, t => t.Argument);
 
       return body.Replace(replacements);
     }

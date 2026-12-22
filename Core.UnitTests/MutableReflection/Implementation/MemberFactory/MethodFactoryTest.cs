@@ -176,7 +176,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       Assert.That(shadowedMethod, Is.Not.Null);
       Assert.That(shadowedMethod.DeclaringType, Is.SameAs(typeof(object)));
 
-      var nonVirtualAttributes = (MethodAttributes) 0;
+      var nonVirtualAttributes = (MethodAttributes)0;
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx =>
       {
         Assert.That(ctx.HasBaseMethod, Is.False);

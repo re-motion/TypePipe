@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       // Explicit implementations overrule implicit implementations.
       var explicitImplementations = mutableType.AddedMethods
           .SelectMany(m => m.AddedExplicitBaseDefinitions.Select(b => new { Base = b, Override = m }))
-          .ToDictionary(t => t.Base, t => (MethodInfo) t.Override);
+          .ToDictionary(t => t.Base, t => (MethodInfo)t.Override);
 
       for (int i = 0; i < targetMethods.Length; i++)
       {

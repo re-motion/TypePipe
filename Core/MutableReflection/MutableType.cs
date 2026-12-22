@@ -87,7 +87,7 @@ namespace Remotion.TypePipe.MutableReflection
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes
@@ -524,8 +524,8 @@ namespace Remotion.TypePipe.MutableReflection
       UpdateAllMethods(method);
       UpdateAbstractMethods(method);
 
-      method.BodyChanged += (sender, args) => UpdateAbstractMethods((MutableMethodInfo) sender);
-      method.ExplicitBaseDefinitionAdded += (sender, args) => UpdateAbstractMethods((MutableMethodInfo) sender);
+      method.BodyChanged += (sender, args) => UpdateAbstractMethods((MutableMethodInfo)sender);
+      method.ExplicitBaseDefinitionAdded += (sender, args) => UpdateAbstractMethods((MutableMethodInfo)sender);
     }
 
     private void UpdateAllMethods (MutableMethodInfo method)

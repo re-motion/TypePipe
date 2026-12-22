@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     public static CustomMethodInfo Create (
         CustomType declaringType = null,
         string name = "CustomMethod",
-        MethodAttributes attributes = (MethodAttributes) 7,
+        MethodAttributes attributes = (MethodAttributes)7,
         ParameterInfo returnParameter = null,
         IEnumerable<ParameterInfo> parameters = null,
         MethodInfo baseDefinition = null,

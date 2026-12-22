@@ -63,7 +63,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
       if (expected is Expression)
       {
         Assert.That(actual, Is.InstanceOf<Expression>(), GetMessage(expected, actual, "NodeType"));
-        CheckAreEqualExpressionTypes((Expression) expected, (Expression) actual);
+        CheckAreEqualExpressionTypes((Expression)expected, (Expression)actual);
       }
       else
         Assert.That(expected.GetType(), Is.EqualTo(actual.GetType()), GetMessage(expected, actual, "GetType()"));
@@ -90,16 +90,16 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     {
       if (typeof(Expression).IsAssignableFrom(valueType))
       {
-        Expression subNode1 = (Expression) value1;
-        Expression subNode2 = (Expression) value2;
+        Expression subNode1 = (Expression)value1;
+        Expression subNode2 = (Expression)value2;
         CheckAreEqualNodes(subNode1, subNode2);
       }
       else if (typeof(MemberBinding).IsAssignableFrom(valueType) || typeof(ElementInit).IsAssignableFrom(valueType))
         CheckAreEqualObjects(value1, value2);
       else if (typeof(IList).IsAssignableFrom(valueType))
       {
-        IList list1 = (IList) value1;
-        IList list2 = (IList) value2;
+        IList list1 = (IList)value1;
+        IList list2 = (IList)value2;
         if (list1 == null || list2 == null)
           Assert.That(list1, Is.EqualTo(list2), "One of the lists in " + property.Name + " is null.");
         else
@@ -134,8 +134,8 @@ namespace Remotion.TypePipe.UnitTests.Expressions
       }
       else if (value1 is NonVirtualCallMethodInfoAdapter && value2 is NonVirtualCallMethodInfoAdapter)
       {
-        var adapter1 = (NonVirtualCallMethodInfoAdapter) value1;
-        var adapter2 = (NonVirtualCallMethodInfoAdapter) value2;
+        var adapter1 = (NonVirtualCallMethodInfoAdapter)value1;
+        var adapter2 = (NonVirtualCallMethodInfoAdapter)value2;
         var ctorAdapter1 = adapter1.AdaptedMethod as ConstructorAsMethodInfoAdapter;
         var ctorAdapter2 = adapter2.AdaptedMethod as ConstructorAsMethodInfoAdapter;
 

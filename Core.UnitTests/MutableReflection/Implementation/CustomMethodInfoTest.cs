@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       _declaringType = CustomTypeObjectMother.Create();
       _name = "abc";
-      _attributes = (MethodAttributes) 7;
+      _attributes = (MethodAttributes)7;
       _returnParameter = CustomParameterInfoObjectMother.Create();
 
       _customMethod = new TestableCustomMethodInfo(_declaringType, _name, _attributes, null, Type.EmptyTypes)

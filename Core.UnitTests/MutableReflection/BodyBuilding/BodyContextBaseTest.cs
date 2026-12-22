@@ -81,11 +81,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
       var result = _context.CallBase(method, arguments.AsOneTime());
 
       Assert.That(result.Object, Is.TypeOf<ThisExpression>());
-      var thisExpression = (ThisExpression) result.Object;
+      var thisExpression = (ThisExpression)result.Object;
       Assert.That(thisExpression.Type, Is.SameAs(_mutableType));
 
       Assert.That(result.Method, Is.TypeOf<NonVirtualCallMethodInfoAdapter>());
-      var nonVirtualCallMethodInfoAdapter = (NonVirtualCallMethodInfoAdapter) result.Method;
+      var nonVirtualCallMethodInfoAdapter = (NonVirtualCallMethodInfoAdapter)result.Method;
       Assert.That(nonVirtualCallMethodInfoAdapter.AdaptedMethod, Is.SameAs(method));
 
       Assert.That(result.Arguments, Is.EqualTo(arguments));

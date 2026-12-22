@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
 
       var event_ = type.GetEvent("Event");
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       event_.AddEventHandler(instance, null);
       Assert.That(instance.AddCalled, Is.True);
@@ -118,7 +118,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       var newEvent = type.GetEvent("ExistingEvent", BindingFlags.Public | BindingFlags.Instance);
       Assertion.IsNotNull(newEvent);
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       Assert.That(instance.AddCalled, Is.False);
       Assert.That(instance.RemoveCalled, Is.False);

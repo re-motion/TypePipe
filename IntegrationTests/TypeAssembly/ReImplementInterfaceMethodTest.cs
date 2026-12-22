@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 });
           });
 
-      var instance = (IAddedInterface) Activator.CreateInstance(type);
+      var instance = (IAddedInterface)Activator.CreateInstance(type);
 
       Assert.That(instance.AddedMethod(), Is.EqualTo("added"));
     }
@@ -76,7 +76,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       var overrideMethod = GetDeclaredMethod(type, "Method1");
       Assert.That(overrideMethod.Attributes.IsSet(MethodAttributes.VtableLayoutMask, MethodAttributes.ReuseSlot), Is.True);
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       var result1 = instance.Method1();
       var result2 = instance.As<IMyInterface>().Method1();
@@ -106,7 +106,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       var reImplementMethod = GetDeclaredMethod(type, "Method2");
       Assert.That(reImplementMethod.Attributes.IsSet(MethodAttributes.NewSlot), Is.True);
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       var result1 = instance.Method2();
       var result2 = instance.As<IMyInterface>().Method2();

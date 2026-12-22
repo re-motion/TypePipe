@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     public static MutableMethodInfo Create (
         MutableType declaringType = null,
         string name = "UnspecifiedMethod",
-        MethodAttributes attributes = (MethodAttributes) 7,
+        MethodAttributes attributes = (MethodAttributes)7,
         Type returnType = null,
         IEnumerable<ParameterDeclaration> parameters = null,
         MethodInfo baseMethod = null,

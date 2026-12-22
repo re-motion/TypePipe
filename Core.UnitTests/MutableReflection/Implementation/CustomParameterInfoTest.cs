@@ -57,7 +57,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _position = 7;
       _name = "abc";
       _type = ReflectionObjectMother.GetSomeType();
-      _attributes = (ParameterAttributes) 7;
+      _attributes = (ParameterAttributes)7;
 
       _parameter = new TestableCustomParameterInfo(_member, _position, _name, _type, _attributes);
     }
@@ -78,7 +78,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var member = ReflectionObjectMother.GetSomeMember();
       var type = ReflectionObjectMother.GetSomeType();
 
-      var parameter = new TestableCustomParameterInfo(member, 7, null, type, (ParameterAttributes) 7);
+      var parameter = new TestableCustomParameterInfo(member, 7, null, type, (ParameterAttributes)7);
 
       Assert.That(parameter.Name, Is.Null);
     }

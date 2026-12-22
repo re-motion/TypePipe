@@ -54,7 +54,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
 
       _declaringType = CustomTypeObjectMother.Create();
       _name = "Event";
-      _attributes = (EventAttributes) 7;
+      _attributes = (EventAttributes)7;
 
       _event = new TestableCustomEventInfo(_declaringType, _name, _attributes, _publicAddMethod, _publicRemoveMethod, _publicRaiseMethod);
     }

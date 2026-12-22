@@ -113,7 +113,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
       var method = type.GetMethod("Method", BindingFlags.Static | BindingFlags.Public);
 
-      var result = (Array) method.Invoke(null, new object[] { 7, 8 });
+      var result = (Array)method.Invoke(null, new object[] { 7, 8 });
 
       Assert.That(result.GetType().GetElementType(), Is.SameAs(type));
       Assert.That(result.Rank, Is.EqualTo(2));
@@ -150,7 +150,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       var method = type.GetMethod("Method", BindingFlags.Static | BindingFlags.Public);
 
-      var result = (Array) method.Invoke(null, new object[] { 7, 8 });
+      var result = (Array)method.Invoke(null, new object[] { 7, 8 });
 
       Assert.That(result.GetType().GetElementType(), Is.SameAs(type.MakeArrayType()));
       Assert.That(result.Rank, Is.EqualTo(1));
@@ -169,7 +169,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           p => p.GetOrAddOverride(method).SetBody(ctx => Expression.NewArrayBounds(ctx.GenericParameters[0], Expression.Constant(7))));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var valueVector = instance.CreateGenericVector<int>();
       var refVector = instance.CreateGenericVector<string>();
 
@@ -190,7 +190,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           p => p.GetOrAddOverride(method).SetBody(ctx => Expression.Property(ctx.Parameters[0], "Item", Expression.Constant(0))));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var valVector = new int[0];
       var refVector = new string[0];
 
@@ -222,7 +222,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 });
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var vector = new byte[2][];
       vector[0] = new byte[] { 1, 2, 3 };
       vector[1] = new byte[] { 4, 5, 6 };
@@ -249,7 +249,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             mutableMethod.SetBody(ctx => Expression.Call(multiplyMethod, ctx.PreviousBody, Expression.Constant(2)));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var array = new byte[,] { { 1, 2, 3 }, { 4, 5, 6 } };
 
       var result = instance.TransformByteMultiDimensionalArray(array);
@@ -322,7 +322,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
         {
           for (int j = 0; j < result.GetLength(1); j++)
           {
-            result[i, j] = (byte) (array[i, j] + 1);
+            result[i, j] = (byte)(array[i, j] + 1);
           }
         }
         return result;
@@ -335,7 +335,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
         {
           for (int j = 0; j < result.GetLength(1); j++)
           {
-            result[i, j] = (byte) (result[i, j] * factor);
+            result[i, j] = (byte)(result[i, j] * factor);
           }
         }
         return result;

@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       var declaringType = MutableTypeObjectMother.Create();
       var name = "abc";
-      var attributes = (MethodAttributes) 7 | MethodAttributes.Virtual;
+      var attributes = (MethodAttributes)7 | MethodAttributes.Virtual;
       var returnType = ReflectionObjectMother.GetSomeType();
       var parameters = ParameterDeclarationObjectMother.CreateMultiple(2);
       var baseMethod = ReflectionObjectMother.GetSomeVirtualMethod();

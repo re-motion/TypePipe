@@ -83,7 +83,7 @@ namespace Remotion.TypePipe.MutableReflection
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public IReadOnlyList<MutableGenericParameter> MutableGenericParameters

@@ -96,7 +96,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       var path = RequestTypeAndFlush(pipeline, skipPeVerification: true);
 
-      var counter = (int) PrivateInvoke.GetNonPublicStaticField(typeof(ReflectionEmitCodeGenerator), "s_counter");
+      var counter = (int)PrivateInvoke.GetNonPublicStaticField(typeof(ReflectionEmitCodeGenerator), "s_counter");
       var filename = string.Format("TypePipe_GeneratedAssembly_{0}.dll", counter);
       var expectedPath = Path.Combine(Environment.CurrentDirectory, filename);
       Assert.That(path, Is.EqualTo(expectedPath));
@@ -186,7 +186,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
       var assembly = AssemblyLoader.LoadWithoutLocking(assemblyPath);
       var typePipeAssemblyAttribute =
-          (TypePipeAssemblyAttribute) assembly.GetCustomAttributes(typeof(TypePipeAssemblyAttribute), false).SingleOrDefault();
+          (TypePipeAssemblyAttribute)assembly.GetCustomAttributes(typeof(TypePipeAssemblyAttribute), false).SingleOrDefault();
       Assert.That(typePipeAssemblyAttribute, Is.Not.Null);
       Assert.That(typePipeAssemblyAttribute.ParticipantConfigurationID, Is.EqualTo(participantConfigurationID));
 

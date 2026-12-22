@@ -151,7 +151,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
 
       Type resultType;
       if (additionalType is MutableType)
-        resultType = generatedTypesContext.GetGeneratedType((MutableType) additionalType);
+        resultType = generatedTypesContext.GetGeneratedType((MutableType)additionalType);
       else
         resultType = additionalType;
 

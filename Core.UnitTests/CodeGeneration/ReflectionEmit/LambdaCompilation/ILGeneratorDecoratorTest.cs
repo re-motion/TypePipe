@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
       var ilGeneratorFactory = _decorator.GetFactory();
 
       Assert.That(ilGeneratorFactory, Is.TypeOf<ILGeneratorDecoratorFactory>());
-      var ilGeneratorDecoratorFactory = (ILGeneratorDecoratorFactory) ilGeneratorFactory;
+      var ilGeneratorDecoratorFactory = (ILGeneratorDecoratorFactory)ilGeneratorFactory;
       Assert.That(ilGeneratorDecoratorFactory.InnerFactory, Is.SameAs(fakeFactory));
       Assert.That(ilGeneratorDecoratorFactory.EmittableOperandProvider, Is.SameAs(_emittableOperandProviderStub.Object));
     }

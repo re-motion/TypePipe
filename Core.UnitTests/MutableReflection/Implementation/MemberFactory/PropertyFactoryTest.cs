@@ -58,7 +58,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var name = "Property";
       var propertyType = ReflectionObjectMother.GetSomeType();
       var indexParameters = ParameterDeclarationObjectMother.CreateMultiple(2).ToList();
-      var accessorAttributes = (MethodAttributes) 7;
+      var accessorAttributes = (MethodAttributes)7;
       var setterParameters = indexParameters.Concat(new[] { ParameterDeclarationObjectMother.Create(propertyType, "value") }).ToList();
       Func<MethodBodyCreationContext, Expression> getBodyProvider = ctx => null;
       Func<MethodBodyCreationContext, Expression> setBodyProvider = ctx => null;
@@ -239,7 +239,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void CreateProperty_Accessors ()
     {
       var name = "Property";
-      var attributes = (PropertyAttributes) 7;
+      var attributes = (PropertyAttributes)7;
       var type = ReflectionObjectMother.GetSomeType();
       var getMethod = MutableMethodInfoObjectMother.Create(declaringType: _mutableType, returnType: type);
       var setMethod = MutableMethodInfoObjectMother.Create(

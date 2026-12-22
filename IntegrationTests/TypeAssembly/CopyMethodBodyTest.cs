@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             method.SetBody(ctx => ctx.CopyMethodBody(methodToCopy, ctx.Parameters[0], ctx.Parameters[0]));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       Assert.That(instance.Method(7), Is.EqualTo(14));
       Assert.That(instance.AddWasCalled, Is.True);
@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             methodToCopy.SetBody(ctx => Expression.Add(ctx.Parameters[0], ctx.Parameters[1]));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       instance.Add(1, 2);
       Assert.That(instance.AddWasCalled, Is.False);
@@ -120,7 +120,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                     ctx.CopyMethodBody(methodToCopy, ctx.Parameters[0], ctx.Parameters[0])));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type, new object[] { 7 });
+      var instance = (DomainType)Activator.CreateInstance(type, new object[] { 7 });
 
       Assert.That(instance.AddWasCalled, Is.True);
     }

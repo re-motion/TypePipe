@@ -49,17 +49,17 @@ namespace Remotion.TypePipe.MutableReflection
       {
         case MemberTypes.TypeInfo:
         case MemberTypes.NestedType:
-          return GetCustomAttributes((Type) member, inherit);
+          return GetCustomAttributes((Type)member, inherit);
         case MemberTypes.Field:
-          return GetCustomAttributes((FieldInfo) member);
+          return GetCustomAttributes((FieldInfo)member);
         case MemberTypes.Constructor:
-          return GetCustomAttributes((ConstructorInfo) member);
+          return GetCustomAttributes((ConstructorInfo)member);
         case MemberTypes.Method:
-          return GetCustomAttributes((MethodInfo) member, inherit);
+          return GetCustomAttributes((MethodInfo)member, inherit);
         case MemberTypes.Property:
-          return GetCustomAttributes((PropertyInfo) member, inherit);
+          return GetCustomAttributes((PropertyInfo)member, inherit);
         case MemberTypes.Event:
-          return GetCustomAttributes((EventInfo) member, inherit);
+          return GetCustomAttributes((EventInfo)member, inherit);
         case MemberTypes.Custom:
           throw new NotSupportedException("Member type 'Custom' is not supported.");
         default:
@@ -142,7 +142,7 @@ namespace Remotion.TypePipe.MutableReflection
       if (s_cache.TryGetValue(key, out attributes))
         return attributes;
 
-      return s_cache.GetOrAdd(key, k => attributeDataRetriever((T) k.AttributeTarget).ToList().AsReadOnly());
+      return s_cache.GetOrAdd(key, k => attributeDataRetriever((T)k.AttributeTarget).ToList().AsReadOnly());
     }
 
     private static IReadOnlyCollection<ICustomAttributeData> GetCachedAttributes<T> (T member, bool inherit, Func<T, T> baseMemberProvider)
@@ -159,7 +159,7 @@ namespace Remotion.TypePipe.MutableReflection
       if (s_cache.TryGetValue(key, out attributes))
         return attributes;
 
-      return s_cache.GetOrAdd(key, k => GetAttributes((T) k.AttributeTarget, k.Inherit, baseMemberProvider));
+      return s_cache.GetOrAdd(key, k => GetAttributes((T)k.AttributeTarget, k.Inherit, baseMemberProvider));
     }
 
     private static IReadOnlyCollection<ICustomAttributeData> GetAttributes<T> (T member, bool inherit, Func<T, T> baseMemberProvider)

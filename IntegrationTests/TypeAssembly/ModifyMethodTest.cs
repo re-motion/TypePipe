@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             mutableMethod.SetBody(ctx => ctx.InvokePreviousBodyWithArguments(Expression.Multiply(Expression.Constant(2), ctx.Parameters[0])));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = instance.PublicVirtualMethod(7);
 
       Assert.That(result, Is.EqualTo("14"));
@@ -64,7 +64,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 });
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       string s;
       int i = 2;
       instance.MethodWithOutAndRefParameters(ref i, out s);
@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 ctx => ExpressionHelper.StringConcat(Expression.Constant("hello "), Expression.Call(ctx.PreviousBody, "ToString", null)));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = PrivateInvoke.InvokeNonPublicMethod(instance, "ProtectedVirtualMethod", 7);
 
       Assert.That(result, Is.EqualTo("hello 7"));
@@ -109,7 +109,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
 
       var method = type.GetMethod("AddedMethod");
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = method.Invoke(instance, null);
 
       Assert.That(result, Is.EqualTo(8));
@@ -133,7 +133,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
 
       var method = type.GetMethod("AddedMethod");
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = method.Invoke(instance, null);
 
       Assert.That(result, Is.EqualTo(8));
@@ -149,7 +149,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           mutableMethod.SetBody(ctx => ctx.InvokePreviousBodyWithArguments(Expression.Multiply(Expression.Constant(2), ctx.Parameters[0])));
         });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = instance.CallsOriginalMethod(7);
 
       Assert.That(result, Is.EqualTo("-14"));
@@ -179,7 +179,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 Throws.TypeOf<NotSupportedException>().With.Message.EqualTo("Cannot override final method 'DomainType.FinalMethod'."));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       Assert.That(instance.PublicMethod(), Is.EqualTo(12));
 
       var method = type.GetMethod("PublicStaticMethod", BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy);
@@ -201,7 +201,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             mutableMethod.SetBody(ctx => ctx.InvokePreviousBodyWithArguments(Expression.Add(Expression.Constant(2), ctx.Parameters[0])));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = instance.PublicVirtualMethod(3); // (3 + 2) * 2 != (2 * 2) + 3
 
       Assert.That(result, Is.EqualTo("10"));
@@ -226,7 +226,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
 
       var method = type.GetMethod("AddedMethod");
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = method.Invoke(instance, null);
 
       Assert.That(result, Is.EqualTo("hello 7"));

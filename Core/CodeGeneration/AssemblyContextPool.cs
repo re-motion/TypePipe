@@ -40,7 +40,7 @@ namespace Remotion.TypePipe.CodeGeneration
     public AssemblyContextPool (IEnumerable<AssemblyContext> assemblyContexts)
     {
       ArgumentUtility.CheckNotNull(nameof(assemblyContexts), assemblyContexts);
-      var allContexts = assemblyContexts.ToDictionary(c => c, c => (object) null);
+      var allContexts = assemblyContexts.ToDictionary(c => c, c => (object)null);
       if (allContexts.Count == 0)
         throw new ArgumentException("The AssemblyContextPool cannot be initialized with an empty list.", nameof(assemblyContexts));
 

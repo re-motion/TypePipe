@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
         var stateValue = ctx.ParticipantState.GetState("key");
         if (stateValue != null)
-          return (Type) stateValue;
+          return (Type)stateValue;
 
         var myClass = ctx.CreateClass(new object(), "Class", "My", typeof(object));
         ctx.GenerationCompleted += generatedTypeContext => ctx.ParticipantState.AddState("key", generatedTypeContext.GetGeneratedType(myClass));

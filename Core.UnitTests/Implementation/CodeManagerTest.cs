@@ -88,7 +88,7 @@ namespace Remotion.TypePipe.UnitTests.Implementation
       var isFlushed2 = false;
       generatedCodeFlusherMock2
           .Setup(mock => mock.FlushCodeToDisk(It.IsAny<IEnumerable<CustomAttributeDeclaration>>()))
-          .Returns((string) null)
+          .Returns((string)null)
           .Callback(
               (IEnumerable<CustomAttributeDeclaration> assemblyAttributes) =>
               {

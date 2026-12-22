@@ -130,9 +130,9 @@ namespace Remotion.TypePipe.CodeGeneration
 
       bool isComplete;
       if (data is ThreadLocalAssemblyContext)
-        isComplete = EnqueueAfterDequeue((ThreadLocalAssemblyContext) data, assemblyContext);
+        isComplete = EnqueueAfterDequeue((ThreadLocalAssemblyContext)data, assemblyContext);
       else
-        isComplete = EnqueueAfterDequeueAll((HashSet<AssemblyContext>) data, assemblyContext);
+        isComplete = EnqueueAfterDequeueAll((HashSet<AssemblyContext>)data, assemblyContext);
 
       if (isComplete)
         _threadLocalCache.Value = null;

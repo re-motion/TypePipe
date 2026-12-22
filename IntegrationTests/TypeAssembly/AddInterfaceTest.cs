@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(mutableMethod.GetBaseDefinition(), Is.EqualTo(mutableMethod));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       Assert.That(instance, Is.AssignableTo<IInterfaceWithMethod>());
 
       var method = GetDeclaredMethod(type, "DifferentName");
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
 
       var result = method.Invoke(instance, null);
       Assert.That(result, Is.EqualTo("explicitly implemented"));
-      Assert.That(((IInterfaceWithMethod) instance).Method(), Is.EqualTo("explicitly implemented"));
+      Assert.That(((IInterfaceWithMethod)instance).Method(), Is.EqualTo("explicitly implemented"));
     }
 
     [Test]
@@ -97,10 +97,10 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(mutableMethod.GetBaseDefinition(), Is.EqualTo(mutableMethod));
           });
 
-      var instance = (DomainTypeWithMethod) Activator.CreateInstance(type);
+      var instance = (DomainTypeWithMethod)Activator.CreateInstance(type);
 
       Assert.That(instance.Method(), Is.EqualTo("original implementation"));
-      Assert.That(((IInterfaceWithMethod) instance).Method(), Is.EqualTo("new implementation"));
+      Assert.That(((IInterfaceWithMethod)instance).Method(), Is.EqualTo("new implementation"));
     }
 
     public class DomainType : IOriginalInterface { }

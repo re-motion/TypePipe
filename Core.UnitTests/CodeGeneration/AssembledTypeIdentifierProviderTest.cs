@@ -122,7 +122,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     {
       var proxyType = MutableTypeObjectMother.Create();
       var typeID = AssembledTypeIDObjectMother.Create(parts: new object[] { "abc" });
-      _identifierProviderMock.Setup(_ => _.GetExpression("abc")).Returns((Expression) null);
+      _identifierProviderMock.Setup(_ => _.GetExpression("abc")).Returns((Expression)null);
 
       _provider.AddTypeID(proxyType, typeID);
 

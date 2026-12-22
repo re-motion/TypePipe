@@ -40,7 +40,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _position = 7;
       _name = "Parameter name";
       _type = ReflectionObjectMother.GetSomeType();
-      _attributes = (ParameterAttributes) 7;
+      _attributes = (ParameterAttributes)7;
 
       _parameter = new ParameterOnCustomMember(_declaringMember, _position, _name, _type, _attributes);
     }

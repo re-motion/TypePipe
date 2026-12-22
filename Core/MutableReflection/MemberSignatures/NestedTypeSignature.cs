@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
       if (obj == null || obj.GetType() != GetType())
         return false;
 
-      var other = (NestedTypeSignature) obj;
+      var other = (NestedTypeSignature)obj;
       return Equals(other);
     }
 

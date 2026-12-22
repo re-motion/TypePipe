@@ -42,7 +42,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(addedCtor.Attributes, Is.EqualTo(MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName));
 
       var arguments = new object[] { 7 };
-      var instance = (DomainType) addedCtor.Invoke(arguments);
+      var instance = (DomainType)addedCtor.Invoke(arguments);
 
       Assert.That(instance.ConstructorInitializedValue, Is.EqualTo("7"));
       Assert.That(instance.AddedConstructorInitializedValue, Is.EqualTo("hello"));

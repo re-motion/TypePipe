@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
       object otherSignatureAsObject = NestedTypeSignature.Create(typeof(NestedType));
       Assert.That(signature.Equals(otherSignatureAsObject), Is.True);
 
-      Assert.That(signature.Equals((object) null), Is.False);
+      Assert.That(signature.Equals((object)null), Is.False);
 
       object completelyUnrelatedObject = new object();
       Assert.That(signature.Equals(completelyUnrelatedObject), Is.False);

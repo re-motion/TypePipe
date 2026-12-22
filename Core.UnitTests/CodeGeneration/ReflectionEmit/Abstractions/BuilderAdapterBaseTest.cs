@@ -69,16 +69,16 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
         FieldInfo[] expectedFieldInfos,
         object[] expectedFieldValues)
     {
-      var actualConstructor = (ConstructorInfo) PrivateInvoke.GetNonPublicField(builder, "m_con");
-      var actualConstructorArgs = (object[]) PrivateInvoke.GetNonPublicField(builder, "m_constructorArgs");
-      var actualBlob = (byte[]) PrivateInvoke.GetNonPublicField(builder, "m_blob");
+      var actualConstructor = (ConstructorInfo)PrivateInvoke.GetNonPublicField(builder, "m_con");
+      var actualConstructorArgs = (object[])PrivateInvoke.GetNonPublicField(builder, "m_constructorArgs");
+      var actualBlob = (byte[])PrivateInvoke.GetNonPublicField(builder, "m_blob");
 
       Assert.That(actualConstructor, Is.SameAs(expectedCtor));
       Assert.That(actualConstructorArgs, Is.EqualTo(expectedCtorArgs));
 
       var testBuilder = new CustomAttributeBuilder(
           expectedCtor, expectedCtorArgs, expectedPropertyInfos, expectedPropertyValues, expectedFieldInfos, expectedFieldValues);
-      var expectedBlob = (byte[]) PrivateInvoke.GetNonPublicField(testBuilder, "m_blob");
+      var expectedBlob = (byte[])PrivateInvoke.GetNonPublicField(testBuilder, "m_blob");
       Assert.That(actualBlob, Is.EqualTo(expectedBlob));
     }
 

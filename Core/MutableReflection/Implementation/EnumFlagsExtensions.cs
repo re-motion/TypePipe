@@ -31,8 +31,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
       Assertion.DebugAssert(attributes.GetType() == flags.GetType());
 
-      var attributesAsInt = (int) (object) attributes;
-      var flagsAsInt = (int) (object) flags;
+      var attributesAsInt = (int)(object)attributes;
+      var flagsAsInt = (int)(object)flags;
       Assertion.IsTrue(flagsAsInt != 0);
 
       return (attributesAsInt & flagsAsInt) == flagsAsInt;
@@ -46,9 +46,9 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
       Assertion.DebugAssert(attributes.GetType() == typeof(T));
 
-      var attributesAsInt = (int) (object) attributes;
-      var maskAsInt = (int) (object) mask;
-      var flagsAsInt = (int) (object) flags;
+      var attributesAsInt = (int)(object)attributes;
+      var maskAsInt = (int)(object)mask;
+      var flagsAsInt = (int)(object)flags;
       Assertion.IsTrue(maskAsInt != 0);
 
       return (attributesAsInt & maskAsInt) == flagsAsInt;
@@ -69,7 +69,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
       Assertion.DebugAssert(attributes.GetType() == typeof(T));
 
-      return (T) (object) ((int) (object) attributes | (int) (object) flags);
+      return (T)(object)((int)(object)attributes | (int)(object)flags);
     }
 
     public static T Unset<T> (this Enum attributes, T flags)
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
       Assertion.DebugAssert(attributes.GetType() == typeof(T));
 
-      return (T) (object) ((int) (object) attributes & ~(int) (object) flags);
+      return (T)(object)((int)(object)attributes & ~(int)(object)flags);
     }
   }
 }

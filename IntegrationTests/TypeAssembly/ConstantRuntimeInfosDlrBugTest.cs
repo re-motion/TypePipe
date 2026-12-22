@@ -78,7 +78,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     private DomainType ReturnMemberInfoViaConstantExpression (MethodInfo template, MemberInfo member)
     {
       var type = AssembleType<DomainType>(p => p.GetOrAddOverride(template).SetBody(ctx => Expression.Constant(member)));
-      return (DomainType) Activator.CreateInstance(type);
+      return (DomainType)Activator.CreateInstance(type);
     }
 
     public class DomainType

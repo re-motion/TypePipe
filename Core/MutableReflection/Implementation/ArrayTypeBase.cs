@@ -97,7 +97,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
         return false;
       // ReSharper restore PossibleMistakenCallToGetType.2
 
-      var other = (ArrayTypeBase) type;
+      var other = (ArrayTypeBase)type;
       return Equals(_elementType, other._elementType) && _rank == other._rank;
     }
 

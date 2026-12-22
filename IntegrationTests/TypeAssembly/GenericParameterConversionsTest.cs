@@ -123,7 +123,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     private void CreateType (Func<MethodBodyModificationContext, Expression> bodyProvider)
     {
       var type = AssembleType<DomainType>(p => p.GetOrAddOverride(_baseMethod).SetBody(bodyProvider));
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       Assert.That(() => instance.GenericMethod<C, D>(null, null), Throws.Nothing);
     }

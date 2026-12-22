@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       instance = _modifyingPipeline.Create<DomainType>(ParamList.Create("abc"));
       Assert.That(instance.String, Is.EqualTo("abc"));
 
-      instance = _modifyingPipeline.Create<DomainType>(ParamList.Create((IEnumerable<char>) "abc"));
+      instance = _modifyingPipeline.Create<DomainType>(ParamList.Create((IEnumerable<char>)"abc"));
       Assert.That(instance.Enumerable, Is.EqualTo("abc"));
       Assert.That(instance.String, Is.Null);
 
@@ -60,10 +60,10 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     [Test]
     public void NonGeneric ()
     {
-      var instance = (DomainType) _modifyingPipeline.Create(typeof(DomainType));
+      var instance = (DomainType)_modifyingPipeline.Create(typeof(DomainType));
       Assert.That(instance.String, Is.EqualTo("default .ctor"));
 
-      instance = (DomainType) _modifyingPipeline.Create(typeof(DomainType), ParamList.Create("abc"));
+      instance = (DomainType)_modifyingPipeline.Create(typeof(DomainType), ParamList.Create("abc"));
       Assert.That(instance.String, Is.EqualTo("abc"));
     }
 
@@ -80,7 +80,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     public void AllowNonPublic_True ()
     {
       var instance1 = _modifyingPipeline.Create<DomainType>(ParamList.Create(7), allowNonPublicConstructor: true);
-      var instance2 = (DomainType) _modifyingPipeline.Create(typeof(DomainType), ParamList.Create(8), allowNonPublicConstructor: true);
+      var instance2 = (DomainType)_modifyingPipeline.Create(typeof(DomainType), ParamList.Create(8), allowNonPublicConstructor: true);
 
       Assert.That(instance1.String, Is.EqualTo("7"));
       Assert.That(instance2.String, Is.EqualTo("8"));
@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     public void AllowNonPublic_True_WithoutModifications ()
     {
       var instance1 = _nonModifyingPipeline.Create<DomainType>(ParamList.Create(7), allowNonPublicConstructor: true);
-      var instance2 = (DomainType) _nonModifyingPipeline.Create(typeof(DomainType), ParamList.Create(8), allowNonPublicConstructor: true);
+      var instance2 = (DomainType)_nonModifyingPipeline.Create(typeof(DomainType), ParamList.Create(8), allowNonPublicConstructor: true);
 
       Assert.That(instance1.String, Is.EqualTo("7"));
       Assert.That(instance2.String, Is.EqualTo("8"));

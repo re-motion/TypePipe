@@ -61,7 +61,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var id = new object();
       var name = "name";
       var @namespace = "namespace";
-      var attributes = (TypeAttributes) 7;
+      var attributes = (TypeAttributes)7;
       var baseType = ReflectionObjectMother.GetSomeType();
       var fakeResult = MutableTypeObjectMother.Create();
       _mutableTypeFactoryMock.Setup(mock => mock.CreateType(name, @namespace, attributes, baseType, null)).Returns(fakeResult).Verifiable();

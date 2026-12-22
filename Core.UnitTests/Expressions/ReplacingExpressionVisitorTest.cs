@@ -74,7 +74,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     {
       var visitor = CreateVisitor(ExpressionTreeObjectMother.GetSomeExpression(), null);
 
-      Assert.That(() => visitor.Visit((Expression) null), Throws.Nothing);
+      Assert.That(() => visitor.Visit((Expression)null), Throws.Nothing);
     }
 
     private ReplacingExpressionVisitor CreateVisitor (Expression replacedExpr, Expression replacingExpr)

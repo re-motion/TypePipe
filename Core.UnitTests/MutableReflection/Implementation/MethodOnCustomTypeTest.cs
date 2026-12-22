@@ -43,7 +43,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       _declaringType = CustomTypeObjectMother.Create();
       _name = "Method";
-      _attributes = (MethodAttributes) 7;
+      _attributes = (MethodAttributes)7;
       _typeArguments = new[] { ReflectionObjectMother.GetSomeType() };
       _returnType = ReflectionObjectMother.GetSomeType();
       _parameters = ParameterDeclarationObjectMother.CreateMultiple(2);

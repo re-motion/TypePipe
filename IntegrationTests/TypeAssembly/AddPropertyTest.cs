@@ -130,7 +130,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
 
       var property = type.GetProperty("Property");
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       Assert.That(property.GetValue(instance, new object[] { "a ", "b" }), Is.EqualTo("a b"));
       property.SetValue(instance, "value", new object[] { "a ", "b " });
@@ -154,7 +154,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
 
       var newProperty = type.GetProperty("ExistingProperty");
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       Assert.That(instance.ExistingProperty, Is.Null);
       Assert.That(newProperty.GetValue(instance, null), Is.Null);
@@ -210,7 +210,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var property = type.GetProperty("InstanceProperty", BindingFlags.Public | BindingFlags.Instance);
       CheckSignature(property, CallingConventions.HasThis | CallingConventions.Standard);
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       property.SetValue(instance, "test", null);
       Assert.That(instance.PublicField, Is.EqualTo("test"));
     }
@@ -222,7 +222,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       // TypeBuilder.DefineProperty during code generation (TypeBuilderAdapter.DefineProperty).
 
       var signature = PrivateInvoke.GetNonPublicProperty(property, "Signature");
-      var callingConvention = (CallingConventions) PrivateInvoke.GetNonPublicProperty(signature, "CallingConvention");
+      var callingConvention = (CallingConventions)PrivateInvoke.GetNonPublicProperty(signature, "CallingConvention");
       Assert.That(callingConvention, Is.EqualTo(expectedCallingConvention));
     }
 

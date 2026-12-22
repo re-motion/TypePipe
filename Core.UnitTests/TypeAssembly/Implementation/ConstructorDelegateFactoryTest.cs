@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
           .Returns(NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainType("", 7)))
           .Verifiable();
 
-      var result = (Func<string, int, DomainType>) _factory.CreateConstructorCall(requestedType, assembledType, delegateType, allowNonPublic);
+      var result = (Func<string, int, DomainType>)_factory.CreateConstructorCall(requestedType, assembledType, delegateType, allowNonPublic);
 
       var instance = result("abc", 7);
       Assert.That(instance.String, Is.EqualTo("abc"));
@@ -73,7 +73,7 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
           .Returns(NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainValueType("", 7)))
           .Verifiable();
 
-      var result = (Func<string, int, DomainValueType>) _factory.CreateConstructorCall(requestedType, assembledType, delegateType, allowNonPublic);
+      var result = (Func<string, int, DomainValueType>)_factory.CreateConstructorCall(requestedType, assembledType, delegateType, allowNonPublic);
 
       var instance = result("abc", 7);
       Assert.That(instance.String, Is.EqualTo("abc"));
@@ -93,9 +93,9 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
           .Returns(NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new DomainValueType("", 7)))
           .Verifiable();
 
-      var result = (Func<string, int, object>) _factory.CreateConstructorCall(requestedType, assembledType, delegateType, allowNonPublic);
+      var result = (Func<string, int, object>)_factory.CreateConstructorCall(requestedType, assembledType, delegateType, allowNonPublic);
 
-      var instance = (DomainValueType) result("abc", 7);
+      var instance = (DomainValueType)result("abc", 7);
       Assert.That(instance.String, Is.EqualTo("abc"));
       Assert.That(instance.Int, Is.EqualTo(7));
     }

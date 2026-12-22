@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var implicitOverride = type.GetMethod(baseMethod.Name);
       Assert.That(implicitOverride.DeclaringType, Is.SameAs(type));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = implicitOverride.Invoke(instance, null);
 
       Assert.That(result, Is.EqualTo("Base made mutable"));
@@ -117,11 +117,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var explicitOverride = GetDeclaredExplicitOverrideMethod(type, baseMethod);
       Assert.That(explicitOverride.DeclaringType, Is.SameAs(type));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = explicitOverride.Invoke(instance, null);
 
       Assert.That(result, Is.EqualTo("Base (shadowed) made mutable"));
-      Assert.That(((DomainTypeBase) instance).BaseMethodShadowedByModified(), Is.EqualTo("Base (shadowed) made mutable"));
+      Assert.That(((DomainTypeBase)instance).BaseMethodShadowedByModified(), Is.EqualTo("Base (shadowed) made mutable"));
       Assert.That(instance.BaseMethodShadowedByModified(), Is.EqualTo("DomainType (shadowing)"));
     }
 
@@ -146,11 +146,11 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var explicitOverride = GetDeclaredExplicitOverrideMethod(type, baseBaseMethod);
       Assert.That(explicitOverride.DeclaringType, Is.SameAs(type));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = explicitOverride.Invoke(instance, null);
 
       Assert.That(result, Is.EqualTo("BaseBase (shadowed) made mutable"));
-      Assert.That(((DomainTypeBaseBase) instance).BaseBaseMethodShadowedByBase(), Is.EqualTo("BaseBase (shadowed) made mutable"));
+      Assert.That(((DomainTypeBaseBase)instance).BaseBaseMethodShadowedByBase(), Is.EqualTo("BaseBase (shadowed) made mutable"));
       Assert.That(instance.BaseBaseMethodShadowedByBase(), Is.EqualTo("Base (shadowing)"));
     }
 
@@ -184,7 +184,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var explicitOverride = GetDeclaredExplicitOverrideMethod(type, shadowedMethod);
       var implicitOverride = GetDeclaredMethod(type, shadowedMethod.Name);
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       var explicitOverrideResult = explicitOverride.Invoke(instance, null);
       Assert.That(explicitOverrideResult, Is.EqualTo("BaseBase (shadowed) made mutable explicitly"));
@@ -192,7 +192,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var implicitOverrideResult = implicitOverride.Invoke(instance, null);
       Assert.That(implicitOverrideResult, Is.EqualTo("Base (shadowing) made mutable implicitly"));
 
-      Assert.That(((DomainTypeBaseBase) instance).BaseBaseMethodShadowedByBase(), Is.EqualTo("BaseBase (shadowed) made mutable explicitly"));
+      Assert.That(((DomainTypeBaseBase)instance).BaseBaseMethodShadowedByBase(), Is.EqualTo("BaseBase (shadowed) made mutable explicitly"));
       Assert.That(instance.BaseBaseMethodShadowedByBase(), Is.EqualTo("Base (shadowing) made mutable implicitly"));
     }
 
@@ -215,7 +215,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(proxyType.GetOrAddOverride(overridingMethod), Is.SameAs(mutableMethod));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = instance.BaseBaseMethodOverriddenInBase();
 
       Assert.That(result, Is.EqualTo("Base (overriding) made mutable"));
@@ -241,7 +241,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           });
 
       var shadowingMethod = GetDeclaredMethod(type, baseMethod.Name);
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
 
       Assert.That(baseMethod.Invoke(instance, null), Is.EqualTo("Base made mutable"));
       Assert.That(shadowingMethod.Invoke(instance, null), Is.EqualTo("Shadowing method"));
@@ -275,7 +275,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.None));
       Assert.That(genericParameter.GetGenericParameterConstraints(), Is.EqualTo(new[] { typeof(object) }), "Why object and not empty?");
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       Assert.That(instance.GenericMethod("doesn't matter"), Is.EqualTo("DomainType String made mutable"));
     }
 
@@ -303,7 +303,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           Is.EquivalentTo(new[] { typeof(object), typeof(IConstrainingInterface<>).MakeGenericType(genericParameter) }));
       Assert.That(genericParameter.GenericParameterAttributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       Assert.That(instance.GenericMethodWithConstraints<TypeImplementingConstrainingInterface>(), Is.EqualTo("value"));
     }
 
@@ -341,14 +341,14 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     private void CheckBodyOfAddedOverride (MethodInfo baseMethod, MutableMethodInfo mutableMethod)
     {
       Assert.That(mutableMethod.Body, Is.InstanceOf<MethodCallExpression>());
-      var methodCallExpression = (MethodCallExpression) mutableMethod.Body;
+      var methodCallExpression = (MethodCallExpression)mutableMethod.Body;
 
       Assert.That(methodCallExpression.Object, Is.TypeOf<ThisExpression>());
-      var thisExpression = ((ThisExpression) methodCallExpression.Object);
+      var thisExpression = ((ThisExpression)methodCallExpression.Object);
       Assert.That(thisExpression.Type, Is.SameAs(mutableMethod.DeclaringType));
 
       Assert.That(methodCallExpression.Method, Is.TypeOf<NonVirtualCallMethodInfoAdapter>());
-      Assert.That(((NonVirtualCallMethodInfoAdapter) methodCallExpression.Method).AdaptedMethod, Is.EqualTo(baseMethod));
+      Assert.That(((NonVirtualCallMethodInfoAdapter)methodCallExpression.Method).AdaptedMethod, Is.EqualTo(baseMethod));
     }
 
     public class DomainTypeBaseBase

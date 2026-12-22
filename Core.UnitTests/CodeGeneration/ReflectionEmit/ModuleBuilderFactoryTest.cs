@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var assembly = AppDomain.CurrentDomain.GetAssemblies().SingleOrDefault(a => a.GetName().Name == assemblyName);
       Assert.That(assembly, Is.Not.Null);
       var typePipeAssemblyAttribute =
-          (TypePipeAssemblyAttribute) assembly.GetCustomAttributes(typeof(TypePipeAssemblyAttribute), false).SingleOrDefault();
+          (TypePipeAssemblyAttribute)assembly.GetCustomAttributes(typeof(TypePipeAssemblyAttribute), false).SingleOrDefault();
       Assert.That(typePipeAssemblyAttribute, Is.Not.Null);
       Assert.That(typePipeAssemblyAttribute.ParticipantConfigurationID, Is.EqualTo(c_participantID));
     }
@@ -141,7 +141,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     private void CheckAdapterBehavior (IModuleBuilder moduleBuilder, byte[] expectedPublicKey = null)
     {
       Assert.That(moduleBuilder, Is.TypeOf<ModuleBuilderAdapter>());
-      var moduleBuilderAdapter = (ModuleBuilderAdapter) moduleBuilder;
+      var moduleBuilderAdapter = (ModuleBuilderAdapter)moduleBuilder;
 #if FEATURE_ASSEMBLYBUILDER_SAVE
       Assert.That(moduleBuilderAdapter.ScopeName, Is.EqualTo(c_assemblyFileName));
 #else
@@ -149,7 +149,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       Assert.That(moduleBuilderAdapter.ScopeName, Is.EqualTo("RefEmit_InMemoryManifestModule"));
 #endif
       Assert.That(moduleBuilderAdapter.AssemblyBuilder, Is.TypeOf<AssemblyBuilderAdapter>());
-      var assemblyBuilderAdapter = (AssemblyBuilderAdapter) moduleBuilder.AssemblyBuilder;
+      var assemblyBuilderAdapter = (AssemblyBuilderAdapter)moduleBuilder.AssemblyBuilder;
 
       Assert.That(assemblyBuilderAdapter.AssemblyName, Is.EqualTo(c_assemblyName));
       Assert.That(assemblyBuilderAdapter.PublicKey, Is.EqualTo(expectedPublicKey ?? new byte[0]));

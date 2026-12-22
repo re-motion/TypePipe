@@ -108,7 +108,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       _codeGeneratorMock.Verify();
       _typeBuilderMock.Verify();
       sequence.Verify();
-      var context = (CodeGenerationContext) PrivateInvoke.GetNonPublicField(_generator, "_context");
+      var context = (CodeGenerationContext)PrivateInvoke.GetNonPublicField(_generator, "_context");
       Assert.That(context, Is.Not.Null);
       Assert.That(context.MutableType, Is.SameAs(_mutableType));
       Assert.That(context.TypeBuilder, Is.SameAs(_typeBuilderMock.Object));
@@ -221,7 +221,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
 
       // No call to SetParent because of null BaseType.
       // No call to AddConstructor because of null TypeInitializer.
-      _initializationBuilderMock.Setup(mock => mock.CreateInitializationMembers(mutableType)).Returns((Tuple<FieldInfo, MethodInfo>) null).Verifiable();
+      _initializationBuilderMock.Setup(mock => mock.CreateInitializationMembers(mutableType)).Returns((Tuple<FieldInfo, MethodInfo>)null).Verifiable();
 
       generator.DefineTypeFacets();
 
@@ -253,7 +253,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
       var initializationBuilderStub = new Mock<IInitializationBuilder>();
       _typeBuilderMock.Setup(stub => stub.RegisterWith(emittableOperandProviderStub.Object, _mutableType));
       _typeBuilderMock.Setup(stub => stub.SetParent(_mutableType.BaseType));
-      _typeBuilderMock.Setup(stub => stub.CreateType()).Returns((Type) null);
+      _typeBuilderMock.Setup(stub => stub.CreateType()).Returns((Type)null);
       codeGeneratorStub
           .Setup(stub => stub.DefineType(It.IsAny<string>(), It.IsAny<TypeAttributes>(), It.IsAny<IEmittableOperandProvider>()))
           .Returns(_typeBuilderMock.Object);

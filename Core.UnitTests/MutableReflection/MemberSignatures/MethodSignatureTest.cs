@@ -164,7 +164,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
       object otherSignatureAsObject = new MethodSignature(typeof(int), new[] { typeof(double), typeof(string) }, 12);
       Assert.That(signature.Equals(otherSignatureAsObject), Is.True);
 
-      Assert.That(signature.Equals((object) null), Is.False);
+      Assert.That(signature.Equals((object)null), Is.False);
 
       object completelyUnrelatedObject = new object();
       Assert.That(signature.Equals(completelyUnrelatedObject), Is.False);

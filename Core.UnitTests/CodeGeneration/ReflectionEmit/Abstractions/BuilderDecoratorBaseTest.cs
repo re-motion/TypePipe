@@ -59,7 +59,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
           .Callback(
               (CustomAttributeDeclaration customAttributeDeclaration) =>
               {
-                var emittableDeclaration = (ICustomAttributeData) customAttributeDeclaration;
+                var emittableDeclaration = (ICustomAttributeData)customAttributeDeclaration;
                 Assert.That(emittableDeclaration, Is.Not.SameAs(declaration));
                 Assert.That(emittableDeclaration.Constructor, Is.SameAs(attributeCtor));
 

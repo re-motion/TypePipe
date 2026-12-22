@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.TypeAssembly
     {
       ArgumentUtility.CheckNotNull(nameof(mutableToGeneratedTypeMapping), mutableToGeneratedTypeMapping);
 
-      _mapping = mutableToGeneratedTypeMapping.ToDictionary(t => (IMutableMember) t.Key, t => (MemberInfo) t.Value);
+      _mapping = mutableToGeneratedTypeMapping.ToDictionary(t => (IMutableMember)t.Key, t => (MemberInfo)t.Value);
     }
 
     /// <summary>
@@ -60,17 +60,17 @@ namespace Remotion.TypePipe.TypeAssembly
       return _mapping[mutableMember];
     }
 
-    public Type GetGeneratedType (MutableType mutableType) { return (Type) GetGeneratedMember(mutableType); }
-    public Type GetGeneratedNestedType (MutableType mutableType) { return (Type) GetGeneratedMember(mutableType); }
-    public FieldInfo GetGeneratedField (MutableFieldInfo mutableField) { return (FieldInfo) GetGeneratedMember(mutableField); }
-    public ConstructorInfo GetGeneratedConstructor (MutableConstructorInfo mutableConstructor) { return (ConstructorInfo) GetGeneratedMember(mutableConstructor); }
-    public MethodInfo GetGeneratedMethod (MutableMethodInfo mutableMethod) { return (MethodInfo) GetGeneratedMember(mutableMethod); }
-    public PropertyInfo GetGeneratedProperty (MutablePropertyInfo mutableProperty) { return (PropertyInfo) GetGeneratedMember(mutableProperty); }
-    public EventInfo GetGeneratedEvent (MutableEventInfo mutableEvent) { return (EventInfo) GetGeneratedMember(mutableEvent); }
+    public Type GetGeneratedType (MutableType mutableType) { return (Type)GetGeneratedMember(mutableType); }
+    public Type GetGeneratedNestedType (MutableType mutableType) { return (Type)GetGeneratedMember(mutableType); }
+    public FieldInfo GetGeneratedField (MutableFieldInfo mutableField) { return (FieldInfo)GetGeneratedMember(mutableField); }
+    public ConstructorInfo GetGeneratedConstructor (MutableConstructorInfo mutableConstructor) { return (ConstructorInfo)GetGeneratedMember(mutableConstructor); }
+    public MethodInfo GetGeneratedMethod (MutableMethodInfo mutableMethod) { return (MethodInfo)GetGeneratedMember(mutableMethod); }
+    public PropertyInfo GetGeneratedProperty (MutablePropertyInfo mutableProperty) { return (PropertyInfo)GetGeneratedMember(mutableProperty); }
+    public EventInfo GetGeneratedEvent (MutableEventInfo mutableEvent) { return (EventInfo)GetGeneratedMember(mutableEvent); }
 
     private void BuildMapping (MutableType mutableType)
     {
-      var generatedType = (Type) _mapping[mutableType];
+      var generatedType = (Type)_mapping[mutableType];
       var generatedMembers = generatedType.GetMembers(c_allDeclared);
       var generatedMembersByNameAndSig = generatedMembers.ToDictionary(m => Tuple.Create(m.Name, MemberSignatureProvider.GetMemberSignature(m)));
 
@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.TypeAssembly
 
       foreach (var addedMember in addedMembers)
       {
-        var member = (MemberInfo) addedMember;
+        var member = (MemberInfo)addedMember;
         var nameAndSig = Tuple.Create(member.Name, MemberSignatureProvider.GetMemberSignature(member));
         var generatedMember = generatedMembersByNameAndSig[nameAndSig];
 

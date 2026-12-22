@@ -63,8 +63,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var methodOverride = type.GetMethod("GenericMethod", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
       Assert.That(methodOverride, Is.Not.Null);
 
-      var instance1 = (DomainType) Activator.CreateInstance(type);
-      var instance2 = (DomainType) Activator.CreateInstance(type);
+      var instance1 = (DomainType)Activator.CreateInstance(type);
+      var instance2 = (DomainType)Activator.CreateInstance(type);
 
       // ReSharper disable RedundantAssignment
       var structIn = new MyStruct();
@@ -83,8 +83,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       Assert.That(structRef.Field, Is.EqualTo(1));
       Assert.That(structOut, Is.EqualTo(0));
 
-      Assert.That(((MyStruct) ifcIn).Field, Is.EqualTo(1));
-      Assert.That(((MyStruct) ifcRef).Field, Is.EqualTo(1));
+      Assert.That(((MyStruct)ifcIn).Field, Is.EqualTo(1));
+      Assert.That(((MyStruct)ifcRef).Field, Is.EqualTo(1));
       Assert.That(ifcOut, Is.Null);
     }
 

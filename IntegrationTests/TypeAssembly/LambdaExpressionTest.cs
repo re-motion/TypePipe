@@ -44,7 +44,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           p => p.GetOrAddOverride(_invokeLambda)
                 .SetBody(ctx => Expression.Invoke(Expression.Lambda(Expression.Add(Expression.Field(ctx.This, "Field"), ctx.PreviousBody)))));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var result = instance.InvokeLambda(3);
 
       Assert.That(result, Is.EqualTo(5));
@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(
           p => p.GetOrAddOverride(_returnLambda).SetBody(ctx => Expression.Lambda(Expression.Field(ctx.This, "Field"))));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var lambda = instance.ReturnLambda(-7);
       var result = lambda();
 
@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     {
       var type = AssembleType<DomainType>(p => p.GetOrAddOverride(_returnLambda).SetBody(ctx => Expression.Lambda(ctx.Parameters[0])));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var lambda = instance.ReturnLambda(7);
       var result = lambda();
 
@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                     Expression.Lambda(Expression.Add(variable, Expression.Add(Expression.Field(ctx.This, "Field"), ctx.Parameters[0])))));
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var lambda = instance.ReturnLambda(7);
       var result = lambda();
 
@@ -104,7 +104,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
           p => p.GetOrAddOverride(_returnLambda)
                 .SetBody(ctx => Expression.Lambda(Expression.Add(Expression.Field(ctx.This, "Field"), Expression.Invoke(ctx.PreviousBody)))));
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       var lambda = instance.ReturnLambda(3);
       var result = lambda();
 

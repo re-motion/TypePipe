@@ -43,17 +43,17 @@ namespace Remotion.TypePipe.MutableReflection
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public MutableMethodInfo MutableAddMethod
     {
-      get { return (MutableMethodInfo) GetAddMethod(true); }
+      get { return (MutableMethodInfo)GetAddMethod(true); }
     }
 
     public MutableMethodInfo MutableRemoveMethod
     {
-      get { return (MutableMethodInfo) GetRemoveMethod(true); }
+      get { return (MutableMethodInfo)GetRemoveMethod(true); }
     }
 
     public MutableMethodInfo MutableRaiseMethod

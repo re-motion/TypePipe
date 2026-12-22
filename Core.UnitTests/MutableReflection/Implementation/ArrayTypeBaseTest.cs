@@ -101,15 +101,15 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var type2 = ArrayTypeBaseObjectMother.Create(_elementType, 3);
       var type3 = ArrayTypeBaseObjectMother.Create(_elementType, _rank);
 
-      Assert.That(_type.Equals((object) null), Is.False);
+      Assert.That(_type.Equals((object)null), Is.False);
       Assert.That(_type.Equals(new object()), Is.False);
-      Assert.That(_type.Equals((object) type1), Is.False);
-      Assert.That(_type.Equals((object) type2), Is.False);
-      Assert.That(_type.Equals((object) type3), Is.True);
+      Assert.That(_type.Equals((object)type1), Is.False);
+      Assert.That(_type.Equals((object)type2), Is.False);
+      Assert.That(_type.Equals((object)type3), Is.True);
 
       var multiDimensionalArrayOfRank1 = MultiDimensionalArrayTypeObjectMother.Create(_elementType, 1);
       var vector = VectorTypeObjectMother.Create(_elementType);
-      Assert.That(multiDimensionalArrayOfRank1.Equals((object) vector), Is.False);
+      Assert.That(multiDimensionalArrayOfRank1.Equals((object)vector), Is.False);
     }
 
     [Test]

@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
                            CreateTypeStub(attributes: TypeAttributes.NotPublic),
                            CreateTypeStub(attributes: TypeAttributes.Sealed)
                        };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(candidates[0].Attributes, bindingFlags)).Returns(true).Verifiable();
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(candidates[1].Attributes, bindingFlags)).Returns(false).Verifiable();
@@ -77,7 +77,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
                            CreateFieldStub(attributes: FieldAttributes.Family),
                            CreateFieldStub(attributes: FieldAttributes.FamORAssem)
                        };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(candidates[0].Attributes, bindingFlags)).Returns(true).Verifiable();
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(candidates[1].Attributes, bindingFlags)).Returns(false).Verifiable();
@@ -95,7 +95,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var declaringType1 = typeof(string);
       var declaringType2 = typeof(int);
       var candidates = new[] { CreateFieldStub(declaringType: declaringType1), CreateFieldStub(declaringType: declaringType2) };
-      var bindingFlags = (BindingFlags) 1 | BindingFlags.DeclaredOnly;
+      var bindingFlags = (BindingFlags)1 | BindingFlags.DeclaredOnly;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(candidates[1].Attributes, bindingFlags)).Returns(true).Verifiable();
 
@@ -108,15 +108,15 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void SelectMethods ()
     {
-      const MethodAttributes wantedAttribute = (MethodAttributes) 1;
-      const MethodAttributes unwantedAttribute = (MethodAttributes) 2;
+      const MethodAttributes wantedAttribute = (MethodAttributes)1;
+      const MethodAttributes unwantedAttribute = (MethodAttributes)2;
       var candidates = new[]
                        {
                            CreateMethodStub(attributes: wantedAttribute),
                            CreateMethodStub(attributes: unwantedAttribute),
                            CreateMethodStub(attributes: wantedAttribute)
                        };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
       var declaringType = ReflectionObjectMother.GetSomeType();
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(wantedAttribute, bindingFlags)).Returns(true);
@@ -134,7 +134,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var declaringType1 = typeof(string);
       var declaringType2 = typeof(int);
       var candidates = new[] { CreateMethodStub(declaringType: declaringType1), CreateMethodStub(declaringType: declaringType2) };
-      var bindingFlags = (BindingFlags) 1 | BindingFlags.DeclaredOnly;
+      var bindingFlags = (BindingFlags)1 | BindingFlags.DeclaredOnly;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(candidates[1].Attributes, bindingFlags)).Returns(true).Verifiable();
 
@@ -153,17 +153,17 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
               CreatePropertyStub(accessors: new[] { CreateMethodStub(attributes: MethodAttributes.Final) }),
               // Visbility is encoded in the lower 3 bits.
               CreatePropertyStub(
-                  accessors: new[] { CreateMethodStub(attributes: (MethodAttributes) 1), CreateMethodStub(attributes: (MethodAttributes) 2) }),
+                  accessors: new[] { CreateMethodStub(attributes: (MethodAttributes)1), CreateMethodStub(attributes: (MethodAttributes)2) }),
               // The 4-th bit (value 8) does not contribute to the visibility and should be masked out.
               CreatePropertyStub(
-                  accessors: new[] { CreateMethodStub(attributes: (MethodAttributes) 3), CreateMethodStub(attributes: (MethodAttributes) 4) })
+                  accessors: new[] { CreateMethodStub(attributes: (MethodAttributes)3), CreateMethodStub(attributes: (MethodAttributes)4) })
           };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(MethodAttributes.Final, bindingFlags)).Returns(false).Verifiable();
-      _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(((MethodAttributes) 1), bindingFlags)).Returns(false).Verifiable();
-      _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(((MethodAttributes) 2), bindingFlags)).Returns(true).Verifiable();
-      _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes((MethodAttributes) 3, bindingFlags)).Returns(true).Verifiable();
+      _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(((MethodAttributes)1), bindingFlags)).Returns(false).Verifiable();
+      _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(((MethodAttributes)2), bindingFlags)).Returns(true).Verifiable();
+      _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes((MethodAttributes)3, bindingFlags)).Returns(true).Verifiable();
 
       var result = _selector.SelectProperties(candidates, bindingFlags, _someDeclaringType).ForceEnumeration();
 
@@ -183,7 +183,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
               CreatePropertyStub(declaringType: declaringType1),
               CreatePropertyStub(declaringType: declaringType2, accessors: new[] { consideredAccessor })
           };
-      var bindingFlags = (BindingFlags) 1 | BindingFlags.DeclaredOnly;
+      var bindingFlags = (BindingFlags)1 | BindingFlags.DeclaredOnly;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(consideredAccessor.Attributes, bindingFlags)).Returns(true).Verifiable();
 
@@ -202,7 +202,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
                            CreateEventStub(adder: CreateMethodStub(attributes: MethodAttributes.Family)),
                            CreateEventStub(adder: CreateMethodStub(attributes: MethodAttributes.FamORAssem))
                        };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(MethodAttributes.Assembly, bindingFlags)).Returns(true).Verifiable();
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(MethodAttributes.Family, bindingFlags)).Returns(false).Verifiable();
@@ -222,7 +222,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var consideredAdder = CreateMethodStub();
       var candidates = new[]
                        { CreateEventStub(declaringType: declaringType1), CreateEventStub(declaringType: declaringType2, adder: consideredAdder) };
-      var bindingFlags = (BindingFlags) 1 | BindingFlags.DeclaredOnly;
+      var bindingFlags = (BindingFlags)1 | BindingFlags.DeclaredOnly;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(consideredAdder.Attributes, bindingFlags)).Returns(true).Verifiable();
 
@@ -261,7 +261,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
                        CreateFieldStub("this field is removed because of its name", FieldAttributes.Family),
                        CreateFieldStub("field1", FieldAttributes.Public)
                    };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(fields[0].Attributes, bindingFlags)).Returns(false).Verifiable();
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(fields[2].Attributes, bindingFlags)).Returns(true).Verifiable();
@@ -276,7 +276,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SelectSingleField_NoMatching ()
     {
       var fields = new[] { CreateFieldStub("field1"), CreateFieldStub("wrong name") };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(fields[0].Attributes, bindingFlags)).Returns(false).Verifiable();
 
@@ -289,7 +289,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SelectSingleField_Ambiguous ()
     {
       var fields = new[] { CreateFieldStub("field1", FieldAttributes.Assembly), CreateFieldStub("field1", FieldAttributes.Public) };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(fields[0].Attributes, bindingFlags)).Returns(true).Verifiable();
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(fields[1].Attributes, bindingFlags)).Returns(true).Verifiable();
@@ -309,7 +309,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
               CreateMethodStub("This method is filtered because of its name", MethodAttributes.Family),
               CreateMethodStub("Method1", MethodAttributes.Public)
           };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
       var typesOrNull = new[] { typeof(int), typeof(string) };
       var modifiersOrNull = new[] { new ParameterModifier(2) };
 
@@ -334,7 +334,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SelectSingleMethod_ForConstructors_NameIsNotConsidered ()
     {
       var constructors = new[] { CreateConstructorStub(MethodAttributes.Assembly), CreateConstructorStub(MethodAttributes.Family) };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
       var typesOrNull = new[] { typeof(int), typeof(string) };
       var modifiersOrNull = new[] { new ParameterModifier(2) };
 
@@ -360,7 +360,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var methods = new[] { CreateMethodStub("Method1"), CreateMethodStub("wrong name") };
       var binderStub = new Mock<Binder>();
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
       var typesOrNull = new[] { typeof(int), typeof(string) };
       var modifiersOrNull = new[] { new ParameterModifier(2) };
 
@@ -376,7 +376,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SelectSingleMethod_TypesNull_Ambiguous ()
     {
       var methods = new[] { CreateMethodStub("Method1"), CreateMethodStub("Method1") };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(methods[0].Attributes, bindingFlags)).Returns(true).Verifiable();
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(methods[1].Attributes, bindingFlags)).Returns(true).Verifiable();
@@ -392,7 +392,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SelectSingleMethod_TypesNull_SingleCandidate ()
     {
       var methods = new[] { CreateMethodStub("Method1") };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(methods[0].Attributes, bindingFlags)).Returns(true).Verifiable();
 
@@ -413,7 +413,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SelectSingleMethod_TypesNull_ModifiersNotNull ()
     {
       var methods = new[] { CreateMethodStub() };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
       var modifiersOrNull = new[] { new ParameterModifier(2) };
 
       var binderStub = new Mock<Binder>();
@@ -433,7 +433,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
               CreatePropertyStub("Property2", accessors: new[] { CreateMethodStub(attributes: MethodAttributes.Assembly) }),
               CreatePropertyStub("Property2", accessors: new[] { CreateMethodStub(attributes: MethodAttributes.Public) })
           };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
       var propertyType = ReflectionObjectMother.GetSomeType();
       var indexerTypes = new[] { ReflectionObjectMother.GetSomeOtherType() };
       var modifiers = new[] { new ParameterModifier(2) };
@@ -469,7 +469,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var propertyType = ReflectionObjectMother.GetSomeType();
       var indexerTypes = new[] { typeof(int), typeof(string) };
       var modifiers = new[] { new ParameterModifier(2) };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock
           .Setup(mock => mock.HasRightAttributes(It.IsAny<MethodAttributes>(), bindingFlags))
@@ -487,7 +487,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SelectSingleProperty_TypesNull_ModifiersNotNull ()
     {
       var properties = new[] { CreatePropertyStub() };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
       var propertyType = ReflectionObjectMother.GetSomeType();
       var modifiersOrNull = new[] { new ParameterModifier(2) };
 
@@ -507,7 +507,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
                        CreateEventStub("this event is removed because of its name"),
                        CreateEventStub("Event", adder: CreateMethodStub(attributes: MethodAttributes.Public))
                    };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(MethodAttributes.Assembly, bindingFlags)).Returns(false).Verifiable();
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(MethodAttributes.Public, bindingFlags)).Returns(true).Verifiable();
@@ -522,7 +522,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SelectSingleEvent_NoMatching ()
     {
       var events = new[] { CreateEventStub("Event"), CreateEventStub("wrong name") };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(events[0].GetAddMethod(true).Attributes, bindingFlags)).Returns(false).Verifiable();
 
@@ -535,7 +535,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SelectSingleEvent_Ambiguous ()
     {
       var events = new[] { CreateEventStub("Event"), CreateEventStub("Event") };
-      var bindingFlags = (BindingFlags) 1;
+      var bindingFlags = (BindingFlags)1;
 
       _bindingFlagsEvaluatorMock.Setup(mock => mock.HasRightAttributes(It.IsAny<MethodAttributes>(), bindingFlags)).Returns(true).Verifiable();
 

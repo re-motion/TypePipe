@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       ArgumentUtility.CheckNotNull(nameof(baseMethod), baseMethod);
       ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return CallBase(baseMethod, (IEnumerable<Expression>) arguments);
+      return CallBase(baseMethod, (IEnumerable<Expression>)arguments);
     }
 
     public MethodCallExpression CallBase (MethodInfo baseMethod, IEnumerable<Expression> arguments)
@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       ArgumentUtility.CheckNotNull(nameof(otherMethod), otherMethod);
       ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return CopyMethodBody(otherMethod, (IEnumerable<Expression>) arguments);
+      return CopyMethodBody(otherMethod, (IEnumerable<Expression>)arguments);
     }
 
     public Expression CopyMethodBody (MutableMethodInfo otherMethod, IEnumerable<Expression> arguments)

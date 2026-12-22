@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
                 return Expression.NewDelegate(typeof(Func<string>), targetExpression, targetMethod);
               }));
 
-      var instance = (DerivedType) Activator.CreateInstance(type);
+      var instance = (DerivedType)Activator.CreateInstance(type);
 
       Assert.That(instance.SideEffectCounter, Is.EqualTo(0));
       instance.CreateDelegate();
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DerivedType>(
           p => p.GetOrAddOverride(_createDelegate).SetBody(ctx => Expression.NewDelegate(delegateType, ctx.This, targetMethod)));
 
-      var instance = (DerivedType) Activator.CreateInstance(type);
+      var instance = (DerivedType)Activator.CreateInstance(type);
       var delegate_ = instance.CreateDelegate();
 
       Assert.That(delegate_.Method, Is.EqualTo(expectedDelegateTargetMethod ?? targetMethod));
@@ -121,7 +121,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DerivedType>(
           p => p.GetOrAddOverride(_createDelegate).SetBody(ctx => Expression.NewDelegate(delegateType, null, targetMethod)));
 
-      var instance = (DerivedType) Activator.CreateInstance(type);
+      var instance = (DerivedType)Activator.CreateInstance(type);
       var delegate_ = instance.CreateDelegate();
 
       Assert.That(delegate_.Method, Is.EqualTo(targetMethod));

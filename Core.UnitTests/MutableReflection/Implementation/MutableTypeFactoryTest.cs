@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       var name = "MyName";
       var @namespace = "MyNamespace";
-      var attributes = (TypeAttributes) 7;
+      var attributes = (TypeAttributes)7;
       var baseType = ReflectionObjectMother.GetSomeSubclassableType();
       var declaringType = MutableTypeObjectMother.Create();
 

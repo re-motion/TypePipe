@@ -48,7 +48,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
       var ilGenerator = _decoratorFactory.CreateAdaptedILGenerator(realILGenerator);
 
       Assert.That(ilGenerator, Is.TypeOf<ILGeneratorDecorator>());
-      var ilGeneratorDecorator = (ILGeneratorDecorator) ilGenerator;
+      var ilGeneratorDecorator = (ILGeneratorDecorator)ilGenerator;
       Assert.That(ilGeneratorDecorator.InnerILGenerator, Is.SameAs(fakeInnerResult));
       Assert.That(ilGeneratorDecorator.EmittableOperandProvider, Is.SameAs(_emittableOperandProviderMock.Object));
     }

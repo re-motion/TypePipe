@@ -47,7 +47,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
     {
       ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return InvokePreviousBodyWithArguments((IEnumerable<Expression>) arguments);
+      return InvokePreviousBodyWithArguments((IEnumerable<Expression>)arguments);
     }
 
     public Expression InvokePreviousBodyWithArguments (IEnumerable<Expression> arguments)

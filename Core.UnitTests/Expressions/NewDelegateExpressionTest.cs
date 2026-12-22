@@ -164,7 +164,7 @@ namespace Remotion.TypePipe.UnitTests.Expressions
       Assert.That(result.Type, Is.SameAs(_expression.Type));
       Assert.That(result, Is.TypeOf<NewDelegateExpression>());
 
-      var virtualMethodAddressExpression = (NewDelegateExpression) result;
+      var virtualMethodAddressExpression = (NewDelegateExpression)result;
       Assert.That(virtualMethodAddressExpression.Target, Is.SameAs(newTargetExpression));
       Assert.That(virtualMethodAddressExpression.Method, Is.SameAs(_expression.Method));
     }

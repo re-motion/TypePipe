@@ -134,7 +134,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       }
 
       // DefaultBinder does *not* support null 'parameterTypes'.
-      return (T) binder.SelectMethod(bindingAttr, candidates, parameterTypesOrNull, modifiersOrNull);
+      return (T)binder.SelectMethod(bindingAttr, candidates, parameterTypesOrNull, modifiersOrNull);
     }
 
     public PropertyInfo SelectSingleProperty (

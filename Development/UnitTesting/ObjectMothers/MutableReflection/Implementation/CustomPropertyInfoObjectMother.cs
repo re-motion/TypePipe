@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     public static CustomPropertyInfo Create (
         CustomType declaringType = null,
         string name = "UnspecifiedProperty",
-        PropertyAttributes attributes = (PropertyAttributes) 7,
+        PropertyAttributes attributes = (PropertyAttributes)7,
         IEnumerable<ICustomAttributeData> customAttributes = null,
         CustomMethodInfo getMethod = null,
         CustomMethodInfo setMethod = null,

@@ -39,7 +39,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     public bool HasRightAttributes (FieldAttributes fieldAttributes, BindingFlags bindingFlags)
     {
       // It's safe to cast from FieldAttributes to MethodAttributes because the relevant flag values are the same. This is checked by a unit test.
-      return HasRightAttributes((MethodAttributes) fieldAttributes, bindingFlags);
+      return HasRightAttributes((MethodAttributes)fieldAttributes, bindingFlags);
     }
 
     public bool HasRightVisibility (TypeAttributes typeAttributes, BindingFlags bindingFlags)

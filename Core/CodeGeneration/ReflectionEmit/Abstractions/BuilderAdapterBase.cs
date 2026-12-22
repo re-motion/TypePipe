@@ -47,9 +47,9 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
       var customAttributeBuilder = new CustomAttributeBuilder(
           customAttributeDeclaration.Constructor,
           customAttributeDeclaration.ConstructorArguments.ToArray(),
-          propertyArguments.Select(namedArg => (PropertyInfo) namedArg.MemberInfo).ToArray(),
+          propertyArguments.Select(namedArg => (PropertyInfo)namedArg.MemberInfo).ToArray(),
           propertyArguments.Select(namedArg => namedArg.Value).ToArray(),
-          fieldArguments.Select(namedArg => (FieldInfo) namedArg.MemberInfo).ToArray(),
+          fieldArguments.Select(namedArg => (FieldInfo)namedArg.MemberInfo).ToArray(),
           fieldArguments.Select(namedArg => namedArg.Value).ToArray());
 
       _setCustomAttributeMethod(customAttributeBuilder);

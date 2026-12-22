@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
           .Single(a => a.Type == typeof(AbcAttribute));
       Assert.That(customAttributeData.Constructor.IsAssembly, Is.True);
 
-      var instance = (AbcAttribute) customAttributeData.CreateInstance();
+      var instance = (AbcAttribute)customAttributeData.CreateInstance();
 
       Assert.That(instance.CtorArg, Is.EqualTo("internal ctor"));
     }
@@ -66,7 +66,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       ICustomAttributeData declaration = new CustomAttributeDeclaration(_ctorWithArgs, new object[] { 7 });
 
-      var instance = (AbcAttribute) declaration.CreateInstance();
+      var instance = (AbcAttribute)declaration.CreateInstance();
 
       Assert.That(instance.CtorArg, Is.EqualTo(7));
     }
@@ -76,7 +76,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       var declaration = new CustomAttributeDeclaration(_defaultCtor, new object[0], new NamedArgumentDeclaration(_property, 4711));
 
-      var instance = (AbcAttribute) declaration.CreateInstance();
+      var instance = (AbcAttribute)declaration.CreateInstance();
 
       Assert.That(instance.Property, Is.EqualTo(4711));
     }
@@ -89,7 +89,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var declaration = new CustomAttributeDeclaration(
           _ctorWithArgs, new object[] { ctorArg }, new NamedArgumentDeclaration(_property, namedArg));
 
-      var instance = (AbcAttribute) declaration.CreateInstance();
+      var instance = (AbcAttribute)declaration.CreateInstance();
 
       Assert.That(instance.CtorArg, Is.EqualTo(ctorArg));
       Assert.That(instance.Property, Is.EqualTo(namedArg));
@@ -102,7 +102,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var declaration = new CustomAttributeDeclaration(
           _ctorWithArgs, new object[] { ctorArg }, new NamedArgumentDeclaration(_property, null));
 
-      var instance = (AbcAttribute) declaration.CreateInstance();
+      var instance = (AbcAttribute)declaration.CreateInstance();
 
       Assert.That(instance.CtorArg, Is.EqualTo(ctorArg));
       Assert.That(instance.Property, Is.Null);

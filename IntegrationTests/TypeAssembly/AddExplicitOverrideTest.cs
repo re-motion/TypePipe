@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
             Assert.That(explicitOverride.BaseMethod, Is.Null);
           });
 
-      var instance = (DomainType) Activator.CreateInstance(type);
+      var instance = (DomainType)Activator.CreateInstance(type);
       Assert.That(instance.BaseMethod(), Is.EqualTo("DomainTypeBase.BaseMethod explicitly overridden"));
     }
 
@@ -48,8 +48,8 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(p => p.AddExplicitOverride(method, ctx => Expression.Constant("explicitly implemented")));
 
       var instance = Activator.CreateInstance(type);
-      Assert.That(((DomainType) instance).Method(), Is.EqualTo("DomainType.Method"));
-      Assert.That(((IDomainInterface) instance).Method(), Is.EqualTo("explicitly implemented"));
+      Assert.That(((DomainType)instance).Method(), Is.EqualTo("DomainType.Method"));
+      Assert.That(((IDomainInterface)instance).Method(), Is.EqualTo("explicitly implemented"));
     }
 
     [Test]
@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var type = AssembleType<DomainType>(p => p.AddExplicitOverride(method, ctx => Expression.Constant("new explicit impl")));
 
       var instance = Activator.CreateInstance(type);
-      Assert.That(((IDomainInterface) instance).ExplicitlyImplemented(), Is.EqualTo("new explicit impl"));
+      Assert.That(((IDomainInterface)instance).ExplicitlyImplemented(), Is.EqualTo("new explicit impl"));
     }
 
     public class DomainTypeBase
