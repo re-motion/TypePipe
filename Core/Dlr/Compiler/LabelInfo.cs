@@ -79,7 +79,7 @@ namespace System.Linq.Expressions.Compiler {
 
         private readonly ILGenerator _ilg;
 
-        internal LabelInfo(ILGenerator il, LabelTarget node, bool canReturn) {
+        internal LabelInfo (ILGenerator il, LabelTarget node, bool canReturn) {
             _ilg = il;
             _node = node;
             _canReturn = canReturn;
@@ -98,7 +98,7 @@ namespace System.Linq.Expressions.Compiler {
             get { return _opCode != OpCodes.Leave; }
         }
 
-        internal void Reference(LabelScopeInfo block) {
+        internal void Reference (LabelScopeInfo block) {
             _references.Add(block);
             if (_definitions.Count > 0) {
                 ValidateJump(block);
@@ -107,7 +107,7 @@ namespace System.Linq.Expressions.Compiler {
 
         // Returns true if the label was successfully defined
         // or false if the label is now ambiguous
-        internal void Define(LabelScopeInfo block) {
+        internal void Define (LabelScopeInfo block) {
             // Prevent the label from being shadowed, which enforces cleaner
             // trees. Also we depend on this for simplicity (keeping only one
             // active IL Label per LabelInfo)
@@ -139,7 +139,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void ValidateJump(LabelScopeInfo reference) {
+        private void ValidateJump (LabelScopeInfo reference) {
             // Assume we can do a ret/branch
             _opCode = _canReturn ? OpCodes.Ret : OpCodes.Br;
 
@@ -201,14 +201,14 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        internal void ValidateFinish() {
+        internal void ValidateFinish () {
             // Make sure that if this label was jumped to, it is also defined
             if (_references.Count > 0 && _definitions.Count == 0) {
                 throw Error.LabelTargetUndefined(_node.Name);
             }
         }
 
-        internal void EmitJump() {
+        internal void EmitJump () {
             // Return directly if we can
             if (_opCode == OpCodes.Ret) {
                 _ilg.Emit(OpCodes.Ret);
@@ -218,14 +218,14 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void StoreValue() {
+        private void StoreValue () {
             EnsureLabelAndValue();
             if (_value != null) {
                 _ilg.Emit(OpCodes.Stloc, _value);
             }
         }
 
-        internal void Mark() {
+        internal void Mark () {
             if (_canReturn) {
                 // Don't mark return labels unless they were actually jumped to
                 // (returns are last so we know for sure if anyone jumped to it)
@@ -252,7 +252,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // Like Mark, but assumes the stack is empty
-        internal void MarkWithEmptyStack() {
+        internal void MarkWithEmptyStack () {
             _ilg.MarkLabel(Label);
             if (_value != null) {
                 // We always read the value from a local, because we don't know
@@ -262,7 +262,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EnsureLabelAndValue() {
+        private void EnsureLabelAndValue () {
             if (!_labelDefined) {
                 _labelDefined = true;
                 _label = _ilg.DefineLabel();
@@ -310,7 +310,7 @@ namespace System.Linq.Expressions.Compiler {
         internal readonly LabelScopeKind Kind;
         internal readonly LabelScopeInfo Parent;
 
-        internal LabelScopeInfo(LabelScopeInfo parent, LabelScopeKind kind) {
+        internal LabelScopeInfo (LabelScopeInfo parent, LabelScopeKind kind) {
             Parent = parent;
             Kind = kind;
         }
@@ -332,7 +332,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        internal bool ContainsTarget(LabelTarget target) {
+        internal bool ContainsTarget (LabelTarget target) {
             if (Labels == null) {
                 return false;
             }
@@ -340,7 +340,7 @@ namespace System.Linq.Expressions.Compiler {
             return Labels.ContainsKey(target);
         }
 
-        internal bool TryGetLabelInfo(LabelTarget target, out LabelInfo info) {
+        internal bool TryGetLabelInfo (LabelTarget target, out LabelInfo info) {
             if (Labels == null) {
                 info = null;
                 return false;
@@ -349,7 +349,7 @@ namespace System.Linq.Expressions.Compiler {
             return Labels.TryGetValue(target, out info);
         }
 
-        internal void AddLabelInfo(LabelTarget target, LabelInfo info) {
+        internal void AddLabelInfo (LabelTarget target, LabelInfo info) {
             Debug.Assert(CanJumpInto);
 
             if (Labels == null) {

@@ -32,8 +32,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public ProxyTypeModificationTracker (MutableType proxyType, IEnumerable<Expression> constructorBodies)
     {
-      ArgumentUtility.CheckNotNull (nameof(proxyType), proxyType);
-      ArgumentUtility.CheckNotNull (nameof(constructorBodies), constructorBodies);
+      ArgumentUtility.CheckNotNull(nameof(proxyType), proxyType);
+      ArgumentUtility.CheckNotNull(nameof(constructorBodies), constructorBodies);
 
       _proxyType = proxyType;
       _constructorBodies = constructorBodies.ToList().AsReadOnly();
@@ -69,7 +69,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     private bool HasModifiedConstructors ()
     {
       var ctors = _proxyType.AddedConstructors;
-      return ctors.Any (c => c.AddedCustomAttributes.Count > 0) || !ctors.Select (c => c.Body).SequenceEqual (_constructorBodies);
+      return ctors.Any(c => c.AddedCustomAttributes.Count > 0) || !ctors.Select(c => c.Body).SequenceEqual(_constructorBodies);
     }
   }
 }

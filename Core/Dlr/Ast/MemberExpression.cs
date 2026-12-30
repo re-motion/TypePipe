@@ -52,19 +52,19 @@ namespace System.Linq.Expressions {
         }
 
         // param order: factories args in order, then other args
-        internal MemberExpression(Expression expression) {
+        internal MemberExpression (Expression expression) {
 
             _expression = expression;
         }
 
-        internal static MemberExpression Make(Expression expression, MemberInfo member) {
+        internal static MemberExpression Make (Expression expression, MemberInfo member) {
             if (member.MemberType == MemberTypes.Field) {
                 FieldInfo fi = (FieldInfo)member;
                 return new FieldExpression(expression, fi);
             } else {
                 PropertyInfo pi = (PropertyInfo)member;
                 return new PropertyExpression(expression, pi);
-            }            
+            }
         }
 
         /// <summary>
@@ -75,14 +75,14 @@ namespace System.Linq.Expressions {
             get { return ExpressionType.MemberAccess; }
         }
 
-        internal virtual MemberInfo GetMember() {
+        internal virtual MemberInfo GetMember () {
             throw ContractUtils.Unreachable;
         }
 
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitMember(this);
         }
 
@@ -93,7 +93,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">The <see cref="Expression" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public MemberExpression Update(Expression expression) {
+        public MemberExpression Update (Expression expression) {
             if (expression == Expression) {
                 return this;
             }
@@ -104,12 +104,12 @@ namespace System.Linq.Expressions {
     internal class FieldExpression : MemberExpression {
         private readonly FieldInfo _field;
 
-        public FieldExpression(Expression expression, FieldInfo member)
+        public FieldExpression (Expression expression, FieldInfo member)
             : base(expression) {
             _field = member;
         }
 
-        internal override MemberInfo GetMember() {
+        internal override MemberInfo GetMember () {
             return _field;
         }
 
@@ -120,12 +120,12 @@ namespace System.Linq.Expressions {
 
     internal class PropertyExpression : MemberExpression {
         private readonly PropertyInfo _property;
-        public PropertyExpression(Expression expression, PropertyInfo member)
+        public PropertyExpression (Expression expression, PropertyInfo member)
             : base(expression) {
             _property = member;
         }
 
-        internal override MemberInfo GetMember() {
+        internal override MemberInfo GetMember () {
             return _property;
         }
 
@@ -145,7 +145,7 @@ namespace System.Linq.Expressions {
         /// <param name="field">The field to be accessed.</param>
         /// <returns>The created <see cref="MemberExpression"/>.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Naming", "CA1719:ParameterNamesShouldNotMatchMemberNames")]
-        public static MemberExpression Field(Expression expression, FieldInfo field) {
+        public static MemberExpression Field (Expression expression, FieldInfo field) {
             ContractUtils.RequiresNotNull(field, "field");
 
             if (field.IsStatic) {
@@ -166,7 +166,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">The containing object of the field.  This can be null for static fields.</param>
         /// <param name="fieldName">The field to be accessed.</param>
         /// <returns>The created <see cref="MemberExpression"/>.</returns>
-        public static MemberExpression Field(Expression expression, string fieldName) {
+        public static MemberExpression Field (Expression expression, string fieldName) {
             RequiresCanRead(expression, "expression");
 
             // bind to public names first
@@ -189,7 +189,7 @@ namespace System.Linq.Expressions {
         /// <param name="fieldName">The field to be accessed.</param>
         /// <returns>The created <see cref="MemberExpression"/>.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Naming", "CA1719:ParameterNamesShouldNotMatchMemberNames")]
-        public static MemberExpression Field(Expression expression, Type type, string fieldName) {
+        public static MemberExpression Field (Expression expression, Type type, string fieldName) {
             ContractUtils.RequiresNotNull(type, "type");
 
             // bind to public names first
@@ -213,7 +213,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">The containing object of the property.  This can be null for static properties.</param>
         /// <param name="propertyName">The property to be accessed.</param>
         /// <returns>The created <see cref="MemberExpression"/>.</returns>
-        public static MemberExpression Property(Expression expression, string propertyName) {
+        public static MemberExpression Property (Expression expression, string propertyName) {
             RequiresCanRead(expression, "expression");
             ContractUtils.RequiresNotNull(propertyName, "propertyName");
             // bind to public names first
@@ -234,7 +234,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">The <see cref="Type"/> containing the property.</param>
         /// <param name="propertyName">The property to be accessed.</param>
         /// <returns>The created <see cref="MemberExpression"/>.</returns>
-        public static MemberExpression Property(Expression expression, Type type, string propertyName) {
+        public static MemberExpression Property (Expression expression, Type type, string propertyName) {
             ContractUtils.RequiresNotNull(type, "type");
             ContractUtils.RequiresNotNull(propertyName, "propertyName");
             // bind to public names first
@@ -255,7 +255,7 @@ namespace System.Linq.Expressions {
         /// <param name="property">The property to be accessed.</param>
         /// <returns>The created <see cref="MemberExpression"/>.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Naming", "CA1719:ParameterNamesShouldNotMatchMemberNames")]
-        public static MemberExpression Property(Expression expression, PropertyInfo property) {
+        public static MemberExpression Property (Expression expression, PropertyInfo property) {
             ContractUtils.RequiresNotNull(property, "property");
 
             MethodInfo mi = property.GetGetMethod(true) ?? property.GetSetMethod(true);
@@ -282,13 +282,13 @@ namespace System.Linq.Expressions {
         /// <param name="expression">The containing object of the property.  This can be null for static properties.</param>
         /// <param name="propertyAccessor">An accessor method of the property to be accessed.</param>
         /// <returns>The created <see cref="MemberExpression"/>.</returns>
-        public static MemberExpression Property(Expression expression, MethodInfo propertyAccessor) {
+        public static MemberExpression Property (Expression expression, MethodInfo propertyAccessor) {
             ContractUtils.RequiresNotNull(propertyAccessor, "propertyAccessor");
             ValidateMethodInfo(propertyAccessor);
             return Property(expression, GetProperty(propertyAccessor));
         }
 
-        private static PropertyInfo GetProperty(MethodInfo mi) {
+        private static PropertyInfo GetProperty (MethodInfo mi) {
             Type type = mi.DeclaringType;
             BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic;
             flags |= (mi.IsStatic) ? BindingFlags.Static : BindingFlags.Instance;
@@ -304,7 +304,7 @@ namespace System.Linq.Expressions {
             throw Error.MethodNotPropertyAccessor(mi.DeclaringType, mi.Name);
         }
 
-        private static bool CheckMethod(MethodInfo method, MethodInfo propertyMethod) {
+        private static bool CheckMethod (MethodInfo method, MethodInfo propertyMethod) {
             if (method == propertyMethod) {
                 return true;
             }
@@ -326,7 +326,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">The containing object of the member.  This can be null for static members.</param>
         /// <param name="propertyOrFieldName">The member to be accessed.</param>
         /// <returns>The created <see cref="MemberExpression"/>.</returns>
-        public static MemberExpression PropertyOrField(Expression expression, string propertyOrFieldName) {
+        public static MemberExpression PropertyOrField (Expression expression, string propertyOrFieldName) {
             RequiresCanRead(expression, "expression");
             // bind to public names first
             PropertyInfo pi = expression.Type.GetProperty(propertyOrFieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.IgnoreCase | BindingFlags.FlattenHierarchy);
@@ -351,7 +351,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">The containing object of the member.  This can be null for static members.</param>
         /// <param name="member">The member to be accessed.</param>
         /// <returns>The created <see cref="MemberExpression"/>.</returns>
-        public static MemberExpression MakeMemberAccess(Expression expression, MemberInfo member) {
+        public static MemberExpression MakeMemberAccess (Expression expression, MemberInfo member) {
             ContractUtils.RequiresNotNull(member, "member");
 
             FieldInfo fi = member as FieldInfo;

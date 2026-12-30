@@ -50,19 +50,19 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
 
     public static void ValidateAttributes<T> (string memberKind, T[] invalidAttributes, T attributes, string parameterName)
     {
-      var hasInvalidAttributes = invalidAttributes.Any (a => IsSet (attributes, a));
+      var hasInvalidAttributes = invalidAttributes.Any(a => IsSet(attributes, a));
       if (hasInvalidAttributes)
       {
-        var invalidAttributeList = string.Join (", ", invalidAttributes.Select (x => Enum.GetName (typeof (T), x)));
-        var message = string.Format ("The following {0} are not supported for {1}: {2}.", typeof (T).Name, memberKind, invalidAttributeList);
-        throw new ArgumentException (message, parameterName);
+        var invalidAttributeList = string.Join(", ", invalidAttributes.Select(x => Enum.GetName(typeof(T), x)));
+        var message = string.Format("The following {0} are not supported for {1}: {2}.", typeof(T).Name, memberKind, invalidAttributeList);
+        throw new ArgumentException(message, parameterName);
       }
     }
 
     private static bool IsSet<T> (T actual, T expected)
     {
-      var f1 = (int) (object) actual;
-      var f2 = (int) (object) expected;
+      var f1 = (int)(object)actual;
+      var f2 = (int)(object)expected;
 
       return (f1 & f2) == f2;
     }

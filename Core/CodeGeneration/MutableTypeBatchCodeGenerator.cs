@@ -33,11 +33,11 @@ namespace Remotion.TypePipe.CodeGeneration
     private readonly IDependentTypeSorter _dependentTypeSorter;
     private readonly IMutableTypeCodeGeneratorFactory _mutableTypeCodeGeneratorFactory;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public MutableTypeBatchCodeGenerator (IDependentTypeSorter dependentTypeSorter, IMutableTypeCodeGeneratorFactory mutableTypeCodeGeneratorFactory)
     {
-      ArgumentUtility.CheckNotNull (nameof(dependentTypeSorter), dependentTypeSorter);
-      ArgumentUtility.CheckNotNull (nameof(mutableTypeCodeGeneratorFactory), mutableTypeCodeGeneratorFactory);
+      ArgumentUtility.CheckNotNull(nameof(dependentTypeSorter), dependentTypeSorter);
+      ArgumentUtility.CheckNotNull(nameof(mutableTypeCodeGeneratorFactory), mutableTypeCodeGeneratorFactory);
 
       _dependentTypeSorter = dependentTypeSorter;
       _mutableTypeCodeGeneratorFactory = mutableTypeCodeGeneratorFactory;
@@ -45,22 +45,22 @@ namespace Remotion.TypePipe.CodeGeneration
 
     public IEnumerable<KeyValuePair<MutableType, Type>> GenerateTypes (IEnumerable<MutableType> mutableTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(mutableTypes), mutableTypes);
+      ArgumentUtility.CheckNotNull(nameof(mutableTypes), mutableTypes);
 
       // For all types, declare the types first (including nested types), then declare the members/base type/interfaces/etc.,
       // then finish the type (including method bodies, etc.). That way, it is ensured that types can reference each other.
 
-      var topLevelGenerators = _mutableTypeCodeGeneratorFactory.CreateGenerators (mutableTypes);
-      var allGenerators = topLevelGenerators.SelectMany (DeclareTypeAndRecurseNestedTypes);
+      var topLevelGenerators = _mutableTypeCodeGeneratorFactory.CreateGenerators(mutableTypes);
+      var allGenerators = topLevelGenerators.SelectMany(DeclareTypeAndRecurseNestedTypes);
 
-      var sortedGenerators = SortGenerators (allGenerators).ToList();
+      var sortedGenerators = SortGenerators(allGenerators).ToList();
 
       foreach (var g in sortedGenerators)
         g.DefineTypeFacets();
 
       return sortedGenerators
-          .Select (g => new KeyValuePair<MutableType, Type> (g.MutableType, g.CreateType()))
-          .Where (p => !p.Value.IsNested);
+          .Select(g => new KeyValuePair<MutableType, Type>(g.MutableType, g.CreateType()))
+          .Where(p => !p.Value.IsNested);
     }
 
     private IEnumerable<IMutableTypeCodeGenerator> DeclareTypeAndRecurseNestedTypes (IMutableTypeCodeGenerator generator)
@@ -68,7 +68,7 @@ namespace Remotion.TypePipe.CodeGeneration
       generator.DeclareType();
       yield return generator;
 
-      var nestedGenerators = generator.CreateNestedTypeGenerators().SelectMany (DeclareTypeAndRecurseNestedTypes);
+      var nestedGenerators = generator.CreateNestedTypeGenerators().SelectMany(DeclareTypeAndRecurseNestedTypes);
       foreach (var nestedGenerator in nestedGenerators)
         yield return nestedGenerator;
     }
@@ -76,10 +76,10 @@ namespace Remotion.TypePipe.CodeGeneration
     private IEnumerable<IMutableTypeCodeGenerator> SortGenerators (IEnumerable<IMutableTypeCodeGenerator> generators)
     {
       var gens = generators.ToList();
-      var mapping = gens.ToDictionary (g => g.MutableType);
-      var sortedTypes = _dependentTypeSorter.Sort (gens.Select (g => g.MutableType).ToList());
+      var mapping = gens.ToDictionary(g => g.MutableType);
+      var sortedTypes = _dependentTypeSorter.Sort(gens.Select(g => g.MutableType).ToList());
 
-      return sortedTypes.Select (t => mapping[t]);
+      return sortedTypes.Select(t => mapping[t]);
     }
   }
 }

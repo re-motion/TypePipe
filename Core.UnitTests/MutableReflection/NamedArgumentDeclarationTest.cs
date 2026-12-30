@@ -29,178 +29,178 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void Initialization_Property ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType (typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(ValueType));
       int value = 7;
 
-      var declaration = new NamedArgumentDeclaration (propertyInfo, value);
+      var declaration = new NamedArgumentDeclaration(propertyInfo, value);
 
-      Assert.That (declaration.MemberInfo, Is.SameAs (propertyInfo));
-      Assert.That (declaration.MemberType, Is.SameAs (typeof(ValueType)));
-      Assert.That (declaration.Value, Is.EqualTo (value));
+      Assert.That(declaration.MemberInfo, Is.SameAs(propertyInfo));
+      Assert.That(declaration.MemberType, Is.SameAs(typeof(ValueType)));
+      Assert.That(declaration.Value, Is.EqualTo(value));
     }
 
     [Test]
     public void Initialization_Property_ValueNotAssignable ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType (typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(ValueType));
       string value = "not assignable";
-      Assert.That (
-          () => new NamedArgumentDeclaration (propertyInfo, value),
+      Assert.That(
+          () => new NamedArgumentDeclaration(propertyInfo, value),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Parameter 'value' has type 'System.String' when type 'System.ValueType' was expected.", "value"));
+              .With.ArgumentExceptionMessageEqualTo("Parameter 'value' has type 'System.String' when type 'System.ValueType' was expected.", "value"));
     }
 
     [Test]
     public void Initialization_Property_ValueAssignable ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType (typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(ValueType));
       int value = 7;
 
-      new NamedArgumentDeclaration (propertyInfo, value);
+      new NamedArgumentDeclaration(propertyInfo, value);
     }
 
     [Test]
     public void Initialization_Property_WithNullArgument ()
     {
-      var nullableMember2 = CustomAttributeReflectionObjectMother.GetPropertyWithType (typeof (object));
-      var nullableMember1 = CustomAttributeReflectionObjectMother.GetPropertyWithType (typeof (int?));
+      var nullableMember2 = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(object));
+      var nullableMember1 = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(int?));
 
-      new NamedArgumentDeclaration (nullableMember1, null);
-      new NamedArgumentDeclaration (nullableMember2, null);
+      new NamedArgumentDeclaration(nullableMember1, null);
+      new NamedArgumentDeclaration(nullableMember2, null);
     }
 
     [Test]
     public void Initialization_Property_WithInvalidNullArgument ()
     {
-      var nonNullMember = CustomAttributeReflectionObjectMother.GetPropertyWithType (typeof (int));
-      Assert.That (
-          () => new NamedArgumentDeclaration (nonNullMember, null),
+      var nonNullMember = CustomAttributeReflectionObjectMother.GetPropertyWithType(typeof(int));
+      Assert.That(
+          () => new NamedArgumentDeclaration(nonNullMember, null),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Parameter 'value' has type '<null>' when type 'System.Int32' was expected.", "value"));
+              .With.ArgumentExceptionMessageEqualTo("Parameter 'value' has type '<null>' when type 'System.Int32' was expected.", "value"));
     }
 
     [Test]
     public void Initialization_Property_MustBeWritable ()
     {
-      var property = typeof (string).GetProperty ("Length");
-      Assert.That (
-          () => new NamedArgumentDeclaration (property, 0),
+      var property = typeof(string).GetProperty("Length");
+      Assert.That(
+          () => new NamedArgumentDeclaration(property, 0),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Property 'Length' has no public setter.", "propertyInfo"));
+              .With.ArgumentExceptionMessageEqualTo("Property 'Length' has no public setter.", "propertyInfo"));
     }
 
     [Test]
     public void Initialization_Property_MustBePublic ()
     {
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty (() => PrivateProperty);
-      Assert.That (
-          () => new NamedArgumentDeclaration (property, ""),
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty(() => PrivateProperty);
+      Assert.That(
+          () => new NamedArgumentDeclaration(property, ""),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Property 'PrivateProperty' has no public setter.", "propertyInfo"));
+              .With.ArgumentExceptionMessageEqualTo("Property 'PrivateProperty' has no public setter.", "propertyInfo"));
     }
 
     [Test]
     public void Initialization_Property_MustNotBeStatic ()
     {
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty (() => StaticProperty);
-      Assert.That (
-          () => new NamedArgumentDeclaration (property, ""),
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty(() => StaticProperty);
+      Assert.That(
+          () => new NamedArgumentDeclaration(property, ""),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Property 'StaticProperty' is not an instance property.", "propertyInfo"));
+              .With.ArgumentExceptionMessageEqualTo("Property 'StaticProperty' is not an instance property.", "propertyInfo"));
     }
 
     [Test]
     public void Initialization_Field ()
     {
-      var fieldInfo = CustomAttributeReflectionObjectMother.GetFieldWithType (typeof (ValueType));
+      var fieldInfo = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(ValueType));
       int value = 7;
 
-      var declaration = new NamedArgumentDeclaration (fieldInfo, value);
+      var declaration = new NamedArgumentDeclaration(fieldInfo, value);
 
-      Assert.That (declaration.MemberInfo, Is.SameAs (fieldInfo));
-      Assert.That (declaration.MemberType, Is.SameAs (typeof (ValueType)));
-      Assert.That (declaration.Value, Is.EqualTo (value));
+      Assert.That(declaration.MemberInfo, Is.SameAs(fieldInfo));
+      Assert.That(declaration.MemberType, Is.SameAs(typeof(ValueType)));
+      Assert.That(declaration.Value, Is.EqualTo(value));
     }
 
     [Test]
     public void Initialization_Field_ValueNotAssignable ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetFieldWithType (typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(ValueType));
       string value = "not assignable";
-      Assert.That (
-          () => new NamedArgumentDeclaration (propertyInfo, value),
+      Assert.That(
+          () => new NamedArgumentDeclaration(propertyInfo, value),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Parameter 'value' has type 'System.String' when type 'System.ValueType' was expected.", "value"));
     }
 
     [Test]
     public void Initialization_Field_ValueAssignable ()
     {
-      var propertyInfo = CustomAttributeReflectionObjectMother.GetFieldWithType (typeof (ValueType));
+      var propertyInfo = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(ValueType));
       int value = 7;
 
-      new NamedArgumentDeclaration (propertyInfo, value);
+      new NamedArgumentDeclaration(propertyInfo, value);
     }
 
     [Test]
     public void Initialization_Field_WithNullArgument ()
     {
-      var nullableMember2 = CustomAttributeReflectionObjectMother.GetFieldWithType (typeof (object));
-      var nullableMember1 = CustomAttributeReflectionObjectMother.GetFieldWithType (typeof (int?));
+      var nullableMember2 = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(object));
+      var nullableMember1 = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(int?));
 
-      new NamedArgumentDeclaration (nullableMember1, null);
-      new NamedArgumentDeclaration (nullableMember2, null);
+      new NamedArgumentDeclaration(nullableMember1, null);
+      new NamedArgumentDeclaration(nullableMember2, null);
     }
 
     [Test]
     public void Initialization_Field_WithInvalidNullArgument ()
     {
-      var nonNullMember = CustomAttributeReflectionObjectMother.GetFieldWithType (typeof (int));
-      Assert.That (
-          () => new NamedArgumentDeclaration (nonNullMember, null),
+      var nonNullMember = CustomAttributeReflectionObjectMother.GetFieldWithType(typeof(int));
+      Assert.That(
+          () => new NamedArgumentDeclaration(nonNullMember, null),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Parameter 'value' has type '<null>' when type 'System.Int32' was expected.", "value"));
+              .With.ArgumentExceptionMessageEqualTo("Parameter 'value' has type '<null>' when type 'System.Int32' was expected.", "value"));
     }
 
     [Test]
     public void Initialization_Field_MustBeWritable_Readonly ()
     {
-      var readonlyField = typeof (Type).GetField ("EmptyTypes");
-      Assert.That (
-          () => new NamedArgumentDeclaration (readonlyField, Type.EmptyTypes),
+      var readonlyField = typeof(Type).GetField("EmptyTypes");
+      Assert.That(
+          () => new NamedArgumentDeclaration(readonlyField, Type.EmptyTypes),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Field 'EmptyTypes' is not writable.", "fieldInfo"));
+              .With.ArgumentExceptionMessageEqualTo("Field 'EmptyTypes' is not writable.", "fieldInfo"));
     }
 
     [Test]
     public void Initialization_Field_MustBeWritable_Literal ()
     {
-      var literalField = GetType ().GetField ("c_string");
-      Assert.That (
-          () => new NamedArgumentDeclaration (literalField, "value"),
+      var literalField = GetType().GetField("c_string");
+      Assert.That(
+          () => new NamedArgumentDeclaration(literalField, "value"),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Field 'c_string' is not writable.", "fieldInfo"));
+              .With.ArgumentExceptionMessageEqualTo("Field 'c_string' is not writable.", "fieldInfo"));
     }
 
     [Test]
     public void Initialization_Fied_MustBePublic ()
     {
-      var privateField = NormalizingMemberInfoFromExpressionUtility.GetField (() => _privateFied);
-      Assert.That (
-          () => new NamedArgumentDeclaration (privateField, ""),
+      var privateField = NormalizingMemberInfoFromExpressionUtility.GetField(() => _privateFied);
+      Assert.That(
+          () => new NamedArgumentDeclaration(privateField, ""),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Field '_privateFied' is not public.", "fieldInfo"));
+              .With.ArgumentExceptionMessageEqualTo("Field '_privateFied' is not public.", "fieldInfo"));
     }
 
     [Test]
     public void Initialization_Field_MustNotBeStatic ()
     {
-      var staticField = NormalizingMemberInfoFromExpressionUtility.GetField (() => StaticField);
-      Assert.That (
-          () => new NamedArgumentDeclaration (staticField, ""),
+      var staticField = NormalizingMemberInfoFromExpressionUtility.GetField(() => StaticField);
+      Assert.That(
+          () => new NamedArgumentDeclaration(staticField, ""),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Field 'StaticField' is not an instance field.", "fieldInfo"));
+              .With.ArgumentExceptionMessageEqualTo("Field 'StaticField' is not an instance field.", "fieldInfo"));
     }
 
     public const string c_string = "string";

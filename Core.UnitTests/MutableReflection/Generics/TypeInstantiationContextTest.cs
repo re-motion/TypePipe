@@ -45,11 +45,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       _context = new TypeInstantiationContext();
 
-      _genericTypeDefinition = typeof (List<>);
+      _genericTypeDefinition = typeof(List<>);
       _customType = CustomTypeObjectMother.Create();
-      _info = new TypeInstantiationInfo (_genericTypeDefinition, new[] { _customType }.AsOneTime());
+      _info = new TypeInstantiationInfo(_genericTypeDefinition, new[] { _customType }.AsOneTime());
 
-      _parameter = typeof (GenericType<>).GetGenericArguments().Single();
+      _parameter = typeof(GenericType<>).GetGenericArguments().Single();
       _argument = ReflectionObjectMother.GetSomeType();
       _parametersToArguments = new Dictionary<Type, Type> { { _parameter, _argument } };
     }
@@ -57,69 +57,69 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [Test]
     public void Instantiate_CustomTypeArgument ()
     {
-      var result = _context.Instantiate (_info);
+      var result = _context.Instantiate(_info);
 
-      Assert.That (result, Is.TypeOf<TypeInstantiation>());
-      Assert.That (result.GetGenericTypeDefinition(), Is.SameAs (_genericTypeDefinition));
-      Assert.That (result.GetGenericArguments(), Is.EqualTo (new[] { _customType }));
+      Assert.That(result, Is.TypeOf<TypeInstantiation>());
+      Assert.That(result.GetGenericTypeDefinition(), Is.SameAs(_genericTypeDefinition));
+      Assert.That(result.GetGenericArguments(), Is.EqualTo(new[] { _customType }));
     }
 
     [Test]
     public void Instantiate_CustomGenericTypeDefinition ()
     {
       var typeParameter = ReflectionObjectMother.GetSomeGenericParameter();
-      var customGenericTypeDefinition = CustomTypeObjectMother.Create (typeArguments: new[] { typeParameter });
-      var instantiationInfo = new TypeInstantiationInfo (customGenericTypeDefinition, new[] { _customType });
+      var customGenericTypeDefinition = CustomTypeObjectMother.Create(typeArguments: new[] { typeParameter });
+      var instantiationInfo = new TypeInstantiationInfo(customGenericTypeDefinition, new[] { _customType });
 
-      var result = _context.Instantiate (instantiationInfo);
+      var result = _context.Instantiate(instantiationInfo);
 
-      Assert.That (result, Is.TypeOf<TypeInstantiation>());
-      Assert.That (result.GetGenericTypeDefinition(), Is.SameAs (customGenericTypeDefinition));
-      Assert.That (result.GetGenericArguments(), Is.EqualTo (new[] { _customType }));
+      Assert.That(result, Is.TypeOf<TypeInstantiation>());
+      Assert.That(result.GetGenericTypeDefinition(), Is.SameAs(customGenericTypeDefinition));
+      Assert.That(result.GetGenericArguments(), Is.EqualTo(new[] { _customType }));
     }
 
     [Test]
     public void Instantiate_RuntimeTypeArgument ()
     {
       var runtimeType = ReflectionObjectMother.GetSomeType();
-      var info = new TypeInstantiationInfo (_genericTypeDefinition, new[] { runtimeType });
+      var info = new TypeInstantiationInfo(_genericTypeDefinition, new[] { runtimeType });
 
-      var result = _context.Instantiate (info);
+      var result = _context.Instantiate(info);
 
-      Assert.That (result.IsRuntimeType(), Is.True);
-      Assert.That (result.GetGenericTypeDefinition(), Is.SameAs (_genericTypeDefinition));
-      Assert.That (result.GetGenericArguments(), Is.EqualTo (new[] { runtimeType }));
+      Assert.That(result.IsRuntimeType(), Is.True);
+      Assert.That(result.GetGenericTypeDefinition(), Is.SameAs(_genericTypeDefinition));
+      Assert.That(result.GetGenericArguments(), Is.EqualTo(new[] { runtimeType }));
     }
 
     [Test]
     public void Instantiate_AlreadyInContext ()
     {
-      var instantiation = _context.Instantiate (_info);
+      var instantiation = _context.Instantiate(_info);
 
-      var result1 = _context.Instantiate (_info);
-      var result2 = new TypeInstantiationContext().Instantiate (_info);
+      var result1 = _context.Instantiate(_info);
+      var result2 = new TypeInstantiationContext().Instantiate(_info);
 
-      Assert.That (result1, Is.SameAs (instantiation));
-      Assert.That (result2, Is.Not.SameAs (instantiation));
+      Assert.That(result1, Is.SameAs(instantiation));
+      Assert.That(result2, Is.Not.SameAs(instantiation));
     }
 
     [Test]
     public void Add ()
     {
       var instantiation = TypeInstantiationObjectMother.Create();
-      _context.Add (_info, instantiation);
+      _context.Add(_info, instantiation);
 
-      var result = _context.Instantiate (_info);
+      var result = _context.Instantiate(_info);
 
-      Assert.That (result, Is.SameAs (instantiation));
+      Assert.That(result, Is.SameAs(instantiation));
     }
 
     [Test]
     public void SubstituteGenericParameters_GenericParameter ()
     {
-      var result = _context.SubstituteGenericParameters (_parameter, _parametersToArguments);
+      var result = _context.SubstituteGenericParameters(_parameter, _parametersToArguments);
 
-      Assert.That (result, Is.SameAs (_argument));
+      Assert.That(result, Is.SameAs(_argument));
     }
 
     [Test]
@@ -127,23 +127,23 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       var parametersToArguments = new Dictionary<Type, Type>();
 
-      var result = _context.SubstituteGenericParameters (_parameter, parametersToArguments);
+      var result = _context.SubstituteGenericParameters(_parameter, parametersToArguments);
 
-      Assert.That (result, Is.SameAs (_parameter));
+      Assert.That(result, Is.SameAs(_parameter));
     }
 
     [Test]
     public void SubstituteGenericParameters_RecursiveGenericType ()
     {
-      var recursiveGeneric = typeof (GenericType<>).GetField ("RecursiveGeneric").FieldType;
+      var recursiveGeneric = typeof(GenericType<>).GetField("RecursiveGeneric").FieldType;
 
-      var list = _context.SubstituteGenericParameters (recursiveGeneric, _parametersToArguments);
+      var list = _context.SubstituteGenericParameters(recursiveGeneric, _parametersToArguments);
 
-      Assert.That (list.GetGenericTypeDefinition (), Is.SameAs (typeof (List<>)));
-      var func = list.GetGenericArguments ().Single ();
-      Assert.That (func.GetGenericTypeDefinition (), Is.SameAs (typeof (Func<>)));
-      var typeArgument = func.GetGenericArguments ().Single ();
-      Assert.That (typeArgument, Is.SameAs (_argument));
+      Assert.That(list.GetGenericTypeDefinition(), Is.SameAs(typeof(List<>)));
+      var func = list.GetGenericArguments().Single();
+      Assert.That(func.GetGenericTypeDefinition(), Is.SameAs(typeof(Func<>)));
+      var typeArgument = func.GetGenericArguments().Single();
+      Assert.That(typeArgument, Is.SameAs(_argument));
     }
 
     [Test]
@@ -151,12 +151,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       var vectorType = _parameter.MakeArrayType();
 
-      var result = _context.SubstituteGenericParameters (vectorType, _parametersToArguments);
+      var result = _context.SubstituteGenericParameters(vectorType, _parametersToArguments);
 
-      Assert.That (result.IsArray, Is.True);
-      Assert.That (result.GetElementType(), Is.SameAs (_argument));
-      Assert.That (result.GetArrayRank(), Is.EqualTo (1));
-      Assert.That (result.GetConstructors().Length, Is.EqualTo (1), "Vectors have a single constructor.");
+      Assert.That(result.IsArray, Is.True);
+      Assert.That(result.GetElementType(), Is.SameAs(_argument));
+      Assert.That(result.GetArrayRank(), Is.EqualTo(1));
+      Assert.That(result.GetConstructors().Length, Is.EqualTo(1), "Vectors have a single constructor.");
     }
 
     [Test]
@@ -172,14 +172,14 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [Test]
     public void SubstituteGenericParameters_MultiDimensionalArrayType ()
     {
-      var multiDimensionalArrayType = _parameter.MakeArrayType (2);
+      var multiDimensionalArrayType = _parameter.MakeArrayType(2);
 
-      var result = _context.SubstituteGenericParameters (multiDimensionalArrayType, _parametersToArguments);
+      var result = _context.SubstituteGenericParameters(multiDimensionalArrayType, _parametersToArguments);
 
-      Assert.That (result.IsArray, Is.True);
-      Assert.That (result.GetElementType(), Is.SameAs (_argument));
-      Assert.That (result.GetArrayRank(), Is.EqualTo (2));
-      Assert.That (result.GetConstructors().Length, Is.EqualTo (2), "Multi-dimensional arrays have two constructors.");
+      Assert.That(result.IsArray, Is.True);
+      Assert.That(result.GetElementType(), Is.SameAs(_argument));
+      Assert.That(result.GetArrayRank(), Is.EqualTo(2));
+      Assert.That(result.GetConstructors().Length, Is.EqualTo(2), "Multi-dimensional arrays have two constructors.");
     }
 
     [Test]
@@ -187,19 +187,19 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       var byRefType = _parameter.MakeByRefType();
 
-      var result = _context.SubstituteGenericParameters (byRefType, _parametersToArguments);
+      var result = _context.SubstituteGenericParameters(byRefType, _parametersToArguments);
 
-      Assert.That (result.IsByRef, Is.True);
-      Assert.That (result.GetElementType(), Is.SameAs (_argument));
+      Assert.That(result.IsByRef, Is.True);
+      Assert.That(result.GetElementType(), Is.SameAs(_argument));
     }
 
     [Test]
     public void SubstituteGenericParameters_NonGenericType ()
     {
-      var nonGeneric = ReflectionObjectMother.GetSomeNonGenericType ();
-      var result = _context.SubstituteGenericParameters (nonGeneric, _parametersToArguments);
+      var nonGeneric = ReflectionObjectMother.GetSomeNonGenericType();
+      var result = _context.SubstituteGenericParameters(nonGeneric, _parametersToArguments);
 
-      Assert.That (result, Is.SameAs (nonGeneric));
+      Assert.That(result, Is.SameAs(nonGeneric));
     }
 
     class GenericType<T>

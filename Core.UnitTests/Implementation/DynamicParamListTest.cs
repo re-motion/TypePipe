@@ -35,67 +35,67 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [SetUp]
     public void SetUp ()
     {
-      _implementation0 = new DynamicParamList (new Type[0], new object[0]);
-      _implementation1 = new DynamicParamList (new[] { typeof (int) }, new object[] { 1 });
-      _implementation3 = new DynamicParamList (new[] { typeof (int), typeof (string), typeof (double) }, new object[] { 1, "2", 3.0 });
-      _implementation20 = new DynamicParamList (
+      _implementation0 = new DynamicParamList(new Type[0], new object[0]);
+      _implementation1 = new DynamicParamList(new[] { typeof(int) }, new object[] { 1 });
+      _implementation3 = new DynamicParamList(new[] { typeof(int), typeof(string), typeof(double) }, new object[] { 1, "2", 3.0 });
+      _implementation20 = new DynamicParamList(
           new[]
           {
-              typeof (int), typeof (string), typeof (double), typeof (bool), typeof (bool),
-              typeof (bool), typeof (bool), typeof (bool), typeof (bool), typeof (bool), 
-              typeof (bool), typeof (bool), typeof (bool), typeof (bool), typeof (bool),
-              typeof (bool), typeof (bool), typeof (bool), typeof (bool), typeof (byte)
+              typeof(int), typeof(string), typeof(double), typeof(bool), typeof(bool),
+              typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool),
+              typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool),
+              typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(byte)
           },
-          new object[] { 1, "2", 3.0, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, (byte) 20 });
+          new object[] { 1, "2", 3.0, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, (byte)20 });
     }
 
     [Test]
     public void Initialization_Mismatch ()
     {
-      Assert.That (
-          () => new DynamicParamList (new Type[0], new object[] { 1 }),
+      Assert.That(
+          () => new DynamicParamList(new Type[0], new object[] { 1 }),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("The number of parameter values must match the number of parameter types.", "parameterValues"));
+              .With.ArgumentExceptionMessageEqualTo("The number of parameter values must match the number of parameter types.", "parameterValues"));
     }
 
     [Test]
     public void FuncType ()
     {
-      Assert.That (_implementation0.FuncType, Is.SameAs (typeof (Func<object>)));
-      Assert.That (_implementation1.FuncType, Is.SameAs (typeof (Func<int, object>)));
-      Assert.That (_implementation3.FuncType, Is.SameAs (typeof (Func<int, string, double, object>)));
-      Assert.That (_implementation3.FuncType, Is.SameAs (typeof (Func<int, string, double, object>)));
-      Assert.That (_implementation20.FuncType, Is.Not.Null);
-      Assert.That (_implementation20.FuncType, Is.SameAs (_implementation20.FuncType));
+      Assert.That(_implementation0.FuncType, Is.SameAs(typeof(Func<object>)));
+      Assert.That(_implementation1.FuncType, Is.SameAs(typeof(Func<int, object>)));
+      Assert.That(_implementation3.FuncType, Is.SameAs(typeof(Func<int, string, double, object>)));
+      Assert.That(_implementation3.FuncType, Is.SameAs(typeof(Func<int, string, double, object>)));
+      Assert.That(_implementation20.FuncType, Is.Not.Null);
+      Assert.That(_implementation20.FuncType, Is.SameAs(_implementation20.FuncType));
     }
 
     [Test]
     public void FuncType_ExceedsMaximumParameterCount ()
     {
-      var implementation21 = new DynamicParamList (new Type[21], new object[21]);
-      Assert.That (
+      var implementation21 = new DynamicParamList(new Type[21], new object[21]);
+      Assert.That(
           () => implementation21.FuncType,
-          Throws.InvalidOperationException.With.Message.EqualTo (
+          Throws.InvalidOperationException.With.Message.EqualTo(
               "Getting the FuncType for a DynamicParamList is only supported for up to 20 parameters but the DynamicParamList was initialized with 21 parameters."));
     }
 
     [Test]
     public void ActionType ()
     {
-      Assert.That (_implementation0.ActionType, Is.SameAs (typeof (Action)));
-      Assert.That (_implementation1.ActionType, Is.SameAs (typeof (Action<int>)));
-      Assert.That (_implementation3.ActionType, Is.SameAs (typeof (Action<int, string, double>)));
-      Assert.That (_implementation20.ActionType, Is.Not.Null);
-      Assert.That (_implementation20.ActionType, Is.SameAs (_implementation20.ActionType));
+      Assert.That(_implementation0.ActionType, Is.SameAs(typeof(Action)));
+      Assert.That(_implementation1.ActionType, Is.SameAs(typeof(Action<int>)));
+      Assert.That(_implementation3.ActionType, Is.SameAs(typeof(Action<int, string, double>)));
+      Assert.That(_implementation20.ActionType, Is.Not.Null);
+      Assert.That(_implementation20.ActionType, Is.SameAs(_implementation20.ActionType));
     }
 
     [Test]
     public void ActionType_ExceedsMaximumParameterCount ()
     {
-      var implementation21 = new DynamicParamList (new Type[21], new object[21]);
-      Assert.That (
+      var implementation21 = new DynamicParamList(new Type[21], new object[21]);
+      Assert.That(
           () => implementation21.ActionType,
-          Throws.InvalidOperationException.With.Message.EqualTo (
+          Throws.InvalidOperationException.With.Message.EqualTo(
               "Getting the ActionType for a DynamicParamList is only supported for up to 20 parameters but the DynamicParamList was initialized with 21 parameters."));
     }
 
@@ -103,34 +103,33 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void InvokeFunc ()
     {
       var ret = "ret";
-      Assert.That (_implementation0.InvokeFunc (((Func<object>) (() => ret))), Is.SameAs (ret));
-      Assert.That (_implementation1.InvokeFunc (((Func<int, object>) (i => i + ret))), Is.EqualTo (1 + ret));
-      Assert.That (
-          _implementation3.InvokeFunc (((Func<int, string, double, object>) ((i, s, d) => i + s + d + ret))), Is.EqualTo (1 + "2" + 3.0 + ret));
-      Assert.That (
-          _implementation20.InvokeFunc (
+      Assert.That(_implementation0.InvokeFunc(((Func<object>)(() => ret))), Is.SameAs(ret));
+      Assert.That(_implementation1.InvokeFunc(((Func<int, object>)(i => i + ret))), Is.EqualTo(1 + ret));
+      Assert.That(
+          _implementation3.InvokeFunc(((Func<int, string, double, object>)((i, s, d) => i + s + d + ret))), Is.EqualTo(1 + "2" + 3.0 + ret));
+      Assert.That(
+          _implementation20.InvokeFunc(
               ((TestFunc<int, string, double, bool, bool, bool, bool, bool, bool, bool,
-                  bool, bool, bool, bool, bool, bool, bool, bool, bool, byte, object>)
-                  ((i, s, d, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, @byte) => i + s + d + @byte + ret))),
-          Is.EqualTo ("12320ret"));
+                  bool, bool, bool, bool, bool, bool, bool, bool, bool, byte, object>)((i, s, d, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, @byte) => i + s + d + @byte + ret))),
+          Is.EqualTo("12320ret"));
     }
 
     [Test]
     public void InvokeFunc_WithException ()
     {
-      Assert.That (
-          () => _implementation0.InvokeFunc (((Func<object>) (() => { throw new InvalidOperationException ("Test"); }))),
+      Assert.That(
+          () => _implementation0.InvokeFunc(((Func<object>)(() => { throw new InvalidOperationException("Test"); }))),
           Throws.InvalidOperationException
-              .With.Message.EqualTo ("Test"));
+              .With.Message.EqualTo("Test"));
     }
 
     [Test]
     public void InvokeFunc_InvalidDelegate_Count ()
     {
-      Assert.That (
-          () => _implementation3.InvokeFunc (((Func<int>) (() => 5))),
+      Assert.That(
+          () => _implementation3.InvokeFunc(((Func<int>)(() => 5))),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Parameter 'func' has type 'System.Func`1[System.Int32]' when a delegate "
                   +"returning System.Object with the following parameter signature was expected: (System.Int32, System.String, System.Double).",
                   "func"));
@@ -139,10 +138,10 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void InvokeFunc_InvalidDelegate_Types ()
     {
-      Assert.That (
-          () => _implementation3.InvokeFunc (((Func<int, int, int, object>) ((i, j, k) => 5))),
+      Assert.That(
+          () => _implementation3.InvokeFunc(((Func<int, int, int, object>)((i, j, k) => 5))),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Parameter 'func' has type 'System.Func`4[System.Int32,System.Int32,System.Int32,System.Object]' when a delegate "
                   + "returning System.Object with the following parameter signature was expected: (System.Int32, System.String, System.Double).",
                   "func"));
@@ -152,37 +151,36 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     public void InvokeAction ()
     {
       string result = null;
-      _implementation0.InvokeAction (((Action) (delegate { result = "done"; })));
-      Assert.That (result, Is.EqualTo ("done"));
+      _implementation0.InvokeAction(((Action)(delegate { result = "done"; })));
+      Assert.That(result, Is.EqualTo("done"));
 
-      _implementation1.InvokeAction (((Action<int>) (delegate (int i) { result = "done" + i; })));
-      Assert.That (result, Is.EqualTo ("done1"));
+      _implementation1.InvokeAction(((Action<int>)(delegate (int i) { result = "done" + i; })));
+      Assert.That(result, Is.EqualTo("done1"));
 
-      _implementation3.InvokeAction (((Action<int, string, double>) (delegate (int i, string s, double d) { result = "done" + i + s + d; })));
-      Assert.That (result, Is.EqualTo ("done123"));
+      _implementation3.InvokeAction(((Action<int, string, double>)(delegate (int i, string s, double d) { result = "done" + i + s + d; })));
+      Assert.That(result, Is.EqualTo("done123"));
 
-      _implementation20.InvokeFunc (
-          ((TestAction<int, string, double, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, byte>)
-              ((i, s, d, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, @byte) => { result = "done" + i + s + d + @byte; })));
-      Assert.That (result, Is.EqualTo ("done12320"));
+      _implementation20.InvokeFunc(
+          ((TestAction<int, string, double, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, byte>)((i, s, d, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, @byte) => { result = "done" + i + s + d + @byte; })));
+      Assert.That(result, Is.EqualTo("done12320"));
     }
 
     [Test]
     public void InvokeAction_WithException ()
     {
-      Assert.That (
-          () => _implementation0.InvokeAction (((Action) (() => { throw new InvalidOperationException ("Test"); }))),
+      Assert.That(
+          () => _implementation0.InvokeAction(((Action)(() => { throw new InvalidOperationException("Test"); }))),
           Throws.InvalidOperationException
-              .With.Message.EqualTo ("Test"));
+              .With.Message.EqualTo("Test"));
     }
 
     [Test]
     public void InvokeAction_InvalidDelegate_Count ()
     {
-      Assert.That (
-          () => _implementation3.InvokeAction (((Action<int>) (i => { }))),
+      Assert.That(
+          () => _implementation3.InvokeAction(((Action<int>)(i => { }))),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Parameter 'action' has type 'System.Action`1[System.Int32]' when a delegate with the following parameter signature was expected: "
                   + "(System.Int32, System.String, System.Double).",
                   "action"));
@@ -191,10 +189,10 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void InvokeAction_InvalidDelegate_Types ()
     {
-      Assert.That (
-          () => _implementation3.InvokeAction (((Action<int, int, int>) ((i, j, k) => { }))),
+      Assert.That(
+          () => _implementation3.InvokeAction(((Action<int, int, int>)((i, j, k) => { }))),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Parameter 'action' has type 'System.Action`3[System.Int32,System.Int32,System.Int32]' " +
                   "when a delegate with the following parameter signature was expected: (System.Int32, System.String, System.Double).",
                   "action"));
@@ -203,31 +201,31 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [Test]
     public void GetParameterTypes ()
     {
-      Assert.That (_implementation0.GetParameterTypes(), Is.Empty);
-      Assert.That (_implementation1.GetParameterTypes(), Is.EqualTo (new[] { typeof (int) }));
-      Assert.That (_implementation3.GetParameterTypes(), Is.EqualTo (new[] { typeof (int), typeof (string), typeof (double) }));
+      Assert.That(_implementation0.GetParameterTypes(), Is.Empty);
+      Assert.That(_implementation1.GetParameterTypes(), Is.EqualTo(new[] { typeof(int) }));
+      Assert.That(_implementation3.GetParameterTypes(), Is.EqualTo(new[] { typeof(int), typeof(string), typeof(double) }));
     }
 
     [Test]
     public void GetParameterTypes_ReturnsClone ()
     {
-      _implementation3.GetParameterTypes()[0] = typeof (string);
-      Assert.That (_implementation3.GetParameterTypes(), Is.EqualTo (new[] { typeof (int), typeof (string), typeof (double) }));
+      _implementation3.GetParameterTypes()[0] = typeof(string);
+      Assert.That(_implementation3.GetParameterTypes(), Is.EqualTo(new[] { typeof(int), typeof(string), typeof(double) }));
     }
 
     [Test]
     public void GetParameterValues ()
     {
-      Assert.That (_implementation0.GetParameterValues(), Is.Empty);
-      Assert.That (_implementation1.GetParameterValues(), Is.EqualTo (new object[] { 1 }));
-      Assert.That (_implementation3.GetParameterValues(), Is.EqualTo (new object[] { 1, "2", 3.0 }));
+      Assert.That(_implementation0.GetParameterValues(), Is.Empty);
+      Assert.That(_implementation1.GetParameterValues(), Is.EqualTo(new object[] { 1 }));
+      Assert.That(_implementation3.GetParameterValues(), Is.EqualTo(new object[] { 1, "2", 3.0 }));
     }
 
     [Test]
     public void GetParameterValues_ReturnsClone ()
     {
       _implementation3.GetParameterValues()[0] = 17;
-      Assert.That (_implementation3.GetParameterValues(), Is.EqualTo (new object[] { 1, "2", 3.0 }));
+      Assert.That(_implementation3.GetParameterValues(), Is.EqualTo(new object[] { 1, "2", 3.0 }));
     }
   }
 }

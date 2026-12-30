@@ -44,24 +44,24 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
       _indexParameter = CustomParameterInfoObjectMother.Create();
 
       _declaringType = TypeInstantiationObjectMother.Create();
-      _getMethod = MethodOnTypeInstantiationObjectMother.Create (_declaringType, typeof (GenericType<>).GetMethod ("get_Item"));
-      _setMethod = MethodOnTypeInstantiationObjectMother.Create (_declaringType, typeof (GenericType<>).GetMethod ("set_Item"));
-      _originalProperty = CustomPropertyInfoObjectMother.Create (
+      _getMethod = MethodOnTypeInstantiationObjectMother.Create(_declaringType, typeof(GenericType<>).GetMethod("get_Item"));
+      _setMethod = MethodOnTypeInstantiationObjectMother.Create(_declaringType, typeof(GenericType<>).GetMethod("set_Item"));
+      _originalProperty = CustomPropertyInfoObjectMother.Create(
           indexParameters: new[] { _indexParameter }, getMethod: _getMethod, setMethod: _setMethod);
 
-      _property = new PropertyOnTypeInstantiation (_declaringType, _originalProperty, _getMethod, _setMethod);
+      _property = new PropertyOnTypeInstantiation(_declaringType, _originalProperty, _getMethod, _setMethod);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_property.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_property.PropertyOnGenericType, Is.SameAs (_originalProperty));
-      Assert.That (_property.PropertyType, Is.EqualTo (_originalProperty.PropertyType));
-      Assert.That (_property.Name, Is.EqualTo (_originalProperty.Name));
-      Assert.That (_property.Attributes, Is.EqualTo (_originalProperty.Attributes));
-      Assert.That (_property.GetGetMethod(), Is.SameAs (_getMethod));
-      Assert.That (_property.GetSetMethod(), Is.SameAs (_setMethod));
+      Assert.That(_property.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_property.PropertyOnGenericType, Is.SameAs(_originalProperty));
+      Assert.That(_property.PropertyType, Is.EqualTo(_originalProperty.PropertyType));
+      Assert.That(_property.Name, Is.EqualTo(_originalProperty.Name));
+      Assert.That(_property.Attributes, Is.EqualTo(_originalProperty.Attributes));
+      Assert.That(_property.GetGetMethod(), Is.SameAs(_getMethod));
+      Assert.That(_property.GetSetMethod(), Is.SameAs(_setMethod));
     }
 
     [Test]
@@ -70,28 +70,28 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
       var originalParameter = _originalProperty.GetIndexParameters().Single();
       var parameter = _property.GetIndexParameters().Single();
 
-      Assert.That (parameter, Is.TypeOf<MemberParameterOnInstantiation>());
-      Assert.That (parameter.Name, Is.EqualTo (originalParameter.Name));
-      Assert.That (parameter.Member, Is.SameAs (_property));
-      Assert.That (parameter, Is.TypeOf<MemberParameterOnInstantiation>());
-      Assert.That (parameter.As<MemberParameterOnInstantiation>().MemberParameterOnGenericDefinition, Is.SameAs (originalParameter));
+      Assert.That(parameter, Is.TypeOf<MemberParameterOnInstantiation>());
+      Assert.That(parameter.Name, Is.EqualTo(originalParameter.Name));
+      Assert.That(parameter.Member, Is.SameAs(_property));
+      Assert.That(parameter, Is.TypeOf<MemberParameterOnInstantiation>());
+      Assert.That(parameter.As<MemberParameterOnInstantiation>().MemberParameterOnGenericDefinition, Is.SameAs(originalParameter));
     }
 
     [Test]
     public void GetCustomAttributeData ()
     {
       var customAttributes = new[] { CustomAttributeDeclarationObjectMother.Create() };
-      var property = CustomPropertyInfoObjectMother.Create (customAttributes: customAttributes);
-      var propertyInstantiation = new PropertyOnTypeInstantiation (_declaringType, property, _getMethod, _setMethod);
+      var property = CustomPropertyInfoObjectMother.Create(customAttributes: customAttributes);
+      var propertyInstantiation = new PropertyOnTypeInstantiation(_declaringType, property, _getMethod, _setMethod);
 
-      Assert.That (propertyInstantiation.GetCustomAttributeData(), Is.EqualTo (customAttributes));
+      Assert.That(propertyInstantiation.GetCustomAttributeData(), Is.EqualTo(customAttributes));
     }
 
     public class GenericType<T>
     {
       public T this [int index]
       {
-        get { return default (T); }
+        get { return default(T); }
         set { Dev.Null = value; }
       }
     }

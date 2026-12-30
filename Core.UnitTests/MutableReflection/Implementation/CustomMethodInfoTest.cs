@@ -50,127 +50,127 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       _declaringType = CustomTypeObjectMother.Create();
       _name = "abc";
-      _attributes = (MethodAttributes) 7;
+      _attributes = (MethodAttributes)7;
       _returnParameter = CustomParameterInfoObjectMother.Create();
 
-      _customMethod = new TestableCustomMethodInfo (_declaringType, _name, _attributes, null, Type.EmptyTypes)
+      _customMethod = new TestableCustomMethodInfo(_declaringType, _name, _attributes, null, Type.EmptyTypes)
                 {
                     ReturnParameter_ = _returnParameter
                 };
 
       _typeArgument = ReflectionObjectMother.GetSomeType();
       _genericMethodUnderlyingDefinition = ReflectionObjectMother.GetSomeGenericMethodDefinition();
-      _genericMethod = CustomMethodInfoObjectMother.Create (
+      _genericMethod = CustomMethodInfoObjectMother.Create(
           genericMethodDefintion: _genericMethodUnderlyingDefinition, typeArguments: new[] { _typeArgument });
 
       _typeParameter = ReflectionObjectMother.GetSomeGenericParameter();
-      _genericMethodDefinition = CustomMethodInfoObjectMother.Create (typeArguments: new[] { _typeParameter });
+      _genericMethodDefinition = CustomMethodInfoObjectMother.Create(typeArguments: new[] { _typeParameter });
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_customMethod.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_customMethod.Name, Is.EqualTo (_name));
-      Assert.That (_customMethod.Attributes, Is.EqualTo (_attributes));
-      Assert.That (_customMethod.ReturnParameter, Is.SameAs (_returnParameter));
-      Assert.That (_customMethod.ReturnTypeCustomAttributes, Is.SameAs (_returnParameter));
-      Assert.That (_customMethod.ReturnType, Is.SameAs (_returnParameter.ParameterType));
-      Assert.That (_customMethod.IsGenericMethod, Is.False);
-      Assert.That (_customMethod.IsGenericMethodDefinition, Is.False);
-      Assert.That (_customMethod.ContainsGenericParameters, Is.False);
-      Assert.That (_customMethod.GetGenericArguments(), Is.Empty);
-      Assert.That (
-          () => _customMethod.GetGenericMethodDefinition (),
-          Throws.InvalidOperationException.With.Message.EqualTo (
+      Assert.That(_customMethod.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_customMethod.Name, Is.EqualTo(_name));
+      Assert.That(_customMethod.Attributes, Is.EqualTo(_attributes));
+      Assert.That(_customMethod.ReturnParameter, Is.SameAs(_returnParameter));
+      Assert.That(_customMethod.ReturnTypeCustomAttributes, Is.SameAs(_returnParameter));
+      Assert.That(_customMethod.ReturnType, Is.SameAs(_returnParameter.ParameterType));
+      Assert.That(_customMethod.IsGenericMethod, Is.False);
+      Assert.That(_customMethod.IsGenericMethodDefinition, Is.False);
+      Assert.That(_customMethod.ContainsGenericParameters, Is.False);
+      Assert.That(_customMethod.GetGenericArguments(), Is.Empty);
+      Assert.That(
+          () => _customMethod.GetGenericMethodDefinition(),
+          Throws.InvalidOperationException.With.Message.EqualTo(
               "GetGenericMethodDefinition can only be called on generic methods (IsGenericMethod must be true)."));
     }
 
     [Test]
     public void Initialization_GenericMethod ()
     {
-      Assert.That (_genericMethod.IsGenericMethod, Is.True);
-      Assert.That (_genericMethod.IsGenericMethodDefinition, Is.False);
-      Assert.That (_genericMethod.ContainsGenericParameters, Is.False);
-      Assert.That (_genericMethod.GetGenericArguments(), Is.EqualTo (new[] { _typeArgument }));
-      Assert.That (_genericMethod.GetGenericMethodDefinition(), Is.SameAs (_genericMethodUnderlyingDefinition));
+      Assert.That(_genericMethod.IsGenericMethod, Is.True);
+      Assert.That(_genericMethod.IsGenericMethodDefinition, Is.False);
+      Assert.That(_genericMethod.ContainsGenericParameters, Is.False);
+      Assert.That(_genericMethod.GetGenericArguments(), Is.EqualTo(new[] { _typeArgument }));
+      Assert.That(_genericMethod.GetGenericMethodDefinition(), Is.SameAs(_genericMethodUnderlyingDefinition));
     }
 
     [Test]
     public void Initialization_GenericMethodDefinition ()
     {
-      Assert.That (_genericMethodDefinition.IsGenericMethod, Is.True);
-      Assert.That (_genericMethodDefinition.IsGenericMethodDefinition, Is.True);
-      Assert.That (_genericMethodDefinition.ContainsGenericParameters, Is.True);
-      Assert.That (_genericMethodDefinition.GetGenericArguments(), Is.EqualTo (new[] { _typeParameter }));
-      Assert.That (_genericMethodDefinition.GetGenericMethodDefinition(), Is.SameAs (_genericMethodDefinition));
+      Assert.That(_genericMethodDefinition.IsGenericMethod, Is.True);
+      Assert.That(_genericMethodDefinition.IsGenericMethodDefinition, Is.True);
+      Assert.That(_genericMethodDefinition.ContainsGenericParameters, Is.True);
+      Assert.That(_genericMethodDefinition.GetGenericArguments(), Is.EqualTo(new[] { _typeParameter }));
+      Assert.That(_genericMethodDefinition.GetGenericMethodDefinition(), Is.SameAs(_genericMethodDefinition));
     }
 
     [Test]
     public void CallingConvention ()
     {
-      var instanceMethod = CustomMethodInfoObjectMother.Create (attributes: 0);
-      var staticMethod = CustomMethodInfoObjectMother.Create (attributes: MethodAttributes.Static);
+      var instanceMethod = CustomMethodInfoObjectMother.Create(attributes: 0);
+      var staticMethod = CustomMethodInfoObjectMother.Create(attributes: MethodAttributes.Static);
 
-      Assert.That (instanceMethod.CallingConvention, Is.EqualTo (CallingConventions.Standard | CallingConventions.HasThis));
-      Assert.That (staticMethod.CallingConvention, Is.EqualTo (CallingConventions.Standard));
+      Assert.That(instanceMethod.CallingConvention, Is.EqualTo(CallingConventions.Standard | CallingConventions.HasThis));
+      Assert.That(staticMethod.CallingConvention, Is.EqualTo(CallingConventions.Standard));
     }
 
     [Test]
     public void ReturnType ()
     {
       var type = ReflectionObjectMother.GetSomeType();
-      _customMethod.ReturnParameter_ = CustomParameterInfoObjectMother.Create (type: type);
+      _customMethod.ReturnParameter_ = CustomParameterInfoObjectMother.Create(type: type);
 
-      Assert.That (_customMethod.ReturnType, Is.SameAs (type));
+      Assert.That(_customMethod.ReturnType, Is.SameAs(type));
     }
 
     [Test]
     public void ContainsGenericParameters ()
     {
-      Assert.That (_customMethod.ContainsGenericParameters, Is.False);
-      Assert.That (_genericMethod.ContainsGenericParameters, Is.False);
-      Assert.That (_genericMethodDefinition.ContainsGenericParameters, Is.True);
+      Assert.That(_customMethod.ContainsGenericParameters, Is.False);
+      Assert.That(_genericMethod.ContainsGenericParameters, Is.False);
+      Assert.That(_genericMethodDefinition.ContainsGenericParameters, Is.True);
 
-      var typeInstantiation = TypeInstantiationObjectMother.Create (typeof (IList<>), new[] { ReflectionObjectMother.GetSomeGenericParameter() });
-      var method1 = CustomMethodInfoObjectMother.Create (
+      var typeInstantiation = TypeInstantiationObjectMother.Create(typeof(IList<>), new[] { ReflectionObjectMother.GetSomeGenericParameter() });
+      var method1 = CustomMethodInfoObjectMother.Create(
           genericMethodDefintion: _genericMethodUnderlyingDefinition, typeArguments: new[] { typeInstantiation });
-      Assert.That (method1.ContainsGenericParameters, Is.True);
+      Assert.That(method1.ContainsGenericParameters, Is.True);
 
-      var genericTypeDefinition = CustomTypeObjectMother.Create (typeArguments: new[] { ReflectionObjectMother.GetSomeGenericParameter() });
-      var method2 = CustomMethodInfoObjectMother.Create (declaringType: genericTypeDefinition);
-      Assert.That (method2.ContainsGenericParameters, Is.True);
+      var genericTypeDefinition = CustomTypeObjectMother.Create(typeArguments: new[] { ReflectionObjectMother.GetSomeGenericParameter() });
+      var method2 = CustomMethodInfoObjectMother.Create(declaringType: genericTypeDefinition);
+      Assert.That(method2.ContainsGenericParameters, Is.True);
     }
 
     [Test]
     public void MakeGenericMethod ()
     {
-      var result = _genericMethodDefinition.MakeGenericMethod (_typeArgument);
+      var result = _genericMethodDefinition.MakeGenericMethod(_typeArgument);
 
-      Assert.That (result.IsGenericMethod, Is.True);
-      Assert.That (result.IsGenericMethodDefinition, Is.False);
-      Assert.That (result.GetGenericMethodDefinition(), Is.SameAs (_genericMethodDefinition));
+      Assert.That(result.IsGenericMethod, Is.True);
+      Assert.That(result.IsGenericMethodDefinition, Is.False);
+      Assert.That(result.GetGenericMethodDefinition(), Is.SameAs(_genericMethodDefinition));
     }
 
     [Test]
     public void MakeGenericMethod_NoGenericMethodDefinition ()
     {
-      Assert.That (
+      Assert.That(
           () => _genericMethod.MakeGenericMethod(),
           Throws.InvalidOperationException
-              .With.Message.EqualTo ("MakeGenericMethod can only be called on generic method definitions (IsGenericMethodDefinition must be true)."));
+              .With.Message.EqualTo("MakeGenericMethod can only be called on generic method definitions (IsGenericMethodDefinition must be true)."));
     }
 
     [Test]
     public void CustomAttributeMethods ()
     {
-      _customMethod.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create (typeof (ObsoleteAttribute)) };
+      _customMethod.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute)) };
 
-      Assert.That (_customMethod.GetCustomAttributes (false).Select (a => a.GetType ()), Is.EqualTo (new[] { typeof (ObsoleteAttribute) }));
-      Assert.That (_customMethod.GetCustomAttributes (typeof (NonSerializedAttribute), false), Is.Empty);
+      Assert.That(_customMethod.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof(ObsoleteAttribute) }));
+      Assert.That(_customMethod.GetCustomAttributes(typeof(NonSerializedAttribute), false), Is.Empty);
 
-      Assert.That (_customMethod.IsDefined (typeof (ObsoleteAttribute), false), Is.True);
-      Assert.That (_customMethod.IsDefined (typeof (NonSerializedAttribute), false), Is.False);
+      Assert.That(_customMethod.IsDefined(typeof(ObsoleteAttribute), false), Is.True);
+      Assert.That(_customMethod.IsDefined(typeof(NonSerializedAttribute), false), Is.False);
     }
 
     [Test]
@@ -179,26 +179,26 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var parameters =
           new[]
           {
-              CustomParameterInfoObjectMother.Create (type: typeof (int)),
-              CustomParameterInfoObjectMother.Create (type: typeof (string).MakeByRefType())
+              CustomParameterInfoObjectMother.Create(type: typeof(int)),
+              CustomParameterInfoObjectMother.Create(type: typeof(string).MakeByRefType())
           };
-      var returnParameter = CustomParameterInfoObjectMother.Create (type: typeof (string));
-      var method = CustomMethodInfoObjectMother.Create (name: "Xxx", returnParameter: returnParameter, parameters: parameters);
+      var returnParameter = CustomParameterInfoObjectMother.Create(type: typeof(string));
+      var method = CustomMethodInfoObjectMother.Create(name: "Xxx", returnParameter: returnParameter, parameters: parameters);
 
-      Assert.That (method.ToString (), Is.EqualTo ("String Xxx(Int32, String&)"));
+      Assert.That(method.ToString(), Is.EqualTo("String Xxx(Int32, String&)"));
     }
 
     [Test]
     public void ToDebugString ()
     {
-      var method = CustomMethodInfoObjectMother.Create (
-          declaringType: MutableTypeObjectMother.Create (name: "AbcProxy"),
+      var method = CustomMethodInfoObjectMother.Create(
+          declaringType: MutableTypeObjectMother.Create(name: "AbcProxy"),
           name: "Xxx",
-          returnParameter: CustomParameterInfoObjectMother.Create (position: -1, type: typeof (void)),
-          parameters: new[] { CustomParameterInfoObjectMother.Create (type: typeof (int)) });
+          returnParameter: CustomParameterInfoObjectMother.Create(position: -1, type: typeof(void)),
+          parameters: new[] { CustomParameterInfoObjectMother.Create(type: typeof(int)) });
 
       var expected = "TestableCustomMethod = \"Void Xxx(Int32)\", DeclaringType = \"AbcProxy\"";
-      Assert.That (method.ToDebugString(), Is.EqualTo (expected));
+      Assert.That(method.ToDebugString(), Is.EqualTo(expected));
     }
 
     [Test]
@@ -211,18 +211,18 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [Test]
     public void UnsupportedMembers ()
     {
-      UnsupportedMemberTestHelper.CheckProperty (() => Dev.Null = _customMethod.ReflectedType, "ReflectedType");
-      UnsupportedMemberTestHelper.CheckProperty (() => Dev.Null = _customMethod.MetadataToken, "MetadataToken");
-      UnsupportedMemberTestHelper.CheckProperty (() => Dev.Null = _customMethod.Module, "Module");
-      UnsupportedMemberTestHelper.CheckProperty (() => Dev.Null = _customMethod.MethodHandle, "MethodHandle");
+      UnsupportedMemberTestHelper.CheckProperty(() => Dev.Null = _customMethod.ReflectedType, "ReflectedType");
+      UnsupportedMemberTestHelper.CheckProperty(() => Dev.Null = _customMethod.MetadataToken, "MetadataToken");
+      UnsupportedMemberTestHelper.CheckProperty(() => Dev.Null = _customMethod.Module, "Module");
+      UnsupportedMemberTestHelper.CheckProperty(() => Dev.Null = _customMethod.MethodHandle, "MethodHandle");
 
-      UnsupportedMemberTestHelper.CheckMethod (() => _customMethod.GetMethodBody(), "GetMethodBody");
-      UnsupportedMemberTestHelper.CheckMethod (() => _customMethod.Invoke (null, 0, null, null, null), "Invoke");
+      UnsupportedMemberTestHelper.CheckMethod(() => _customMethod.GetMethodBody(), "GetMethodBody");
+      UnsupportedMemberTestHelper.CheckMethod(() => _customMethod.Invoke(null, 0, null, null, null), "Invoke");
     }
 
     public class DomainType<T>
     {
-      public void Method (T arg) { } 
+      public void Method (T arg) { }
     }
   }
 }

@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
       declaringType = declaringType ?? TypeInstantiationObjectMother.Create();
       method = method ?? ReflectionObjectMother.GetSomeMethod();
 
-      return new MethodOnTypeInstantiation (declaringType, method);
+      return new MethodOnTypeInstantiation(declaringType, method);
     }
   }
 }

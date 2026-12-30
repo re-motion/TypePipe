@@ -36,15 +36,15 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public void AddCustomAttribute (CustomAttributeDeclaration customAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttribute), customAttribute);
+      ArgumentUtility.CheckNotNull(nameof(customAttribute), customAttribute);
 
-      if (_addedCustomAttributes.Any (a => a.Type == customAttribute.Type && !AttributeUtility.IsAttributeAllowMultiple (a.Type)))
+      if (_addedCustomAttributes.Any(a => a.Type == customAttribute.Type && !AttributeUtility.IsAttributeAllowMultiple(a.Type)))
       {
-        var message = string.Format ("Attribute of type '{0}' (with AllowMultiple = false) is already present.", customAttribute.Type.Name);
-        throw new InvalidOperationException (message);
+        var message = string.Format("Attribute of type '{0}' (with AllowMultiple = false) is already present.", customAttribute.Type.Name);
+        throw new InvalidOperationException(message);
       }
 
-      _addedCustomAttributes.Add (customAttribute);
+      _addedCustomAttributes.Add(customAttribute);
     }
   }
 }

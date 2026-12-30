@@ -32,17 +32,17 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public MethodInstantiationInfo (MethodInfo genericMethodDefinition, IEnumerable<Type> typeArguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(genericMethodDefinition), genericMethodDefinition);
-      ArgumentUtility.CheckNotNull (nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNull(nameof(genericMethodDefinition), genericMethodDefinition);
+      ArgumentUtility.CheckNotNull(nameof(typeArguments), typeArguments);
 
       if (!genericMethodDefinition.IsGenericMethodDefinition)
-        throw new ArgumentException ("Specified method must be a generic method definition.", nameof(genericMethodDefinition));
+        throw new ArgumentException("Specified method must be a generic method definition.", nameof(genericMethodDefinition));
 
       _genericMethodDefinition = genericMethodDefinition;
       _typeArguments = typeArguments.ToList().AsReadOnly();
 
       if (genericMethodDefinition.GetGenericArguments().Length != _typeArguments.Count)
-        throw new ArgumentException (
+        throw new ArgumentException(
             "Generic parameter count of the generic method definition does not match the number of supplied type arguments.", nameof(typeArguments));
     }
 
@@ -58,10 +58,10 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public MethodInfo Instantiate ()
     {
-      if (_genericMethodDefinition.IsRuntimeMethodInfo() && _typeArguments.All (typeArg => typeArg.IsRuntimeType()))
-        return _genericMethodDefinition.MakeGenericMethod (_typeArguments.ToArray());
+      if (_genericMethodDefinition.IsRuntimeMethodInfo() && _typeArguments.All(typeArg => typeArg.IsRuntimeType()))
+        return _genericMethodDefinition.MakeGenericMethod(_typeArguments.ToArray());
 
-      return new MethodInstantiation (this);
+      return new MethodInstantiation(this);
     }
   }
 }

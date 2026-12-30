@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
   public class TypeAssembler : ITypeAssembler
   {
     private static readonly ConstructorInfo s_assembledTypeAttributeCtor =
-        MemberInfoFromExpressionUtility.GetConstructor (() => new AssembledTypeAttribute());
+        MemberInfoFromExpressionUtility.GetConstructor(() => new AssembledTypeAttribute());
 
     private readonly string _participantConfigurationID;
     private readonly IReadOnlyCollection<IParticipant> _participants;
@@ -48,15 +48,15 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
         IEnumerable<IParticipant> participants,
         IMutableTypeFactory mutableTypeFactory)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(participantConfigurationID), participantConfigurationID);
-      ArgumentUtility.CheckNotNull (nameof(participants), participants);
-      ArgumentUtility.CheckNotNull (nameof(mutableTypeFactory), mutableTypeFactory);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(participantConfigurationID), participantConfigurationID);
+      ArgumentUtility.CheckNotNull(nameof(participants), participants);
+      ArgumentUtility.CheckNotNull(nameof(mutableTypeFactory), mutableTypeFactory);
 
       _participantConfigurationID = participantConfigurationID;
       _participants = participants.ToList().AsReadOnly();
       _mutableTypeFactory = mutableTypeFactory;
 
-      _assembledTypeIdentifierProvider = new AssembledTypeIdentifierProvider (_participants);
+      _assembledTypeIdentifierProvider = new AssembledTypeIdentifierProvider(_participants);
     }
 
     public string ParticipantConfigurationID
@@ -71,65 +71,65 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
 
     public bool IsAssembledType (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      return type.IsDefined (typeof (AssembledTypeAttribute), inherit: false);
+      return type.IsDefined(typeof(AssembledTypeAttribute), inherit: false);
     }
 
     public Type GetRequestedType (Type assembledType)
     {
-      ArgumentUtility.CheckNotNull (nameof(assembledType), assembledType);
-      CheckIsAssembledType (assembledType);
+      ArgumentUtility.CheckNotNull(nameof(assembledType), assembledType);
+      CheckIsAssembledType(assembledType);
 
       return assembledType.BaseType;
     }
 
     public AssembledTypeID ComputeTypeID (Type requestedType)
     {
-      ArgumentUtility.DebugCheckNotNull (nameof(requestedType), requestedType);
+      ArgumentUtility.DebugCheckNotNull(nameof(requestedType), requestedType);
 
-      return _assembledTypeIdentifierProvider.ComputeTypeID (requestedType);
+      return _assembledTypeIdentifierProvider.ComputeTypeID(requestedType);
     }
 
     public AssembledTypeID ExtractTypeID (Type assembledType)
     {
-      ArgumentUtility.CheckNotNull (nameof(assembledType), assembledType);
-      CheckIsAssembledType (assembledType);
+      ArgumentUtility.CheckNotNull(nameof(assembledType), assembledType);
+      CheckIsAssembledType(assembledType);
 
-      return _assembledTypeIdentifierProvider.ExtractTypeID (assembledType);
+      return _assembledTypeIdentifierProvider.ExtractTypeID(assembledType);
     }
 
     public TypeAssemblyResult AssembleType (AssembledTypeID typeID, IParticipantState participantState, IMutableTypeBatchCodeGenerator codeGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(typeID), typeID);
-      ArgumentUtility.CheckNotNull (nameof(participantState), participantState);
-      ArgumentUtility.CheckNotNull (nameof(codeGenerator), codeGenerator);
+      ArgumentUtility.CheckNotNull(nameof(typeID), typeID);
+      ArgumentUtility.CheckNotNull(nameof(participantState), participantState);
+      ArgumentUtility.CheckNotNull(nameof(codeGenerator), codeGenerator);
 
       var requestedType = typeID.RequestedType;
-      CheckRequestedType (requestedType);
+      CheckRequestedType(requestedType);
 
-      if (ShortCircuitTypeAssembly (requestedType))
-        return new TypeAssemblyResult (requestedType);
+      if (ShortCircuitTypeAssembly(requestedType))
+        return new TypeAssemblyResult(requestedType);
 
-      var typeModificationTracker = _mutableTypeFactory.CreateProxy (requestedType, ProxyKind.AssembledType);
-      var context = new ProxyTypeAssemblyContext (
+      var typeModificationTracker = _mutableTypeFactory.CreateProxy(requestedType, ProxyKind.AssembledType);
+      var context = new ProxyTypeAssemblyContext(
           _mutableTypeFactory, _participantConfigurationID, participantState, requestedType, typeModificationTracker.Type);
 
       foreach (var participant in _participants)
       {
-        var idPart = _assembledTypeIdentifierProvider.GetPart (typeID, participant);
-        participant.Participate (idPart, context);
+        var idPart = _assembledTypeIdentifierProvider.GetPart(typeID, participant);
+        participant.Participate(idPart, context);
       }
 
       if (!typeModificationTracker.IsModified())
-        return new TypeAssemblyResult (requestedType);
+        return new TypeAssemblyResult(requestedType);
 
-      var generatedTypesContext = GenerateTypes (typeID, context, codeGenerator);
-      context.OnGenerationCompleted (generatedTypesContext);
+      var generatedTypesContext = GenerateTypes(typeID, context, codeGenerator);
+      context.OnGenerationCompleted(generatedTypesContext);
 
-      return new TypeAssemblyResult (
-          generatedTypesContext.GetGeneratedType (context.ProxyType),
-          context.AdditionalTypes.ToDictionary (kvp => kvp.Key, kvp => generatedTypesContext.GetGeneratedType (kvp.Value)));
+      return new TypeAssemblyResult(
+          generatedTypesContext.GetGeneratedType(context.ProxyType),
+          context.AdditionalTypes.ToDictionary(kvp => kvp.Key, kvp => generatedTypesContext.GetGeneratedType(kvp.Value)));
     }
 
     public TypeAssemblyResult AssembleAdditionalType (
@@ -137,38 +137,38 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
         IParticipantState participantState,
         IMutableTypeBatchCodeGenerator codeGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(additionalTypeID), additionalTypeID);
-      ArgumentUtility.CheckNotNull (nameof(participantState), participantState);
-      ArgumentUtility.CheckNotNull (nameof(codeGenerator), codeGenerator);
+      ArgumentUtility.CheckNotNull(nameof(additionalTypeID), additionalTypeID);
+      ArgumentUtility.CheckNotNull(nameof(participantState), participantState);
+      ArgumentUtility.CheckNotNull(nameof(codeGenerator), codeGenerator);
 
-      var context = new AdditionalTypeAssemblyContext (_mutableTypeFactory, _participantConfigurationID, participantState);
-      var additionalType = _participants.Select (p => p.GetOrCreateAdditionalType (additionalTypeID, context)).FirstOrDefault (t => t != null);
+      var context = new AdditionalTypeAssemblyContext(_mutableTypeFactory, _participantConfigurationID, participantState);
+      var additionalType = _participants.Select(p => p.GetOrCreateAdditionalType(additionalTypeID, context)).FirstOrDefault(t => t != null);
       if (additionalType == null)
-        throw new NotSupportedException ("No participant provided an additional type for the given identifier.");
+        throw new NotSupportedException("No participant provided an additional type for the given identifier.");
 
-      var generatedTypesContext = GenerateTypesWithDiagnostics (codeGenerator, context.AdditionalTypes.Values, additionalTypeID.ToString());
-      context.OnGenerationCompleted (generatedTypesContext);
+      var generatedTypesContext = GenerateTypesWithDiagnostics(codeGenerator, context.AdditionalTypes.Values, additionalTypeID.ToString());
+      context.OnGenerationCompleted(generatedTypesContext);
 
       Type resultType;
       if (additionalType is MutableType)
-        resultType = generatedTypesContext.GetGeneratedType ((MutableType) additionalType);
+        resultType = generatedTypesContext.GetGeneratedType((MutableType)additionalType);
       else
         resultType = additionalType;
 
-      return new TypeAssemblyResult (
+      return new TypeAssemblyResult(
           resultType,
-          context.AdditionalTypes.ToDictionary (kvp => kvp.Key, kvp => generatedTypesContext.GetGeneratedType (kvp.Value)));
+          context.AdditionalTypes.ToDictionary(kvp => kvp.Key, kvp => generatedTypesContext.GetGeneratedType(kvp.Value)));
     }
 
     public object GetAdditionalTypeID (Type additionalType)
     {
-      ArgumentUtility.CheckNotNull (nameof(additionalType), additionalType);
+      ArgumentUtility.CheckNotNull(nameof(additionalType), additionalType);
 
-      var ids = _participants.Select (p => p.GetAdditionalTypeID (additionalType)).Where (t => t != null).ToList();
+      var ids = _participants.Select(p => p.GetAdditionalTypeID(additionalType)).Where(t => t != null).ToList();
       if (ids.Count > 1)
       {
-        throw new InvalidOperationException (
-            string.Format ("More than one participant returned an ID for the additional type '{0}'", additionalType.Name));
+        throw new InvalidOperationException(
+            string.Format("More than one participant returned an ID for the additional type '{0}'", additionalType.Name));
       }
 
       return ids.SingleOrDefault();
@@ -176,20 +176,20 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
 
     private void CheckRequestedType (Type requestedType)
     {
-      if (IsAssembledType (requestedType))
+      if (IsAssembledType(requestedType))
       {
-        var message = string.Format ("The provided requested type '{0}' is already an assembled type.", requestedType.Name);
-        throw new ArgumentException (message);
+        var message = string.Format("The provided requested type '{0}' is already an assembled type.", requestedType.Name);
+        throw new ArgumentException(message);
       }
     }
 
     private bool ShortCircuitTypeAssembly (Type requestedType)
     {
-      var isNonSubclassable = !SubclassFilterUtility.IsSubclassable (requestedType);
+      var isNonSubclassable = !SubclassFilterUtility.IsSubclassable(requestedType);
       if (isNonSubclassable)
       {
         foreach (var participant in _participants)
-          participant.HandleNonSubclassableType (requestedType);
+          participant.HandleNonSubclassableType(requestedType);
       }
 
       return isNonSubclassable;
@@ -198,14 +198,14 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
     private GeneratedTypesContext GenerateTypes (AssembledTypeID typeID, ProxyTypeAssemblyContext context, IMutableTypeBatchCodeGenerator codeGenerator)
     {
       // Add [AssembledType] attribute.
-      var attribute = new CustomAttributeDeclaration (s_assembledTypeAttributeCtor, new object[0]);
-      context.ProxyType.AddCustomAttribute (attribute);
+      var attribute = new CustomAttributeDeclaration(s_assembledTypeAttributeCtor, new object[0]);
+      context.ProxyType.AddCustomAttribute(attribute);
 
       // Add '__typeID' and initialization code.
-      _assembledTypeIdentifierProvider.AddTypeID (context.ProxyType, typeID);
+      _assembledTypeIdentifierProvider.AddTypeID(context.ProxyType, typeID);
 
-      var mutableTypes = context.AdditionalTypes.Values.Concat (new[] { context.ProxyType });
-      return GenerateTypesWithDiagnostics (codeGenerator, mutableTypes, context.RequestedType.Name);
+      var mutableTypes = context.AdditionalTypes.Values.Concat(new[] { context.ProxyType });
+      return GenerateTypesWithDiagnostics(codeGenerator, mutableTypes, context.RequestedType.Name);
     }
 
     private GeneratedTypesContext GenerateTypesWithDiagnostics (
@@ -213,23 +213,23 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
     {
       try
       {
-        var generatedTypes = codeGenerator.GenerateTypes (mutableTypes);
-        return new GeneratedTypesContext (generatedTypes);
+        var generatedTypes = codeGenerator.GenerateTypes(mutableTypes);
+        return new GeneratedTypesContext(generatedTypes);
       }
       catch (InvalidOperationException ex)
       {
-        throw new InvalidOperationException (BuildExceptionMessage (generationSubjectName, ex), ex);
+        throw new InvalidOperationException(BuildExceptionMessage(generationSubjectName, ex), ex);
       }
       catch (NotSupportedException ex)
       {
-        throw new NotSupportedException (BuildExceptionMessage (generationSubjectName, ex), ex);
+        throw new NotSupportedException(BuildExceptionMessage(generationSubjectName, ex), ex);
       }
     }
 
     private string BuildExceptionMessage (string generationSubjectName, Exception exception)
     {
-      var participantList = string.Join (", ", _participants.Select (p => "'" + p.GetType().Name + "'"));
-      return string.Format (
+      var participantList = string.Join(", ", _participants.Select(p => "'" + p.GetType().Name + "'"));
+      return string.Format(
           "An error occurred during code generation for '{0}':{1}{2}{3}"
           + "The following participants are currently configured and may have caused the error: {4}.",
           generationSubjectName,
@@ -241,10 +241,10 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
 
     private void CheckIsAssembledType (Type assembledType)
     {
-      if (!IsAssembledType (assembledType))
+      if (!IsAssembledType(assembledType))
       {
-        var message = string.Format ("The argument type '{0}' is not an assembled type.", assembledType.Name);
-        throw new ArgumentException (message, nameof(assembledType));
+        var message = string.Format("The argument type '{0}' is not an assembled type.", assembledType.Name);
+        throw new ArgumentException(message, nameof(assembledType));
       }
     }
   }

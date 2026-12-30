@@ -34,7 +34,7 @@ namespace Remotion.TypePipe.MutableReflection
 
     public MutablePropertyInfo (
         MutableType declaringType, string name, PropertyAttributes attributes, MutableMethodInfo getMethod, MutableMethodInfo setMethod)
-        : base (declaringType, name, attributes, getMethod, setMethod)
+        : base(declaringType, name, attributes, getMethod, setMethod)
     {
       IEnumerable<ParameterInfo> indexParameters;
       if (getMethod != null)
@@ -42,25 +42,25 @@ namespace Remotion.TypePipe.MutableReflection
       else
       {
         var setMethodParameters = setMethod.GetParameters();
-        indexParameters = setMethodParameters.Take (setMethodParameters.Length - 1);
+        indexParameters = setMethodParameters.Take(setMethodParameters.Length - 1);
       }
 
-      _indexParameters = indexParameters.Select (p => new PropertyParameterInfoWrapper (this, p)).ToList().AsReadOnly();
+      _indexParameters = indexParameters.Select(p => new PropertyParameterInfoWrapper(this, p)).ToList().AsReadOnly();
     }
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public MutableMethodInfo MutableGetMethod
     {
-      get { return (MutableMethodInfo) GetGetMethod (true); }
+      get { return (MutableMethodInfo)GetGetMethod(true); }
     }
 
     public MutableMethodInfo MutableSetMethod
     {
-      get { return (MutableMethodInfo) GetSetMethod (true); }
+      get { return (MutableMethodInfo)GetSetMethod(true); }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes
@@ -70,14 +70,14 @@ namespace Remotion.TypePipe.MutableReflection
 
     public void AddCustomAttribute (CustomAttributeDeclaration customAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttribute), customAttribute);
+      ArgumentUtility.CheckNotNull(nameof(customAttribute), customAttribute);
 
-      _customAttributeContainer.AddCustomAttribute (customAttribute);
+      _customAttributeContainer.AddCustomAttribute(customAttribute);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return _customAttributeContainer.AddedCustomAttributes.Cast<ICustomAttributeData> ();
+      return _customAttributeContainer.AddedCustomAttributes.Cast<ICustomAttributeData>();
     }
 
     public override ParameterInfo[] GetIndexParameters ()

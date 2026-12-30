@@ -42,12 +42,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void CreateField ()
     {
-      var field = _factory.CreateField (_mutableType, "_newField", typeof (string), FieldAttributes.FamANDAssem);
+      var field = _factory.CreateField(_mutableType, "_newField", typeof(string), FieldAttributes.FamANDAssem);
 
-      Assert.That (field.DeclaringType, Is.SameAs (_mutableType));
-      Assert.That (field.Name, Is.EqualTo ("_newField"));
-      Assert.That (field.FieldType, Is.EqualTo (typeof (string)));
-      Assert.That (field.Attributes, Is.EqualTo (FieldAttributes.FamANDAssem));
+      Assert.That(field.DeclaringType, Is.SameAs(_mutableType));
+      Assert.That(field.Name, Is.EqualTo("_newField"));
+      Assert.That(field.FieldType, Is.EqualTo(typeof(string)));
+      Assert.That(field.Attributes, Is.EqualTo(FieldAttributes.FamANDAssem));
     }
 
     [Test]
@@ -56,43 +56,43 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var message = "The following FieldAttributes are not supported for fields: " +
                     "Literal, HasFieldMarshal, HasDefault, HasFieldRVA.";
       var paramName = "attributes";
-      Assert.That (() => CreateField (_mutableType, FieldAttributes.Literal), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
-      Assert.That (() => CreateField (_mutableType, FieldAttributes.HasFieldMarshal), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
-      Assert.That (() => CreateField (_mutableType, FieldAttributes.HasDefault), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
-      Assert.That (() => CreateField (_mutableType, FieldAttributes.HasFieldRVA), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (message, paramName));
+      Assert.That(() => CreateField(_mutableType, FieldAttributes.Literal), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
+      Assert.That(() => CreateField(_mutableType, FieldAttributes.HasFieldMarshal), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
+      Assert.That(() => CreateField(_mutableType, FieldAttributes.HasDefault), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
+      Assert.That(() => CreateField(_mutableType, FieldAttributes.HasFieldRVA), Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(message, paramName));
     }
 
     [Test]
     public void CreateField_VoidType ()
     {
-      Assert.That (
-          () => _factory.CreateField (_mutableType, "NotImportant", typeof (void), FieldAttributes.ReservedMask),
+      Assert.That(
+          () => _factory.CreateField(_mutableType, "NotImportant", typeof(void), FieldAttributes.ReservedMask),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Field cannot be of type void.", "type"));
     }
 
     [Test]
     public void CreateField_ThrowsIfAlreadyExist ()
     {
-      var field = _mutableType.AddField ("Field", FieldAttributes.Private, typeof (int));
+      var field = _mutableType.AddField("Field", FieldAttributes.Private, typeof(int));
 
-      Assert.That (
-          () => _factory.CreateField (_mutableType, "OtherName", field.FieldType, 0),
+      Assert.That(
+          () => _factory.CreateField(_mutableType, "OtherName", field.FieldType, 0),
           Throws.Nothing);
 
-      Assert.That (
-          () => _factory.CreateField (_mutableType, field.Name, typeof (string), 0),
+      Assert.That(
+          () => _factory.CreateField(_mutableType, field.Name, typeof(string), 0),
           Throws.Nothing);
 
-      Assert.That (
-          () => _factory.CreateField (_mutableType, field.Name, field.FieldType, 0),
-          Throws.InvalidOperationException.With.Message.EqualTo ("Field with equal name and signature already exists."));
+      Assert.That(
+          () => _factory.CreateField(_mutableType, field.Name, field.FieldType, 0),
+          Throws.InvalidOperationException.With.Message.EqualTo("Field with equal name and signature already exists."));
     }
 
     private MutableFieldInfo CreateField (MutableType mutableType, FieldAttributes attributes)
     {
-      return _factory.CreateField (mutableType, "dummy", typeof (int), attributes);
+      return _factory.CreateField(mutableType, "dummy", typeof(int), attributes);
     }
   }
 }

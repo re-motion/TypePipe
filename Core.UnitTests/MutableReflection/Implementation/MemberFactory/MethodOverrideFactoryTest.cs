@@ -50,38 +50,38 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [SetUp]
     public void SetUp ()
     {
-      _relatedMethodFinderMock = new Mock<IRelatedMethodFinder> (MockBehavior.Strict);
-      _methodFactoryMock = new Mock<IMethodFactory> (MockBehavior.Strict);
+      _relatedMethodFinderMock = new Mock<IRelatedMethodFinder>(MockBehavior.Strict);
+      _methodFactoryMock = new Mock<IMethodFactory>(MockBehavior.Strict);
 
-      _factory = new MethodOverrideFactory (_relatedMethodFinderMock.Object, _methodFactoryMock.Object);
+      _factory = new MethodOverrideFactory(_relatedMethodFinderMock.Object, _methodFactoryMock.Object);
 
-      _mutableType = MutableTypeObjectMother.Create (name: "MyAbcType", baseType: typeof (DomainType));
-      _noGenericParameters = new GenericParameterContext (Type.EmptyTypes);
+      _mutableType = MutableTypeObjectMother.Create(name: "MyAbcType", baseType: typeof(DomainType));
+      _noGenericParameters = new GenericParameterContext(Type.EmptyTypes);
     }
 
     [Test]
     public void CreateExplicitOverride ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((A obj) => obj.OverrideHierarchy (7));
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((A obj) => obj.OverrideHierarchy(7));
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx => null;
 
-      var fakeResult = MutableMethodInfoObjectMother.Create (
+      var fakeResult = MutableMethodInfoObjectMother.Create(
           _mutableType,
           attributes: MethodAttributes.Virtual,
-          parameters: new[] { ParameterDeclarationObjectMother.Create (typeof (int)) });
+          parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(int)) });
       _methodFactoryMock
-          .Setup (
+          .Setup(
               mock =>
-                  mock.CreateMethod (
+                  mock.CreateMethod(
                       _mutableType,
                       "Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFactory.MethodOverrideFactoryTest.A.OverrideHierarchy",
                       MethodAttributes.Private | MethodAttributes.Virtual | MethodAttributes.NewSlot | MethodAttributes.HideBySig,
-                      It.Is<IEnumerable<GenericParameterDeclaration>> (param => param.SequenceEqual (GenericParameterDeclaration.None)),
+                      It.Is<IEnumerable<GenericParameterDeclaration>>(param => param.SequenceEqual(GenericParameterDeclaration.None)),
                       It.IsAny<Func<GenericParameterContext, Type>>(),
                       It.IsAny<Func<GenericParameterContext, IEnumerable<ParameterDeclaration>>>(),
                       bodyProvider))
-          .Returns (fakeResult)
-          .Callback (
+          .Returns(fakeResult)
+          .Callback(
               (
                   MutableType declaringType,
                   string nameArgument,
@@ -91,34 +91,34 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider,
                   Func<MethodBodyCreationContext, Expression> bodyProviderArg) =>
               {
-                var returnType = returnTypeProvider (_noGenericParameters);
-                var parameters = parameterProvider (_noGenericParameters);
+                var returnType = returnTypeProvider(_noGenericParameters);
+                var parameters = parameterProvider(_noGenericParameters);
 
-                Assert.That (returnType, Is.SameAs (typeof (void)));
+                Assert.That(returnType, Is.SameAs(typeof(void)));
                 var parameter = parameters.Single();
-                Assert.That (parameter.Name, Is.EqualTo ("aaa"));
-                Assert.That (parameter.Type, Is.SameAs (typeof (int)));
+                Assert.That(parameter.Name, Is.EqualTo("aaa"));
+                Assert.That(parameter.Type, Is.SameAs(typeof(int)));
               })
           .Verifiable();
 
-      var result = _factory.CreateExplicitOverride (_mutableType, method, bodyProvider);
+      var result = _factory.CreateExplicitOverride(_mutableType, method, bodyProvider);
 
       _methodFactoryMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
-      Assert.That (result.AddedExplicitBaseDefinitions, Is.EqualTo (new[] { method }));
+      Assert.That(result, Is.SameAs(fakeResult));
+      Assert.That(result.AddedExplicitBaseDefinitions, Is.EqualTo(new[] { method }));
     }
 
     [Test]
     public void CreateExplicitOverride_Generic ()
     {
-      var method = typeof (DomainType).GetMethod ("GenericMethod");
+      var method = typeof(DomainType).GetMethod("GenericMethod");
       Func<MethodBodyCreationContext, Expression> bodyProvider = ctx => null;
 
       var fakeResult = CreateFakeGenericMethod();
       _methodFactoryMock
-          .Setup (
+          .Setup(
               mock =>
-                  mock.CreateMethod (
+                  mock.CreateMethod(
                       _mutableType,
                       "Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFactory.MethodOverrideFactoryTest.DomainType.GenericMethod",
                       MethodAttributes.Private | MethodAttributes.Virtual | MethodAttributes.NewSlot | MethodAttributes.HideBySig,
@@ -126,8 +126,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                       It.IsAny<Func<GenericParameterContext, Type>>(),
                       It.IsAny<Func<GenericParameterContext, IEnumerable<ParameterDeclaration>>>(),
                       bodyProvider))
-          .Returns (fakeResult)
-          .Callback (
+          .Returns(fakeResult)
+          .Callback(
               (
                   MutableType declaringType,
                   string nameArgument,
@@ -138,62 +138,62 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   Func<MethodBodyCreationContext, Expression> bodyProviderArg) =>
               {
                 var fakeGenericParameter = ReflectionObjectMother.GetSomeType();
-                var genericParameterContext = new GenericParameterContext (new[] { fakeGenericParameter });
+                var genericParameterContext = new GenericParameterContext(new[] { fakeGenericParameter });
 
-                var returnType = returnTypeProvider (genericParameterContext);
-                var parameters = parameterProvider (genericParameterContext).ToList();
+                var returnType = returnTypeProvider(genericParameterContext);
+                var parameters = parameterProvider(genericParameterContext).ToList();
 
                 var genericParameter = genericParameters.Single();
-                Assert.That (genericParameter.Name, Is.EqualTo ("TPar"));
-                Assert.That (genericParameter.Attributes, Is.EqualTo (GenericParameterAttributes.DefaultConstructorConstraint));
-                Assert.That (
-                    genericParameter.ConstraintProvider (genericParameterContext),
-                    Is.EqualTo (new[] { typeof (DomainType), typeof (IDisposable) }));
+                Assert.That(genericParameter.Name, Is.EqualTo("TPar"));
+                Assert.That(genericParameter.Attributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
+                Assert.That(
+                    genericParameter.ConstraintProvider(genericParameterContext),
+                    Is.EqualTo(new[] { typeof(DomainType), typeof(IDisposable) }));
 
-                Assert.That (returnType, Is.SameAs (fakeGenericParameter));
-                ParameterDeclarationTest.CheckParameter (parameters[0], typeof (int), "arg1", ParameterAttributes.None);
-                ParameterDeclarationTest.CheckParameter (parameters[1], fakeGenericParameter, "arg2", ParameterAttributes.None);
+                Assert.That(returnType, Is.SameAs(fakeGenericParameter));
+                ParameterDeclarationTest.CheckParameter(parameters[0], typeof(int), "arg1", ParameterAttributes.None);
+                ParameterDeclarationTest.CheckParameter(parameters[1], fakeGenericParameter, "arg2", ParameterAttributes.None);
               })
           .Verifiable();
 
-      var result = _factory.CreateExplicitOverride (_mutableType, method, bodyProvider);
+      var result = _factory.CreateExplicitOverride(_mutableType, method, bodyProvider);
 
       _methodFactoryMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
-      Assert.That (result.AddedExplicitBaseDefinitions, Is.EqualTo (new[] { method }));
+      Assert.That(result, Is.SameAs(fakeResult));
+      Assert.That(result.AddedExplicitBaseDefinitions, Is.EqualTo(new[] { method }));
     }
 
     [Test]
     public void GetOrCreateOverride_ExistingOverride ()
     {
-      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod ((object obj) => obj.ToString ());
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.ToString ());
-      Assert.That (method, Is.Not.EqualTo (baseDefinition));
+      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((object obj) => obj.ToString());
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.ToString());
+      Assert.That(method, Is.Not.EqualTo(baseDefinition));
 
-      var fakeExistingOverride = MutableMethodInfoObjectMother.Create ();
+      var fakeExistingOverride = MutableMethodInfoObjectMother.Create();
       _relatedMethodFinderMock
-          .Setup (
-              mock => mock.GetOverride (
+          .Setup(
+              mock => mock.GetOverride(
                   baseDefinition,
-                  It.Is<IEnumerable<MutableMethodInfo>> (methodInfos => methodInfos.SequenceEqual (_mutableType.AddedMethods))))
-          .Returns (fakeExistingOverride)
+                  It.Is<IEnumerable<MutableMethodInfo>>(methodInfos => methodInfos.SequenceEqual(_mutableType.AddedMethods))))
+          .Returns(fakeExistingOverride)
           .Verifiable();
 
-      var result = _factory.GetOrCreateOverride (_mutableType, method, out _isNewlyCreated);
+      var result = _factory.GetOrCreateOverride(_mutableType, method, out _isNewlyCreated);
 
       _relatedMethodFinderMock.Verify();
-      Assert.That (result, Is.SameAs (fakeExistingOverride));
-      Assert.That (_isNewlyCreated, Is.False);
+      Assert.That(result, Is.SameAs(fakeExistingOverride));
+      Assert.That(_isNewlyCreated, Is.False);
     }
 
     [Test]
     public void GetOrCreateOverride_BaseMethod_ImplicitOverride ()
     {
-      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod ((A obj) => obj.OverrideHierarchy (7));
-      var inputMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((B obj) => obj.OverrideHierarchy (7));
-      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((C obj) => obj.OverrideHierarchy (7));
+      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((A obj) => obj.OverrideHierarchy(7));
+      var inputMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((B obj) => obj.OverrideHierarchy(7));
+      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((C obj) => obj.OverrideHierarchy(7));
 
-      CallAndCheckGetOrAddOverride (
+      CallAndCheckGetOrAddOverride(
           baseDefinition,
           inputMethod,
           baseMethod,
@@ -207,27 +207,27 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void GetOrCreateOverride_BaseMethod_ImplicitOverride_Generic ()
     {
-      var baseDefinition = typeof (DomainType).GetMethod ("GenericMethod");
+      var baseDefinition = typeof(DomainType).GetMethod("GenericMethod");
       var inputMethod = baseDefinition;
       var baseMethod = baseDefinition;
 
       _relatedMethodFinderMock
-          .Setup (mock => mock.GetOverride (baseDefinition, _mutableType.AddedMethods)).Returns ((MutableMethodInfo) null).Verifiable();
+          .Setup(mock => mock.GetOverride(baseDefinition, _mutableType.AddedMethods)).Returns((MutableMethodInfo)null).Verifiable();
       _relatedMethodFinderMock
-          .Setup (mock => mock.GetMostDerivedOverride (baseDefinition, _mutableType.BaseType)).Returns (baseMethod).Verifiable();
+          .Setup(mock => mock.GetMostDerivedOverride(baseDefinition, _mutableType.BaseType)).Returns(baseMethod).Verifiable();
       _relatedMethodFinderMock
-          .Setup (
-              mock => mock.IsShadowed (
+          .Setup(
+              mock => mock.IsShadowed(
                   baseDefinition,
-                  It.Is<IEnumerable<MethodInfo>> (shadowingCandidates => shadowingCandidates.IsEquivalent (_mutableType.GetAllMethods()))))
-          .Returns (false)
+                  It.Is<IEnumerable<MethodInfo>>(shadowingCandidates => shadowingCandidates.IsEquivalent(_mutableType.GetAllMethods()))))
+          .Returns(false)
           .Verifiable();
 
       var fakeResult = CreateFakeGenericMethod();
       _methodFactoryMock
-          .Setup (
+          .Setup(
               mock =>
-                  mock.CreateMethod (
+                  mock.CreateMethod(
                       _mutableType,
                       "GenericMethod",
                       MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.ReuseSlot | MethodAttributes.HideBySig,
@@ -235,8 +235,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                       It.IsAny<Func<GenericParameterContext, Type>>(),
                       It.IsAny<Func<GenericParameterContext, IEnumerable<ParameterDeclaration>>>(),
                       It.IsAny<Func<MethodBodyCreationContext, Expression>>()))
-          .Returns (fakeResult)
-          .Callback (
+          .Returns(fakeResult)
+          .Callback(
               (
                   MutableType declaringType,
                   string name,
@@ -246,59 +246,59 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider,
                   Func<MethodBodyCreationContext, Expression> bodyProvider) =>
               {
-                var fakeGenericParameter = typeof (TypeThatCompliesWithConstraints);
-                var genericParameterContext = new GenericParameterContext (new[] { fakeGenericParameter });
+                var fakeGenericParameter = typeof(TypeThatCompliesWithConstraints);
+                var genericParameterContext = new GenericParameterContext(new[] { fakeGenericParameter });
 
-                var returnType = returnTypeProvider (genericParameterContext);
-                var parameters = parameterProvider (genericParameterContext).ToList();
+                var returnType = returnTypeProvider(genericParameterContext);
+                var parameters = parameterProvider(genericParameterContext).ToList();
 
                 var genericParameter = genericParameters.Single();
-                Assert.That (genericParameter.Name, Is.EqualTo ("TPar"));
-                Assert.That (genericParameter.Attributes, Is.EqualTo (GenericParameterAttributes.DefaultConstructorConstraint));
-                Assert.That (
-                    genericParameter.ConstraintProvider (genericParameterContext),
-                    Is.EqualTo (new[] { typeof (DomainType), typeof (IDisposable) }));
+                Assert.That(genericParameter.Name, Is.EqualTo("TPar"));
+                Assert.That(genericParameter.Attributes, Is.EqualTo(GenericParameterAttributes.DefaultConstructorConstraint));
+                Assert.That(
+                    genericParameter.ConstraintProvider(genericParameterContext),
+                    Is.EqualTo(new[] { typeof(DomainType), typeof(IDisposable) }));
 
-                Assert.That (returnType, Is.SameAs (fakeGenericParameter));
-                ParameterDeclarationTest.CheckParameter (parameters[0], typeof (int), "arg1", ParameterAttributes.None);
-                ParameterDeclarationTest.CheckParameter (parameters[1], fakeGenericParameter, "arg2", ParameterAttributes.None);
+                Assert.That(returnType, Is.SameAs(fakeGenericParameter));
+                ParameterDeclarationTest.CheckParameter(parameters[0], typeof(int), "arg1", ParameterAttributes.None);
+                ParameterDeclarationTest.CheckParameter(parameters[1], fakeGenericParameter, "arg2", ParameterAttributes.None);
 
-                var parameterExpressions = parameters.Select (p => p.Expression).ToList();
-                var bodyContext = new MethodBodyCreationContext (
+                var parameterExpressions = parameters.Select(p => p.Expression).ToList();
+                var bodyContext = new MethodBodyCreationContext(
                     _mutableType,
                     false,
                     parameterExpressions,
                     new[] { fakeGenericParameter },
                     returnType,
                     baseMethod);
-                var body = bodyProvider (bodyContext);
+                var body = bodyProvider(bodyContext);
 
-                var expectedBody = Expression.Call (
+                var expectedBody = Expression.Call(
                     bodyContext.This,
-                    baseMethod.MakeTypePipeGenericMethod (fakeGenericParameter),
+                    baseMethod.MakeTypePipeGenericMethod(fakeGenericParameter),
                     parameterExpressions);
-                ExpressionTreeComparer.CheckAreEqualTrees (expectedBody, body);
+                ExpressionTreeComparer.CheckAreEqualTrees(expectedBody, body);
               })
           .Verifiable();
 
-      var result = _factory.GetOrCreateOverride (_mutableType, inputMethod, out _isNewlyCreated);
+      var result = _factory.GetOrCreateOverride(_mutableType, inputMethod, out _isNewlyCreated);
 
       _relatedMethodFinderMock.Verify();
       _methodFactoryMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
-      Assert.That (_isNewlyCreated, Is.True);
+      Assert.That(result, Is.SameAs(fakeResult));
+      Assert.That(_isNewlyCreated, Is.True);
     }
 
     [Test]
     public void GetOrCreateOverride_BaseMethod_ImplicitOverride_AdjustsAttributes ()
     {
-      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod ((B obj) => obj.ProtectedOrInternalVirtualNewSlotMethodInB (7));
+      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((B obj) => obj.ProtectedOrInternalVirtualNewSlotMethodInB(7));
       var inputMethod = baseDefinition;
       var baseMethod = baseDefinition;
-      Assert.That (baseMethod.IsFamilyOrAssembly, Is.True);
-      Assert.That (baseMethod.Attributes.IsSet (MethodAttributes.NewSlot), Is.True);
+      Assert.That(baseMethod.IsFamilyOrAssembly, Is.True);
+      Assert.That(baseMethod.Attributes.IsSet(MethodAttributes.NewSlot), Is.True);
 
-      CallAndCheckGetOrAddOverride (
+      CallAndCheckGetOrAddOverride(
           baseDefinition,
           inputMethod,
           baseMethod,
@@ -312,12 +312,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void GetOrCreateOverride_BaseMethod_ImplicitOverride_Abstract ()
     {
-      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod ((AbstractTypeWithOneMethod obj) => obj.Method (7));
+      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((AbstractTypeWithOneMethod obj) => obj.Method(7));
       var inputMethod = baseDefinition;
       var baseMethod = baseDefinition;
-      Assert.That (baseMethod.IsAbstract, Is.True);
+      Assert.That(baseMethod.IsAbstract, Is.True);
 
-      CallAndCheckGetOrAddOverride (
+      CallAndCheckGetOrAddOverride(
           baseDefinition,
           inputMethod,
           baseMethod,
@@ -326,19 +326,19 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
           expectedAddedExplicitBaseDefinitions: new MethodInfo[0],
           expectedOverrideMethodName: "Method",
           expectedOverrideAttributes: MethodAttributes.Abstract | MethodAttributes.Public | MethodAttributes.ReuseSlot,
-          mutableType: MutableTypeObjectMother.Create (typeof (AbstractTypeWithOneMethod)),
+          mutableType: MutableTypeObjectMother.Create(typeof(AbstractTypeWithOneMethod)),
           skipBodyProviderCheck: true);
     }
 
     [Test]
     public void GetOrCreateOverride_ShadowedBaseMethod_ExplicitOverride ()
     {
-      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod ((A obj) => obj.OverrideHierarchy (7));
-      var inputMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((B obj) => obj.OverrideHierarchy (7));
-      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((C obj) => obj.OverrideHierarchy (7));
-      Assert.That (baseMethod.Attributes.IsSet (MethodAttributes.NewSlot), Is.False);
+      var baseDefinition = NormalizingMemberInfoFromExpressionUtility.GetMethod((A obj) => obj.OverrideHierarchy(7));
+      var inputMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((B obj) => obj.OverrideHierarchy(7));
+      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((C obj) => obj.OverrideHierarchy(7));
+      Assert.That(baseMethod.Attributes.IsSet(MethodAttributes.NewSlot), Is.False);
 
-      CallAndCheckGetOrAddOverride (
+      CallAndCheckGetOrAddOverride(
           baseDefinition,
           inputMethod,
           baseMethod,
@@ -354,21 +354,21 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     public void GetOrCreateOverride_NonVirtualMethod ()
     {
       var method = ReflectionObjectMother.GetSomeNonVirtualMethod();
-      Assert.That (
-          () => _factory.GetOrCreateOverride (_mutableType, method, out _isNewlyCreated),
+      Assert.That(
+          () => _factory.GetOrCreateOverride(_mutableType, method, out _isNewlyCreated),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Only virtual methods can be overridden.", "overriddenMethod"));
     }
 
     [Test]
     public void GetOrCreateOverride_MethodInstantiation ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.GenericMethod<TypeThatCompliesWithConstraints> (7, null));
-      Assert.That (
-          () => _factory.GetOrCreateOverride (_mutableType, method, out _isNewlyCreated),
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.GenericMethod<TypeThatCompliesWithConstraints>(7, null));
+      Assert.That(
+          () => _factory.GetOrCreateOverride(_mutableType, method, out _isNewlyCreated),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "The specified method must be either a non-generic method or a generic method definition; "
                   + "it cannot be a method instantiation.", "overriddenMethod"));
     }
@@ -376,22 +376,22 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [Test]
     public void GetOrCreateOverride_UnrelatedDeclaringType ()
     {
-      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IDisposable obj) => obj.Dispose());
-      Assert.That (
-          () => _factory.GetOrCreateOverride (_mutableType, method, out _isNewlyCreated),
+      var method = NormalizingMemberInfoFromExpressionUtility.GetMethod((IDisposable obj) => obj.Dispose());
+      Assert.That(
+          () => _factory.GetOrCreateOverride(_mutableType, method, out _isNewlyCreated),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Method is declared by type 'IDisposable' outside of the proxy base class hierarchy.", "overriddenMethod"));
     }
 
     [Test]
     public void GetOrCreateOverride_DeclaredOnProxyType ()
     {
-      var method = _mutableType.AddMethod ("method", MethodAttributes.Virtual, bodyProvider: ctx => Expression.Empty());
-      Assert.That (
-          () => _factory.GetOrCreateOverride (_mutableType, method, out _isNewlyCreated),
+      var method = _mutableType.AddMethod("method", MethodAttributes.Virtual, bodyProvider: ctx => Expression.Empty());
+      Assert.That(
+          () => _factory.GetOrCreateOverride(_mutableType, method, out _isNewlyCreated),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Method is declared by type 'MyAbcType' outside of the proxy base class hierarchy.", "overriddenMethod"));
     }
 
@@ -403,8 +403,8 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       var interfaceMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IAddedInterface obj) => obj.InvalidCandidate());
 
       _methodFactoryMock
-          .Setup (
-              mock => mock.CreateMethod (
+          .Setup(
+              mock => mock.CreateMethod(
                   It.IsAny<MutableType>(),
                   It.IsAny<string>(),
                   It.IsAny<MethodAttributes>(),
@@ -412,11 +412,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   It.IsAny<Func<GenericParameterContext, Type>>(),
                   It.IsAny<Func<GenericParameterContext, IEnumerable<ParameterDeclaration>>>(),
                   It.IsAny<Func<MethodBodyCreationContext, Expression>>()))
-          .Throws (new InvalidOperationException());
-      Assert.That (
+          .Throws(new InvalidOperationException());
+      Assert.That(
           () => _factory.GetOrCreateImplementation(_mutableType, interfaceMethod, out _isNewlyCreated),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "Interface method 'InvalidCandidate' cannot be implemented because a method with equal name and signature already exists. "
                   + "Use AddExplicitOverride to create an explicit implementation."));
     }
@@ -436,18 +436,18 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
       mutableType = mutableType ?? _mutableType;
 
       _relatedMethodFinderMock
-          .Setup (mock => mock.GetOverride (baseDefinition, mutableType.AddedMethods)).Returns ((MutableMethodInfo) null).Verifiable();
+          .Setup(mock => mock.GetOverride(baseDefinition, mutableType.AddedMethods)).Returns((MutableMethodInfo)null).Verifiable();
       _relatedMethodFinderMock
-          .Setup (mock => mock.GetMostDerivedOverride (baseDefinition, mutableType.BaseType)).Returns (baseMethod).Verifiable();
+          .Setup(mock => mock.GetMostDerivedOverride(baseDefinition, mutableType.BaseType)).Returns(baseMethod).Verifiable();
       _relatedMethodFinderMock
-          .Setup (
-              mock => mock.IsShadowed (
+          .Setup(
+              mock => mock.IsShadowed(
                   baseDefinition,
-                  It.Is<IEnumerable<MethodInfo>> (shadowingCandidates => shadowingCandidates.IsEquivalent (mutableType.GetAllMethods()))))
-          .Returns (isBaseDefinitionShadowed)
+                  It.Is<IEnumerable<MethodInfo>>(shadowingCandidates => shadowingCandidates.IsEquivalent(mutableType.GetAllMethods()))))
+          .Returns(isBaseDefinitionShadowed)
           .Verifiable();
 
-      var fakeResult = SetupExpectationsForCreateMethod (
+      var fakeResult = SetupExpectationsForCreateMethod(
           _methodFactoryMock,
           mutableType,
           baseMethod,
@@ -456,13 +456,13 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
           expectedOverrideAttributes,
           skipBodyProviderCheck);
 
-      var result = _factory.GetOrCreateOverride (mutableType, inputMethod, out _isNewlyCreated);
+      var result = _factory.GetOrCreateOverride(mutableType, inputMethod, out _isNewlyCreated);
 
       _methodFactoryMock.Verify();
       _relatedMethodFinderMock.Verify();
-      Assert.That (_isNewlyCreated, Is.True);
-      Assert.That (result, Is.SameAs (fakeResult));
-      Assert.That (result.AddedExplicitBaseDefinitions, Is.EqualTo (expectedAddedExplicitBaseDefinitions));
+      Assert.That(_isNewlyCreated, Is.True);
+      Assert.That(result, Is.SameAs(fakeResult));
+      Assert.That(result.AddedExplicitBaseDefinitions, Is.EqualTo(expectedAddedExplicitBaseDefinitions));
     }
 
     private MutableMethodInfo SetupExpectationsForCreateMethod (
@@ -474,19 +474,19 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
         MethodAttributes expectedOverrideAttributes,
         bool skipBodyProviderCheck)
     {
-      var methodParameters = baseMethod.GetParameters().Select (p => new ParameterDeclaration (p.ParameterType, p.Name, p.Attributes));
-      var fakeResult = MutableMethodInfoObjectMother.Create (mutableType, attributes: MethodAttributes.Virtual, parameters: methodParameters);
+      var methodParameters = baseMethod.GetParameters().Select(p => new ParameterDeclaration(p.ParameterType, p.Name, p.Attributes));
+      var fakeResult = MutableMethodInfoObjectMother.Create(mutableType, attributes: MethodAttributes.Virtual, parameters: methodParameters);
       methodFactoryMock
-          .Setup (
-              mock => mock.CreateMethod (
+          .Setup(
+              mock => mock.CreateMethod(
                   mutableType,
                   expectedOverrideMethodName,
                   (expectedOverrideAttributes | MethodAttributes.Virtual | MethodAttributes.HideBySig),
-                  It.Is<IEnumerable<GenericParameterDeclaration>> (param => param.SequenceEqual (GenericParameterDeclaration.None)),
+                  It.Is<IEnumerable<GenericParameterDeclaration>>(param => param.SequenceEqual(GenericParameterDeclaration.None)),
                   It.IsAny<Func<GenericParameterContext, Type>>(),
                   It.IsAny<Func<GenericParameterContext, IEnumerable<ParameterDeclaration>>>(),
                   It.IsAny<Func<MethodBodyCreationContext, Expression>>()))
-          .Callback (
+          .Callback(
               (
                   MutableType declaringType,
                   string name,
@@ -496,23 +496,23 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
                   Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider,
                   Func<MethodBodyCreationContext, Expression> bodyProvider) =>
               {
-                var returnType = returnTypeProvider (_noGenericParameters);
-                var parameters = parameterProvider (_noGenericParameters);
-                Assert.That (returnType, Is.SameAs (typeof (void)));
+                var returnType = returnTypeProvider(_noGenericParameters);
+                var parameters = parameterProvider(_noGenericParameters);
+                Assert.That(returnType, Is.SameAs(typeof(void)));
                 var parameter = parameters.Single();
-                Assert.That (parameter.Name, Is.EqualTo (expectedParameterName));
-                Assert.That (parameter.Type, Is.SameAs (typeof (int)));
+                Assert.That(parameter.Name, Is.EqualTo(expectedParameterName));
+                Assert.That(parameter.Type, Is.SameAs(typeof(int)));
 
                 if (skipBodyProviderCheck)
                   return;
-                var body = bodyProvider (CreateMethodBodyCreationContext (baseMethod));
-                Assert.That (body, Is.InstanceOf<MethodCallExpression>());
-                var methodCallExpression = (MethodCallExpression) body;
-                Assert.That (methodCallExpression.Method, Is.TypeOf<NonVirtualCallMethodInfoAdapter>());
-                var baceCallMethodInfoAdapter = (NonVirtualCallMethodInfoAdapter) methodCallExpression.Method;
-                Assert.That (baceCallMethodInfoAdapter.AdaptedMethod, Is.SameAs (baseMethod));
+                var body = bodyProvider(CreateMethodBodyCreationContext(baseMethod));
+                Assert.That(body, Is.InstanceOf<MethodCallExpression>());
+                var methodCallExpression = (MethodCallExpression)body;
+                Assert.That(methodCallExpression.Method, Is.TypeOf<NonVirtualCallMethodInfoAdapter>());
+                var baceCallMethodInfoAdapter = (NonVirtualCallMethodInfoAdapter)methodCallExpression.Method;
+                Assert.That(baceCallMethodInfoAdapter.AdaptedMethod, Is.SameAs(baseMethod));
               })
-          .Returns (fakeResult)
+          .Returns(fakeResult)
           .Verifiable();
 
       return fakeResult;
@@ -520,19 +520,19 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
 
     private MethodBodyCreationContext CreateMethodBodyCreationContext (MethodInfo baseMethod)
     {
-      var parameterExpressions = baseMethod.GetParameters().Select (p => Expression.Parameter (p.ParameterType, p.Name));
-      return new MethodBodyCreationContext (_mutableType, false, parameterExpressions, Type.EmptyTypes, baseMethod.ReturnType, baseMethod);
+      var parameterExpressions = baseMethod.GetParameters().Select(p => Expression.Parameter(p.ParameterType, p.Name));
+      return new MethodBodyCreationContext(_mutableType, false, parameterExpressions, Type.EmptyTypes, baseMethod.ReturnType, baseMethod);
     }
 
     private MutableMethodInfo CreateFakeGenericMethod ()
     {
-      var genericParameter = MutableGenericParameterObjectMother.Create (position: 0);
-      return MutableMethodInfoObjectMother.Create (
+      var genericParameter = MutableGenericParameterObjectMother.Create(position: 0);
+      return MutableMethodInfoObjectMother.Create(
           _mutableType,
           attributes: MethodAttributes.Virtual,
           genericParameters: new[] { genericParameter },
           returnType: genericParameter,
-          parameters: new[] { ParameterDeclarationObjectMother.Create (typeof (int)), ParameterDeclarationObjectMother.Create (genericParameter) });
+          parameters: new[] { ParameterDeclarationObjectMother.Create(typeof(int)), ParameterDeclarationObjectMother.Create(genericParameter) });
     }
 
     public class A

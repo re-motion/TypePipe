@@ -31,13 +31,13 @@ namespace Remotion.TypePipe.MutableReflection
     private readonly CustomAttributeContainer _customAttributeContainer = new CustomAttributeContainer();
 
     public MutableFieldInfo (MutableType declaringType, string name, Type type, FieldAttributes attributes)
-        : base (declaringType, name, type, attributes)
+        : base(declaringType, name, type, attributes)
     {
     }
 
     public MutableType MutableDeclaringType
     {
-      get { return (MutableType) DeclaringType; }
+      get { return (MutableType)DeclaringType; }
     }
 
     public IReadOnlyCollection<CustomAttributeDeclaration> AddedCustomAttributes
@@ -47,9 +47,9 @@ namespace Remotion.TypePipe.MutableReflection
 
     public void AddCustomAttribute (CustomAttributeDeclaration customAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttribute), customAttribute);
+      ArgumentUtility.CheckNotNull(nameof(customAttribute), customAttribute);
 
-      _customAttributeContainer.AddCustomAttribute (customAttribute);
+      _customAttributeContainer.AddCustomAttribute(customAttribute);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()

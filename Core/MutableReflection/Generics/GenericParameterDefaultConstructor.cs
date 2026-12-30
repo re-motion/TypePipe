@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
     private const MethodAttributes c_attributes = MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
 
     public GenericParameterDefaultConstructor (MutableGenericParameter declaringType)
-        : base (declaringType, c_attributes)
+        : base(declaringType, c_attributes)
     {
     }
 

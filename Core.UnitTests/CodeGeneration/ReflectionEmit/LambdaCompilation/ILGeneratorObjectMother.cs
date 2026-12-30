@@ -23,7 +23,7 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
   {
     public static ILGenerator Create ()
     {
-      var dynamicMethod = new DynamicMethod ("Test", typeof (void), Type.EmptyTypes);
+      var dynamicMethod = new DynamicMethod("Test", typeof(void), Type.EmptyTypes);
       return dynamicMethod.GetILGenerator();
     }
   }

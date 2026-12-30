@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Initializes a new instance of the <see cref="BinaryOperationBinder"/> class.
         /// </summary>
         /// <param name="operation">The unary operation kind.</param>
-        protected UnaryOperationBinder(ExpressionType operation) {
+        protected UnaryOperationBinder (ExpressionType operation) {
             ContractUtils.Requires(OperationIsValid(operation), "operation");
             _operation = operation;
         }
@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="target">The target of the dynamic unary operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public DynamicMetaObject FallbackUnaryOperation(DynamicMetaObject target) {
+        public DynamicMetaObject FallbackUnaryOperation (DynamicMetaObject target) {
             return FallbackUnaryOperation(target, null);
         }
 
@@ -77,7 +77,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic unary operation.</param>
         /// <param name="errorSuggestion">The binding result in case the binding fails, or null.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public abstract DynamicMetaObject FallbackUnaryOperation(DynamicMetaObject target, DynamicMetaObject errorSuggestion);
+        public abstract DynamicMetaObject FallbackUnaryOperation (DynamicMetaObject target, DynamicMetaObject errorSuggestion);
 
         /// <summary>
         /// Performs the binding of the dynamic unary operation.
@@ -85,7 +85,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic operation.</param>
         /// <param name="args">An array of arguments of the dynamic operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public sealed override DynamicMetaObject Bind(DynamicMetaObject target, DynamicMetaObject[] args) {
+        public sealed override DynamicMetaObject Bind (DynamicMetaObject target, DynamicMetaObject[] args) {
             ContractUtils.RequiresNotNull(target, "target");
             ContractUtils.Requires(args == null || args.Length == 0, "args");
 
@@ -99,7 +99,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             }
         }
 
-        internal static bool OperationIsValid(ExpressionType operation) {
+        internal static bool OperationIsValid (ExpressionType operation) {
             switch (operation) {
                 #region Generated Unary Operation Binder Validator
 

@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="locals">The actual hoisted local values.</param>
         /// <returns>The quoted expression.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static Expression Quote(Expression expression, object hoistedLocals, object[] locals) {
+        public static Expression Quote (Expression expression, object hoistedLocals, object[] locals) {
             Debug.Assert(hoistedLocals != null && locals != null);
             var quoter = new ExpressionQuoter((HoistedLocals)hoistedLocals, locals);
             return quoter.Visit(expression);
@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="indexes">The index array indicating which list to get variables from.</param>
         /// <returns>The merged runtime variables.</returns>
         [Obsolete("do not use this method", true), EditorBrowsable(EditorBrowsableState.Never)]
-        public static IRuntimeVariables MergeRuntimeVariables(IRuntimeVariables first, IRuntimeVariables second, int[] indexes) {
+        public static IRuntimeVariables MergeRuntimeVariables (IRuntimeVariables first, IRuntimeVariables second, int[] indexes) {
             return new MergedRuntimeVariables(first, second, indexes);
         }
 
@@ -71,20 +71,20 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             // one of our variable instances.
             private readonly Stack<Set<ParameterExpression>> _shadowedVars = new Stack<Set<ParameterExpression>>();
 
-            internal ExpressionQuoter(HoistedLocals scope, object[] locals) {
+            internal ExpressionQuoter (HoistedLocals scope, object[] locals) {
                 _scope = scope;
                 _locals = locals;
             }
 
-            protected internal override Expression VisitLambda(LambdaExpression node) {
+            protected internal override Expression VisitLambda (LambdaExpression node) {
                 _shadowedVars.Push(new Set<ParameterExpression>(node.Parameters));
                 Expression b = Visit(node.Body);
                 _shadowedVars.Pop();
 
-                return node.Update (b, node.Parameters);
+                return node.Update(b, node.Parameters);
             }
 
-            protected internal override Expression VisitBlock(BlockExpression node) {
+            protected internal override Expression VisitBlock (BlockExpression node) {
                 if (node.Variables.Count > 0) {
                     _shadowedVars.Push(new Set<ParameterExpression>(node.Variables));
                 }
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
                 return Expression.Block(node.Variables, b);
             }
 
-            protected override CatchBlock VisitCatchBlock(CatchBlock node) {
+            protected override CatchBlock VisitCatchBlock (CatchBlock node) {
                 if (node.Variable != null) {
                     _shadowedVars.Push(new Set<ParameterExpression>(new[] { node.Variable }));
                 }
@@ -113,7 +113,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
                 return Expression.MakeCatchBlock(node.Test, node.Variable, b, f);
             }
 
-            protected internal override Expression VisitRuntimeVariables(RuntimeVariablesExpression node) {
+            protected internal override Expression VisitRuntimeVariables (RuntimeVariablesExpression node) {
                 int count = node.Variables.Count;
                 var boxes = new List<IStrongBox>();
                 var vars = new List<ParameterExpression>();
@@ -149,7 +149,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
                 );
             }
 
-            protected internal override Expression VisitParameter(ParameterExpression node) {
+            protected internal override Expression VisitParameter (ParameterExpression node) {
                 IStrongBox box = GetBox(node);
                 if (box == null) {
                     return node;
@@ -157,7 +157,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
                 return Expression.Field(Expression.Constant(box), "Value");
             }
 
-            private IStrongBox GetBox(ParameterExpression variable) {
+            private IStrongBox GetBox (ParameterExpression variable) {
                 // Skip variables that are shadowed by a nested scope/lambda
                 foreach (Set<ParameterExpression> hidden in _shadowedVars) {
                     if (hidden.Contains(variable)) {
@@ -188,7 +188,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         private sealed class RuntimeVariables : IRuntimeVariables {
             private readonly IStrongBox[] _boxes;
 
-            internal RuntimeVariables(IStrongBox[] boxes) {
+            internal RuntimeVariables (IStrongBox[] boxes) {
                 _boxes = boxes;
             }
 
@@ -218,7 +218,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             // Positive values mean the first array, negative means the second
             private readonly int[] _indexes;
 
-            internal MergedRuntimeVariables(IRuntimeVariables first, IRuntimeVariables second, int[] indexes) {
+            internal MergedRuntimeVariables (IRuntimeVariables first, IRuntimeVariables second, int[] indexes) {
                 _first = first;
                 _second = second;
                 _indexes = indexes;

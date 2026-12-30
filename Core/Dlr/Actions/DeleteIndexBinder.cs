@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Initializes a new instance of the <see cref="DeleteIndexBinder" />.
         /// </summary>
         /// <param name="callInfo">The signature of the arguments at the call site.</param>
-        protected DeleteIndexBinder(CallInfo callInfo) {
+        protected DeleteIndexBinder (CallInfo callInfo) {
             ContractUtils.RequiresNotNull(callInfo, "callInfo");
             _callInfo = callInfo;
         }
@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic delete index operation.</param>
         /// <param name="args">An array of arguments of the dynamic delete index operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public sealed override DynamicMetaObject Bind(DynamicMetaObject target, DynamicMetaObject[] args) {
+        public sealed override DynamicMetaObject Bind (DynamicMetaObject target, DynamicMetaObject[] args) {
             ContractUtils.RequiresNotNull(target, "target");
             ContractUtils.RequiresNotNullItems(args, "args");
 
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic delete index operation.</param>
         /// <param name="indexes">The arguments of the dynamic delete index operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public DynamicMetaObject FallbackDeleteIndex(DynamicMetaObject target, DynamicMetaObject[] indexes) {
+        public DynamicMetaObject FallbackDeleteIndex (DynamicMetaObject target, DynamicMetaObject[] indexes) {
             return FallbackDeleteIndex(target, indexes, null);
         }
 
@@ -83,6 +83,6 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="indexes">The arguments of the dynamic delete index operation.</param>
         /// <param name="errorSuggestion">The binding result to use if binding fails, or null.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public abstract DynamicMetaObject FallbackDeleteIndex(DynamicMetaObject target, DynamicMetaObject[] indexes, DynamicMetaObject errorSuggestion);
+        public abstract DynamicMetaObject FallbackDeleteIndex (DynamicMetaObject target, DynamicMetaObject[] indexes, DynamicMetaObject errorSuggestion);
     }
 }

@@ -36,51 +36,51 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
   {
     public virtual void AppendTypeString (StringBuilder sb, Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(sb), sb);
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(sb), sb);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
       if (type.IsGenericParameter)
       {
         if (type.DeclaringMethod != null)
         {
-          sb.Append ("[").Append (type.GenericParameterPosition).Append ("]");
+          sb.Append("[").Append(type.GenericParameterPosition).Append("]");
         }
         else
         {
-          sb.Append ("[").Append (type.GenericParameterPosition);
-          sb.Append ("/");
-          AppendTypeString (sb, type.DeclaringType);
-          sb.Append ("]");
+          sb.Append("[").Append(type.GenericParameterPosition);
+          sb.Append("/");
+          AppendTypeString(sb, type.DeclaringType);
+          sb.Append("]");
         }
       }
       else if (type.IsGenericTypeDefinition)
       {
-        sb.Append (type.FullName); // Namespace.Type`Count
+        sb.Append(type.FullName); // Namespace.Type`Count
       }
       else if (type.IsGenericType)
       {
-        AppendTypeString (sb, type.GetGenericTypeDefinition ());
-        sb.Append ("[");
-        AppendSeparatedTypeStrings (sb, type.GetGenericArguments ());
-        sb.Append ("]");
+        AppendTypeString(sb, type.GetGenericTypeDefinition());
+        sb.Append("[");
+        AppendSeparatedTypeStrings(sb, type.GetGenericArguments());
+        sb.Append("]");
       }
       else
       {
-        sb.Append (type.FullName);
+        sb.Append(type.FullName);
       }
     }
 
     public virtual void AppendSeparatedTypeStrings (StringBuilder sb, IEnumerable<Type> types)
     {
-      ArgumentUtility.CheckNotNull (nameof(sb), sb);
-      ArgumentUtility.CheckNotNull (nameof(types), types);
+      ArgumentUtility.CheckNotNull(nameof(sb), sb);
+      ArgumentUtility.CheckNotNull(nameof(types), types);
 
       bool first = true;
       foreach (var type in types)
       {
         if (!first)
-          sb.Append (",");
-        AppendTypeString (sb, type);
+          sb.Append(",");
+        AppendTypeString(sb, type);
         first = false;
       }
     }

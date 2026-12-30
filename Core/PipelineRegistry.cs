@@ -43,7 +43,7 @@ namespace Remotion.TypePipe
         var instanceProvider = GetInstanceProvider();
         if (instanceProvider == null)
         {
-          throw new InvalidOperationException (
+          throw new InvalidOperationException(
               "No instance provider was set for the PipelineRegistry's Instance property. "
               + "Use PipelineRegistry.SetInstanceProvider (() => thePipelineRegistry) during application startup to initialize the TypePipe infrastructure.");
         }
@@ -51,7 +51,7 @@ namespace Remotion.TypePipe
         var instance = instanceProvider();
         if (instance == null)
         {
-          throw new InvalidOperationException (
+          throw new InvalidOperationException(
               "The registered instance provider returned null. "
               + "Use PipelineRegistry.SetInstanceProvider (() => thePipelineRegistry) during application startup to initialize the TypePipe infrastructure.");
         }
@@ -83,7 +83,7 @@ namespace Remotion.TypePipe
     /// </remarks>
     public static void SetInstanceProvider ([NotNull] Func<IPipelineRegistry> pipelineRegistryProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(pipelineRegistryProvider), pipelineRegistryProvider);
+      ArgumentUtility.CheckNotNull(nameof(pipelineRegistryProvider), pipelineRegistryProvider);
 
       lock (s_instanceProviderLockObject)
       {

@@ -28,23 +28,23 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public static bool IsSubclassable (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
       // TODO 4744: check that baseType.IsVisible
 
-      return !type.IsSealed && !type.IsInterface && HasAccessibleConstructor (type);
+      return !type.IsSealed && !type.IsInterface && HasAccessibleConstructor(type);
     }
 
     public static bool IsVisibleFromSubclass (FieldInfo fieldInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(fieldInfo), fieldInfo);
+      ArgumentUtility.CheckNotNull(nameof(fieldInfo), fieldInfo);
 
       return fieldInfo.IsPublic || fieldInfo.IsFamilyOrAssembly || fieldInfo.IsFamily;
     }
 
     public static bool IsVisibleFromSubclass (MethodBase methodBase)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodBase), methodBase);
+      ArgumentUtility.CheckNotNull(nameof(methodBase), methodBase);
 
       return methodBase.IsPublic || methodBase.IsFamilyOrAssembly || methodBase.IsFamily;
     }
@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     private static bool HasAccessibleConstructor (Type type)
     {
       const BindingFlags allInstanceMembers = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-      return type.GetConstructors (allInstanceMembers).Where (IsVisibleFromSubclass).Any();
+      return type.GetConstructors(allInstanceMembers).Where(IsVisibleFromSubclass).Any();
     }
   }
 }

@@ -32,39 +32,39 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
         GenericParameterAttributes expectedAttributes,
         params Type[] expectedConstraints)
     {
-      Assert.That (genericParameter, Is.Not.Null);
-      Assert.That (genericParameter.Name, Is.EqualTo (expectedName));
-      Assert.That (genericParameter.Attributes, Is.EqualTo (expectedAttributes));
-      Assert.That (genericParameter.ConstraintProvider (genericParameterContext), Is.EqualTo (expectedConstraints));
+      Assert.That(genericParameter, Is.Not.Null);
+      Assert.That(genericParameter.Name, Is.EqualTo(expectedName));
+      Assert.That(genericParameter.Attributes, Is.EqualTo(expectedAttributes));
+      Assert.That(genericParameter.ConstraintProvider(genericParameterContext), Is.EqualTo(expectedConstraints));
     }
 
     [Test]
     public void None ()
     {
-      Assert.That (GenericParameterDeclaration.None, Is.Empty);
+      Assert.That(GenericParameterDeclaration.None, Is.Empty);
     }
 
     [Test]
     public void Initialization ()
     {
       var name = "parameter";
-      var attributes = (GenericParameterAttributes) 7;
+      var attributes = (GenericParameterAttributes)7;
       Func<GenericParameterContext, IEnumerable<Type>> constraintProvider = ctx => null;
 
-      var declaration = new GenericParameterDeclaration (name, attributes, constraintProvider);
+      var declaration = new GenericParameterDeclaration(name, attributes, constraintProvider);
 
-      Assert.That (declaration.Name, Is.EqualTo (name));
-      Assert.That (declaration.Attributes, Is.EqualTo (attributes));
-      Assert.That (declaration.ConstraintProvider, Is.SameAs (constraintProvider));
+      Assert.That(declaration.Name, Is.EqualTo(name));
+      Assert.That(declaration.Attributes, Is.EqualTo(attributes));
+      Assert.That(declaration.ConstraintProvider, Is.SameAs(constraintProvider));
     }
 
     [Test]
     public void Initialization_Defaults ()
     {
-      var declaration = new GenericParameterDeclaration ("name");
+      var declaration = new GenericParameterDeclaration("name");
 
-      Assert.That (declaration.Attributes, Is.EqualTo (GenericParameterAttributes.None));
-      Assert.That (declaration.ConstraintProvider (null), Is.Empty);
+      Assert.That(declaration.Attributes, Is.EqualTo(GenericParameterAttributes.None));
+      Assert.That(declaration.ConstraintProvider(null), Is.Empty);
     }
   }
 }

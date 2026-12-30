@@ -37,10 +37,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
       declaringType = declaringType ?? MutableTypeObjectMother.Create();
       parameterExpressions = parameterExpressions ?? new ParameterExpression[0];
       genericParameters = genericParameters ?? Type.EmptyTypes;
-      returnType = returnType ?? typeof (void);
+      returnType = returnType ?? typeof(void);
       // Base method stays null.
 
-      return new TestableMethodBodyContextBase (declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod);
+      return new TestableMethodBodyContextBase(declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod);
     }
   }
 }

@@ -51,12 +51,12 @@ namespace JetBrains.Annotations
   /// Indicates that the marked symbol is used implicitly (e.g. via reflection, in external library),
   /// so this symbol will not be marked as unused (as well as by other usage inspections)
   /// </summary>
-  [AttributeUsage (AttributeTargets.All, AllowMultiple = false, Inherited = true)]
+  [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = true)]
   sealed partial class UsedImplicitlyAttribute : Attribute
   {
     [UsedImplicitly]
     public UsedImplicitlyAttribute ()
-        : this (ImplicitUseKindFlags.Default, ImplicitUseTargetFlags.Default) { }
+        : this(ImplicitUseKindFlags.Default, ImplicitUseTargetFlags.Default) { }
 
     [UsedImplicitly]
     public UsedImplicitlyAttribute (ImplicitUseKindFlags useKindFlags, ImplicitUseTargetFlags targetFlags)
@@ -67,11 +67,11 @@ namespace JetBrains.Annotations
 
     [UsedImplicitly]
     public UsedImplicitlyAttribute (ImplicitUseKindFlags useKindFlags)
-        : this (useKindFlags, ImplicitUseTargetFlags.Default) { }
+        : this(useKindFlags, ImplicitUseTargetFlags.Default) { }
 
     [UsedImplicitly]
     public UsedImplicitlyAttribute (ImplicitUseTargetFlags targetFlags)
-        : this (ImplicitUseKindFlags.Default, targetFlags) { }
+        : this(ImplicitUseKindFlags.Default, targetFlags) { }
 
     [UsedImplicitly]
     public ImplicitUseKindFlags UseKindFlags { get; private set; }

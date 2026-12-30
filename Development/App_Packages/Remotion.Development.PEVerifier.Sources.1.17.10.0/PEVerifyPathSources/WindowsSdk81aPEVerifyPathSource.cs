@@ -33,7 +33,7 @@ namespace Remotion.Development.UnitTesting.PEVerifyPathSources
       switch (version)
       {
         case PEVerifyVersion.DotNet4:
-          return string.Format (
+          return string.Format(
               "Windows SDK 8.1A: Registry: HKEY_LOCAL_MACHINE\\{0}\\{1}\\PEVerify.exe",
               WindowsSdkRegistryKey40,
               WindowsSdkRegistryInstallationFolderValue);
@@ -49,11 +49,11 @@ namespace Remotion.Development.UnitTesting.PEVerifyPathSources
       {
         case PEVerifyVersion.DotNet4:
           return Maybe
-              .ForValue (RegistryKey.OpenBaseKey (RegistryHive.LocalMachine, RegistryView.Registry32))
-              .Select (key => key.OpenSubKey (WindowsSdkRegistryKey40, false))
-              .Select (key => key.GetValue (WindowsSdkRegistryInstallationFolderValue) as string)
-              .Select (path => Path.Combine (path, "PEVerify.exe"))
-              .ValueOrDefault ();
+              .ForValue(RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32))
+              .Select(key => key.OpenSubKey(WindowsSdkRegistryKey40, false))
+              .Select(key => key.GetValue(WindowsSdkRegistryInstallationFolderValue) as string)
+              .Select(path => Path.Combine(path, "PEVerify.exe"))
+              .ValueOrDefault();
 
         default:
           return null;

@@ -52,7 +52,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">The type of member binding.</param>
         /// <param name="member">The field or property to be initialized.</param>
         [Obsolete("Do not use this constructor. It will be removed in future releases.")]
-        protected MemberBinding(MemberBindingType type, MemberInfo member) {
+        protected MemberBinding (MemberBindingType type, MemberInfo member) {
             _type = type;
             _member = member;
         }
@@ -75,7 +75,7 @@ namespace System.Linq.Expressions {
         /// Returns a <see cref="String"/> that represents the current <see cref="Object"/>. 
         /// </summary>
         /// <returns>A <see cref="String"/> that represents the current <see cref="Object"/>. </returns>
-        public override string ToString() {
+        public override string ToString () {
             return ExpressionStringBuilder.MemberBindingToString(this);
         }
     }

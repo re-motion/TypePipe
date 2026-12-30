@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Initializes a new instance of the <see cref="BinaryOperationBinder"/> class.
         /// </summary>
         /// <param name="operation">The binary operation kind.</param>
-        protected BinaryOperationBinder(ExpressionType operation) {
+        protected BinaryOperationBinder (ExpressionType operation) {
             ContractUtils.Requires(OperationIsValid(operation), "operation");
             _operation = operation;
         }
@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic binary operation.</param>
         /// <param name="arg">The right hand side operand of the dynamic binary operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public DynamicMetaObject FallbackBinaryOperation(DynamicMetaObject target, DynamicMetaObject arg) {
+        public DynamicMetaObject FallbackBinaryOperation (DynamicMetaObject target, DynamicMetaObject arg) {
             return FallbackBinaryOperation(target, arg, null);
         }
 
@@ -71,7 +71,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="arg">The right hand side operand of the dynamic binary operation.</param>
         /// <param name="errorSuggestion">The binding result in case the binding fails, or null.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public abstract DynamicMetaObject FallbackBinaryOperation(DynamicMetaObject target, DynamicMetaObject arg, DynamicMetaObject errorSuggestion);
+        public abstract DynamicMetaObject FallbackBinaryOperation (DynamicMetaObject target, DynamicMetaObject arg, DynamicMetaObject errorSuggestion);
 
         /// <summary>
         /// Performs the binding of the dynamic binary operation.
@@ -79,7 +79,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic operation.</param>
         /// <param name="args">An array of arguments of the dynamic operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public sealed override DynamicMetaObject Bind(DynamicMetaObject target, DynamicMetaObject[] args) {
+        public sealed override DynamicMetaObject Bind (DynamicMetaObject target, DynamicMetaObject[] args) {
             ContractUtils.RequiresNotNull(target, "target");
             ContractUtils.RequiresNotNull(args, "args");
             ContractUtils.Requires(args.Length == 1, "args");
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        internal static bool OperationIsValid(ExpressionType operation) {
+        internal static bool OperationIsValid (ExpressionType operation) {
             switch (operation) {
                 #region Generated Binary Operation Binder Validator
 

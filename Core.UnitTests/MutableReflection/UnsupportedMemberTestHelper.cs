@@ -28,9 +28,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       if (methodName == null)
         throw new ArgumentNullException(nameof(methodName));
       if (methodName.Length == 0)
-        throw new ArgumentException ("Value cannot be empty", nameof(methodName));
+        throw new ArgumentException("Value cannot be empty", nameof(methodName));
 
-      Check (() => unsupportedMemberAction(), "Method", methodName);
+      Check(() => unsupportedMemberAction(), "Method", methodName);
     }
 
     public static void CheckMethod (Func<object> unsupportedMemberFunc, string methodName)
@@ -40,9 +40,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       if (methodName == null)
         throw new ArgumentNullException(nameof(methodName));
       if (methodName.Length == 0)
-        throw new ArgumentException ("Value cannot be empty", nameof(methodName));
+        throw new ArgumentException("Value cannot be empty", nameof(methodName));
 
-      Check (() => unsupportedMemberFunc(), "Method", methodName);
+      Check(() => unsupportedMemberFunc(), "Method", methodName);
     }
 
     public static void CheckProperty (Func<object> unsupportedPropertyFunc, string propertyName)
@@ -52,15 +52,15 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       if (propertyName == null)
         throw new ArgumentNullException(nameof(propertyName));
       if (propertyName.Length == 0)
-        throw new ArgumentException ("Value cannot be empty", nameof(propertyName));
+        throw new ArgumentException("Value cannot be empty", nameof(propertyName));
 
-      Check (() => unsupportedPropertyFunc(), "Property", propertyName);
+      Check(() => unsupportedPropertyFunc(), "Property", propertyName);
     }
 
     private static void Check (TestDelegate testDelegate, string memberType, string memberName)
     {
-      var message = string.Format ("{0} {1} is not supported.", memberType, memberName);
-      Assert.That (testDelegate, Throws.TypeOf<NotSupportedException>().With.Message.EqualTo (message));
+      var message = string.Format("{0} {1} is not supported.", memberType, memberName);
+      Assert.That(testDelegate, Throws.TypeOf<NotSupportedException>().With.Message.EqualTo(message));
     }
   }
 }

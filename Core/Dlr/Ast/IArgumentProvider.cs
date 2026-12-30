@@ -53,18 +53,18 @@ namespace System.Linq.Expressions {
     /// easy to use external API.
     /// </summary>
     internal interface IArgumentProvider {
-        Expression GetArgument(int index);
+        Expression GetArgument (int index);
         int ArgumentCount {
             get;
         }
     }
 
     static class ArgumentProviderOps {
-        internal static T[] Map<T>(this IArgumentProvider collection, Func<Expression, T> select) {
+        internal static T[] Map<T> (this IArgumentProvider collection, Func<Expression, T> select) {
             int count = collection.ArgumentCount;
             T[] result = new T[count];
             count = 0;
-            for (int i = 0; i < count; i++) {            
+            for (int i = 0; i < count; i++) {
                 result[i] = select(collection.GetArgument(i));
             }
             return result;

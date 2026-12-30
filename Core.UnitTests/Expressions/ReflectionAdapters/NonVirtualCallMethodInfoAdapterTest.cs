@@ -29,9 +29,9 @@ namespace Remotion.TypePipe.UnitTests.Expressions.ReflectionAdapters
     {
       var method = ReflectionObjectMother.GetSomeMethod();
 
-      var adapter = NonVirtualCallMethodInfoAdapter.Adapt (method);
+      var adapter = NonVirtualCallMethodInfoAdapter.Adapt(method);
 
-      Assert.That (adapter.AdaptedMethod, Is.SameAs (method));
+      Assert.That(adapter.AdaptedMethod, Is.SameAs(method));
     }
 
     [Test]
@@ -39,11 +39,11 @@ namespace Remotion.TypePipe.UnitTests.Expressions.ReflectionAdapters
     {
       var ctor = ReflectionObjectMother.GetSomeConstructor();
 
-      var adapter = NonVirtualCallMethodInfoAdapter.Adapt (ctor);
+      var adapter = NonVirtualCallMethodInfoAdapter.Adapt(ctor);
 
-      Assert.That (adapter.AdaptedMethod, Is.TypeOf<ConstructorAsMethodInfoAdapter>());
-      var constructorAsMethodInfoAdapter = (ConstructorAsMethodInfoAdapter) adapter.AdaptedMethod;
-      Assert.That (constructorAsMethodInfoAdapter.AdaptedConstructor, Is.SameAs (ctor));
+      Assert.That(adapter.AdaptedMethod, Is.TypeOf<ConstructorAsMethodInfoAdapter>());
+      var constructorAsMethodInfoAdapter = (ConstructorAsMethodInfoAdapter)adapter.AdaptedMethod;
+      Assert.That(constructorAsMethodInfoAdapter.AdaptedConstructor, Is.SameAs(ctor));
     }
   }
 }

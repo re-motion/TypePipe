@@ -38,456 +38,456 @@ namespace Remotion.TypePipe.IntegrationTests.MutableReflection
     private MethodInfo _publicMethodWithOverloadInt;
     private PropertyInfo _publicProperty;
     private PropertyInfo _publicPropertyWithIndexParameter;
-    
+
 
     [SetUp]
     public void SetUp ()
     {
-      _mutableType = MutableTypeObjectMother.Create (typeof (DomainType));
+      _mutableType = MutableTypeObjectMother.Create(typeof(DomainType));
 
-      _publicField = NormalizingMemberInfoFromExpressionUtility.GetField ((DomainType obj) => obj.PublicField);
-      _publicMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.PublicMethod (0));
-      _publicMethodWithOverloadEmpty = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.PublicMethodWithOverload());
-      _publicMethodWithOverloadInt = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType obj) => obj.PublicMethodWithOverload (1));
-      _publicProperty = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.PublicProperty);
-      _publicPropertyWithIndexParameter = typeof (DomainType).GetProperty ("Item");
+      _publicField = NormalizingMemberInfoFromExpressionUtility.GetField((DomainType obj) => obj.PublicField);
+      _publicMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.PublicMethod(0));
+      _publicMethodWithOverloadEmpty = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.PublicMethodWithOverload());
+      _publicMethodWithOverloadInt = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType obj) => obj.PublicMethodWithOverload(1));
+      _publicProperty = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.PublicProperty);
+      _publicPropertyWithIndexParameter = typeof(DomainType).GetProperty("Item");
     }
 
     [Test]
     public void TypeInitializer ()
     {
-      Assert.That (_mutableType.TypeInitializer, Is.Null);
+      Assert.That(_mutableType.TypeInitializer, Is.Null);
 
-      _mutableType.AddTypeInitializer (ctx => Expression.Empty());
-      Assert.That (_mutableType.TypeInitializer, Is.Not.Null);
+      _mutableType.AddTypeInitializer(ctx => Expression.Empty());
+      Assert.That(_mutableType.TypeInitializer, Is.Not.Null);
     }
 
     [Test]
     public void GetField_Name ()
     {
-      var result = _mutableType.GetField ("PublicField");
-      Assert.That (result, Is.SameAs (_publicField));
+      var result = _mutableType.GetField("PublicField");
+      Assert.That(result, Is.SameAs(_publicField));
     }
 
     [Test]
     public void GetField_Name_NonMatchingName ()
     {
-      var result = _mutableType.GetField ("DoesNotExist");
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetField("DoesNotExist");
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetField_NameAndBindingFlags ()
     {
-      var result = _mutableType.GetField ("PublicField", BindingFlags.Public | BindingFlags.Instance);
-      Assert.That (result, Is.SameAs (_publicField));
+      var result = _mutableType.GetField("PublicField", BindingFlags.Public | BindingFlags.Instance);
+      Assert.That(result, Is.SameAs(_publicField));
     }
 
     [Test]
     public void GetField_NameAndBindingFlags_NonMatchingName ()
     {
-      var result = _mutableType.GetField ("DoesNotExist", BindingFlags.Public | BindingFlags.Instance);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetField("DoesNotExist", BindingFlags.Public | BindingFlags.Instance);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetField_NameAndBindingFlags_NonMatchingBindingFlags ()
     {
-      var result = _mutableType.GetField ("PublicField", BindingFlags.NonPublic | BindingFlags.Instance);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetField("PublicField", BindingFlags.NonPublic | BindingFlags.Instance);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetConstructor_Types ()
     {
-      var result = _mutableType.GetConstructor (new[] { typeof (int) });
+      var result = _mutableType.GetConstructor(new[] { typeof(int) });
 
       var expectedCtor =
-          _mutableType.AddedConstructors.Single (c => c.MutableParameters.Select (p => p.ParameterType).SequenceEqual (new[] { typeof (int) }));
-      Assert.That (result, Is.SameAs (expectedCtor));
+          _mutableType.AddedConstructors.Single(c => c.MutableParameters.Select(p => p.ParameterType).SequenceEqual(new[] { typeof(int) }));
+      Assert.That(result, Is.SameAs(expectedCtor));
     }
 
     [Test]
     public void GetConstructor_Types_NonMatchingTypes ()
     {
-      var result = _mutableType.GetConstructor (new[] { typeof (string) });
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetConstructor(new[] { typeof(string) });
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetConstructor_BindingFlagsAndTypesAndCallingConvention ()
     {
       var bindingFlags = BindingFlags.Public | BindingFlags.Instance;
-      var binderMock = new Mock<Binder> (MockBehavior.Strict);
+      var binderMock = new Mock<Binder>(MockBehavior.Strict);
       var callConvention = CallingConventions.Any;
-      var types = new[] { typeof (int) };
-      var parameterModifiers = new[] { new ParameterModifier (1) };
+      var types = new[] { typeof(int) };
+      var parameterModifiers = new[] { new ParameterModifier(1) };
 
       var candidates = _mutableType.AddedConstructors.Cast<MethodBase>().ToArray();
-      Assert.That (candidates, Is.Not.Empty);
-      var fakeResult = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new object ());
-      binderMock.Setup (mock => mock.SelectMethod (bindingFlags, candidates, types, parameterModifiers)).Returns (fakeResult).Verifiable();
+      Assert.That(candidates, Is.Not.Empty);
+      var fakeResult = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new object());
+      binderMock.Setup(mock => mock.SelectMethod(bindingFlags, candidates, types, parameterModifiers)).Returns(fakeResult).Verifiable();
 
-      var result = _mutableType.GetConstructor (bindingFlags, binderMock.Object, callConvention, types, parameterModifiers);
+      var result = _mutableType.GetConstructor(bindingFlags, binderMock.Object, callConvention, types, parameterModifiers);
 
       binderMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
+      Assert.That(result, Is.SameAs(fakeResult));
     }
 
     [Test]
     public void GetConstructor_BindingFlagsAndTypesAndCallingConvention_NonMatchingBindingFlags ()
     {
-      var negativeResultDueToBindingFlags = _mutableType.GetConstructor (
+      var negativeResultDueToBindingFlags = _mutableType.GetConstructor(
           BindingFlags.NonPublic | BindingFlags.Instance,
           Type.DefaultBinder,
           CallingConventions.Any,
-          new[] { typeof (int) },
+          new[] { typeof(int) },
           null);
-      Assert.That (negativeResultDueToBindingFlags, Is.Null);
+      Assert.That(negativeResultDueToBindingFlags, Is.Null);
     }
 
     [Test]
-    [Ignore ("TODO 4836")]
+    [Ignore("TODO 4836")]
     public void GetConstructor_BindingFlagsAndTypesAndCallingConvention_NonMatchingCallingConvention ()
     {
-      var negativeResultDueToCallingConvention = _mutableType.GetConstructor (
+      var negativeResultDueToCallingConvention = _mutableType.GetConstructor(
           BindingFlags.Public | BindingFlags.Instance,
           Type.DefaultBinder,
           CallingConventions.Standard,
-          new[] { typeof (int) },
+          new[] { typeof(int) },
           null);
-      Assert.That (negativeResultDueToCallingConvention, Is.Null);
+      Assert.That(negativeResultDueToCallingConvention, Is.Null);
     }
 
     [Test]
     public void GetConstructor_BindingFlagsAndTypesAndCallingConvention_NonMatchingTypes ()
     {
-      var negativeResultDueToTypes = _mutableType.GetConstructor (
+      var negativeResultDueToTypes = _mutableType.GetConstructor(
           BindingFlags.Public | BindingFlags.Instance,
           Type.DefaultBinder,
           CallingConventions.Any,
-          new[] { typeof (string) },
+          new[] { typeof(string) },
           null);
-      Assert.That (negativeResultDueToTypes, Is.Null);
+      Assert.That(negativeResultDueToTypes, Is.Null);
     }
 
     [Test]
     public void GetConstructor_BindingFlagsAndTypes ()
     {
       var bindingFlags = BindingFlags.Public | BindingFlags.Instance;
-      var binderMock = new Mock<Binder> (MockBehavior.Strict);
-      var types = new[] { typeof (int) };
-      var parameterModifiers = new[] { new ParameterModifier (1) };
+      var binderMock = new Mock<Binder>(MockBehavior.Strict);
+      var types = new[] { typeof(int) };
+      var parameterModifiers = new[] { new ParameterModifier(1) };
 
       var candidates = _mutableType.AddedConstructors.Cast<MethodBase>().ToArray();
-      Assert.That (candidates, Is.Not.Empty);
-      var fakeResult = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new object());
-      binderMock.Setup (mock => mock.SelectMethod (bindingFlags, candidates, types, parameterModifiers)).Returns (fakeResult).Verifiable();
+      Assert.That(candidates, Is.Not.Empty);
+      var fakeResult = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new object());
+      binderMock.Setup(mock => mock.SelectMethod(bindingFlags, candidates, types, parameterModifiers)).Returns(fakeResult).Verifiable();
 
-      var result = _mutableType.GetConstructor (bindingFlags, binderMock.Object, types, parameterModifiers);
+      var result = _mutableType.GetConstructor(bindingFlags, binderMock.Object, types, parameterModifiers);
 
       binderMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
+      Assert.That(result, Is.SameAs(fakeResult));
     }
 
     [Test]
     public void GetConstructor_BindingFlagsAndTypes_NonMatchingBindingFlags ()
     {
-      var negativeResultDueToBindingFlags = _mutableType.GetConstructor (
+      var negativeResultDueToBindingFlags = _mutableType.GetConstructor(
           BindingFlags.NonPublic | BindingFlags.Instance,
           Type.DefaultBinder,
-          new[] { typeof (int) },
+          new[] { typeof(int) },
           null);
-      Assert.That (negativeResultDueToBindingFlags, Is.Null);
+      Assert.That(negativeResultDueToBindingFlags, Is.Null);
     }
 
     [Test]
     public void GetConstructor_BindingFlagsAndTypes_NonMatchingTypes ()
     {
-      var negativeResultDueToTypes = _mutableType.GetConstructor (
+      var negativeResultDueToTypes = _mutableType.GetConstructor(
           BindingFlags.Public | BindingFlags.Instance,
           Type.DefaultBinder,
-          new[] { typeof (string) },
+          new[] { typeof(string) },
           null);
-      Assert.That (negativeResultDueToTypes, Is.Null);
+      Assert.That(negativeResultDueToTypes, Is.Null);
     }
 
     [Test]
     public void GetMethod_Name ()
     {
-      var result = _mutableType.GetMethod ("PublicMethod");
-      Assert.That (result, Is.SameAs (_publicMethod));
+      var result = _mutableType.GetMethod("PublicMethod");
+      Assert.That(result, Is.SameAs(_publicMethod));
     }
 
     [Test]
     public void GetMethod_Name_NonMatchingName ()
     {
-      var result = _mutableType.GetMethod ("DoesNotExist");
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetMethod("DoesNotExist");
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlags ()
     {
-      var result = _mutableType.GetMethod ("PublicMethod", BindingFlags.Public | BindingFlags.Instance);
-      Assert.That (result, Is.SameAs (_publicMethod));
+      var result = _mutableType.GetMethod("PublicMethod", BindingFlags.Public | BindingFlags.Instance);
+      Assert.That(result, Is.SameAs(_publicMethod));
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlags_NonMatchingName ()
     {
-      var result = _mutableType.GetMethod ("DoesNotExist", BindingFlags.Public | BindingFlags.Instance);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetMethod("DoesNotExist", BindingFlags.Public | BindingFlags.Instance);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlags_NonMatchingBindingFlags ()
     {
-      var result = _mutableType.GetMethod ("PublicMethod", BindingFlags.NonPublic | BindingFlags.Instance);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetMethod("PublicMethod", BindingFlags.NonPublic | BindingFlags.Instance);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndTypes ()
     {
-      var result = _mutableType.GetMethod ("PublicMethodWithOverload", new[] { typeof (int) });
-      Assert.That (result, Is.SameAs (_publicMethodWithOverloadInt));
+      var result = _mutableType.GetMethod("PublicMethodWithOverload", new[] { typeof(int) });
+      Assert.That(result, Is.SameAs(_publicMethodWithOverloadInt));
     }
 
     [Test]
     public void GetMethod_NameAndTypes_NonMatchingName ()
     {
-      var result = _mutableType.GetMethod ("DoesNotExist", new[] { typeof (int) });
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetMethod("DoesNotExist", new[] { typeof(int) });
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndTypes_NonMatchingTypes ()
     {
-      var result = _mutableType.GetMethod ("PublicMethodWithOverload", new[] { typeof (string) });
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetMethod("PublicMethodWithOverload", new[] { typeof(string) });
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndTypesAndParameterModifiers ()
     {
-      var result = _mutableType.GetMethod ("PublicMethodWithOverload", new[] { typeof (int) }, new[] { new ParameterModifier (1) });
-      Assert.That (result, Is.SameAs (_publicMethodWithOverloadInt));
+      var result = _mutableType.GetMethod("PublicMethodWithOverload", new[] { typeof(int) }, new[] { new ParameterModifier(1) });
+      Assert.That(result, Is.SameAs(_publicMethodWithOverloadInt));
     }
 
     [Test]
     public void GetMethod_NameAndTypesAndParameterModifiers_NonMatchingName ()
     {
-      var result = _mutableType.GetMethod ("DoesNotExist", new[] { typeof (int) }, new[] { new ParameterModifier (1) });
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetMethod("DoesNotExist", new[] { typeof(int) }, new[] { new ParameterModifier(1) });
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndTypesAndParameterModifiers_NonMatchingTypes ()
     {
-      var result = _mutableType.GetMethod ("PublicMethodWithOverload", new[] { typeof (string) }, new[] { new ParameterModifier (1) });
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetMethod("PublicMethodWithOverload", new[] { typeof(string) }, new[] { new ParameterModifier(1) });
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlagsAndTypesAndCallingConvention ()
     {
       var bindingFlags = BindingFlags.Public | BindingFlags.Instance;
-      var binderMock = new Mock<Binder> (MockBehavior.Strict);
+      var binderMock = new Mock<Binder>(MockBehavior.Strict);
       var callConvention = CallingConventions.Any;
-      var types = new[] { typeof (int) };
-      var parameterModifiers = new[] { new ParameterModifier (1) };
+      var types = new[] { typeof(int) };
+      var parameterModifiers = new[] { new ParameterModifier(1) };
 
       var candidates = new MethodBase[] { _publicMethodWithOverloadEmpty, _publicMethodWithOverloadInt };
-      var fakeResult = NormalizingMemberInfoFromExpressionUtility.GetMethod ((object obj) => obj.ToString());
-      binderMock.Setup (mock => mock.SelectMethod (bindingFlags, candidates, types, parameterModifiers)).Returns (fakeResult).Verifiable();
+      var fakeResult = NormalizingMemberInfoFromExpressionUtility.GetMethod((object obj) => obj.ToString());
+      binderMock.Setup(mock => mock.SelectMethod(bindingFlags, candidates, types, parameterModifiers)).Returns(fakeResult).Verifiable();
 
-      var result = _mutableType.GetMethod ("PublicMethodWithOverload", bindingFlags, binderMock.Object, callConvention, types, parameterModifiers);
+      var result = _mutableType.GetMethod("PublicMethodWithOverload", bindingFlags, binderMock.Object, callConvention, types, parameterModifiers);
 
       binderMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
+      Assert.That(result, Is.SameAs(fakeResult));
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlagsAndTypes ()
     {
       var bindingFlags = BindingFlags.Public | BindingFlags.Instance;
-      var binderMock = new Mock<Binder> (MockBehavior.Strict);
-      var types = new[] { typeof (int) };
-      var parameterModifiers = new[] { new ParameterModifier (1) };
+      var binderMock = new Mock<Binder>(MockBehavior.Strict);
+      var types = new[] { typeof(int) };
+      var parameterModifiers = new[] { new ParameterModifier(1) };
 
       var candidates = new MethodBase[] { _publicMethodWithOverloadEmpty, _publicMethodWithOverloadInt };
-      var fakeResult = NormalizingMemberInfoFromExpressionUtility.GetMethod ((object obj) => obj.ToString());
-      binderMock.Setup (mock => mock.SelectMethod (bindingFlags, candidates, types, parameterModifiers)).Returns (fakeResult).Verifiable();
+      var fakeResult = NormalizingMemberInfoFromExpressionUtility.GetMethod((object obj) => obj.ToString());
+      binderMock.Setup(mock => mock.SelectMethod(bindingFlags, candidates, types, parameterModifiers)).Returns(fakeResult).Verifiable();
 
-      var result = _mutableType.GetMethod ("PublicMethodWithOverload", bindingFlags, binderMock.Object, types, parameterModifiers);
+      var result = _mutableType.GetMethod("PublicMethodWithOverload", bindingFlags, binderMock.Object, types, parameterModifiers);
 
       binderMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
+      Assert.That(result, Is.SameAs(fakeResult));
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlagsAndTypes_NonMatchingName ()
     {
-      var negativeResultDueToBindingFlags = _mutableType.GetMethod (
+      var negativeResultDueToBindingFlags = _mutableType.GetMethod(
           "DoesNotExist",
           BindingFlags.Public | BindingFlags.Instance,
           Type.DefaultBinder,
-          new[] { typeof (int) },
+          new[] { typeof(int) },
           null);
-      Assert.That (negativeResultDueToBindingFlags, Is.Null);
+      Assert.That(negativeResultDueToBindingFlags, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlagsAndTypes_NonMatchingBindingFlags ()
     {
-      var negativeResultDueToBindingFlags = _mutableType.GetMethod (
+      var negativeResultDueToBindingFlags = _mutableType.GetMethod(
           "PublicMethodWithOverload",
           BindingFlags.NonPublic | BindingFlags.Instance,
           Type.DefaultBinder,
-          new[] { typeof (int) },
+          new[] { typeof(int) },
           null);
-      Assert.That (negativeResultDueToBindingFlags, Is.Null);
+      Assert.That(negativeResultDueToBindingFlags, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlagsAndTypes_NonMatchingTypes ()
     {
-      var negativeResultDueToTypes = _mutableType.GetMethod (
+      var negativeResultDueToTypes = _mutableType.GetMethod(
           "PublicMethodWithOverload",
           BindingFlags.Public | BindingFlags.Instance,
           Type.DefaultBinder,
-          new[] { typeof (string) },
+          new[] { typeof(string) },
           null);
-      Assert.That (negativeResultDueToTypes, Is.Null);
+      Assert.That(negativeResultDueToTypes, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlagsAndTypesAndCallingConvention_NonMatchingName ()
     {
-      var negativeResultDueToBindingFlags = _mutableType.GetMethod (
+      var negativeResultDueToBindingFlags = _mutableType.GetMethod(
           "DoesNotExist",
           BindingFlags.Public | BindingFlags.Instance,
           Type.DefaultBinder,
           CallingConventions.Any,
-          new[] { typeof (int) },
+          new[] { typeof(int) },
           null);
-      Assert.That (negativeResultDueToBindingFlags, Is.Null);
+      Assert.That(negativeResultDueToBindingFlags, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlagsAndTypesAndCallingConvention_NonMatchingBindingFlags ()
     {
-      var negativeResultDueToBindingFlags = _mutableType.GetMethod (
+      var negativeResultDueToBindingFlags = _mutableType.GetMethod(
           "PublicMethodWithOverload",
           BindingFlags.NonPublic | BindingFlags.Instance,
           Type.DefaultBinder,
           CallingConventions.Any,
-          new[] { typeof (int) },
+          new[] { typeof(int) },
           null);
-      Assert.That (negativeResultDueToBindingFlags, Is.Null);
+      Assert.That(negativeResultDueToBindingFlags, Is.Null);
     }
 
     [Test]
-    [Ignore ("TODO 4836")]
+    [Ignore("TODO 4836")]
     public void GetMethod_NameAndBindingFlagsAndTypesAndCallingConvention_NonMatchingCallingConvention ()
     {
-      var negativeResultDueToCallingConvention = _mutableType.GetMethod (
+      var negativeResultDueToCallingConvention = _mutableType.GetMethod(
           "PublicMethodWithOverload",
           BindingFlags.Public | BindingFlags.Instance,
           Type.DefaultBinder,
           CallingConventions.Standard,
-          new[] { typeof (int) },
+          new[] { typeof(int) },
           null);
-      Assert.That (negativeResultDueToCallingConvention, Is.Null);
+      Assert.That(negativeResultDueToCallingConvention, Is.Null);
     }
 
     [Test]
     public void GetMethod_NameAndBindingFlagsAndTypesAndCallingConvention_NonMatchingTypes ()
     {
-      var negativeResultDueToTypes = _mutableType.GetMethod (
+      var negativeResultDueToTypes = _mutableType.GetMethod(
           "PublicMethodWithOverload",
           BindingFlags.Public | BindingFlags.Instance,
           Type.DefaultBinder,
           CallingConventions.Any,
-          new[] { typeof (string) },
+          new[] { typeof(string) },
           null);
-      Assert.That (negativeResultDueToTypes, Is.Null);
+      Assert.That(negativeResultDueToTypes, Is.Null);
     }
 
     [Test]
     public void GetProperty_Name ()
     {
-      var result = _mutableType.GetProperty ("PublicProperty");
-      Assert.That (result, Is.SameAs (_publicProperty));
+      var result = _mutableType.GetProperty("PublicProperty");
+      Assert.That(result, Is.SameAs(_publicProperty));
     }
 
     [Test]
     public void GetProperty_Name_NonMatchingName ()
     {
-      var result = _mutableType.GetProperty ("DoesNotExist");
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetProperty("DoesNotExist");
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetProperty_NameAndBindingFlags ()
     {
-      var result = _mutableType.GetProperty ("PublicProperty", BindingFlags.Public | BindingFlags.Instance);
-      Assert.That (result, Is.SameAs (_publicProperty));
+      var result = _mutableType.GetProperty("PublicProperty", BindingFlags.Public | BindingFlags.Instance);
+      Assert.That(result, Is.SameAs(_publicProperty));
     }
 
     [Test]
     public void GetProperty_NameAndBindingFlags_NonMatchingName ()
     {
-      var result = _mutableType.GetProperty ("DoesNotExist", BindingFlags.Public | BindingFlags.Instance);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetProperty("DoesNotExist", BindingFlags.Public | BindingFlags.Instance);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetProperty_NameAndBindingFlags_NonMatchingBindingFlags ()
     {
-      var result = _mutableType.GetProperty ("PublicProperty", BindingFlags.NonPublic | BindingFlags.Instance);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetProperty("PublicProperty", BindingFlags.NonPublic | BindingFlags.Instance);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetProperty_NameAndBindingFlagsAndBinderAndReturnTypeAndTypes ()
     {
-      var result = _mutableType.GetProperty (
-          "Item", BindingFlags.Public | BindingFlags.Instance, Type.DefaultBinder, typeof (int), new[] { typeof (int) }, modifiers: null);
-      Assert.That (result, Is.SameAs (_publicPropertyWithIndexParameter));
+      var result = _mutableType.GetProperty(
+          "Item", BindingFlags.Public | BindingFlags.Instance, Type.DefaultBinder, typeof(int), new[] { typeof(int) }, modifiers: null);
+      Assert.That(result, Is.SameAs(_publicPropertyWithIndexParameter));
     }
 
     [Test]
     public void GetProperty_NameAndBindingFlagsAndBinderAndReturnTypeAndTypes_NonMatchingName ()
     {
-      var result = _mutableType.GetProperty (
-          "DoesNotExist", BindingFlags.Public | BindingFlags.Instance, Type.DefaultBinder, typeof (int), new[] { typeof (int) }, modifiers: null);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetProperty(
+          "DoesNotExist", BindingFlags.Public | BindingFlags.Instance, Type.DefaultBinder, typeof(int), new[] { typeof(int) }, modifiers: null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetProperty_NameAndBindingFlagsAndBinderAndReturnTypeAndTypes_NonBindingFlags ()
     {
-      var result = _mutableType.GetProperty (
-          "Item", BindingFlags.NonPublic | BindingFlags.Instance, Type.DefaultBinder, typeof (int), new[] { typeof (int) }, modifiers: null);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetProperty(
+          "Item", BindingFlags.NonPublic | BindingFlags.Instance, Type.DefaultBinder, typeof(int), new[] { typeof(int) }, modifiers: null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetProperty_NameAndBindingFlagsAndBinderAndReturnTypeAndTypes_NonReturnType ()
     {
-      var result = _mutableType.GetProperty (
-          "Item", BindingFlags.Public | BindingFlags.Instance, Type.DefaultBinder, typeof (string), new[] { typeof (int) }, modifiers: null);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetProperty(
+          "Item", BindingFlags.Public | BindingFlags.Instance, Type.DefaultBinder, typeof(string), new[] { typeof(int) }, modifiers: null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetProperty_NameAndBindingFlagsAndBinderAndReturnTypeAndTypes_NonTypes ()
     {
-      var result = _mutableType.GetProperty (
-          "Item", BindingFlags.Public | BindingFlags.Instance, Type.DefaultBinder, typeof (int), new[] { typeof (string) }, modifiers: null);
-      Assert.That (result, Is.Null);
+      var result = _mutableType.GetProperty(
+          "Item", BindingFlags.Public | BindingFlags.Instance, Type.DefaultBinder, typeof(int), new[] { typeof(string) }, modifiers: null);
+      Assert.That(result, Is.Null);
     }
 
     // TODO Events

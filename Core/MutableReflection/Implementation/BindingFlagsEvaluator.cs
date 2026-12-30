@@ -28,44 +28,44 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public bool HasRightAttributes (TypeAttributes typeAttributes, BindingFlags bindinFlags)
     {
-      return HasRightVisibility (typeAttributes, bindinFlags);
+      return HasRightVisibility(typeAttributes, bindinFlags);
     }
 
     public bool HasRightAttributes (MethodAttributes methodAttributes, BindingFlags bindingFlags)
     {
-      return HasRightVisibility (methodAttributes, bindingFlags) && HasRightInstanceOrStaticFlag (methodAttributes, bindingFlags);
+      return HasRightVisibility(methodAttributes, bindingFlags) && HasRightInstanceOrStaticFlag(methodAttributes, bindingFlags);
     }
 
     public bool HasRightAttributes (FieldAttributes fieldAttributes, BindingFlags bindingFlags)
     {
       // It's safe to cast from FieldAttributes to MethodAttributes because the relevant flag values are the same. This is checked by a unit test.
-      return HasRightAttributes ((MethodAttributes) fieldAttributes, bindingFlags);
+      return HasRightAttributes((MethodAttributes)fieldAttributes, bindingFlags);
     }
 
     public bool HasRightVisibility (TypeAttributes typeAttributes, BindingFlags bindingFlags)
     {
-      var flag = typeAttributes.IsSet (TypeAttributes.VisibilityMask, TypeAttributes.NestedPublic) ? BindingFlags.Public : BindingFlags.NonPublic;
+      var flag = typeAttributes.IsSet(TypeAttributes.VisibilityMask, TypeAttributes.NestedPublic) ? BindingFlags.Public : BindingFlags.NonPublic;
 
-      return IsFlagDefined (bindingFlags, flag);
+      return IsFlagDefined(bindingFlags, flag);
     }
 
     public bool HasRightVisibility (MethodAttributes methodAttributes, BindingFlags bindingFlags)
     {
-      var flag = methodAttributes.IsSet (MethodAttributes.Public) ? BindingFlags.Public : BindingFlags.NonPublic;
+      var flag = methodAttributes.IsSet(MethodAttributes.Public) ? BindingFlags.Public : BindingFlags.NonPublic;
 
-      return IsFlagDefined (bindingFlags, flag);
+      return IsFlagDefined(bindingFlags, flag);
     }
 
     public bool HasRightInstanceOrStaticFlag (MethodAttributes methodAttributes, BindingFlags bindingFlags)
     {
-      var flag = methodAttributes.IsSet (MethodAttributes.Static) ? BindingFlags.Static : BindingFlags.Instance;
+      var flag = methodAttributes.IsSet(MethodAttributes.Static) ? BindingFlags.Static : BindingFlags.Instance;
 
-      return IsFlagDefined (bindingFlags, flag);
+      return IsFlagDefined(bindingFlags, flag);
     }
 
     private bool IsFlagDefined (BindingFlags bindingFlags, BindingFlags checkedFlag)
     {
-      Assertion.IsTrue (checkedFlag != 0);
+      Assertion.IsTrue(checkedFlag != 0);
 
       return (bindingFlags & checkedFlag) == checkedFlag;
     }

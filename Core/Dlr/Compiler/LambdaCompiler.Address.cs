@@ -26,7 +26,7 @@ namespace Remotion.TypePipe.Dlr.Ast.Compiler {
 namespace System.Linq.Expressions.Compiler {
 #endif
     partial class LambdaCompiler {
-        private void EmitAddress(Expression node, Type type) {
+        private void EmitAddress (Expression node, Type type) {
             EmitAddress(node, type, CompilationFlags.EmitExpressionStart);
         }
 
@@ -34,7 +34,7 @@ namespace System.Linq.Expressions.Compiler {
         // except where it would in IL: locals, args, fields, and array elements
         // (Unbox is an exception, it's intended to emit a ref to the orignal
         // boxed value)
-        private void EmitAddress(Expression node, Type type, CompilationFlags flags) {
+        private void EmitAddress (Expression node, Type type, CompilationFlags flags) {
             Debug.Assert(node != null);
             bool emitStart = (flags & CompilationFlags.EmitExpressionStartMask) == CompilationFlags.EmitExpressionStart;
             CompilationFlags startEmitted = emitStart ? EmitExpressionStart(node) : CompilationFlags.EmitNoExpressionStart;
@@ -75,7 +75,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void AddressOf(BinaryExpression node, Type type) {
+        private void AddressOf (BinaryExpression node, Type type) {
             Debug.Assert(node.NodeType == ExpressionType.ArrayIndex && node.Method == null);
 
             if (TypeUtils.AreEquivalent(type, node.Type)) {
@@ -99,7 +99,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void AddressOf(ParameterExpression node, Type type) {
+        private void AddressOf (ParameterExpression node, Type type) {
             if (TypeUtils.AreEquivalent(type, node.Type)) {
                 if (node.IsByRef) {
                     _scope.EmitGet(node);
@@ -112,7 +112,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void AddressOf(MemberExpression node, Type type) {
+        private void AddressOf (MemberExpression node, Type type) {
             if (TypeUtils.AreEquivalent(type, node.Type)) {
                 // emit "this", if any
                 Type objectType = null;
@@ -126,7 +126,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // assumes the instance is already on the stack
-        private void EmitMemberAddress(MemberInfo member, Type objectType) {
+        private void EmitMemberAddress (MemberInfo member, Type objectType) {
             if (member.MemberType == MemberTypes.Field) {
                 FieldInfo field = (FieldInfo)member;
 
@@ -160,7 +160,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void AddressOf(MethodCallExpression node, Type type) {
+        private void AddressOf (MethodCallExpression node, Type type) {
             // An array index of a multi-dimensional array is represented by a call to Array.Get,
             // rather than having its own array-access node. This means that when we are trying to
             // get the address of a member of a multi-dimensional array, we'll be trying to
@@ -178,7 +178,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void AddressOf(IndexExpression node, Type type) {
+        private void AddressOf (IndexExpression node, Type type) {
             if (!TypeUtils.AreEquivalent(type, node.Type) || node.Indexer != null) {
                 EmitExpressionAddress(node, type);
                 return;
@@ -194,7 +194,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void AddressOf(UnaryExpression node, Type type) {
+        private void AddressOf (UnaryExpression node, Type type) {
             Debug.Assert(node.NodeType == ExpressionType.Unbox);
             Debug.Assert(type.IsValueType && !TypeUtils.IsNullableType(type));
 
@@ -203,7 +203,7 @@ namespace System.Linq.Expressions.Compiler {
             _ilg.Emit(OpCodes.Unbox, type);
         }
 
-        private void EmitExpressionAddress(Expression node, Type type) {
+        private void EmitExpressionAddress (Expression node, Type type) {
             Debug.Assert(TypeUtils.AreReferenceAssignable(type, node.Type));
 
             EmitExpression(node, CompilationFlags.EmitAsNoTail | CompilationFlags.EmitNoExpressionStart);
@@ -217,7 +217,7 @@ namespace System.Linq.Expressions.Compiler {
         //
         // For properties, we want to write back into the property if it's
         // passed byref.
-        private WriteBack EmitAddressWriteBack(Expression node, Type type) {
+        private WriteBack EmitAddressWriteBack (Expression node, Type type) {
             CompilationFlags startEmitted = EmitExpressionStart(node);
 
             WriteBack result = null;
@@ -240,7 +240,7 @@ namespace System.Linq.Expressions.Compiler {
             return result;
         }
 
-        private WriteBack AddressOfWriteBack(MemberExpression node) {
+        private WriteBack AddressOfWriteBack (MemberExpression node) {
             if (node.Member.MemberType != MemberTypes.Property || !((PropertyInfo)node.Member).CanWrite) {
                 return null;
             }
@@ -267,7 +267,7 @@ namespace System.Linq.Expressions.Compiler {
 
             // Set the property after the method call
             // don't re-evaluate anything
-            return delegate() {
+            return delegate () {
                 if (instanceLocal != null) {
                     _ilg.Emit(OpCodes.Ldloc, instanceLocal);
                     FreeLocal(instanceLocal);
@@ -278,7 +278,7 @@ namespace System.Linq.Expressions.Compiler {
             };
         }
 
-        private WriteBack AddressOfWriteBack(IndexExpression node) {
+        private WriteBack AddressOfWriteBack (IndexExpression node) {
             if (node.Indexer == null || !node.Indexer.CanWrite) {
                 return null;
             }
@@ -288,7 +288,7 @@ namespace System.Linq.Expressions.Compiler {
             Type instanceType = null;
             if (node.Object != null) {
                 EmitInstance(node.Object, instanceType = node.Object.Type, node.Indexer);
-                
+
                 _ilg.Emit(OpCodes.Dup);
                 _ilg.Emit(OpCodes.Stloc, instanceLocal = GetLocal(instanceType));
             }
@@ -315,7 +315,7 @@ namespace System.Linq.Expressions.Compiler {
 
             // Set the property after the method call
             // don't re-evaluate anything
-            return delegate() {
+            return delegate () {
                 if (instanceLocal != null) {
                     _ilg.Emit(OpCodes.Ldloc, instanceLocal);
                     FreeLocal(instanceLocal);

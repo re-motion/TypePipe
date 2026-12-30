@@ -22,7 +22,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// Creates instnace of TrueReadOnlyCollection, wrapping passed in array.
         /// !!! DOES NOT COPY THE ARRAY !!!
         /// </summary>
-        internal TrueReadOnlyCollection(T[] list)
+        internal TrueReadOnlyCollection (T[] list)
             : base(list) {
         }
     }

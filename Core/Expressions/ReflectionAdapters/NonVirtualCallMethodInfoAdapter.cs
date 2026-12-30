@@ -31,20 +31,20 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
   {
     public static NonVirtualCallMethodInfoAdapter Adapt (MethodInfo method)
     {
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
-      return new NonVirtualCallMethodInfoAdapter (method);
+      return new NonVirtualCallMethodInfoAdapter(method);
     }
 
     public static NonVirtualCallMethodInfoAdapter Adapt (ConstructorInfo constructor)
     {
-      ArgumentUtility.CheckNotNull (nameof(constructor), constructor);
+      ArgumentUtility.CheckNotNull(nameof(constructor), constructor);
 
-      return Adapt (new ConstructorAsMethodInfoAdapter (constructor));
+      return Adapt(new ConstructorAsMethodInfoAdapter(constructor));
     }
 
     public NonVirtualCallMethodInfoAdapter (MethodInfo adaptedMethod)
-        : base (adaptedMethod)
+        : base(adaptedMethod)
     {
     }
 
@@ -65,7 +65,7 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
 
     public override MethodInfo GetBaseDefinition ()
     {
-      return MethodBaseDefinitionCache.GetBaseDefinition (InnerMethod);
+      return MethodBaseDefinitionCache.GetBaseDefinition(InnerMethod);
     }
   }
 }

@@ -40,19 +40,19 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     [SetUp]
     public void SetUp ()
     {
-      _mutableTypeFactoryMock = new Mock<IMutableTypeFactory> (MockBehavior.Strict);
-      _participantStateMock = new Mock<IParticipantState> (MockBehavior.Strict);
+      _mutableTypeFactoryMock = new Mock<IMutableTypeFactory>(MockBehavior.Strict);
+      _participantStateMock = new Mock<IParticipantState>(MockBehavior.Strict);
       _participantConfigurationID = "participant configuration ID";
 
-      _context = new TestableTypeAssemblyContextBase (_mutableTypeFactoryMock.Object, _participantConfigurationID, _participantStateMock.Object);
+      _context = new TestableTypeAssemblyContextBase(_mutableTypeFactoryMock.Object, _participantConfigurationID, _participantStateMock.Object);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_context.AdditionalTypes, Is.Empty);
-      Assert.That (_context.ParticipantState, Is.SameAs (_participantStateMock.Object));
-      Assert.That (_context.ParticipantConfigurationID, Is.EqualTo (_participantConfigurationID));
+      Assert.That(_context.AdditionalTypes, Is.Empty);
+      Assert.That(_context.ParticipantState, Is.SameAs(_participantStateMock.Object));
+      Assert.That(_context.ParticipantConfigurationID, Is.EqualTo(_participantConfigurationID));
     }
 
     [Test]
@@ -61,16 +61,16 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var id = new object();
       var name = "name";
       var @namespace = "namespace";
-      var attributes = (TypeAttributes) 7;
+      var attributes = (TypeAttributes)7;
       var baseType = ReflectionObjectMother.GetSomeType();
       var fakeResult = MutableTypeObjectMother.Create();
-      _mutableTypeFactoryMock.Setup (mock => mock.CreateType (name, @namespace, attributes, baseType, null)).Returns (fakeResult).Verifiable();
+      _mutableTypeFactoryMock.Setup(mock => mock.CreateType(name, @namespace, attributes, baseType, null)).Returns(fakeResult).Verifiable();
 
-      var result = _context.CreateAdditionalType (id, name, @namespace, attributes, baseType);
+      var result = _context.CreateAdditionalType(id, name, @namespace, attributes, baseType);
 
       _mutableTypeFactoryMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
-      Assert.That (_context.AdditionalTypes, Is.EqualTo (new[] { new KeyValuePair<object, MutableType> (id, result) }));
+      Assert.That(result, Is.SameAs(fakeResult));
+      Assert.That(_context.AdditionalTypes, Is.EqualTo(new[] { new KeyValuePair<object, MutableType>(id, result) }));
     }
 
     [Test]
@@ -79,15 +79,15 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var id = new object();
       var baseType = ReflectionObjectMother.GetSomeType();
       var fakeResult = MutableTypeObjectMother.Create();
-      var typeModificationContextStub = new Mock<ITypeModificationTracker> (MockBehavior.Strict);
-      typeModificationContextStub.SetupGet (stub => stub.Type).Returns (fakeResult);
-      _mutableTypeFactoryMock.Setup (mock => mock.CreateProxy (baseType, ProxyKind.AdditionalType)).Returns (typeModificationContextStub.Object).Verifiable();
+      var typeModificationContextStub = new Mock<ITypeModificationTracker>(MockBehavior.Strict);
+      typeModificationContextStub.SetupGet(stub => stub.Type).Returns(fakeResult);
+      _mutableTypeFactoryMock.Setup(mock => mock.CreateProxy(baseType, ProxyKind.AdditionalType)).Returns(typeModificationContextStub.Object).Verifiable();
 
-      var result = _context.CreateAddtionalProxyType (id, baseType);
+      var result = _context.CreateAddtionalProxyType(id, baseType);
 
       _mutableTypeFactoryMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
-      Assert.That (_context.AdditionalTypes, Is.EqualTo (new[] { new KeyValuePair<object, MutableType> (id, result) }));
+      Assert.That(result, Is.SameAs(fakeResult));
+      Assert.That(_context.AdditionalTypes, Is.EqualTo(new[] { new KeyValuePair<object, MutableType>(id, result) }));
     }
   }
 }

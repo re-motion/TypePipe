@@ -35,17 +35,17 @@ namespace Remotion.TypePipe.CodeGeneration
 
     public IEnumerable<MutableType> Sort (IEnumerable<MutableType> types)
     {
-      ArgumentUtility.CheckNotNull (nameof(types), types);
+      ArgumentUtility.CheckNotNull(nameof(types), types);
 
-      var remainingTypes = new HashSet<MutableType> (types);
+      var remainingTypes = new HashSet<MutableType>(types);
 
       while (remainingTypes.Count > 0)
       {
-        var independenType = remainingTypes.FirstOrDefault (t => IsIndependent (t, remainingTypes));
+        var independenType = remainingTypes.FirstOrDefault(t => IsIndependent(t, remainingTypes));
         if (independenType == null)
-          throw CreateDependencyCycleException (remainingTypes);
+          throw CreateDependencyCycleException(remainingTypes);
 
-        remainingTypes.Remove (independenType);
+        remainingTypes.Remove(independenType);
 
         yield return independenType;
       }
@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.CodeGeneration
 
     private bool IsIndependent (MutableType type, HashSet<MutableType> types)
     {
-      return !ContainsCycle (types, type.BaseType) && !type.GetInterfaces().Any (t => ContainsCycle (types, t));
+      return !ContainsCycle(types, type.BaseType) && !type.GetInterfaces().Any(t => ContainsCycle(types, t));
     }
 
     private bool ContainsCycle (HashSet<MutableType> types, Type type)
@@ -64,20 +64,20 @@ namespace Remotion.TypePipe.CodeGeneration
 
       var mutableType = type as MutableType;
       if (mutableType != null)
-        return types.Contains (mutableType);
+        return types.Contains(mutableType);
       else
-        return type.GetGenericArguments().Any (a => ContainsCycle (types, a));
+        return type.GetGenericArguments().Any(a => ContainsCycle(types, a));
     }
 
     private InvalidOperationException CreateDependencyCycleException (HashSet<MutableType> remainingTypes)
     {
-      var remainingTypeNames = string.Join (", ", remainingTypes.Select (t => "'" + t.Name + "'"));
+      var remainingTypeNames = string.Join(", ", remainingTypes.Select(t => "'" + t.Name + "'"));
       var message =
           "MutableTypes must not contain cycles in their dependencies, i.e., an algorithm that recursively follows the types returned by "
           + "Type.BaseType and Type.GetInterfaces must terminate." + Environment.NewLine
           + "At least one of the following types is causing the dependency cycle: " + remainingTypeNames + ".";
 
-      return new InvalidOperationException (message);
+      return new InvalidOperationException(message);
     }
   }
 }

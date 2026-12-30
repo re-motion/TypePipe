@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.CodeGeneration
       additionalTypes = additionalTypes ?? Type.EmptyTypes;
       state = state ?? new ParticipantState();
 
-      return new LoadedTypesContext (proxyTypes, additionalTypes, state);
+      return new LoadedTypesContext(proxyTypes, additionalTypes, state);
     }
   }
 }

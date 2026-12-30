@@ -24,7 +24,7 @@ using Remotion.TypePipe.Implementation;
 namespace Remotion.TypePipe.IntegrationTests.Pipeline
 {
   [TestFixture]
-  [CancelAfter (1000)] // Set timeout for all tests.
+  [CancelAfter(1000)] // Set timeout for all tests.
   public class ConcurrencyTest_WithSingleGenerationThread : IntegrationTestBase
   {
     private Mutex _blockingMutex;
@@ -33,20 +33,20 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
     public override void SetUp ()
     {
-      base.SetUp ();
+      base.SetUp();
 
-      _blockingMutex = new Mutex (initiallyOwned: true);
+      _blockingMutex = new Mutex(initiallyOwned: true);
 
-      var blockingParticipant = CreateParticipant (
+      var blockingParticipant = CreateParticipant(
           (id, ctx) =>
           {
-            if (ctx.RequestedType == typeof (DomainTypeCausingParticipantToBlock))
+            if (ctx.RequestedType == typeof(DomainTypeCausingParticipantToBlock))
               _blockingMutex.WaitOne();
           },
-          additionalTypeFunc: (additionalTypeID, ctx) => typeof (OtherDomainType));
+          additionalTypeFunc: (additionalTypeID, ctx) => typeof(OtherDomainType));
 
-      var settings = PipelineSettings.New().SetDegreeOfParallelism (1).Build();
-      _pipeline = CreatePipelineWithIntegrationTestAssemblyLocation ("ConcurrencyTest_WithSingleGenerationThread", settings, blockingParticipant);
+      var settings = PipelineSettings.New().SetDegreeOfParallelism(1).Build();
+      _pipeline = CreatePipelineWithIntegrationTestAssemblyLocation("ConcurrencyTest_WithSingleGenerationThread", settings, blockingParticipant);
 
       // Disable saving - it would deadlock with a failing test while threads are blocked.
       SkipSavingAndPeVerification();
@@ -68,70 +68,70 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       // Generate type without blocking.
       _pipeline.Create<DomainType>();
 
-      var t = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainTypeCausingParticipantToBlock>());
+      var t = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainTypeCausingParticipantToBlock>());
 
       // Although code is generated in [t], which is blocked by the mutex, we can create instances of and retrieve already generated types.
       _pipeline.Create<DomainType>();
-      _pipeline.ReflectionService.GetAssembledType (typeof (DomainType));
+      _pipeline.ReflectionService.GetAssembledType(typeof(DomainType));
 
       _blockingMutex.ReleaseMutex();
-      WaitUntilCompleted (t);
+      WaitUntilCompleted(t);
     }
 
     [Test]
     public void CodeGenerationIsSerialized ()
     {
-      var t1 = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainTypeCausingParticipantToBlock>());
-      var t2 = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainType>());
+      var t1 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainTypeCausingParticipantToBlock>());
+      var t2 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainType>());
 
       // Both threads are now blocked. [t1] is blocked by the mutex, [t2] is blocked by the code generation in [t1].
       _blockingMutex.ReleaseMutex();
 
       // Now both threads run to completion (code generation is serialized).
-      WaitUntilCompleted (t1, t2);
+      WaitUntilCompleted(t1, t2);
     }
 
     [Test]
 #if !FEATURE_ASSEMBLYBUILDER_SAVE
-    [Ignore ("CodeManager.FlushCodeToDisk() is not supported.")]
+    [Ignore("CodeManager.FlushCodeToDisk() is not supported.")]
 #endif
     public void CodeManagerAPIs_CannotRunWhileCodeIsGenerated ()
     {
-      var t1 = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainTypeCausingParticipantToBlock>());
-      var t2 = StartAndWaitUntilBlocked (() => Flush());
+      var t1 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainTypeCausingParticipantToBlock>());
+      var t2 = StartAndWaitUntilBlocked(() => Flush());
 
       // All threads are now blocked. [t1] is blocked by the mutex, [t2, ...] are blocked by the code generation in [t1].
       _blockingMutex.ReleaseMutex();
 
       // Now all threads run to completion (user APIs do not interfere with code generation).
-      WaitUntilCompleted (t1, t2);
+      WaitUntilCompleted(t1, t2);
     }
 
     [Test]
     public void ReflectionServiceAPIs_CannotRunWhileCodeIsGenerated ()
     {
       // Populate cache.
-      var cachedAssembledType = _pipeline.ReflectionService.GetAssembledType (typeof (DomainType));
-      var cachedAssembledTypeID = _pipeline.ReflectionService.GetTypeIDForAssembledType (cachedAssembledType);
-      var otherCachedAssembledType = _pipeline.ReflectionService.GetAssembledType (typeof (OtherDomainType));
+      var cachedAssembledType = _pipeline.ReflectionService.GetAssembledType(typeof(DomainType));
+      var cachedAssembledTypeID = _pipeline.ReflectionService.GetTypeIDForAssembledType(cachedAssembledType);
+      var otherCachedAssembledType = _pipeline.ReflectionService.GetAssembledType(typeof(OtherDomainType));
 
-      var newRequestedType = typeof (object);
-      var newAssembledTypeID = new AssembledTypeID (newRequestedType, new object[0]);
+      var newRequestedType = typeof(object);
+      var newAssembledTypeID = new AssembledTypeID(newRequestedType, new object[0]);
 
-      var t1 = StartAndWaitUntilBlocked (() => _pipeline.Create<DomainTypeCausingParticipantToBlock>());
-      var t2 = StartAndWaitUntilBlocked (() => _pipeline.ReflectionService.GetAssembledType (newRequestedType));
-      var t3 = StartAndWaitUntilBlocked (() => _pipeline.ReflectionService.GetAssembledType (newAssembledTypeID));
-      var t4 = StartAndWaitUntilBlocked (() => _pipeline.ReflectionService.GetAdditionalType ("additional type id"));
+      var t1 = StartAndWaitUntilBlocked(() => _pipeline.Create<DomainTypeCausingParticipantToBlock>());
+      var t2 = StartAndWaitUntilBlocked(() => _pipeline.ReflectionService.GetAssembledType(newRequestedType));
+      var t3 = StartAndWaitUntilBlocked(() => _pipeline.ReflectionService.GetAssembledType(newAssembledTypeID));
+      var t4 = StartAndWaitUntilBlocked(() => _pipeline.ReflectionService.GetAdditionalType("additional type id"));
 
       // Operations that only return cached results are not blocked.
-      Assert.That (_pipeline.ReflectionService.GetTypeIDForRequestedType (typeof (DomainType)), Is.EqualTo (cachedAssembledTypeID));
-      Assert.That (_pipeline.ReflectionService.GetTypeIDForAssembledType (cachedAssembledType), Is.EqualTo (cachedAssembledTypeID));
-      Assert.That (_pipeline.ReflectionService.GetAssembledType (typeof (DomainType)), Is.SameAs (cachedAssembledType));
-      Assert.That (_pipeline.ReflectionService.GetAssembledType (cachedAssembledTypeID), Is.SameAs (cachedAssembledType));
-      Assert.That (_pipeline.ReflectionService.InstantiateAssembledType (cachedAssembledTypeID, ParamList.Empty, false), Is.Not.Null);
-      Assert.That (_pipeline.ReflectionService.InstantiateAssembledType (otherCachedAssembledType, ParamList.Empty, false), Is.Not.Null);
-      Assert.That (
-          () => _pipeline.ReflectionService.PrepareExternalUninitializedObject (new object(), InitializationSemantics.Construction),
+      Assert.That(_pipeline.ReflectionService.GetTypeIDForRequestedType(typeof(DomainType)), Is.EqualTo(cachedAssembledTypeID));
+      Assert.That(_pipeline.ReflectionService.GetTypeIDForAssembledType(cachedAssembledType), Is.EqualTo(cachedAssembledTypeID));
+      Assert.That(_pipeline.ReflectionService.GetAssembledType(typeof(DomainType)), Is.SameAs(cachedAssembledType));
+      Assert.That(_pipeline.ReflectionService.GetAssembledType(cachedAssembledTypeID), Is.SameAs(cachedAssembledType));
+      Assert.That(_pipeline.ReflectionService.InstantiateAssembledType(cachedAssembledTypeID, ParamList.Empty, false), Is.Not.Null);
+      Assert.That(_pipeline.ReflectionService.InstantiateAssembledType(otherCachedAssembledType, ParamList.Empty, false), Is.Not.Null);
+      Assert.That(
+          () => _pipeline.ReflectionService.PrepareExternalUninitializedObject(new object(), InitializationSemantics.Construction),
           Throws.Nothing);
 
       // All threads that cannot be served purely by the cache are now blocked.
@@ -139,19 +139,19 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
       _blockingMutex.ReleaseMutex();
 
       // Now all threads run to completion (user APIs do not interfere with code generation).
-      WaitUntilCompleted (t1, t2, t3, t4);
+      WaitUntilCompleted(t1, t2, t3, t4);
     }
 
     private Thread StartAndWaitUntilBlocked (ThreadStart action)
     {
-      var thread = new Thread (action);
+      var thread = new Thread(action);
       thread.Start();
 
       var startTime = DateTime.UtcNow;
       while (thread.ThreadState != ThreadState.WaitSleepJoin && (DateTime.UtcNow - startTime) <= TimeSpan.FromSeconds(0.5))
         Thread.Yield();
 
-      Assert.That (thread.ThreadState, Is.EqualTo (ThreadState.WaitSleepJoin), "Thread didn't block.");
+      Assert.That(thread.ThreadState, Is.EqualTo(ThreadState.WaitSleepJoin), "Thread didn't block.");
 
       return thread;
     }

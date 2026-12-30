@@ -40,31 +40,31 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
 
     public MutableMemberFactory (IRelatedMethodFinder relatedMethodFinder)
     {
-      ArgumentUtility.CheckNotNull (nameof(relatedMethodFinder), relatedMethodFinder);
+      ArgumentUtility.CheckNotNull(nameof(relatedMethodFinder), relatedMethodFinder);
 
-      _nestedTypeFactory = new NestedTypeFactory (new MutableTypeFactory());
+      _nestedTypeFactory = new NestedTypeFactory(new MutableTypeFactory());
       _initializationFactory = new InitializationFactory();
       _fieldFactory = new FieldFactory();
       _constructorFactory = new ConstructorFactory();
-      _methodFactory = new MethodFactory (relatedMethodFinder);
-      _methodOverrideFactory = new MethodOverrideFactory (relatedMethodFinder, _methodFactory);
-      _propertyFactory = new PropertyFactory (_methodFactory);
-      _eventFactory = new EventFactory (_methodFactory);
+      _methodFactory = new MethodFactory(relatedMethodFinder);
+      _methodOverrideFactory = new MethodOverrideFactory(relatedMethodFinder, _methodFactory);
+      _propertyFactory = new PropertyFactory(_methodFactory);
+      _eventFactory = new EventFactory(_methodFactory);
     }
 
     public MutableType CreateNestedType (MutableType declaringType, string name, TypeAttributes attributes, Type baseType)
     {
-      return _nestedTypeFactory.CreateNestedType (declaringType, name, attributes, baseType);
+      return _nestedTypeFactory.CreateNestedType(declaringType, name, attributes, baseType);
     }
 
     public Expression CreateInitialization (MutableType declaringType, Func<InitializationBodyContext, Expression> initializationProvider)
     {
-      return _initializationFactory.CreateInitialization (declaringType, initializationProvider);
+      return _initializationFactory.CreateInitialization(declaringType, initializationProvider);
     }
 
     public MutableFieldInfo CreateField (MutableType declaringType, string name, Type type, FieldAttributes attributes)
     {
-      return _fieldFactory.CreateField (declaringType, name, type, attributes);
+      return _fieldFactory.CreateField(declaringType, name, type, attributes);
     }
 
     public MutableConstructorInfo CreateConstructor (
@@ -73,7 +73,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
         IEnumerable<ParameterDeclaration> parameters,
         Func<ConstructorBodyCreationContext, Expression> bodyProvider)
     {
-      return _constructorFactory.CreateConstructor (declaringType, attributes, parameters, bodyProvider);
+      return _constructorFactory.CreateConstructor(declaringType, attributes, parameters, bodyProvider);
     }
 
     public MutableMethodInfo CreateMethod (
@@ -85,23 +85,23 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
         Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider,
         Func<MethodBodyCreationContext, Expression> bodyProvider)
     {
-      return _methodFactory.CreateMethod (declaringType, name, attributes, genericParameters, returnTypeProvider, parameterProvider, bodyProvider);
+      return _methodFactory.CreateMethod(declaringType, name, attributes, genericParameters, returnTypeProvider, parameterProvider, bodyProvider);
     }
 
     public MutableMethodInfo CreateExplicitOverride (
         MutableType declaringType, MethodInfo overriddenMethodBaseDefinition, Func<MethodBodyCreationContext, Expression> bodyProvider)
     {
-      return _methodOverrideFactory.CreateExplicitOverride (declaringType, overriddenMethodBaseDefinition, bodyProvider);
+      return _methodOverrideFactory.CreateExplicitOverride(declaringType, overriddenMethodBaseDefinition, bodyProvider);
     }
 
     public MutableMethodInfo GetOrCreateOverride (MutableType declaringType, MethodInfo overriddenMethod, out bool isNewlyCreated)
     {
-      return _methodOverrideFactory.GetOrCreateOverride (declaringType, overriddenMethod, out isNewlyCreated);
+      return _methodOverrideFactory.GetOrCreateOverride(declaringType, overriddenMethod, out isNewlyCreated);
     }
 
     public MutableMethodInfo GetOrCreateImplementation (MutableType declaringType, MethodInfo interfaceMethod, out bool isNewlyCreated)
     {
-      return _methodOverrideFactory.GetOrCreateImplementation (declaringType, interfaceMethod, out isNewlyCreated);
+      return _methodOverrideFactory.GetOrCreateImplementation(declaringType, interfaceMethod, out isNewlyCreated);
     }
 
     public MutablePropertyInfo CreateProperty (
@@ -113,13 +113,13 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
         Func<MethodBodyCreationContext, Expression> getBodyProvider,
         Func<MethodBodyCreationContext, Expression> setBodyProvider)
     {
-      return _propertyFactory.CreateProperty (declaringType, name, type, indexParameters, accessorAttributes, getBodyProvider, setBodyProvider);
+      return _propertyFactory.CreateProperty(declaringType, name, type, indexParameters, accessorAttributes, getBodyProvider, setBodyProvider);
     }
 
     public MutablePropertyInfo CreateProperty (
         MutableType declaringType, string name, PropertyAttributes attributes, MutableMethodInfo getMethod, MutableMethodInfo setMethod)
     {
-      return _propertyFactory.CreateProperty (declaringType, name, attributes, getMethod, setMethod);
+      return _propertyFactory.CreateProperty(declaringType, name, attributes, getMethod, setMethod);
     }
 
     public MutableEventInfo CreateEvent (
@@ -131,7 +131,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
         Func<MethodBodyCreationContext, Expression> removeBodyProvider,
         Func<MethodBodyCreationContext, Expression> raiseBodyProvider)
     {
-      return _eventFactory.CreateEvent (declaringType, name, handlerType, accessorAttributes, addBodyProvider, removeBodyProvider, raiseBodyProvider);
+      return _eventFactory.CreateEvent(declaringType, name, handlerType, accessorAttributes, addBodyProvider, removeBodyProvider, raiseBodyProvider);
     }
 
     public MutableEventInfo CreateEvent (
@@ -142,7 +142,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
         MutableMethodInfo removeMethod,
         MutableMethodInfo raiseMethod)
     {
-      return _eventFactory.CreateEvent (declaringType, name, attributes, addMethod, removeMethod, raiseMethod);
+      return _eventFactory.CreateEvent(declaringType, name, attributes, addMethod, removeMethod, raiseMethod);
     }
   }
 }

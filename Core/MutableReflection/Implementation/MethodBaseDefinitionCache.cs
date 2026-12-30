@@ -28,17 +28,17 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   public static class MethodBaseDefinitionCache
   {
     private static readonly ConcurrentDictionary<MethodInfo, MethodInfo> s_cache =
-        new ConcurrentDictionary<MethodInfo, MethodInfo> (ReferenceEqualityComparer<MethodInfo>.Instance);
+        new ConcurrentDictionary<MethodInfo, MethodInfo>(ReferenceEqualityComparer<MethodInfo>.Instance);
 
     public static MethodInfo GetBaseDefinition (MethodInfo method)
     {
       // Debug assertion for performance reasons.
-      Assertion.DebugAssert (method != null);
+      Assertion.DebugAssert(method != null);
 
       if (method is CustomMethodInfo)
         return method.GetBaseDefinition();
 
-      return s_cache.GetOrAdd (method, m => m.GetBaseDefinition());
+      return s_cache.GetOrAdd(method, m => m.GetBaseDefinition());
     }
   }
 }

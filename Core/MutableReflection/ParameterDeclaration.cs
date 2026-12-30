@@ -38,16 +38,16 @@ namespace Remotion.TypePipe.MutableReflection
 
     public ParameterDeclaration (Type type, string name = null, ParameterAttributes attributes = ParameterAttributes.None)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
       // Name may be null.
 
-      if (type == typeof (void))
-        throw new ArgumentException ("Parameter cannot be of type void.", nameof(type));
+      if (type == typeof(void))
+        throw new ArgumentException("Parameter cannot be of type void.", nameof(type));
 
       _type = type;
       _name = name;
       _attributes = attributes;
-      _expression = Remotion.TypePipe.Dlr.Ast.Expression.Parameter (type, name);
+      _expression = Remotion.TypePipe.Dlr.Ast.Expression.Parameter(type, name);
     }
 
     public Type Type

@@ -36,11 +36,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [SetUp]
     public void SetUp ()
     {
-      _enclosingTypeBuilderMock = new Mock<ITypeBuilder> (MockBehavior.Strict);
+      _enclosingTypeBuilderMock = new Mock<ITypeBuilder>(MockBehavior.Strict);
       _mutableType = MutableTypeObjectMother.Create();
 
-      _generator = new MutableNestedTypeCodeGenerator
-          (
+      _generator = new MutableNestedTypeCodeGenerator(
           _enclosingTypeBuilderMock.Object,
           _mutableType,
           new Mock<IMutableNestedTypeCodeGeneratorFactory>().Object,
@@ -54,14 +53,14 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public void DeclareType ()
     {
       var fakeTypeBuilder = new Mock<ITypeBuilder>().Object;
-      _enclosingTypeBuilderMock.Setup (mock => mock.DefineNestedType (_mutableType.Name, _mutableType.Attributes)).Returns (fakeTypeBuilder).Verifiable();
+      _enclosingTypeBuilderMock.Setup(mock => mock.DefineNestedType(_mutableType.Name, _mutableType.Attributes)).Returns(fakeTypeBuilder).Verifiable();
       var codeGeneratorStub = new Mock<IReflectionEmitCodeGenerator>();
       var emittableOperandProviderStub = new Mock<IEmittableOperandProvider>();
 
-      var result = _generator.Invoke ("DefineType", codeGeneratorStub.Object, emittableOperandProviderStub.Object);
+      var result = _generator.Invoke("DefineType", codeGeneratorStub.Object, emittableOperandProviderStub.Object);
 
       _enclosingTypeBuilderMock.Verify();
-      Assert.That (result, Is.SameAs (fakeTypeBuilder));
+      Assert.That(result, Is.SameAs(fakeTypeBuilder));
     }
   }
 }

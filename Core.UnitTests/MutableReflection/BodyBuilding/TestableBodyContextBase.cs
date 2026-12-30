@@ -23,7 +23,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
   public class TestableBodyContextBase : BodyContextBase
   {
     public TestableBodyContextBase (MutableType declaringType, bool isStatic)
-        : base (declaringType, isStatic)
+        : base(declaringType, isStatic)
     {
     }
   }

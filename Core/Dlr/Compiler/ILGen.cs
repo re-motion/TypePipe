@@ -37,7 +37,7 @@ namespace System.Linq.Expressions.Compiler {
 
     internal static class ILGen {
 
-        internal static void Emit(this ILGenerator il, OpCode opcode, MethodBase methodBase) {
+        internal static void Emit (this ILGenerator il, OpCode opcode, MethodBase methodBase) {
             Debug.Assert(methodBase is MethodInfo || methodBase is ConstructorInfo);
 
             if (methodBase.MemberType == MemberTypes.Constructor) {
@@ -49,7 +49,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region Instruction helpers
 
-        internal static void EmitLoadArg(this ILGenerator il, int index) {
+        internal static void EmitLoadArg (this ILGenerator il, int index) {
             Debug.Assert(index >= 0);
 
             switch (index) {
@@ -75,7 +75,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        internal static void EmitLoadArgAddress(this ILGenerator il, int index) {
+        internal static void EmitLoadArgAddress (this ILGenerator il, int index) {
             Debug.Assert(index >= 0);
 
             if (index <= Byte.MaxValue) {
@@ -85,7 +85,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        internal static void EmitStoreArg(this ILGenerator il, int index) {
+        internal static void EmitStoreArg (this ILGenerator il, int index) {
             Debug.Assert(index >= 0);
 
             if (index <= Byte.MaxValue) {
@@ -98,7 +98,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Emits a Ldind* instruction for the appropriate type
         /// </summary>
-        internal static void EmitLoadValueIndirect(this ILGenerator il, Type type) {
+        internal static void EmitLoadValueIndirect (this ILGenerator il, Type type) {
             ContractUtils.RequiresNotNull(type, "type");
 
             if (type.IsValueType) {
@@ -134,7 +134,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Emits a Stind* instruction for the appropriate type.
         /// </summary>
-        internal static void EmitStoreValueIndirect(this ILGenerator il, Type type) {
+        internal static void EmitStoreValueIndirect (this ILGenerator il, Type type) {
             ContractUtils.RequiresNotNull(type, "type");
 
             if (type.IsValueType) {
@@ -164,7 +164,7 @@ namespace System.Linq.Expressions.Compiler {
 
         // Emits the Ldelem* instruction for the appropriate type
 
-        internal static void EmitLoadElement(this ILGenerator il, Type type) {
+        internal static void EmitLoadElement (this ILGenerator il, Type type) {
             ContractUtils.RequiresNotNull(type, "type");
 
             if (!type.IsValueType) {
@@ -213,7 +213,7 @@ namespace System.Linq.Expressions.Compiler {
         /// <summary>
         /// Emits a Stelem* instruction for the appropriate type.
         /// </summary>
-        internal static void EmitStoreElement(this ILGenerator il, Type type) {
+        internal static void EmitStoreElement (this ILGenerator il, Type type) {
             ContractUtils.RequiresNotNull(type, "type");
 
             if (type.IsEnum) {
@@ -255,7 +255,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        internal static void EmitType(this ILGenerator il, Type type) {
+        internal static void EmitType (this ILGenerator il, Type type) {
             ContractUtils.RequiresNotNull(type, "type");
 
             il.Emit(OpCodes.Ldtoken, type);
@@ -266,7 +266,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region Fields, properties and methods
 
-        internal static void EmitFieldAddress(this ILGenerator il, FieldInfo fi) {
+        internal static void EmitFieldAddress (this ILGenerator il, FieldInfo fi) {
             ContractUtils.RequiresNotNull(fi, "fi");
 
             if (fi.IsStatic) {
@@ -276,7 +276,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        internal static void EmitFieldGet(this ILGenerator il, FieldInfo fi) {
+        internal static void EmitFieldGet (this ILGenerator il, FieldInfo fi) {
             ContractUtils.RequiresNotNull(fi, "fi");
 
             if (fi.IsStatic) {
@@ -286,7 +286,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        internal static void EmitFieldSet(this ILGenerator il, FieldInfo fi) {
+        internal static void EmitFieldSet (this ILGenerator il, FieldInfo fi) {
             ContractUtils.RequiresNotNull(fi, "fi");
 
             if (fi.IsStatic) {
@@ -297,7 +297,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Naming", "CA1711:IdentifiersShouldNotHaveIncorrectSuffix")]
-        internal static void EmitNew(this ILGenerator il, ConstructorInfo ci) {
+        internal static void EmitNew (this ILGenerator il, ConstructorInfo ci) {
             ContractUtils.RequiresNotNull(ci, "ci");
 
             if (ci.DeclaringType.ContainsGenericParameters) {
@@ -308,7 +308,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Naming", "CA1711:IdentifiersShouldNotHaveIncorrectSuffix")]
-        internal static void EmitNew(this ILGenerator il, Type type, Type[] paramTypes) {
+        internal static void EmitNew (this ILGenerator il, Type type, Type[] paramTypes) {
             ContractUtils.RequiresNotNull(type, "type");
             ContractUtils.RequiresNotNull(paramTypes, "paramTypes");
 
@@ -321,16 +321,16 @@ namespace System.Linq.Expressions.Compiler {
 
         #region Constants
 
-        internal static void EmitNull(this ILGenerator il) {
+        internal static void EmitNull (this ILGenerator il) {
             il.Emit(OpCodes.Ldnull);
         }
 
-        internal static void EmitString(this ILGenerator il, string value) {
+        internal static void EmitString (this ILGenerator il, string value) {
             ContractUtils.RequiresNotNull(value, "value");
             il.Emit(OpCodes.Ldstr, value);
         }
 
-        internal static void EmitBoolean(this ILGenerator il, bool value) {
+        internal static void EmitBoolean (this ILGenerator il, bool value) {
             if (value) {
                 il.Emit(OpCodes.Ldc_I4_1);
             } else {
@@ -338,32 +338,32 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        internal static void EmitChar(this ILGenerator il, char value) {
+        internal static void EmitChar (this ILGenerator il, char value) {
             il.EmitInt(value);
             il.Emit(OpCodes.Conv_U2);
         }
 
-        internal static void EmitByte(this ILGenerator il, byte value) {
+        internal static void EmitByte (this ILGenerator il, byte value) {
             il.EmitInt(value);
             il.Emit(OpCodes.Conv_U1);
         }
 
-        internal static void EmitSByte(this ILGenerator il, sbyte value) {
+        internal static void EmitSByte (this ILGenerator il, sbyte value) {
             il.EmitInt(value);
             il.Emit(OpCodes.Conv_I1);
         }
 
-        internal static void EmitShort(this ILGenerator il, short value) {
+        internal static void EmitShort (this ILGenerator il, short value) {
             il.EmitInt(value);
             il.Emit(OpCodes.Conv_I2);
         }
 
-        internal static void EmitUShort(this ILGenerator il, ushort value) {
+        internal static void EmitUShort (this ILGenerator il, ushort value) {
             il.EmitInt(value);
             il.Emit(OpCodes.Conv_U2);
         }
 
-        internal static void EmitInt(this ILGenerator il, int value) {
+        internal static void EmitInt (this ILGenerator il, int value) {
             OpCode c;
             switch (value) {
                 case -1:
@@ -407,12 +407,12 @@ namespace System.Linq.Expressions.Compiler {
             il.Emit(c);
         }
 
-        internal static void EmitUInt(this ILGenerator il, uint value) {
+        internal static void EmitUInt (this ILGenerator il, uint value) {
             il.EmitInt((int)value);
             il.Emit(OpCodes.Conv_U4);
         }
 
-        internal static void EmitLong(this ILGenerator il, long value) {
+        internal static void EmitLong (this ILGenerator il, long value) {
             il.Emit(OpCodes.Ldc_I8, value);
 
             //
@@ -424,21 +424,21 @@ namespace System.Linq.Expressions.Compiler {
             il.Emit(OpCodes.Conv_I8);
         }
 
-        internal static void EmitULong(this ILGenerator il, ulong value) {
+        internal static void EmitULong (this ILGenerator il, ulong value) {
             il.Emit(OpCodes.Ldc_I8, (long)value);
             il.Emit(OpCodes.Conv_U8);
         }
 
-        internal static void EmitDouble(this ILGenerator il, double value) {
+        internal static void EmitDouble (this ILGenerator il, double value) {
             il.Emit(OpCodes.Ldc_R8, value);
         }
 
-        internal static void EmitSingle(this ILGenerator il, float value) {
+        internal static void EmitSingle (this ILGenerator il, float value) {
             il.Emit(OpCodes.Ldc_R4, value);
         }
 
         // matches TryEmitConstant
-        internal static bool CanEmitConstant(object value, Type type) {
+        internal static bool CanEmitConstant (object value, Type type) {
             if (value == null || CanEmitILConstant(type)) {
                 return true;
             }
@@ -457,7 +457,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         // matches TryEmitILConstant
-        private static bool CanEmitILConstant(Type type) {
+        private static bool CanEmitILConstant (Type type) {
             switch (type.GetTypePipeTypeCode()) {
                 case TypeCode.Boolean:
                 case TypeCode.SByte:
@@ -478,7 +478,7 @@ namespace System.Linq.Expressions.Compiler {
             return false;
         }
 
-        internal static void EmitConstant(this ILGenerator il, object value) {
+        internal static void EmitConstant (this ILGenerator il, object value) {
             Debug.Assert(value != null);
             EmitConstant(il, value, value.GetType());
         }
@@ -487,7 +487,7 @@ namespace System.Linq.Expressions.Compiler {
         //
         // Note: we support emitting more things as IL constants than
         // Linq does
-        internal static void EmitConstant(this ILGenerator il, object value, Type type) {
+        internal static void EmitConstant (this ILGenerator il, object value, Type type) {
             if (value == null) {
                 // Smarter than the Linq implementation which uses the initobj
                 // pattern for all value types (works, but requires a local and
@@ -542,11 +542,11 @@ namespace System.Linq.Expressions.Compiler {
             throw ContractUtils.Unreachable;
         }
 
-        internal static bool ShouldLdtoken(Type t) {
+        internal static bool ShouldLdtoken (Type t) {
             return t is TypeBuilder || t.IsGenericParameter || t.IsVisible;
         }
 
-        internal static bool ShouldLdtoken(MethodBase mb) {
+        internal static bool ShouldLdtoken (MethodBase mb) {
             // Can't ldtoken on a DynamicMethod
             if (mb is DynamicMethod) {
                 return false;
@@ -557,7 +557,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private static bool TryEmitILConstant(this ILGenerator il, object value, Type type) {
+        private static bool TryEmitILConstant (this ILGenerator il, object value, Type type) {
             switch (type.GetTypePipeTypeCode()) {
                 case TypeCode.Boolean:
                     il.EmitBoolean((bool)value);
@@ -610,7 +610,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region Linq Conversions
 
-        internal static void EmitConvertToType(this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
+        internal static void EmitConvertToType (this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
             if (TypeUtils.AreEquivalent(typeFrom, typeTo)) {
                 return;
             }
@@ -651,7 +651,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private static void EmitCastToType(this ILGenerator il, Type typeFrom, Type typeTo) {
+        private static void EmitCastToType (this ILGenerator il, Type typeFrom, Type typeTo) {
             if (!typeFrom.IsValueType && typeTo.IsValueType) {
                 il.Emit(OpCodes.Unbox_Any, typeTo);
             } else if (typeFrom.IsValueType && !typeTo.IsValueType) {
@@ -668,7 +668,7 @@ namespace System.Linq.Expressions.Compiler {
 
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        private static void EmitNumericConversion(this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
+        private static void EmitNumericConversion (this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
             bool isFromUnsigned = TypeUtils.IsUnsigned(typeFrom);
             bool isFromFloatingPoint = TypeUtils.IsFloatingPoint(typeFrom);
             if (typeTo == typeof(Single)) {
@@ -786,7 +786,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private static void EmitNullableToNullableConversion(this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
+        private static void EmitNullableToNullableConversion (this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
             Debug.Assert(TypeUtils.IsNullableType(typeFrom));
             Debug.Assert(TypeUtils.IsNullableType(typeTo));
             Label labIfNull = default(Label);
@@ -821,7 +821,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private static void EmitNonNullableToNullableConversion(this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
+        private static void EmitNonNullableToNullableConversion (this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
             Debug.Assert(!TypeUtils.IsNullableType(typeFrom));
             Debug.Assert(TypeUtils.IsNullableType(typeTo));
             LocalBuilder locTo = null;
@@ -835,7 +835,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private static void EmitNullableToNonNullableConversion(this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
+        private static void EmitNullableToNonNullableConversion (this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
             Debug.Assert(TypeUtils.IsNullableType(typeFrom));
             Debug.Assert(!TypeUtils.IsNullableType(typeTo));
             if (typeTo.IsValueType)
@@ -845,7 +845,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private static void EmitNullableToNonNullableStructConversion(this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
+        private static void EmitNullableToNonNullableStructConversion (this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
             Debug.Assert(TypeUtils.IsNullableType(typeFrom));
             Debug.Assert(!TypeUtils.IsNullableType(typeTo));
             Debug.Assert(typeTo.IsValueType);
@@ -859,7 +859,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private static void EmitNullableToReferenceConversion(this ILGenerator il, Type typeFrom) {
+        private static void EmitNullableToReferenceConversion (this ILGenerator il, Type typeFrom) {
             Debug.Assert(TypeUtils.IsNullableType(typeFrom));
             // We've got a conversion from nullable to Object, ValueType, Enum, etc.  Just box it so that
             // we get the nullable semantics.  
@@ -867,7 +867,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private static void EmitNullableConversion(this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
+        private static void EmitNullableConversion (this ILGenerator il, Type typeFrom, Type typeTo, bool isChecked) {
             bool isTypeFromNullable = TypeUtils.IsNullableType(typeFrom);
             bool isTypeToNullable = TypeUtils.IsNullableType(typeTo);
             Debug.Assert(isTypeFromNullable || isTypeToNullable);
@@ -880,21 +880,21 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        internal static void EmitHasValue(this ILGenerator il, Type nullableType) {
+        internal static void EmitHasValue (this ILGenerator il, Type nullableType) {
             MethodInfo mi = nullableType.GetMethod("get_HasValue", BindingFlags.Instance | BindingFlags.Public);
             Debug.Assert(nullableType.IsValueType);
             il.Emit(OpCodes.Call, mi);
         }
 
 
-        internal static void EmitGetValue(this ILGenerator il, Type nullableType) {
+        internal static void EmitGetValue (this ILGenerator il, Type nullableType) {
             MethodInfo mi = nullableType.GetMethod("get_Value", BindingFlags.Instance | BindingFlags.Public);
             Debug.Assert(nullableType.IsValueType);
             il.Emit(OpCodes.Call, mi);
         }
 
 
-        internal static void EmitGetValueOrDefault(this ILGenerator il, Type nullableType) {
+        internal static void EmitGetValueOrDefault (this ILGenerator il, Type nullableType) {
             MethodInfo mi = nullableType.GetMethod("GetValueOrDefault", System.Type.EmptyTypes);
             Debug.Assert(nullableType.IsValueType);
             il.Emit(OpCodes.Call, mi);
@@ -908,7 +908,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Emits an array of constant values provided in the given list.
         /// The array is strongly typed.
         /// </summary>
-        internal static void EmitArray<T>(this ILGenerator il, IList<T> items) {
+        internal static void EmitArray<T> (this ILGenerator il, IList<T> items) {
             ContractUtils.RequiresNotNull(items, "items");
 
             il.EmitInt(items.Count);
@@ -925,7 +925,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Emits an array of values of count size.  The items are emitted via the callback
         /// which is provided with the current item index to emit.
         /// </summary>
-        internal static void EmitArray(this ILGenerator il, Type elementType, int count, Action<int> emit) {
+        internal static void EmitArray (this ILGenerator il, Type elementType, int count, Action<int> emit) {
             ContractUtils.RequiresNotNull(elementType, "elementType");
             ContractUtils.RequiresNotNull(emit, "emit");
             if (count < 0) throw Error.CountCannotBeNegative();
@@ -947,7 +947,7 @@ namespace System.Linq.Expressions.Compiler {
         /// The code assumes that bounds for all dimensions
         /// are already emitted.
         /// </summary>
-        internal static void EmitArray(this ILGenerator il, Type arrayType) {
+        internal static void EmitArray (this ILGenerator il, Type arrayType) {
             ContractUtils.RequiresNotNull(arrayType, "arrayType");
             if (!arrayType.IsArray) throw Error.ArrayTypeMustBeArray();
 
@@ -967,7 +967,7 @@ namespace System.Linq.Expressions.Compiler {
 
         #region Support for emitting constants
 
-        internal static void EmitDecimal(this ILGenerator il, decimal value) {
+        internal static void EmitDecimal (this ILGenerator il, decimal value) {
             if (Decimal.Truncate(value) == value) {
                 if (Int32.MinValue <= value && value <= Int32.MaxValue) {
                     int intValue = Decimal.ToInt32(value);
@@ -985,7 +985,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private static void EmitDecimalBits(this ILGenerator il, decimal value) {
+        private static void EmitDecimalBits (this ILGenerator il, decimal value) {
             int[] bits = Decimal.GetBits(value);
             il.EmitInt(bits[0]);
             il.EmitInt(bits[1]);
@@ -999,7 +999,7 @@ namespace System.Linq.Expressions.Compiler {
         /// Emits default(T)
         /// Semantics match C# compiler behavior
         /// </summary>
-        internal static void EmitDefault(this ILGenerator il, Type type) {
+        internal static void EmitDefault (this ILGenerator il, Type type) {
             switch (type.GetTypePipeTypeCode()) {
                 case TypeCode.Object:
                 case TypeCode.DateTime:

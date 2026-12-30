@@ -31,42 +31,42 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     public InterfaceMapping ComputeMapping (
         MutableType mutableType, Func<Type, InterfaceMapping> interfacMappingProvider, Type interfaceType, bool allowPartialInterfaceMapping)
     {
-      ArgumentUtility.CheckNotNull (nameof(mutableType), mutableType);
-      ArgumentUtility.CheckNotNull (nameof(interfacMappingProvider), interfacMappingProvider);
-      ArgumentUtility.CheckNotNull (nameof(interfaceType), interfaceType);
+      ArgumentUtility.CheckNotNull(nameof(mutableType), mutableType);
+      ArgumentUtility.CheckNotNull(nameof(interfacMappingProvider), interfacMappingProvider);
+      ArgumentUtility.CheckNotNull(nameof(interfaceType), interfaceType);
 
       if (!interfaceType.IsInterface)
-        throw new ArgumentException ("Type passed must be an interface.", nameof(interfaceType));
-      if (!mutableType.GetInterfaces ().Contains (interfaceType))
-        throw new ArgumentException ("Interface not found.", nameof(interfaceType));
+        throw new ArgumentException("Type passed must be an interface.", nameof(interfaceType));
+      if (!mutableType.GetInterfaces().Contains(interfaceType))
+        throw new ArgumentException("Interface not found.", nameof(interfaceType));
 
-      var mapping = mutableType.AddedInterfaces.Contains (interfaceType)
-                        ? CreateForAdded (mutableType, interfaceType)
-                        : CreateForExisting (mutableType, interfacMappingProvider, interfaceType);
+      var mapping = mutableType.AddedInterfaces.Contains(interfaceType)
+                        ? CreateForAdded(mutableType, interfaceType)
+                        : CreateForExisting(mutableType, interfacMappingProvider, interfaceType);
 
       var targetMethods = mapping.TargetMethods;
       var interfaceMethods = mapping.InterfaceMethods;
 
       // Explicit implementations overrule implicit implementations.
       var explicitImplementations = mutableType.AddedMethods
-          .SelectMany (m => m.AddedExplicitBaseDefinitions.Select (b => new { Base = b, Override = m }))
-          .ToDictionary (t => t.Base, t => (MethodInfo) t.Override);
+          .SelectMany(m => m.AddedExplicitBaseDefinitions.Select(b => new { Base = b, Override = m }))
+          .ToDictionary(t => t.Base, t => (MethodInfo)t.Override);
 
       for (int i = 0; i < targetMethods.Length; i++)
       {
         MethodInfo value;
-        if (explicitImplementations.TryGetValue (interfaceMethods[i], out value))
+        if (explicitImplementations.TryGetValue(interfaceMethods[i], out value))
           targetMethods[i] = value;
       }
 
-      if (targetMethods.Contains (null) && !allowPartialInterfaceMapping)
+      if (targetMethods.Contains(null) && !allowPartialInterfaceMapping)
       {
-        var missingMethods = interfaceMethods.Zip (targetMethods, Tuple.Create).Where (t => t.Item2 == null).Select (t => t.Item1);
-        var message = string.Format (
+        var missingMethods = interfaceMethods.Zip(targetMethods, Tuple.Create).Where(t => t.Item2 == null).Select(t => t.Item1);
+        var message = string.Format(
             "The added interface '{0}' is not fully implemented. The following methods have no implementation: {1}.",
             interfaceType.Name,
-            string.Join (", ", missingMethods.Select (m => "'" + m.Name + "'")));
-        throw new InvalidOperationException (message);
+            string.Join(", ", missingMethods.Select(m => "'" + m.Name + "'")));
+        throw new InvalidOperationException(message);
       }
 
       return mapping;
@@ -76,12 +76,12 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     {
       // Only public virtual methods may implicitly implement interfaces, ignore shadowed methods. (ECMA-335, 6th edition, II.12.2) 
       var implementationCandidates = mutableType
-          .GetAllMethods().Where (m => m.IsPublic && !m.IsStatic) // Optimization: Don't use GetMethods(BindingFlags).
-          .Where (m => m.IsVirtual)
-          .ToLookup (m => new { m.Name, Signature = MethodSignature.Create (m) });
+          .GetAllMethods().Where(m => m.IsPublic && !m.IsStatic) // Optimization: Don't use GetMethods(BindingFlags).
+          .Where(m => m.IsVirtual)
+          .ToLookup(m => new { m.Name, Signature = MethodSignature.Create(m) });
       var interfaceMethods = interfaceType.GetMethods();
       var targetMethods = interfaceMethods
-          .Select (m => GetMostDerivedOrDefault (implementationCandidates[new { m.Name, Signature = MethodSignature.Create (m) }]))
+          .Select(m => GetMostDerivedOrDefault(implementationCandidates[new { m.Name, Signature = MethodSignature.Create(m) }]))
           .ToArray();
 
       return new InterfaceMapping
@@ -98,7 +98,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       MethodInfo mostDerived = null;
       foreach (var method in candidates)
       {
-        if (mostDerived == null || mostDerived.DeclaringType.IsTypePipeAssignableFrom (method.DeclaringType))
+        if (mostDerived == null || mostDerived.DeclaringType.IsTypePipeAssignableFrom(method.DeclaringType))
           mostDerived = method;
       }
 
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     private InterfaceMapping CreateForExisting (MutableType mutableType, Func<Type, InterfaceMapping> interfacMappingProvider, Type interfaceType)
     {
-      var mapping = interfacMappingProvider (interfaceType);
+      var mapping = interfacMappingProvider(interfaceType);
       mapping.TargetType = mutableType;
 
       for (int i = 0; i < mapping.InterfaceMethods.Length; i++)
@@ -115,7 +115,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
         var baseImplementation = mapping.TargetMethods[i];
 
         // 1) Base implementation override.  2) Base implementation.
-        mapping.TargetMethods[i] = mutableType.AddedMethods.SingleOrDefault (m => baseImplementation.Equals (m.BaseMethod)) ?? baseImplementation;
+        mapping.TargetMethods[i] = mutableType.AddedMethods.SingleOrDefault(m => baseImplementation.Equals(m.BaseMethod)) ?? baseImplementation;
       }
 
       return mapping;

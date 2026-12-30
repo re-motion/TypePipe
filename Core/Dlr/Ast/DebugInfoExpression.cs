@@ -39,7 +39,7 @@ namespace System.Linq.Expressions {
 
         private readonly SymbolDocumentInfo _document;
 
-        internal DebugInfoExpression(SymbolDocumentInfo document) {
+        internal DebugInfoExpression (SymbolDocumentInfo document) {
             _document = document;
         }
 
@@ -104,7 +104,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitDebugInfo(this);
         }
     }
@@ -114,7 +114,7 @@ namespace System.Linq.Expressions {
     internal sealed class SpanDebugInfoExpression : DebugInfoExpression {
         private readonly int _startLine, _startColumn, _endLine, _endColumn;
 
-        internal SpanDebugInfoExpression(SymbolDocumentInfo document, int startLine, int startColumn, int endLine, int endColumn)
+        internal SpanDebugInfoExpression (SymbolDocumentInfo document, int startLine, int startColumn, int endLine, int endColumn)
             : base(document) {
             _startLine = startLine;
             _startColumn = startColumn;
@@ -152,13 +152,13 @@ namespace System.Linq.Expressions {
             }
         }
 
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitDebugInfo(this);
         }
     }
 
     internal sealed class ClearDebugInfoExpression : DebugInfoExpression {
-        internal ClearDebugInfoExpression(SymbolDocumentInfo document)
+        internal ClearDebugInfoExpression (SymbolDocumentInfo document)
             : base(document) {
         }
 
@@ -204,7 +204,7 @@ namespace System.Linq.Expressions {
         /// <param name="endLine">The end line of this <see cref="DebugInfoExpression" />. Must be greater or equal than the start line.</param>
         /// <param name="endColumn">The end column of this <see cref="DebugInfoExpression" />. If the end line is the same as the start line, it must be greater or equal than the start column. In any case, must be greater than 0.</param>
         /// <returns>An instance of <see cref="DebugInfoExpression"/>.</returns>
-        public static DebugInfoExpression DebugInfo(SymbolDocumentInfo document, int startLine, int startColumn, int endLine, int endColumn) {
+        public static DebugInfoExpression DebugInfo (SymbolDocumentInfo document, int startLine, int startColumn, int endLine, int endColumn) {
             ContractUtils.RequiresNotNull(document, "document");
             if (startLine == 0xfeefee && startColumn == 0 && endLine == 0xfeefee && endColumn == 0) {
                 return new ClearDebugInfoExpression(document);
@@ -219,13 +219,13 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="document">The <see cref="SymbolDocumentInfo"/> that represents the source file.</param>
         /// <returns>An instance of <see cref="DebugInfoExpression"/> for clearning a sequence point.</returns>
-        public static DebugInfoExpression ClearDebugInfo(SymbolDocumentInfo document) {
+        public static DebugInfoExpression ClearDebugInfo (SymbolDocumentInfo document) {
             ContractUtils.RequiresNotNull(document, "document");
 
             return new ClearDebugInfoExpression(document);
         }
 
-        private static void ValidateSpan(int startLine, int startColumn, int endLine, int endColumn) {
+        private static void ValidateSpan (int startLine, int startColumn, int endLine, int endColumn) {
             if (startLine < 1) {
                 throw Error.OutOfRange("startLine", 1);
             }

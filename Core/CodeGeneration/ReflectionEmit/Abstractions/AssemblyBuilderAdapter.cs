@@ -29,9 +29,9 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private readonly ModuleBuilder _moduleBuilder;
 
     public AssemblyBuilderAdapter (AssemblyBuilder assemblyBuilder, ModuleBuilder moduleBuilder)
-        : base (ArgumentUtility.CheckNotNull (nameof(assemblyBuilder), assemblyBuilder).SetCustomAttribute)
+        : base(ArgumentUtility.CheckNotNull(nameof(assemblyBuilder), assemblyBuilder).SetCustomAttribute)
     {
-      ArgumentUtility.CheckNotNull (nameof(moduleBuilder), moduleBuilder);
+      ArgumentUtility.CheckNotNull(nameof(moduleBuilder), moduleBuilder);
 
       _assemblyBuilder = assemblyBuilder;
       _moduleBuilder = moduleBuilder;
@@ -44,19 +44,19 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     public byte[] PublicKey
     {
-      get { return _assemblyBuilder.GetName ().GetPublicKey (); }
+      get { return _assemblyBuilder.GetName().GetPublicKey(); }
     }
 
     public string SaveToDisk ()
     {
 #if FEATURE_ASSEMBLYBUILDER_SAVE
       // Scope name is the module name or file name, i.e., assembly name + '.dll'.
-      _assemblyBuilder.Save (_moduleBuilder.ScopeName);
+      _assemblyBuilder.Save(_moduleBuilder.ScopeName);
 
       // This is the absolute path to the module, which is also the assembly file path for single-module assemblies.
       return _moduleBuilder.FullyQualifiedName;
 #else
-      throw new PlatformNotSupportedException ("Assembly persistence is not supported.");
+      throw new PlatformNotSupportedException("Assembly persistence is not supported.");
 #endif
     }
   }

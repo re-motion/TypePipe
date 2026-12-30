@@ -39,16 +39,16 @@ namespace System.Linq.Expressions.Compiler {
 
         internal int ILOffset { get { return _offset; } }
 
-        internal OffsetTrackingILGenerator(ILGenerator ilg) {
+        internal OffsetTrackingILGenerator (ILGenerator ilg) {
             Debug.Assert(ilg != null);
             _ilg = ilg;
         }
 
-        private void AdvanceOffset(OpCode opcode) {
+        private void AdvanceOffset (OpCode opcode) {
             _offset += opcode.Size;
         }
 
-        private void AdvanceOffsetWithLabel(OpCode opcode) {
+        private void AdvanceOffsetWithLabel (OpCode opcode) {
             AdvanceOffset(opcode);
             if (OpCodes.TakesSingleByteArgument(opcode)) {
                 _offset++;
@@ -59,89 +59,89 @@ namespace System.Linq.Expressions.Compiler {
 
         #region Simple Instructions
 
-        internal void Emit(OpCode opcode) {
+        internal void Emit (OpCode opcode) {
             _ilg.Emit(opcode);
             AdvanceOffset(opcode);
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, byte arg) {
+        internal void Emit (OpCode opcode, byte arg) {
             _ilg.Emit(opcode, arg);
             AdvanceOffset(opcode);
             _offset++;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, sbyte arg) {
+        internal void Emit (OpCode opcode, sbyte arg) {
             _ilg.Emit(opcode, arg);
             AdvanceOffset(opcode);
             _offset++;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, int arg) {
+        internal void Emit (OpCode opcode, int arg) {
             _ilg.Emit(opcode, arg);
             AdvanceOffset(opcode);
             _offset += 4;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, MethodInfo meth) {
+        internal void Emit (OpCode opcode, MethodInfo meth) {
             _ilg.Emit(opcode, meth);
             AdvanceOffset(opcode);
             _offset += 4;
             AssertOffsetMatches();
         }
 
-        internal void EmitCall(OpCode opcode, MethodInfo methodInfo, Type[] optionalParameterTypes) {
+        internal void EmitCall (OpCode opcode, MethodInfo methodInfo, Type[] optionalParameterTypes) {
             _ilg.EmitCall(opcode, methodInfo, optionalParameterTypes);
             AdvanceOffset(opcode);
             _offset += 4;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, ConstructorInfo con) {
+        internal void Emit (OpCode opcode, ConstructorInfo con) {
             _ilg.Emit(opcode, con);
             AdvanceOffset(opcode);
             _offset += 4;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, Type cls) {
+        internal void Emit (OpCode opcode, Type cls) {
             _ilg.Emit(opcode, cls);
             AdvanceOffset(opcode);
             _offset += 4;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, long arg) {
+        internal void Emit (OpCode opcode, long arg) {
             _ilg.Emit(opcode, arg);
             AdvanceOffset(opcode);
             _offset += 8;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, float arg) {
+        internal void Emit (OpCode opcode, float arg) {
             _ilg.Emit(opcode, arg);
             AdvanceOffset(opcode);
             _offset += 4;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, double arg) {
+        internal void Emit (OpCode opcode, double arg) {
             _ilg.Emit(opcode, arg);
             AdvanceOffset(opcode);
             _offset += 8;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, Label label) {
+        internal void Emit (OpCode opcode, Label label) {
             _ilg.Emit(opcode, label);
             AdvanceOffsetWithLabel(opcode);
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, Label[] labels) {
+        internal void Emit (OpCode opcode, Label[] labels) {
             _ilg.Emit(opcode, labels);
             AdvanceOffset(opcode);
             _offset += 4;
@@ -151,21 +151,21 @@ namespace System.Linq.Expressions.Compiler {
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, FieldInfo field) {
+        internal void Emit (OpCode opcode, FieldInfo field) {
             _ilg.Emit(opcode, field);
             AdvanceOffset(opcode);
             _offset += 4;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, String str) {
+        internal void Emit (OpCode opcode, String str) {
             _ilg.Emit(opcode, str);
             AdvanceOffset(opcode);
             _offset += 4;
             AssertOffsetMatches();
         }
 
-        internal void Emit(OpCode opcode, LocalBuilder local) {
+        internal void Emit (OpCode opcode, LocalBuilder local) {
             _ilg.Emit(opcode, local);
             int tempVal = local.LocalIndex;
             if (opcode.Equals(OpCodes.Ldloc)) {
@@ -226,7 +226,7 @@ namespace System.Linq.Expressions.Compiler {
         #endregion
 
         #region Exception Handling
-        
+
         private enum ExceptionState {
             Try = 0,
             Filter = 1,
@@ -237,13 +237,13 @@ namespace System.Linq.Expressions.Compiler {
 
         private Stack<ExceptionState> _exceptionState = new Stack<ExceptionState>();
 
-        internal void BeginExceptionBlock() {
+        internal void BeginExceptionBlock () {
             _ilg.BeginExceptionBlock();
             _exceptionState.Push(ExceptionState.Try);
             AssertOffsetMatches();
         }
 
-        internal void EndExceptionBlock() {
+        internal void EndExceptionBlock () {
             _ilg.EndExceptionBlock();
 
             ExceptionState state = _exceptionState.Pop();
@@ -256,7 +256,7 @@ namespace System.Linq.Expressions.Compiler {
             AssertOffsetMatches();
         }
 
-        internal void BeginExceptFilterBlock() {
+        internal void BeginExceptFilterBlock () {
             _ilg.BeginExceptFilterBlock();
 
             _exceptionState.Pop();
@@ -265,7 +265,7 @@ namespace System.Linq.Expressions.Compiler {
             AssertOffsetMatches();
         }
 
-        internal void BeginCatchBlock(Type exceptionType) {
+        internal void BeginCatchBlock (Type exceptionType) {
             _ilg.BeginCatchBlock(exceptionType);
 
             ExceptionState state = _exceptionState.Pop();
@@ -280,7 +280,7 @@ namespace System.Linq.Expressions.Compiler {
             AssertOffsetMatches();
         }
 
-        internal void BeginFaultBlock() {
+        internal void BeginFaultBlock () {
             _ilg.BeginFaultBlock();
 
             AdvanceOffsetWithLabel(OpCodes.Leave);
@@ -290,7 +290,7 @@ namespace System.Linq.Expressions.Compiler {
             AssertOffsetMatches();
         }
 
-        internal void BeginFinallyBlock() {
+        internal void BeginFinallyBlock () {
             _ilg.BeginFinallyBlock();
 
             ExceptionState state = _exceptionState.Pop();
@@ -310,20 +310,20 @@ namespace System.Linq.Expressions.Compiler {
 
         #region Labels and Locals
 
-        internal Label DefineLabel() {
+        internal Label DefineLabel () {
             return _ilg.DefineLabel();
         }
 
-        internal void MarkLabel(Label loc) {
+        internal void MarkLabel (Label loc) {
             _ilg.MarkLabel(loc);
         }
 
-        internal LocalBuilder DeclareLocal(Type localType) {
+        internal LocalBuilder DeclareLocal (Type localType) {
             return _ilg.DeclareLocal(localType);
         }
 
 #if FEATURE_PDBEMIT
-        internal void MarkSequencePoint(ISymbolDocumentWriter document, int startLine, int startColumn, int endLine, int endColumn) {
+        internal void MarkSequencePoint (ISymbolDocumentWriter document, int startLine, int startColumn, int endLine, int endColumn) {
             _ilg.MarkSequencePoint(document, startLine, startColumn, endLine, endColumn);
         }
 #endif
@@ -339,7 +339,7 @@ namespace System.Linq.Expressions.Compiler {
 
         [Conditional("STRESS_DEBUG")]
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1822:MarkMembersAsStatic")]
-        private void AssertOffsetMatches() {
+        private void AssertOffsetMatches () {
 #if STRESS_DEBUG
             if (!_checkOffset) {
                 return;

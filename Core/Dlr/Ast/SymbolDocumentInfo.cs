@@ -28,7 +28,7 @@ namespace System.Linq.Expressions {
     public class SymbolDocumentInfo {
         private readonly string _fileName;
 
-        internal SymbolDocumentInfo(string fileName) {
+        internal SymbolDocumentInfo (string fileName) {
             ContractUtils.RequiresNotNull(fileName, "fileName");
             _fileName = fileName;
         }
@@ -68,20 +68,20 @@ namespace System.Linq.Expressions {
         private readonly Guid _vendor;
         private readonly Guid _documentType;
 
-        internal SymbolDocumentWithGuids(string fileName, ref Guid language)
+        internal SymbolDocumentWithGuids (string fileName, ref Guid language)
             : base(fileName) {
             _language = language;
             _documentType = Compiler.SymbolGuids.DocumentType_Text;
         }
 
-        internal SymbolDocumentWithGuids(string fileName, ref Guid language, ref Guid vendor)
+        internal SymbolDocumentWithGuids (string fileName, ref Guid language, ref Guid vendor)
             : base(fileName) {
             _language = language;
             _vendor = vendor;
             _documentType = Compiler.SymbolGuids.DocumentType_Text;
         }
 
-        internal SymbolDocumentWithGuids(string fileName, ref Guid language, ref Guid vendor, ref Guid documentType)
+        internal SymbolDocumentWithGuids (string fileName, ref Guid language, ref Guid vendor, ref Guid documentType)
             : base(fileName) {
             _language = language;
             _vendor = vendor;
@@ -107,7 +107,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="fileName">A <see cref="T:System.String" /> to set the <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.FileName" /> equal to.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.SymbolDocumentInfo" /> that has the <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.FileName" /> property set to the specified value.</returns>
-        public static SymbolDocumentInfo SymbolDocument(string fileName) {
+        public static SymbolDocumentInfo SymbolDocument (string fileName) {
             return new SymbolDocumentInfo(fileName);
         }
 
@@ -118,7 +118,7 @@ namespace System.Linq.Expressions {
         /// <param name="language">A <see cref="T:System.Guid" /> to set the <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.Language" /> equal to.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.SymbolDocumentInfo" /> that has the <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.FileName" /> 
         /// and <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.Language" /> properties set to the specified value.</returns>
-        public static SymbolDocumentInfo SymbolDocument(string fileName, Guid language) {
+        public static SymbolDocumentInfo SymbolDocument (string fileName, Guid language) {
             return new SymbolDocumentWithGuids(fileName, ref language);
         }
 
@@ -131,7 +131,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="T:System.Linq.Expressions.SymbolDocumentInfo" /> that has the <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.FileName" /> 
         /// and <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.Language" /> 
         /// and <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.LanguageVendor" /> properties set to the specified value.</returns>
-        public static SymbolDocumentInfo SymbolDocument(string fileName, Guid language, Guid languageVendor) {
+        public static SymbolDocumentInfo SymbolDocument (string fileName, Guid language, Guid languageVendor) {
             return new SymbolDocumentWithGuids(fileName, ref language, ref languageVendor);
         }
 
@@ -146,7 +146,7 @@ namespace System.Linq.Expressions {
         /// and <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.Language" /> 
         /// and <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.LanguageVendor" /> 
         /// and <see cref="P:System.Linq.Expressions.SymbolDocumentInfo.DocumentType" /> properties set to the specified value.</returns>
-        public static SymbolDocumentInfo SymbolDocument(string fileName, Guid language, Guid languageVendor, Guid documentType) {
+        public static SymbolDocumentInfo SymbolDocument (string fileName, Guid language, Guid languageVendor, Guid documentType) {
             return new SymbolDocumentWithGuids(fileName, ref language, ref languageVendor, ref documentType);
         }
     }

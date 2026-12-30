@@ -41,7 +41,7 @@ namespace Remotion.TypePipe.Implementation
     /// Combines the interfaces <see cref="IReflectionEmitCodeGenerator"/> and <see cref="IGeneratedCodeFlusher"/> 
     /// to be used as return type of the factory method.
     /// </summary>
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected interface IReflectionEmitCodeGeneratorAndGeneratedCodeFlusher : IReflectionEmitCodeGenerator, IGeneratedCodeFlusher
     {
     }
@@ -56,8 +56,8 @@ namespace Remotion.TypePipe.Implementation
 
       public ReflectionEmitCodeGeneratorDecoratorWithGeneratedCodeFlusherSemantics (ReflectionEmitCodeGenerator reflectionEmitCodeGenerator)
       {
-        ArgumentUtility.CheckNotNull (nameof(reflectionEmitCodeGenerator), reflectionEmitCodeGenerator);
-        
+        ArgumentUtility.CheckNotNull(nameof(reflectionEmitCodeGenerator), reflectionEmitCodeGenerator);
+
         _reflectionEmitCodeGenerator = reflectionEmitCodeGenerator;
       }
 
@@ -73,28 +73,28 @@ namespace Remotion.TypePipe.Implementation
 
       ITypeBuilder IReflectionEmitCodeGenerator.DefineType (string name, TypeAttributes attributes, IEmittableOperandProvider emittableOperandProvider)
       {
-        return _reflectionEmitCodeGenerator.DefineType (name, attributes, emittableOperandProvider);
+        return _reflectionEmitCodeGenerator.DefineType(name, attributes, emittableOperandProvider);
       }
 
       string IGeneratedCodeFlusher.FlushCodeToDisk (IEnumerable<CustomAttributeDeclaration> assemblyAttributes)
       {
-        return _reflectionEmitCodeGenerator.FlushCodeToDisk (assemblyAttributes);
+        return _reflectionEmitCodeGenerator.FlushCodeToDisk(assemblyAttributes);
       }
     }
 
     public virtual IPipeline Create (string participantConfigurationID, PipelineSettings settings, IEnumerable<IParticipant> participants)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(participantConfigurationID), participantConfigurationID);
-      ArgumentUtility.CheckNotNull (nameof(settings), settings);
-      ArgumentUtility.CheckNotNull (nameof(participants), participants);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(participantConfigurationID), participantConfigurationID);
+      ArgumentUtility.CheckNotNull(nameof(settings), settings);
+      ArgumentUtility.CheckNotNull(nameof(participants), participants);
 
-      var typeAssembler = NewTypeAssembler (participantConfigurationID, participants);
-      var assemblyContextPool = NewAssemblyContextPool (participantConfigurationID, settings);
-      var typeCache = NewTypeCache (typeAssembler, assemblyContextPool);
-      var codeManager = NewCodeManager (typeCache, typeAssembler, assemblyContextPool);
-      var reflectionService = NewReflectionService (typeCache, typeAssembler);
+      var typeAssembler = NewTypeAssembler(participantConfigurationID, participants);
+      var assemblyContextPool = NewAssemblyContextPool(participantConfigurationID, settings);
+      var typeCache = NewTypeCache(typeAssembler, assemblyContextPool);
+      var codeManager = NewCodeManager(typeCache, typeAssembler, assemblyContextPool);
+      var reflectionService = NewReflectionService(typeCache, typeAssembler);
 
-      return NewPipeline (settings, codeManager, reflectionService, typeAssembler);
+      return NewPipeline(settings, codeManager, reflectionService, typeAssembler);
     }
 
     protected virtual IPipeline NewPipeline (
@@ -103,57 +103,57 @@ namespace Remotion.TypePipe.Implementation
         IReflectionService reflectionService,
         ITypeAssembler typeAssembler)
     {
-      return new Pipeline (settings, codeManager, reflectionService, typeAssembler);
+      return new Pipeline(settings, codeManager, reflectionService, typeAssembler);
     }
 
     protected virtual ICodeManager NewCodeManager (ITypeCache typeCache, ITypeAssembler typeAssembler, IAssemblyContextPool assemblyContextPool)
     {
-      return new CodeManager (typeCache, typeAssembler, assemblyContextPool);
+      return new CodeManager(typeCache, typeAssembler, assemblyContextPool);
     }
 
     protected virtual IReflectionService NewReflectionService (ITypeCache typeCache, ITypeAssembler typeAssembler)
     {
       var constructorDelegateFactory = NewConstructorDelegateFactory();
-      var constructorCallCache = NewConstructorCallCache (typeCache, constructorDelegateFactory);
-      var reverseTypeCache = NewConstructorForAssembledTypeCache (typeAssembler, constructorDelegateFactory);
+      var constructorCallCache = NewConstructorCallCache(typeCache, constructorDelegateFactory);
+      var reverseTypeCache = NewConstructorForAssembledTypeCache(typeAssembler, constructorDelegateFactory);
 
-      return new ReflectionService (typeAssembler, typeCache, constructorCallCache, reverseTypeCache);
+      return new ReflectionService(typeAssembler, typeCache, constructorCallCache, reverseTypeCache);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual ITypeCache NewTypeCache (ITypeAssembler typeAssembler, IAssemblyContextPool assemblyContextPool)
     {
-      return new TypeCache (typeAssembler, assemblyContextPool);
+      return new TypeCache(typeAssembler, assemblyContextPool);
     }
 
     protected virtual IConstructorForAssembledTypeCache NewConstructorForAssembledTypeCache (
         ITypeAssembler typeAssembler,
         IConstructorDelegateFactory constructorDelegateFactory)
     {
-      return new ConstructorForAssembledTypeCache (typeAssembler, constructorDelegateFactory);
+      return new ConstructorForAssembledTypeCache(typeAssembler, constructorDelegateFactory);
     }
 
     protected virtual IAssemblyContextPool NewAssemblyContextPool (string participantConfigurationID, PipelineSettings settings)
     {
       var assemblyContexts = new List<AssemblyContext>();
       for (int i = 0; i < settings.DegreeOfParallelism; i++)
-        assemblyContexts.Add (NewAssemblyContext (participantConfigurationID, settings));
+        assemblyContexts.Add(NewAssemblyContext(participantConfigurationID, settings));
 
-      return new ThreadLocalAssemblyContextPoolDecorator (new AssemblyContextPool (assemblyContexts));
+      return new ThreadLocalAssemblyContextPoolDecorator(new AssemblyContextPool(assemblyContexts));
     }
 
     protected AssemblyContext NewAssemblyContext (string participantConfigurationID, PipelineSettings settings)
     {
-      var reflectionEmitCodeGenerator = NewReflectionEmitCodeGenerator (
+      var reflectionEmitCodeGenerator = NewReflectionEmitCodeGenerator(
           participantConfigurationID,
           settings.ForceStrongNaming,
           settings.KeyFilePath,
           settings.AssemblyDirectory,
           settings.AssemblyNamePattern);
-      
-      var mutableTypeBatchCodeGenerator = NewMutableTypeBatchCodeGenerator (reflectionEmitCodeGenerator);
 
-      return new AssemblyContext (mutableTypeBatchCodeGenerator, reflectionEmitCodeGenerator);
+      var mutableTypeBatchCodeGenerator = NewMutableTypeBatchCodeGenerator(reflectionEmitCodeGenerator);
+
+      return new AssemblyContext(mutableTypeBatchCodeGenerator, reflectionEmitCodeGenerator);
     }
 
     protected virtual ITypeAssembler NewTypeAssembler (
@@ -162,28 +162,28 @@ namespace Remotion.TypePipe.Implementation
     {
       var mutableTypeFactory = NewMutableTypeFactory();
 
-      return new TypeAssembler (participantConfigurationID, participants, mutableTypeFactory);
+      return new TypeAssembler(participantConfigurationID, participants, mutableTypeFactory);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual IMutableTypeCodeGeneratorFactory NewMutableTypeCodeGeneratorFactory (IReflectionEmitCodeGenerator reflectionEmitCodeGenerator)
     {
       var memberEmitterFactory = NewMemberEmitterFactory();
       var initializationBuilder = NewInitializationBuilder();
 
-      return new MutableTypeCodeGeneratorFactory (memberEmitterFactory, reflectionEmitCodeGenerator, initializationBuilder);
+      return new MutableTypeCodeGeneratorFactory(memberEmitterFactory, reflectionEmitCodeGenerator, initializationBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual IMutableTypeBatchCodeGenerator NewMutableTypeBatchCodeGenerator (IReflectionEmitCodeGenerator reflectionEmitCodeGenerator)
     {
       var dependentTypeSorter = NewDependentTypeSorter();
-      var mutableTypeCodeGeneratorFactory = NewMutableTypeCodeGeneratorFactory (reflectionEmitCodeGenerator);
+      var mutableTypeCodeGeneratorFactory = NewMutableTypeCodeGeneratorFactory(reflectionEmitCodeGenerator);
 
-      return new MutableTypeBatchCodeGenerator (dependentTypeSorter, mutableTypeCodeGeneratorFactory);
+      return new MutableTypeBatchCodeGenerator(dependentTypeSorter, mutableTypeCodeGeneratorFactory);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual IReflectionEmitCodeGeneratorAndGeneratedCodeFlusher NewReflectionEmitCodeGenerator (
         string participantConfigurationID,
         bool forceStrongNaming,
@@ -191,22 +191,22 @@ namespace Remotion.TypePipe.Implementation
         [CanBeNull] string assemblyDirectory,
         [NotNull] string assemblyNamePattern)
     {
-      var moduleBuilderFactory = NewModuleBuilderFactory (participantConfigurationID);
+      var moduleBuilderFactory = NewModuleBuilderFactory(participantConfigurationID);
 
-      return new ReflectionEmitCodeGeneratorDecoratorWithGeneratedCodeFlusherSemantics (
-          new ReflectionEmitCodeGenerator (moduleBuilderFactory, forceStrongNaming, keyFilePath, assemblyDirectory, assemblyNamePattern));
+      return new ReflectionEmitCodeGeneratorDecoratorWithGeneratedCodeFlusherSemantics(
+          new ReflectionEmitCodeGenerator(moduleBuilderFactory, forceStrongNaming, keyFilePath, assemblyDirectory, assemblyNamePattern));
     }
 
     protected virtual ConstructorCallCache NewConstructorCallCache (ITypeCache typeCache, IConstructorDelegateFactory constructorDelegateFactory)
     {
-      return new ConstructorCallCache (typeCache, constructorDelegateFactory);
+      return new ConstructorCallCache(typeCache, constructorDelegateFactory);
     }
 
     protected virtual IConstructorDelegateFactory NewConstructorDelegateFactory ()
     {
       var constructorFinder = NewConstructorFinder();
 
-      return new ConstructorDelegateFactory (constructorFinder);
+      return new ConstructorDelegateFactory(constructorFinder);
     }
 
     protected virtual IConstructorFinder NewConstructorFinder ()
@@ -224,10 +224,10 @@ namespace Remotion.TypePipe.Implementation
       return new InitializationBuilder();
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected virtual IModuleBuilderFactory NewModuleBuilderFactory (string participantConfigurationID)
     {
-      return new ModuleBuilderFactory (participantConfigurationID);
+      return new ModuleBuilderFactory(participantConfigurationID);
     }
 
     protected virtual IMemberEmitterFactory NewMemberEmitterFactory ()

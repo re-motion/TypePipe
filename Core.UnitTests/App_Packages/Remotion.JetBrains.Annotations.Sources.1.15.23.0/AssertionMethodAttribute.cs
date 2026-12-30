@@ -52,7 +52,7 @@ namespace JetBrains.Annotations
   /// To set the condition, mark one of the parameters with <see cref="AssertionConditionAttribute"/> attribute
   /// </summary>
   /// <seealso cref="AssertionConditionAttribute"/>
-  [AttributeUsage (AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
+  [AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
   sealed partial class AssertionMethodAttribute : Attribute
   {
   }

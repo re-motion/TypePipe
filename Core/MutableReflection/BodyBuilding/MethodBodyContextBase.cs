@@ -39,13 +39,13 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
         IEnumerable<Type> genericParameters,
         Type returnType,
         MethodInfo baseMethod)
-        : base (declaringType, isStatic, parameterExpressions)
+        : base(declaringType, isStatic, parameterExpressions)
     {
-      ArgumentUtility.CheckNotNull (nameof(genericParameters), genericParameters);
-      ArgumentUtility.CheckNotNull (nameof(returnType), returnType);
+      ArgumentUtility.CheckNotNull(nameof(genericParameters), genericParameters);
+      ArgumentUtility.CheckNotNull(nameof(returnType), returnType);
       // Base method may be null.
 
-      _genericParameters = genericParameters.ToList ().AsReadOnly ();
+      _genericParameters = genericParameters.ToList().AsReadOnly();
       _returnType = returnType;
       _baseMethod = baseMethod;
     }
@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       get
       {
         if (!HasBaseMethod)
-          throw new NotSupportedException ("This method does not override another method.");
+          throw new NotSupportedException("This method does not override another method.");
 
         return _baseMethod;
       }
@@ -79,20 +79,20 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
     public MethodCallExpression DelegateTo (Expression instance, MethodInfo methodToCall)
     {
       // Instance may be null (for static methods).
-      ArgumentUtility.CheckNotNull (nameof(methodToCall), methodToCall);
+      ArgumentUtility.CheckNotNull(nameof(methodToCall), methodToCall);
 
-      var instantiatedMethodToCall = InstantiateWithOwnGenericParameters (methodToCall);
+      var instantiatedMethodToCall = InstantiateWithOwnGenericParameters(methodToCall);
 
-      return Expression.Call (instance, instantiatedMethodToCall, Parameters.Cast<Expression>());
+      return Expression.Call(instance, instantiatedMethodToCall, Parameters.Cast<Expression>());
     }
 
     public MethodCallExpression DelegateToBase (MethodInfo baseMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(baseMethod), baseMethod);
+      ArgumentUtility.CheckNotNull(nameof(baseMethod), baseMethod);
 
-      var instantiatedBaseMethod = InstantiateWithOwnGenericParameters (baseMethod);
+      var instantiatedBaseMethod = InstantiateWithOwnGenericParameters(baseMethod);
 
-      return CallBase (instantiatedBaseMethod, Parameters.Cast<Expression>());
+      return CallBase(instantiatedBaseMethod, Parameters.Cast<Expression>());
     }
 
     private MethodInfo InstantiateWithOwnGenericParameters (MethodInfo method)
@@ -100,7 +100,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       if (GenericParameters.Count == 0)
         return method;
 
-      return method.MakeTypePipeGenericMethod (GenericParameters.ToArray());
+      return method.MakeTypePipeGenericMethod(GenericParameters.ToArray());
     }
   }
 }

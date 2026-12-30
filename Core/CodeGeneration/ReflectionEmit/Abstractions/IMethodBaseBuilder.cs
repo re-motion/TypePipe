@@ -26,7 +26,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   /// <summary>
   /// Defines a common interface for <see cref="MethodBuilder"/> and <see cref="ConstructorBuilder"/>.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IMethodBaseBuilder : ICustomAttributeTargetBuilder
   {
     IParameterBuilder DefineParameter (int iSequence, ParameterAttributes attributes, string strParamName);

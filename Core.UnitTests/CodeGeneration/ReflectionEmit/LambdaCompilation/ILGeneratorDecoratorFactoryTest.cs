@@ -33,8 +33,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
     public void SetUp ()
     {
       _innerFactoryStub = new Mock<IILGeneratorFactory>();
-      _emittableOperandProviderMock = new Mock<IEmittableOperandProvider> (MockBehavior.Strict);
-      _decoratorFactory = new ILGeneratorDecoratorFactory (_innerFactoryStub.Object, _emittableOperandProviderMock.Object);
+      _emittableOperandProviderMock = new Mock<IEmittableOperandProvider>(MockBehavior.Strict);
+      _decoratorFactory = new ILGeneratorDecoratorFactory(_innerFactoryStub.Object, _emittableOperandProviderMock.Object);
     }
 
     [Test]
@@ -43,14 +43,14 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.LambdaCompil
       var realILGenerator = ILGeneratorObjectMother.Create();
 
       var fakeInnerResult = new Mock<IILGenerator>().Object;
-      _innerFactoryStub.Setup (stub => stub.CreateAdaptedILGenerator (realILGenerator)).Returns (fakeInnerResult);
+      _innerFactoryStub.Setup(stub => stub.CreateAdaptedILGenerator(realILGenerator)).Returns(fakeInnerResult);
 
-      var ilGenerator = _decoratorFactory.CreateAdaptedILGenerator (realILGenerator);
+      var ilGenerator = _decoratorFactory.CreateAdaptedILGenerator(realILGenerator);
 
-      Assert.That (ilGenerator, Is.TypeOf<ILGeneratorDecorator>());
-      var ilGeneratorDecorator = (ILGeneratorDecorator) ilGenerator;
-      Assert.That (ilGeneratorDecorator.InnerILGenerator, Is.SameAs (fakeInnerResult));
-      Assert.That (ilGeneratorDecorator.EmittableOperandProvider, Is.SameAs (_emittableOperandProviderMock.Object));
+      Assert.That(ilGenerator, Is.TypeOf<ILGeneratorDecorator>());
+      var ilGeneratorDecorator = (ILGeneratorDecorator)ilGenerator;
+      Assert.That(ilGeneratorDecorator.InnerILGenerator, Is.SameAs(fakeInnerResult));
+      Assert.That(ilGeneratorDecorator.EmittableOperandProvider, Is.SameAs(_emittableOperandProviderMock.Object));
     }
   }
 }

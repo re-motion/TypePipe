@@ -43,13 +43,13 @@ namespace Remotion.TypePipe.TypeAssembly
         [CanBeNull] string @namespace,
         [NotNull] Type baseType)
     {
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(additionalTypeID), additionalTypeID);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(baseType), baseType);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(additionalTypeID), additionalTypeID);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(baseType), baseType);
 
       var attributes = TypeAttributes.Public | TypeAttributes.Class;
-      return context.CreateAdditionalType (additionalTypeID, name, @namespace, attributes, baseType);
+      return context.CreateAdditionalType(additionalTypeID, name, @namespace, attributes, baseType);
     }
 
     /// <summary>
@@ -66,12 +66,12 @@ namespace Remotion.TypePipe.TypeAssembly
         [NotNull] string name,
         [CanBeNull] string @namespace)
     {
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(additionalTypeID), additionalTypeID);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(additionalTypeID), additionalTypeID);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
 
       var attributes = TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract;
-      return context.CreateAdditionalType (additionalTypeID, name, @namespace, attributes, baseType: null);
+      return context.CreateAdditionalType(additionalTypeID, name, @namespace, attributes, baseType: null);
     }
   }
 }

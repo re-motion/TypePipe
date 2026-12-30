@@ -39,10 +39,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
     [SetUp]
     public void SetUp ()
     {
-      _dependentTypeSorterMock = new Mock<IDependentTypeSorter> (MockBehavior.Strict);
-      _mutableTypeCodeGeneratorFactoryMock = new Mock<IMutableTypeCodeGeneratorFactory> (MockBehavior.Strict);
+      _dependentTypeSorterMock = new Mock<IDependentTypeSorter>(MockBehavior.Strict);
+      _mutableTypeCodeGeneratorFactoryMock = new Mock<IMutableTypeCodeGeneratorFactory>(MockBehavior.Strict);
 
-      _generator = new MutableTypeBatchCodeGenerator (_dependentTypeSorterMock.Object, _mutableTypeCodeGeneratorFactoryMock.Object);
+      _generator = new MutableTypeBatchCodeGenerator(_dependentTypeSorterMock.Object, _mutableTypeCodeGeneratorFactoryMock.Object);
     }
 
     [Test]
@@ -56,65 +56,65 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
       var fakeNestedType = ReflectionObjectMother.GetSomeNestedType();
 
 
-      var generatorMock1 = new Mock<IMutableTypeCodeGenerator> (MockBehavior.Strict);
-      var generatorMock2 = new Mock<IMutableTypeCodeGenerator> (MockBehavior.Strict);
-      var nestedGeneratorMock = new Mock<IMutableTypeCodeGenerator> (MockBehavior.Strict);
+      var generatorMock1 = new Mock<IMutableTypeCodeGenerator>(MockBehavior.Strict);
+      var generatorMock2 = new Mock<IMutableTypeCodeGenerator>(MockBehavior.Strict);
+      var nestedGeneratorMock = new Mock<IMutableTypeCodeGenerator>(MockBehavior.Strict);
 
       _mutableTypeCodeGeneratorFactoryMock
-          .Setup (_ => _.CreateGenerators (new[] { mutableType1, mutableType2 }))
-          .Returns (new[] { generatorMock1.Object, generatorMock2.Object })
+          .Setup(_ => _.CreateGenerators(new[] { mutableType1, mutableType2 }))
+          .Returns(new[] { generatorMock1.Object, generatorMock2.Object })
           .Verifiable();
 
       var sequence = new VerifiableSequence();
       generatorMock1
-          .InVerifiableSequence (sequence)
-          .Setup (_ => _.DeclareType());
+          .InVerifiableSequence(sequence)
+          .Setup(_ => _.DeclareType());
       generatorMock1
-          .InVerifiableSequence (sequence)
-          .Setup (_ => _.CreateNestedTypeGenerators())
-          .Returns (new[] { nestedGeneratorMock.Object });
+          .InVerifiableSequence(sequence)
+          .Setup(_ => _.CreateNestedTypeGenerators())
+          .Returns(new[] { nestedGeneratorMock.Object });
       nestedGeneratorMock
-          .InVerifiableSequence (sequence)
-          .Setup (_ => _.DeclareType());
+          .InVerifiableSequence(sequence)
+          .Setup(_ => _.DeclareType());
       nestedGeneratorMock
-          .InVerifiableSequence (sequence)
-          .Setup (_ => _.CreateNestedTypeGenerators())
-          .Returns (new IMutableTypeCodeGenerator[0]);
+          .InVerifiableSequence(sequence)
+          .Setup(_ => _.CreateNestedTypeGenerators())
+          .Returns(new IMutableTypeCodeGenerator[0]);
       generatorMock2
-          .InVerifiableSequence (sequence)
-          .Setup (_ => _.DeclareType());
+          .InVerifiableSequence(sequence)
+          .Setup(_ => _.DeclareType());
       generatorMock2
-          .InVerifiableSequence (sequence)
-          .Setup (_ => _.CreateNestedTypeGenerators())
-          .Returns (new IMutableTypeCodeGenerator[0]);
+          .InVerifiableSequence(sequence)
+          .Setup(_ => _.CreateNestedTypeGenerators())
+          .Returns(new IMutableTypeCodeGenerator[0]);
 
       generatorMock1
-          .SetupGet (_ => _.MutableType)
-          .Returns (mutableType1)
+          .SetupGet(_ => _.MutableType)
+          .Returns(mutableType1)
           .Verifiable();
       nestedGeneratorMock
-          .SetupGet (_ => _.MutableType)
-          .Returns (nestedMutableType)
+          .SetupGet(_ => _.MutableType)
+          .Returns(nestedMutableType)
           .Verifiable();
       generatorMock2
-          .SetupGet (_ => _.MutableType)
-          .Returns (mutableType2)
+          .SetupGet(_ => _.MutableType)
+          .Returns(mutableType2)
           .Verifiable();
 
       _dependentTypeSorterMock
-          .Setup (
-              _ => _.Sort (It.Is<IEnumerable<MutableType>> (types => types.SequenceEqual (new[] { mutableType1, nestedMutableType, mutableType2 }))))
-          .Returns (new[] { mutableType2, mutableType1, nestedMutableType })
+          .Setup(
+              _ => _.Sort(It.Is<IEnumerable<MutableType>>(types => types.SequenceEqual(new[] { mutableType1, nestedMutableType, mutableType2 }))))
+          .Returns(new[] { mutableType2, mutableType1, nestedMutableType })
           .Verifiable();
 
-      generatorMock2.Setup (_ => _.DefineTypeFacets()).Verifiable();
-      generatorMock1.Setup (_ => _.DefineTypeFacets()).Verifiable();
-      nestedGeneratorMock.Setup (_ => _.DefineTypeFacets()).Verifiable();
-      generatorMock2.Setup (_ => _.CreateType()).Returns (fakeType2).Verifiable();
-      generatorMock1.Setup (_ => _.CreateType()).Returns (fakeType1).Verifiable();
-      nestedGeneratorMock.Setup (_ => _.CreateType()).Returns (fakeNestedType).Verifiable();
+      generatorMock2.Setup(_ => _.DefineTypeFacets()).Verifiable();
+      generatorMock1.Setup(_ => _.DefineTypeFacets()).Verifiable();
+      nestedGeneratorMock.Setup(_ => _.DefineTypeFacets()).Verifiable();
+      generatorMock2.Setup(_ => _.CreateType()).Returns(fakeType2).Verifiable();
+      generatorMock1.Setup(_ => _.CreateType()).Returns(fakeType1).Verifiable();
+      nestedGeneratorMock.Setup(_ => _.CreateType()).Returns(fakeNestedType).Verifiable();
 
-      var result = _generator.GenerateTypes (new[] { mutableType1, mutableType2 }).ForceEnumeration();
+      var result = _generator.GenerateTypes(new[] { mutableType1, mutableType2 }).ForceEnumeration();
 
       generatorMock1.Verify();
       generatorMock2.Verify();
@@ -124,11 +124,11 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration
       var expectedMapping =
           new[]
           {
-              new KeyValuePair<MutableType, Type> (mutableType2, fakeType2),
-              new KeyValuePair<MutableType, Type> (mutableType1, fakeType1)
+              new KeyValuePair<MutableType, Type>(mutableType2, fakeType2),
+              new KeyValuePair<MutableType, Type>(mutableType1, fakeType1)
               // Nested types are not included in the result mapping.
           };
-      Assert.That (result, Is.EqualTo (expectedMapping));
+      Assert.That(result, Is.EqualTo(expectedMapping));
     }
   }
 }

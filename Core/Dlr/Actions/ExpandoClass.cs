@@ -30,12 +30,12 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         private const int EmptyHashCode = 6551;                     // hash code of the empty ExpandoClass.
 
         internal static ExpandoClass Empty = new ExpandoClass();    // The empty Expando class - all Expando objects start off w/ this class.
-        
+
         /// <summary>
         /// Constructs the empty ExpandoClass.  This is the class used when an
         /// empty Expando object is initially constructed.
         /// </summary>
-        internal ExpandoClass() {
+        internal ExpandoClass () {
             _hashCode = EmptyHashCode;
             _keys = new string[0];
         }
@@ -45,7 +45,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// keys must be sorted ordinally.  The hash code must be precalculated for 
         /// the keys.
         /// </summary>
-        internal ExpandoClass(string[] keys, int hashCode) {
+        internal ExpandoClass (string[] keys, int hashCode) {
             _hashCode = hashCode;
             _keys = keys;
         }
@@ -55,7 +55,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// in this ExpandoClass plus the new key to be added. Members in an
         /// ExpandoClass are always stored case sensitively.
         /// </summary>
-        internal ExpandoClass FindNewClass(string newKey) {
+        internal ExpandoClass FindNewClass (string newKey) {
             // just XOR the newKey hash code 
             int hashCode = _hashCode ^ newKey.GetHashCode();
 
@@ -91,7 +91,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Gets the lists of transitions that are valid from this ExpandoClass
         /// to an ExpandoClass whos keys hash to the apporopriate hash code.
         /// </summary>
-        private List<WeakReference> GetTransitionList(int hashCode) {
+        private List<WeakReference> GetTransitionList (int hashCode) {
             if (_transitions == null) {
                 _transitions = new Dictionary<int, List<WeakReference>>();
             }
@@ -107,7 +107,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <summary>
         /// Gets the index at which the value should be stored for the specified name.
         /// </summary>
-        internal int GetValueIndex(string name, bool caseInsensitive, ExpandoObject obj) {
+        internal int GetValueIndex (string name, bool caseInsensitive, ExpandoObject obj) {
             if (caseInsensitive) {
                 return GetValueIndexCaseInsensitive(name, obj);
             } else {
@@ -119,7 +119,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Gets the index at which the value should be stored for the specified name
         /// case sensitively. Returns the index even if the member is marked as deleted.
         /// </summary>
-        internal int GetValueIndexCaseSensitive(string name) {
+        internal int GetValueIndexCaseSensitive (string name) {
             for (int i = 0; i < _keys.Length; i++) {
                 if (string.Equals(
                     _keys[i],
@@ -143,7 +143,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// if there is exactly one member with case insensitive match, return it
         /// otherwise we throw AmbiguousMatchException.
         /// </returns>
-        private int GetValueIndexCaseInsensitive(string name, ExpandoObject obj) {
+        private int GetValueIndexCaseInsensitive (string name, ExpandoObject obj) {
             int caseInsensitiveMatch = ExpandoObject.NoMatch; //the location of the case-insensitive matching member
             lock (obj.LockObject) {
                 for (int i = _keys.Length - 1; i >= 0; i--) {

@@ -38,13 +38,13 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             }
         }
 
-        internal static void Requires(bool precondition) {
+        internal static void Requires (bool precondition) {
             if (!precondition) {
                 throw new ArgumentException(Strings.MethodPreconditionViolated);
             }
         }
 
-        internal static void Requires(bool precondition, string paramName) {
+        internal static void Requires (bool precondition, string paramName) {
             Debug.Assert(!string.IsNullOrEmpty(paramName));
 
             if (!precondition) {
@@ -52,7 +52,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             }
         }
 
-        internal static void RequiresNotNull(object value, string paramName) {
+        internal static void RequiresNotNull (object value, string paramName) {
             Debug.Assert(!string.IsNullOrEmpty(paramName));
 
             if (value == null) {
@@ -60,7 +60,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
             }
         }
 
-        internal static void RequiresNotEmpty<T>(ICollection<T> collection, string paramName) {
+        internal static void RequiresNotEmpty<T> (ICollection<T> collection, string paramName) {
             RequiresNotNull(collection, paramName);
             if (collection.Count == 0) {
                 throw new ArgumentException(Strings.NonEmptyCollectionRequired, paramName);
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         /// </summary>
         /// <exception cref="ArgumentNullException">Array is <c>null</c>.</exception>
         /// <exception cref="ArgumentOutOfRangeException">Offset or count are out of range.</exception>
-        internal static void RequiresArrayRange<T>(IList<T> array, int offset, int count, string offsetName, string countName) {
+        internal static void RequiresArrayRange<T> (IList<T> array, int offset, int count, string offsetName, string countName) {
             Debug.Assert(!string.IsNullOrEmpty(offsetName));
             Debug.Assert(!string.IsNullOrEmpty(countName));
             Debug.Assert(array != null);
@@ -84,7 +84,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic.Utils {
         /// <summary>
         /// Requires the array and all its items to be non-null.
         /// </summary>
-        internal static void RequiresNotNullItems<T>(IList<T> array, string arrayName) {
+        internal static void RequiresNotNullItems<T> (IList<T> array, string arrayName) {
             Debug.Assert(arrayName != null);
             RequiresNotNull(array, arrayName);
 

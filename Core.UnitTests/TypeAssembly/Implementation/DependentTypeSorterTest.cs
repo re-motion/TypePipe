@@ -39,23 +39,23 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     public void Sort_BaseType ()
     {
       var baseType = MutableTypeObjectMother.Create();
-      var derivedType = MutableTypeObjectMother.Create (baseType: baseType);
+      var derivedType = MutableTypeObjectMother.Create(baseType: baseType);
 
-      var result = _sorter.Sort (new[] { derivedType, baseType }.AsOneTime());
+      var result = _sorter.Sort(new[] { derivedType, baseType }.AsOneTime());
 
-      Assert.That (result, Is.EqualTo (new[] { baseType, derivedType }));
+      Assert.That(result, Is.EqualTo(new[] { baseType, derivedType }));
     }
 
     [Test]
     public void Sort_BaseType_MutableTypeArgument ()
     {
       var typeArg = MutableTypeObjectMother.Create();
-      var baseType = CustomTypeObjectMother.Create (typeArguments: new[] { typeArg });
-      var derivedType = MutableTypeObjectMother.Create (baseType: baseType);
+      var baseType = CustomTypeObjectMother.Create(typeArguments: new[] { typeArg });
+      var derivedType = MutableTypeObjectMother.Create(baseType: baseType);
 
-      var result = _sorter.Sort (new[] { derivedType, typeArg }.AsOneTime());
+      var result = _sorter.Sort(new[] { derivedType, typeArg }.AsOneTime());
 
-      Assert.That (result, Is.EqualTo (new[] { typeArg, derivedType }));
+      Assert.That(result, Is.EqualTo(new[] { typeArg, derivedType }));
     }
 
     [Test]
@@ -63,37 +63,37 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     {
       var interface_ = MutableTypeObjectMother.CreateInterface();
       var type = MutableTypeObjectMother.Create();
-      type.AddInterface (interface_);
+      type.AddInterface(interface_);
 
-      var result = _sorter.Sort (new[] { type, interface_ });
+      var result = _sorter.Sort(new[] { type, interface_ });
 
-      Assert.That (result, Is.EqualTo (new[] { interface_, type }));
+      Assert.That(result, Is.EqualTo(new[] { interface_, type }));
     }
 
     [Test]
     public void Sort_GetInterfaces_MutableTypeArgument ()
     {
       var typeArg = MutableTypeObjectMother.Create();
-      var interface_ = CustomTypeObjectMother.Create (attributes: TypeAttributes.Interface, typeArguments: new[] { typeArg });
+      var interface_ = CustomTypeObjectMother.Create(attributes: TypeAttributes.Interface, typeArguments: new[] { typeArg });
       var type = MutableTypeObjectMother.Create();
-      type.AddInterface (interface_);
+      type.AddInterface(interface_);
 
-      var result = _sorter.Sort (new[] { type, typeArg });
+      var result = _sorter.Sort(new[] { type, typeArg });
 
-      Assert.That (result, Is.EqualTo (new[] { typeArg, type }));
+      Assert.That(result, Is.EqualTo(new[] { typeArg, type }));
     }
 
     [Test]
     public void Sort_ThrowsForCycles ()
     {
-      var interface1 = MutableTypeObjectMother.CreateInterface ("Ifc1");
-      var interface2 = MutableTypeObjectMother.CreateInterface ("Ifc2");
-      interface1.AddInterface (interface2);
-      interface2.AddInterface (interface1);
-      Assert.That (
-          () => _sorter.Sort (new[] { interface1, interface2 }).ForceEnumeration(),
+      var interface1 = MutableTypeObjectMother.CreateInterface("Ifc1");
+      var interface2 = MutableTypeObjectMother.CreateInterface("Ifc2");
+      interface1.AddInterface(interface2);
+      interface2.AddInterface(interface1);
+      Assert.That(
+          () => _sorter.Sort(new[] { interface1, interface2 }).ForceEnumeration(),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "MutableTypes must not contain cycles in their dependencies, i.e., an algorithm that recursively follows the types returned by "
                   + "Type.BaseType and Type.GetInterfaces must terminate.\r\nAt least one of the following types is causing the dependency cycle: 'Ifc1', 'Ifc2'."));
     }

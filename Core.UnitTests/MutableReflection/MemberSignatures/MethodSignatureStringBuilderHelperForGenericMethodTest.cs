@@ -48,33 +48,33 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.MemberSignatures
     {
       var someType = ReflectionObjectMother.GetSomeType();
 
-      _builder.AppendTypeString (_sb1, someType);
-      _originalBuilder.AppendTypeString (_sb2, someType);
+      _builder.AppendTypeString(_sb1, someType);
+      _originalBuilder.AppendTypeString(_sb2, someType);
 
-      Assert.That (_sb1.ToString(), Is.EqualTo (_sb2.ToString()));
+      Assert.That(_sb1.ToString(), Is.EqualTo(_sb2.ToString()));
     }
 
     [Test]
     public void AppendTypeString_CallsBase_ForInitializedGenericParam ()
     {
       var initializedGenericParam = MutableGenericParameterObjectMother.Create();
-      initializedGenericParam.InitializeDeclaringMember (MutableMethodInfoObjectMother.Create());
+      initializedGenericParam.InitializeDeclaringMember(MutableMethodInfoObjectMother.Create());
 
-      _builder.AppendTypeString (_sb1, initializedGenericParam);
-      _originalBuilder.AppendTypeString (_sb2, initializedGenericParam);
+      _builder.AppendTypeString(_sb1, initializedGenericParam);
+      _originalBuilder.AppendTypeString(_sb2, initializedGenericParam);
 
-      Assert.That (_sb1.ToString(), Is.EqualTo (_sb2.ToString()));
+      Assert.That(_sb1.ToString(), Is.EqualTo(_sb2.ToString()));
     }
 
     [Test]
     public void AppendTypeString_CallsBase_ForUninitializedGenericParam ()
     {
-      var uninitializedGenericParam = MutableGenericParameterObjectMother.Create (position: 7);
+      var uninitializedGenericParam = MutableGenericParameterObjectMother.Create(position: 7);
 
-      _builder.AppendTypeString (_sb1, uninitializedGenericParam);
-      Assert.That (() => _originalBuilder.AppendTypeString (_sb2, uninitializedGenericParam), Throws.Exception);
+      _builder.AppendTypeString(_sb1, uninitializedGenericParam);
+      Assert.That(() => _originalBuilder.AppendTypeString(_sb2, uninitializedGenericParam), Throws.Exception);
 
-      Assert.That (_sb1.ToString(), Is.EqualTo ("[7]"));
+      Assert.That(_sb1.ToString(), Is.EqualTo("[7]"));
     }
   }
 }

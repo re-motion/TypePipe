@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 {
   [TestFixture]
 #if !FEATURE_ASSEMBLYBUILDER_SAVE
-  [Ignore ("CodeManager.FlushCodeToDisk() is not supported.")]
+  [Ignore("CodeManager.FlushCodeToDisk() is not supported.")]
 #endif
   public class ParticipantStateTest : IntegrationTestBase
   {
@@ -32,7 +32,7 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
 
     public override void TestFixtureSetUp ()
     {
-      base.TestFixtureSetUp ();
+      base.TestFixtureSetUp();
 
       PreGenerateAssembly();
     }
@@ -42,28 +42,28 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       var stateWasRead = false;
 
-      var participant1 = CreateParticipant (ctx =>
+      var participant1 = CreateParticipant(ctx =>
       {
-        if (ctx.RequestedType == typeof (RequestedType1))
+        if (ctx.RequestedType == typeof(RequestedType1))
         {
-          Assert.That (ctx.ParticipantState.GetState ("key"), Is.Null);
-          ctx.ParticipantState.AddState ("key", 7);
+          Assert.That(ctx.ParticipantState.GetState("key"), Is.Null);
+          ctx.ParticipantState.AddState("key", 7);
         }
         else
         {
-          Assert.That (ctx.ParticipantState.GetState("key"), Is.EqualTo (7), "Participant sees state even when requsted types differ.");
+          Assert.That(ctx.ParticipantState.GetState("key"), Is.EqualTo(7), "Participant sees state even when requsted types differ.");
           stateWasRead = true;
         }
       });
-      var participant2 = CreateParticipant (
-          ctx => Assert.That (ctx.ParticipantState.GetState ("key"), Is.EqualTo (7), "Participant 2 sees state of participant 1."));
+      var participant2 = CreateParticipant(
+          ctx => Assert.That(ctx.ParticipantState.GetState("key"), Is.EqualTo(7), "Participant 2 sees state of participant 1."));
 
-      var pipeline = CreatePipeline (participant1, participant2);
+      var pipeline = CreatePipeline(participant1, participant2);
 
-      Assert.That (() => pipeline.Create<RequestedType1>(), Throws.Nothing);
-      Assert.That (() => pipeline.Create<RequestedType2>(), Throws.Nothing);
+      Assert.That(() => pipeline.Create<RequestedType1>(), Throws.Nothing);
+      Assert.That(() => pipeline.Create<RequestedType2>(), Throws.Nothing);
 
-      Assert.That (stateWasRead, Is.True);
+      Assert.That(stateWasRead, Is.True);
     }
 
     [Test]
@@ -71,40 +71,40 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     {
       var stateWasRead = false;
       var hasFlushed = false;
-      var participant = CreateParticipant (ctx =>
+      var participant = CreateParticipant(ctx =>
       {
-        if (ctx.RequestedType == typeof (RequestedType1))
+        if (ctx.RequestedType == typeof(RequestedType1))
         {
-          Assert.That (hasFlushed, Is.False);
-          Assert.That (ctx.ParticipantState.GetState ("key"), Is.Null);
-          ctx.ParticipantState.AddState ("key", 7);
+          Assert.That(hasFlushed, Is.False);
+          Assert.That(ctx.ParticipantState.GetState("key"), Is.Null);
+          ctx.ParticipantState.AddState("key", 7);
         }
         else
         {
-          Assert.That (hasFlushed, Is.True);
-          Assert.That (ctx.ParticipantState.GetState ("key"), Is.Null, "Participant does not see state after flush");
+          Assert.That(hasFlushed, Is.True);
+          Assert.That(ctx.ParticipantState.GetState("key"), Is.Null, "Participant does not see state after flush");
           stateWasRead = true;
         }
       });
 
-      var pipeline = CreatePipeline (participant);
+      var pipeline = CreatePipeline(participant);
 
-      Assert.That (() => pipeline.Create<RequestedType1>(), Throws.Nothing);
+      Assert.That(() => pipeline.Create<RequestedType1>(), Throws.Nothing);
       Flush();
       hasFlushed = true;
-      Assert.That (() => pipeline.Create<RequestedType2>(), Throws.Nothing);
+      Assert.That(() => pipeline.Create<RequestedType2>(), Throws.Nothing);
 
-      Assert.That (stateWasRead, Is.True);
+      Assert.That(stateWasRead, Is.True);
     }
 
     private void PreGenerateAssembly ()
     {
-      var participant = CreateParticipant (ctx => ctx.CreateAdditionalType (new object(), "AdditionalType", "MyNs", TypeAttributes.Class, typeof (object)));
-      var pipeline = CreatePipeline (c_participantConfigurationID, participant);
+      var participant = CreateParticipant(ctx => ctx.CreateAdditionalType(new object(), "AdditionalType", "MyNs", TypeAttributes.Class, typeof(object)));
+      var pipeline = CreatePipeline(c_participantConfigurationID, participant);
       pipeline.Create<RequestedType1>(); // Trigger generation of types.
       var assemblyPath = Flush().Single();
 
-      AssemblyLoader.LoadWithoutLocking (assemblyPath);
+      AssemblyLoader.LoadWithoutLocking(assemblyPath);
     }
 
     public class RequestedType1 {}

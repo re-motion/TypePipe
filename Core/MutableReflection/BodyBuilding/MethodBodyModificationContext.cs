@@ -38,7 +38,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
         Type returnType,
         MethodInfo baseMethod,
         Expression previousBody)
-        : base (declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod)
+        : base(declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod)
     {
       // Previous body is null for abstract methods.
 
@@ -55,23 +55,23 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
       get
       {
         if (!HasPreviousBody)
-          throw new InvalidOperationException ("An abstract method has no body.");
-        
+          throw new InvalidOperationException("An abstract method has no body.");
+
         return _previousBody; }
     }
 
     public Expression InvokePreviousBodyWithArguments (params Expression[] arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return InvokePreviousBodyWithArguments ((IEnumerable<Expression>) arguments);
+      return InvokePreviousBodyWithArguments((IEnumerable<Expression>)arguments);
     }
 
     public Expression InvokePreviousBodyWithArguments (IEnumerable<Expression> arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return BodyContextUtility.ReplaceParameters (Parameters, PreviousBody, arguments);
+      return BodyContextUtility.ReplaceParameters(Parameters, PreviousBody, arguments);
     }
   }
 }

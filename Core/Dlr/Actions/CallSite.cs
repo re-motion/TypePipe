@@ -75,7 +75,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         internal readonly CallSiteBinder _binder;
 
         // only CallSite<T> derives from this
-        internal CallSite(CallSiteBinder binder) {
+        internal CallSite (CallSiteBinder binder) {
             _binder = binder;
         }
 
@@ -97,7 +97,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="delegateType">The CallSite delegate type.</param>
         /// <param name="binder">The CallSite binder.</param>
         /// <returns>The new CallSite.</returns>
-        public static CallSite Create(Type delegateType, CallSiteBinder binder) {
+        public static CallSite Create (Type delegateType, CallSiteBinder binder) {
             ContractUtils.RequiresNotNull(delegateType, "delegateType");
             ContractUtils.RequiresNotNull(binder, "binder");
             if (!delegateType.IsSubclassOf(typeof(MulticastDelegate))) throw Error.TypeMustBeDerivedFromSystemDelegate();
@@ -170,17 +170,17 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         // Cached noMatch delegate for all sites with a given T
         private static T _CachedNoMatch;
 
-        private CallSite(CallSiteBinder binder)
+        private CallSite (CallSiteBinder binder)
             : base(binder) {
             Target = GetUpdateDelegate();
         }
 
-        private CallSite()
+        private CallSite ()
             : base(null) {
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1822:MarkMembersAsStatic")]
-        internal CallSite<T> CreateMatchMaker() {
+        internal CallSite<T> CreateMatchMaker () {
             return new CallSite<T>();
         }
 
@@ -191,19 +191,19 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <param name="binder">The binder responsible for the runtime binding of the dynamic operations at this call site.</param>
         /// <returns>The new instance of dynamic call site.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1000:DoNotDeclareStaticMembersOnGenericTypes")]
-        public static CallSite<T> Create(CallSiteBinder binder) {
+        public static CallSite<T> Create (CallSiteBinder binder) {
             if (!typeof(T).IsSubclassOf(typeof(MulticastDelegate))) throw Error.TypeMustBeDerivedFromSystemDelegate();
             return new CallSite<T>(binder);
         }
 
-        private T GetUpdateDelegate() {
+        private T GetUpdateDelegate () {
             // This is intentionally non-static to speed up creation - in particular MakeUpdateDelegate
             // as static generic methods are more expensive than instance methods.  We call a ref helper
             // so we only access the generic static field once.
             return GetUpdateDelegate(ref _CachedUpdate);
         }
 
-        private T GetUpdateDelegate(ref T addr) {
+        private T GetUpdateDelegate (ref T addr) {
             if (addr == null) {
                 // reduce creation cost by not using Interlocked.CompareExchange.  Calling I.CE causes
                 // us to spend 25% of our creation time in JIT_GenericHandle.  Instead we'll rarely
@@ -216,7 +216,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         /// <summary>
         /// Clears the rule cache ... used by the call site tests.
         /// </summary>
-        private void ClearRuleCache() {
+        private void ClearRuleCache () {
             // make sure it initialized/atomized etc...
             Binder.GetRuleCache<T>();
 
@@ -230,7 +230,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         }
 
         const int MaxRules = 10;
-        internal void AddRule(T newRule) {
+        internal void AddRule (T newRule) {
             T[] rules = Rules;
             if (rules == null) {
                 Rules = new[] { newRule };
@@ -250,7 +250,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         }
 
         // moves rule +2 up.
-        internal void MoveRule(int i) {
+        internal void MoveRule (int i) {
             var rules = Rules;
             var rule = rules[i];
 
@@ -259,7 +259,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             rules[i - 2] = rule;
         }
 
-        internal T MakeUpdateDelegate() {
+        internal T MakeUpdateDelegate () {
             Type target = typeof(T);
             Type[] args;
             MethodInfo invoke = target.GetMethod("Invoke");
@@ -309,11 +309,11 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
 #if SILVERLIGHT
         [System.Security.SecuritySafeCritical]
 #endif
-        private static Delegate CreateDelegateHelper(Type delegateType, MethodInfo method) {
+        private static Delegate CreateDelegateHelper (Type delegateType, MethodInfo method) {
             return Delegate.CreateDelegate(delegateType, method);
         }
 
-        private static bool IsSimpleSignature(MethodInfo invoke, out Type[] sig) {
+        private static bool IsSimpleSignature (MethodInfo invoke, out Type[] sig) {
             ParameterInfo[] pis = invoke.GetParametersCached();
             ContractUtils.Requires(pis.Length > 0 && pis[0].ParameterType == typeof(CallSite), "T");
 
@@ -336,7 +336,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
 
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1822:MarkMembersAsStatic")]
-        private T CreateCustomNoMatchDelegate(MethodInfo invoke) {
+        private T CreateCustomNoMatchDelegate (MethodInfo invoke) {
             var @params = invoke.GetParametersCached().Map(p => Expression.Parameter(p.ParameterType, p.Name));
             return Expression.Lambda<T>(
                 Expression.Block(
@@ -357,7 +357,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
         // The two implementations *must* be kept functionally equivalent!
         //
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1822:MarkMembersAsStatic")]
-        private T CreateCustomUpdateDelegate(MethodInfo invoke) {
+        private T CreateCustomUpdateDelegate (MethodInfo invoke) {
             var body = new List<Expression>();
             var vars = new List<ParameterExpression>();
             var @params = invoke.GetParametersCached().Map(p => Expression.Parameter(p.ParameterType, p.Name));
@@ -406,7 +406,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
                     Expression.Call(
                         typeof(CallSiteOps),
                         "CreateMatchmaker",
-                        typeArgs, 
+                        typeArgs,
                         @this
                     )
                 )
@@ -729,7 +729,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             return lambda.Compile();
         }
 
-        private static Expression Convert(Expression arg, Type type) {
+        private static Expression Convert (Expression arg, Type type) {
             if (TypeUtils.AreReferenceAssignable(type, arg.Type)) {
                 return arg;
             }

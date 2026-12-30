@@ -41,26 +41,26 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var declaringType = MutableTypeObjectMother.Create();
       var name = "abc";
       var type = ReflectionObjectMother.GetSomeType();
-      var attributes = (FieldAttributes) 7;
+      var attributes = (FieldAttributes)7;
 
-      var field = new MutableFieldInfo (declaringType, name, type, attributes);
+      var field = new MutableFieldInfo(declaringType, name, type, attributes);
 
-      Assert.That (field.DeclaringType, Is.SameAs (declaringType));
-      Assert.That (field.MutableDeclaringType, Is.SameAs (declaringType));
-      Assert.That (field.Name, Is.EqualTo (name));
-      Assert.That (field.FieldType, Is.SameAs (type));
-      Assert.That (field.Attributes, Is.EqualTo (attributes));
-      Assert.That (field.AddedCustomAttributes, Is.Empty);
+      Assert.That(field.DeclaringType, Is.SameAs(declaringType));
+      Assert.That(field.MutableDeclaringType, Is.SameAs(declaringType));
+      Assert.That(field.Name, Is.EqualTo(name));
+      Assert.That(field.FieldType, Is.SameAs(type));
+      Assert.That(field.Attributes, Is.EqualTo(attributes));
+      Assert.That(field.AddedCustomAttributes, Is.Empty);
     }
 
     [Test]
     public void CustomAttributeMethods ()
     {
-      var declaration = CustomAttributeDeclarationObjectMother.Create (typeof (ObsoleteAttribute));
-      _field.AddCustomAttribute (declaration);
+      var declaration = CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute));
+      _field.AddCustomAttribute(declaration);
 
-      Assert.That (_field.AddedCustomAttributes, Is.EqualTo (new[] { declaration }));
-      Assert.That (_field.GetCustomAttributeData().Select (a => a.Type), Is.EquivalentTo (new[] { typeof (ObsoleteAttribute) }));
+      Assert.That(_field.AddedCustomAttributes, Is.EqualTo(new[] { declaration }));
+      Assert.That(_field.GetCustomAttributeData().Select(a => a.Type), Is.EquivalentTo(new[] { typeof(ObsoleteAttribute) }));
     }
 
     [Test]
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
       var fieldName = _field.Name;
       var expected = "MutableField = \"" + fieldTypeName + " " + fieldName + "\", DeclaringType = \"" + declaringTypeName + "\"";
 
-      Assert.That (_field.ToDebugString(), Is.EqualTo (expected));
+      Assert.That(_field.ToDebugString(), Is.EqualTo(expected));
     }
   }
 }

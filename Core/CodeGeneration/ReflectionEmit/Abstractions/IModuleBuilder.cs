@@ -23,7 +23,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   /// <summary>
   /// Defines an interface for <see cref="ModuleBuilder"/>.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IModuleBuilder : ICustomAttributeTargetBuilder
   {
     IAssemblyBuilder AssemblyBuilder { get; }

@@ -36,15 +36,15 @@ namespace System.Linq.Expressions {
         // The label is displayed as Label_#.
         private Dictionary<object, int> _ids;
 
-        private ExpressionStringBuilder() {
+        private ExpressionStringBuilder () {
             _out = new StringBuilder();
         }
 
-        public override string ToString() {
+        public override string ToString () {
             return _out.ToString();
         }
 
-        private void AddLabel(LabelTarget label) {
+        private void AddLabel (LabelTarget label) {
             if (_ids == null) {
                 _ids = new Dictionary<object, int>();
                 _ids.Add(label, 0);
@@ -55,7 +55,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private int GetLabelId(LabelTarget label) {
+        private int GetLabelId (LabelTarget label) {
             if (_ids == null) {
                 _ids = new Dictionary<object, int>();
                 AddLabel(label);
@@ -71,7 +71,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private void AddParam(ParameterExpression p) {
+        private void AddParam (ParameterExpression p) {
             if (_ids == null) {
                 _ids = new Dictionary<object, int>();
                 _ids.Add(_ids, 0);
@@ -82,7 +82,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private int GetParamId(ParameterExpression p) {
+        private int GetParamId (ParameterExpression p) {
             if (_ids == null) {
                 _ids = new Dictionary<object, int>();
                 AddParam(p);
@@ -100,11 +100,11 @@ namespace System.Linq.Expressions {
 
         #region The printing code
 
-        private void Out(string s) {
+        private void Out (string s) {
             _out.Append(s);
         }
 
-        private void Out(char c) {
+        private void Out (char c) {
             _out.Append(c);
         }
 
@@ -115,21 +115,21 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Output a given expression tree to a string.
         /// </summary>
-        internal static string ExpressionToString(Expression node) {
+        internal static string ExpressionToString (Expression node) {
             Debug.Assert(node != null);
             ExpressionStringBuilder esb = new ExpressionStringBuilder();
             esb.Visit(node);
             return esb.ToString();
         }
 
-        internal static string CatchBlockToString(CatchBlock node) {
+        internal static string CatchBlockToString (CatchBlock node) {
             Debug.Assert(node != null);
             ExpressionStringBuilder esb = new ExpressionStringBuilder();
             esb.VisitCatchBlock(node);
             return esb.ToString();
         }
 
-        internal static string SwitchCaseToString(SwitchCase node) {
+        internal static string SwitchCaseToString (SwitchCase node) {
             Debug.Assert(node != null);
             ExpressionStringBuilder esb = new ExpressionStringBuilder();
             esb.VisitSwitchCase(node);
@@ -139,7 +139,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Output a given member binding to a string.
         /// </summary>
-        internal static string MemberBindingToString(MemberBinding node) {
+        internal static string MemberBindingToString (MemberBinding node) {
             Debug.Assert(node != null);
             ExpressionStringBuilder esb = new ExpressionStringBuilder();
             esb.VisitMemberBinding(node);
@@ -149,7 +149,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Output a given ElementInit to a string.
         /// </summary>
-        internal static string ElementInitBindingToString(ElementInit node) {
+        internal static string ElementInitBindingToString (ElementInit node) {
             Debug.Assert(node != null);
             ExpressionStringBuilder esb = new ExpressionStringBuilder();
             esb.VisitElementInit(node);
@@ -157,7 +157,7 @@ namespace System.Linq.Expressions {
         }
 
         // More proper would be to make this a virtual method on Action
-        private static string FormatBinder(CallSiteBinder binder) {
+        private static string FormatBinder (CallSiteBinder binder) {
             ConvertBinder convert;
             GetMemberBinder getMember;
             SetMemberBinder setMember;
@@ -195,11 +195,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private void VisitExpressions<T>(char open, IList<T> expressions, char close) where T : Expression {
+        private void VisitExpressions<T> (char open, IList<T> expressions, char close) where T : Expression {
             VisitExpressions(open, expressions, close, ", ");
         }
 
-        private void VisitExpressions<T>(char open, IList<T> expressions, char close, string seperator) where T : Expression {
+        private void VisitExpressions<T> (char open, IList<T> expressions, char close, string seperator) where T : Expression {
             Out(open);
             if (expressions != null) {
                 bool isFirst = true;
@@ -215,14 +215,14 @@ namespace System.Linq.Expressions {
             Out(close);
         }
 
-        protected internal override Expression VisitDynamic(DynamicExpression node) {
+        protected internal override Expression VisitDynamic (DynamicExpression node) {
             Out(FormatBinder(node.Binder));
             VisitExpressions('(', node.Arguments, ')');
             return node;
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        protected internal override Expression VisitBinary(BinaryExpression node) {
+        protected internal override Expression VisitBinary (BinaryExpression node) {
             if (node.NodeType == ExpressionType.ArrayIndex) {
                 Visit(node.Left);
                 Out("[");
@@ -325,7 +325,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitParameter(ParameterExpression node) {
+        protected internal override Expression VisitParameter (ParameterExpression node) {
             if (node.IsByRef) {
                 Out("ref ");
             }
@@ -344,7 +344,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitLambda(LambdaExpression node) {
+        protected internal override Expression VisitLambda (LambdaExpression node) {
             if (node.Parameters.Count == 1) {
                 // p => body
                 Visit(node.Parameters[0]);
@@ -357,7 +357,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitListInit(ListInitExpression node) {
+        protected internal override Expression VisitListInit (ListInitExpression node) {
             Visit(node.NewExpression);
             Out(" {");
             for (int i = 0, n = node.Initializers.Count; i < n; i++) {
@@ -370,7 +370,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitConditional(ConditionalExpression node) {
+        protected internal override Expression VisitConditional (ConditionalExpression node) {
             Out("IIF(");
             Visit(node.Test);
             Out(", ");
@@ -381,7 +381,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitConstant(ConstantExpression node) {
+        protected internal override Expression VisitConstant (ConstantExpression node) {
             if (node.Value != null) {
                 string sValue = node.Value.ToString();
                 if (node.Value is string) {
@@ -401,7 +401,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitDebugInfo(DebugInfoExpression node) {
+        protected internal override Expression VisitDebugInfo (DebugInfoExpression node) {
             string s = String.Format(
                 CultureInfo.CurrentCulture,
                 "<DebugInfo({0}: {1}, {2}, {3}, {4})>",
@@ -415,13 +415,13 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitRuntimeVariables(RuntimeVariablesExpression node) {
+        protected internal override Expression VisitRuntimeVariables (RuntimeVariablesExpression node) {
             VisitExpressions('(', node.Variables, ')');
             return node;
         }
 
         // Prints ".instanceField" or "declaringType.staticField"
-        private void OutMember(Expression instance, MemberInfo member) {
+        private void OutMember (Expression instance, MemberInfo member) {
             if (instance != null) {
                 Visit(instance);
                 Out("." + member.Name);
@@ -431,12 +431,12 @@ namespace System.Linq.Expressions {
             }
         }
 
-        protected internal override Expression VisitMember(MemberExpression node) {
+        protected internal override Expression VisitMember (MemberExpression node) {
             OutMember(node.Expression, node.Member);
             return node;
         }
 
-        protected internal override Expression VisitMemberInit(MemberInitExpression node) {
+        protected internal override Expression VisitMemberInit (MemberInitExpression node) {
             if (node.NewExpression.Arguments.Count == 0 &&
                 node.NewExpression.Type.Name.Contains("<")) {
                 // anonymous type constructor
@@ -456,14 +456,14 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected override MemberAssignment VisitMemberAssignment(MemberAssignment assignment) {
+        protected override MemberAssignment VisitMemberAssignment (MemberAssignment assignment) {
             Out(assignment.Member.Name);
             Out(" = ");
             Visit(assignment.Expression);
             return assignment;
         }
 
-        protected override MemberListBinding VisitMemberListBinding(MemberListBinding binding) {
+        protected override MemberListBinding VisitMemberListBinding (MemberListBinding binding) {
             Out(binding.Member.Name);
             Out(" = {");
             for (int i = 0, n = binding.Initializers.Count; i < n; i++) {
@@ -476,7 +476,7 @@ namespace System.Linq.Expressions {
             return binding;
         }
 
-        protected override MemberMemberBinding VisitMemberMemberBinding(MemberMemberBinding binding) {
+        protected override MemberMemberBinding VisitMemberMemberBinding (MemberMemberBinding binding) {
             Out(binding.Member.Name);
             Out(" = {");
             for (int i = 0, n = binding.Bindings.Count; i < n; i++) {
@@ -489,7 +489,7 @@ namespace System.Linq.Expressions {
             return binding;
         }
 
-        protected override ElementInit VisitElementInit(ElementInit initializer) {
+        protected override ElementInit VisitElementInit (ElementInit initializer) {
             Out(initializer.AddMethod.ToString());
             string sep = ", ";
 #if SILVERLIGHT
@@ -499,7 +499,7 @@ namespace System.Linq.Expressions {
             return initializer;
         }
 
-        protected internal override Expression VisitInvocation(InvocationExpression node) {
+        protected internal override Expression VisitInvocation (InvocationExpression node) {
             Out("Invoke(");
             Visit(node.Expression);
             string sep = ", ";
@@ -514,7 +514,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitMethodCall(MethodCallExpression node) {
+        protected internal override Expression VisitMethodCall (MethodCallExpression node) {
             int start = 0;
             Expression ob = node.Object;
 
@@ -538,7 +538,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitNewArray(NewArrayExpression node) {
+        protected internal override Expression VisitNewArray (NewArrayExpression node) {
             switch (node.NodeType) {
                 case ExpressionType.NewArrayBounds:
                     // new MyType[](expr1, expr2)
@@ -574,7 +574,7 @@ namespace System.Linq.Expressions {
         }
 #endif
 
-        protected internal override Expression VisitNew(NewExpression node) {
+        protected internal override Expression VisitNew (NewExpression node) {
             Out("new " + node.Type.Name);
             Out("(");
             var members = node.Members;
@@ -583,7 +583,7 @@ namespace System.Linq.Expressions {
                     Out(", ");
                 }
                 if (members != null) {
-                    string name = members[i].Name;                    
+                    string name = members[i].Name;
 #if SILVERLIGHT
                     // Members can be the get/set methods rather than the fields/properties
                     PropertyInfo pi = null;
@@ -602,7 +602,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitTypeBinary(TypeBinaryExpression node) {
+        protected internal override Expression VisitTypeBinary (TypeBinaryExpression node) {
             Out("(");
             Visit(node.Expression);
             switch (node.NodeType) {
@@ -619,7 +619,7 @@ namespace System.Linq.Expressions {
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        protected internal override Expression VisitUnary(UnaryExpression node) {
+        protected internal override Expression VisitUnary (UnaryExpression node) {
             switch (node.NodeType) {
                 case ExpressionType.TypeAs:
                     Out("(");
@@ -688,7 +688,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitBlock(BlockExpression node) {
+        protected internal override Expression VisitBlock (BlockExpression node) {
             Out("{");
             foreach (var v in node.Variables) {
                 Out("var ");
@@ -699,21 +699,21 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitDefault(DefaultExpression node) {
+        protected internal override Expression VisitDefault (DefaultExpression node) {
             Out("default(");
             Out(node.Type.Name);
             Out(")");
             return node;
         }
 
-        protected internal override Expression VisitLabel(LabelExpression node) {
+        protected internal override Expression VisitLabel (LabelExpression node) {
             Out("{ ... } ");
             DumpLabel(node.Target);
             Out(":");
             return node;
         }
 
-        protected internal override Expression VisitGoto(GotoExpression node) {
+        protected internal override Expression VisitGoto (GotoExpression node) {
             Out(node.Kind.ToString().ToLower(CultureInfo.CurrentCulture));
             DumpLabel(node.Target);
             if (node.Value != null) {
@@ -724,19 +724,19 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitLoop(LoopExpression node) {
+        protected internal override Expression VisitLoop (LoopExpression node) {
             Out("loop { ... }");
             return node;
         }
 
-        protected override SwitchCase VisitSwitchCase(SwitchCase node) {
+        protected override SwitchCase VisitSwitchCase (SwitchCase node) {
             Out("case ");
             VisitExpressions('(', node.TestValues, ')');
             Out(": ...");
             return node;
         }
 
-        protected internal override Expression VisitSwitch(SwitchExpression node) {
+        protected internal override Expression VisitSwitch (SwitchExpression node) {
             Out("switch ");
             Out("(");
             Visit(node.SwitchValue);
@@ -744,7 +744,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected override CatchBlock VisitCatchBlock(CatchBlock node) {
+        protected override CatchBlock VisitCatchBlock (CatchBlock node) {
             Out("catch (" + node.Test.Name);
             if (node.Variable != null) {
                 Out(node.Variable.Name ?? "");
@@ -753,12 +753,12 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitTry(TryExpression node) {
+        protected internal override Expression VisitTry (TryExpression node) {
             Out("try { ... }");
             return node;
         }
 
-        protected internal override Expression VisitIndex(IndexExpression node) {
+        protected internal override Expression VisitIndex (IndexExpression node) {
             if (node.Object != null) {
                 Visit(node.Object);
             } else {
@@ -774,7 +774,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        protected internal override Expression VisitExtension(Expression node) {
+        protected internal override Expression VisitExtension (Expression node) {
             // Prefer an overriden ToString, if available.
             var flags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.ExactBinding;
             var toString = node.GetType().GetMethod("ToString", flags, null, Type.EmptyTypes, null);
@@ -795,7 +795,7 @@ namespace System.Linq.Expressions {
             return node;
         }
 
-        private void DumpLabel(LabelTarget target) {
+        private void DumpLabel (LabelTarget target) {
             if (!String.IsNullOrEmpty(target.Name)) {
                 Out(target.Name);
             } else {

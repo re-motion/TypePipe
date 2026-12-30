@@ -33,55 +33,55 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
     private const BindingFlags c_allInstanceMembers = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
     protected ConstructorBodyContextBase (MutableType declaringType, bool isStatic, IEnumerable<ParameterExpression> parameterExpressions)
-        : base (declaringType, isStatic, parameterExpressions)
+        : base(declaringType, isStatic, parameterExpressions)
     {
     }
 
     public MethodCallExpression CallBaseConstructor (params Expression[] arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return CallBaseConstructor ((IEnumerable<Expression>) arguments);
+      return CallBaseConstructor((IEnumerable<Expression>)arguments);
     }
 
     public MethodCallExpression CallBaseConstructor (IEnumerable<Expression> arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
       EnsureNotStatic();
 
       var args = arguments.ToList();
-      var constructor = GetConstructor (DeclaringType.BaseType, args);
-      if (!SubclassFilterUtility.IsVisibleFromSubclass (constructor))
-        throw new MemberAccessException ("The matching constructor is not visible from the proxy type.");
+      var constructor = GetConstructor(DeclaringType.BaseType, args);
+      if (!SubclassFilterUtility.IsVisibleFromSubclass(constructor))
+        throw new MemberAccessException("The matching constructor is not visible from the proxy type.");
 
-      return CallConstructor (constructor, args);
+      return CallConstructor(constructor, args);
     }
 
     public MethodCallExpression CallThisConstructor (params Expression[] arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
 
-      return CallThisConstructor (((IEnumerable<Expression>) arguments));
+      return CallThisConstructor(((IEnumerable<Expression>)arguments));
     }
 
     public MethodCallExpression CallThisConstructor (IEnumerable<Expression> arguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(arguments), arguments);
+      ArgumentUtility.CheckNotNull(nameof(arguments), arguments);
       EnsureNotStatic();
 
       var args = arguments.ToList();
-      return CallConstructor (GetConstructor (DeclaringType, args), args);
+      return CallConstructor(GetConstructor(DeclaringType, args), args);
     }
 
     private static ConstructorInfo GetConstructor (Type type, ICollection<Expression> arguments)
     {
-      var argumentTypes = BodyContextUtility.GetArgumentTypes (arguments);
-      var constructor = type.GetConstructor (c_allInstanceMembers, null, argumentTypes, null);
+      var argumentTypes = BodyContextUtility.GetArgumentTypes(arguments);
+      var constructor = type.GetConstructor(c_allInstanceMembers, null, argumentTypes, null);
       if (constructor == null)
       {
-        var message = String.Format (
-            "Could not find an instance constructor with signature ({0}) on type '{1}'.", string.Join (", ", (IEnumerable<Type>) argumentTypes), type.Name);
-        throw new MissingMemberException (message);
+        var message = String.Format(
+            "Could not find an instance constructor with signature ({0}) on type '{1}'.", string.Join(", ", (IEnumerable<Type>)argumentTypes), type.Name);
+        throw new MissingMemberException(message);
       }
 
       return constructor;
@@ -89,13 +89,13 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
 
     private MethodCallExpression CallConstructor (ConstructorInfo constructor, ICollection<Expression> arguments)
     {
-      return Expression.Call (This, NonVirtualCallMethodInfoAdapter.Adapt (constructor), arguments);
+      return Expression.Call(This, NonVirtualCallMethodInfoAdapter.Adapt(constructor), arguments);
     }
 
     private void EnsureNotStatic ()
     {
       if (IsStatic)
-        throw new InvalidOperationException ("Cannot call other constructor from type initializer.");
+        throw new InvalidOperationException("Cannot call other constructor from type initializer.");
     }
   }
 }

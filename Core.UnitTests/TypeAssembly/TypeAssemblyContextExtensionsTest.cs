@@ -43,29 +43,29 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly
       var id = new object();
       var name = "MyName";
       var @namespace = "MyNamespace";
-      var baseType = ReflectionObjectMother.GetSomeSubclassableType ();
+      var baseType = ReflectionObjectMother.GetSomeSubclassableType();
 
-      var result = _context.CreateClass (id, name, @namespace, baseType);
+      var result = _context.CreateClass(id, name, @namespace, baseType);
 
-      Assert.That (_context.AdditionalTypes, Is.EqualTo (new[] { new KeyValuePair<object, MutableType> (id, result) }));
-      Assert.That (result.Name, Is.EqualTo (name));
-      Assert.That (result.Namespace, Is.EqualTo (@namespace));
-      Assert.That (result.BaseType, Is.SameAs (baseType));
-      Assert.That (result.Attributes, Is.EqualTo (TypeAttributes.Public | TypeAttributes.Class));
+      Assert.That(_context.AdditionalTypes, Is.EqualTo(new[] { new KeyValuePair<object, MutableType>(id, result) }));
+      Assert.That(result.Name, Is.EqualTo(name));
+      Assert.That(result.Namespace, Is.EqualTo(@namespace));
+      Assert.That(result.BaseType, Is.SameAs(baseType));
+      Assert.That(result.Attributes, Is.EqualTo(TypeAttributes.Public | TypeAttributes.Class));
     }
 
     [Test]
     public void CreateInterface ()
     {
       var id = new object();
-      var result = _context.CreateInterface (id, "IAbc", "MyNs");
+      var result = _context.CreateInterface(id, "IAbc", "MyNs");
 
-      Assert.That (_context.AdditionalTypes, Is.EqualTo (new[] { new KeyValuePair<object, MutableType> (id, result) }));
-      Assert.That (result.IsInterface, Is.True);
-      Assert.That (result.BaseType, Is.Null);
-      Assert.That (result.Attributes, Is.EqualTo (TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract));
-      Assert.That (result.Name, Is.EqualTo ("IAbc"));
-      Assert.That (result.Namespace, Is.EqualTo ("MyNs"));
+      Assert.That(_context.AdditionalTypes, Is.EqualTo(new[] { new KeyValuePair<object, MutableType>(id, result) }));
+      Assert.That(result.IsInterface, Is.True);
+      Assert.That(result.BaseType, Is.Null);
+      Assert.That(result.Attributes, Is.EqualTo(TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract));
+      Assert.That(result.Name, Is.EqualTo("IAbc"));
+      Assert.That(result.Namespace, Is.EqualTo("MyNs"));
     }
   }
 }

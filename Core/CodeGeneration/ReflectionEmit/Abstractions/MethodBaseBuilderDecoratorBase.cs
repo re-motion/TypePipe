@@ -30,9 +30,9 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly IMethodBaseBuilder _methodBaseBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     protected MethodBaseBuilderDecoratorBase (IMethodBaseBuilder methodBaseBuilder, IEmittableOperandProvider emittableOperandProvider)
-        : base (methodBaseBuilder, emittableOperandProvider)
+        : base(methodBaseBuilder, emittableOperandProvider)
     {
       _methodBaseBuilder = methodBaseBuilder;
     }
@@ -41,18 +41,18 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     {
       // Parameter name may be null.
 
-      var parameterBuilder = _methodBaseBuilder.DefineParameter (iSequence, attributes, strParamName);
+      var parameterBuilder = _methodBaseBuilder.DefineParameter(iSequence, attributes, strParamName);
 
-      return new ParameterBuilderDecorator (parameterBuilder, EmittableOperandProvider);
+      return new ParameterBuilderDecorator(parameterBuilder, EmittableOperandProvider);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetBody (LambdaExpression body, IILGeneratorFactory ilGeneratorFactory, DebugInfoGenerator debugInfoGeneratorOrNull)
     {
-      ArgumentUtility.CheckNotNull (nameof(body), body);
-      ArgumentUtility.CheckNotNull (nameof(ilGeneratorFactory), ilGeneratorFactory);
+      ArgumentUtility.CheckNotNull(nameof(body), body);
+      ArgumentUtility.CheckNotNull(nameof(ilGeneratorFactory), ilGeneratorFactory);
 
-      _methodBaseBuilder.SetBody (body, ilGeneratorFactory, debugInfoGeneratorOrNull);
+      _methodBaseBuilder.SetBody(body, ilGeneratorFactory, debugInfoGeneratorOrNull);
     }
   }
 }

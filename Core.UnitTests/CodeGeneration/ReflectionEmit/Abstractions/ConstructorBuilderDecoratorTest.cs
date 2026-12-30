@@ -35,10 +35,10 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
     [SetUp]
     public void SetUp ()
     {
-      _innerMock = new Mock<IConstructorBuilder> (MockBehavior.Strict);
-      _operandProvider = new Mock<IEmittableOperandProvider> (MockBehavior.Strict);
+      _innerMock = new Mock<IConstructorBuilder>(MockBehavior.Strict);
+      _operandProvider = new Mock<IEmittableOperandProvider>(MockBehavior.Strict);
 
-      _decorator = new ConstructorBuilderDecorator (_innerMock.Object, _operandProvider.Object);
+      _decorator = new ConstructorBuilderDecorator(_innerMock.Object, _operandProvider.Object);
     }
 
     [Test]
@@ -47,9 +47,9 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit.Abstractions
       var emittableOperandProvider = new Mock<IEmittableOperandProvider>();
       var mutableConstructor = MutableConstructorInfoObjectMother.Create();
 
-      var helper = new DecoratorTestHelper<IConstructorBuilder> (_decorator, _innerMock);
+      var helper = new DecoratorTestHelper<IConstructorBuilder>(_decorator, _innerMock);
 
-      helper.CheckDelegation (d => d.RegisterWith (emittableOperandProvider.Object, mutableConstructor));
+      helper.CheckDelegation(d => d.RegisterWith(emittableOperandProvider.Object, mutableConstructor));
     }
   }
 }

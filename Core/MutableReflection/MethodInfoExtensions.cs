@@ -36,7 +36,7 @@ namespace Remotion.TypePipe.MutableReflection
     /// <returns><c>true</c> if the given method is an instance of <see cref="T:System.Reflection.RuntimeMethodInfo"/>; otherwise, <c>false</c>.</returns>
     public static bool IsRuntimeMethodInfo (this MethodInfo method)
     {
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
       return method.GetType().FullName == "System.Reflection.RuntimeMethodInfo";
     }
@@ -49,7 +49,7 @@ namespace Remotion.TypePipe.MutableReflection
     /// <returns><c>true</c> if the method is a generic method instantiation; otherwise, <c>false</c>.</returns>
     public static bool IsGenericMethodInstantiation (this MethodInfo method)
     {
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
       return method.IsGenericMethod && !method.IsGenericMethodDefinition;
     }
@@ -63,22 +63,22 @@ namespace Remotion.TypePipe.MutableReflection
     /// <returns>The generic method instantiation.</returns>
     public static MethodInfo MakeTypePipeGenericMethod (this MethodInfo genericMethodDefinition, params Type[] typeArguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(genericMethodDefinition), genericMethodDefinition);
-      ArgumentUtility.CheckNotNullOrItemsNull (nameof(typeArguments), typeArguments);
+      ArgumentUtility.CheckNotNull(nameof(genericMethodDefinition), genericMethodDefinition);
+      ArgumentUtility.CheckNotNullOrItemsNull(nameof(typeArguments), typeArguments);
 
       if (!genericMethodDefinition.IsGenericMethodDefinition)
       {
-        var message = string.Format (
+        var message = string.Format(
             "'{0}' is not a generic method definition. MakeTypePipeGenericMethod may only be called on a method for which "
             + "MethodInfo.IsGenericMethodDefinition is true.",
             genericMethodDefinition.Name);
-        throw new InvalidOperationException (message);
+        throw new InvalidOperationException(message);
       }
 
       var typeParameters = genericMethodDefinition.GetGenericArguments();
-      GenericArgumentUtility.ValidateGenericArguments (typeParameters, typeArguments, genericMethodDefinition.Name);
+      GenericArgumentUtility.ValidateGenericArguments(typeParameters, typeArguments, genericMethodDefinition.Name);
 
-      var instantiationInfo = new MethodInstantiationInfo (genericMethodDefinition, typeArguments);
+      var instantiationInfo = new MethodInstantiationInfo(genericMethodDefinition, typeArguments);
       return instantiationInfo.Instantiate();
     }
   }

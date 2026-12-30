@@ -27,15 +27,15 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
   {
     public static EventSignature Create (EventInfo eventInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(eventInfo), eventInfo);
-      return new EventSignature (eventInfo.EventHandlerType);
+      ArgumentUtility.CheckNotNull(nameof(eventInfo), eventInfo);
+      return new EventSignature(eventInfo.EventHandlerType);
     }
 
     private readonly Type _eventHandlerType;
 
     public EventSignature (Type eventHandlerType)
     {
-      ArgumentUtility.CheckNotNull (nameof(eventHandlerType), eventHandlerType);
+      ArgumentUtility.CheckNotNull(nameof(eventHandlerType), eventHandlerType);
       _eventHandlerType = eventHandlerType;
     }
 
@@ -51,7 +51,7 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
 
     public virtual bool Equals (EventSignature other)
     {
-      return !ReferenceEquals (other, null) 
+      return !ReferenceEquals(other, null)
           && EventHandlerType == other.EventHandlerType;
     }
 
@@ -60,13 +60,13 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
       if (obj == null || obj.GetType() != GetType())
         return false;
 
-      var other = (EventSignature) obj;
+      var other = (EventSignature)obj;
       return Equals(other);
     }
 
     bool IEquatable<IMemberSignature>.Equals (IMemberSignature other)
     {
-      return Equals (other);
+      return Equals(other);
     }
 
     public override int GetHashCode ()

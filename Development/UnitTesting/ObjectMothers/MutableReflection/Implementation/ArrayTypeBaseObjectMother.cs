@@ -23,9 +23,9 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
   {
     public static ArrayTypeBase Create (CustomType elementType = null, int rank = 1)
     {
-      elementType = elementType ?? CustomTypeObjectMother.Create (name: "UnspecifiedType");
+      elementType = elementType ?? CustomTypeObjectMother.Create(name: "UnspecifiedType");
 
-      return new TestableArrayTypeBase (elementType, rank);
+      return new TestableArrayTypeBase(elementType, rank);
     }
   }
 }

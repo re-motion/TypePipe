@@ -37,9 +37,9 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
 
     protected TypeAssemblyContextBase (IMutableTypeFactory mutableTypeFactory, string participantConfigurationID, IParticipantState participantState)
     {
-      ArgumentUtility.CheckNotNull (nameof(mutableTypeFactory), mutableTypeFactory);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(participantConfigurationID), participantConfigurationID);
-      ArgumentUtility.CheckNotNull (nameof(participantState), participantState);
+      ArgumentUtility.CheckNotNull(nameof(mutableTypeFactory), mutableTypeFactory);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(participantConfigurationID), participantConfigurationID);
+      ArgumentUtility.CheckNotNull(nameof(participantState), participantState);
 
       _mutableTypeFactory = mutableTypeFactory;
       _participantConfigurationID = participantConfigurationID;
@@ -60,28 +60,28 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
 
     public IReadOnlyDictionary<object, MutableType> AdditionalTypes
     {
-      get { return new ReadOnlyDictionary<object, MutableType> (_additionalTypes); }
+      get { return new ReadOnlyDictionary<object, MutableType>(_additionalTypes); }
     }
 
     public MutableType CreateAdditionalType (object additionalTypeID, string name, string @namespace, TypeAttributes attributes, Type baseType)
     {
-      ArgumentUtility.CheckNotNull (nameof(additionalTypeID), additionalTypeID);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(additionalTypeID), additionalTypeID);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
       // Namespace may be null.
       // Base type may be null (for interfaces).
 
-      var type = _mutableTypeFactory.CreateType (name, @namespace, attributes, baseType, null);
-      _additionalTypes.Add (additionalTypeID, type);
+      var type = _mutableTypeFactory.CreateType(name, @namespace, attributes, baseType, null);
+      _additionalTypes.Add(additionalTypeID, type);
 
       return type;
     }
 
     public MutableType CreateAddtionalProxyType (object additionalTypeID, Type baseType)
     {
-      ArgumentUtility.CheckNotNull (nameof(baseType), baseType);
+      ArgumentUtility.CheckNotNull(nameof(baseType), baseType);
 
-      var type = _mutableTypeFactory.CreateProxy (baseType, ProxyKind.AdditionalType).Type;
-      _additionalTypes.Add (additionalTypeID, type);
+      var type = _mutableTypeFactory.CreateProxy(baseType, ProxyKind.AdditionalType).Type;
+      _additionalTypes.Add(additionalTypeID, type);
 
       return type;
     }
@@ -90,7 +90,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
     {
       var handler = GenerationCompleted;
       if (handler != null)
-        handler (generatedTypesContext);
+        handler(generatedTypesContext);
     }
   }
 }

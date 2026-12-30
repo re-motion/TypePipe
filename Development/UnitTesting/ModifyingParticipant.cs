@@ -27,15 +27,15 @@ namespace Remotion.TypePipe.Development.UnitTesting
   /// <threadsafety static="true" instance="true"/>
   public class ModifyingParticipant : SimpleParticipantBase
   {
-    [AttributeUsage (AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
     public class ModifiedAssembledTypeAttribute : Attribute { }
 
     public override void Participate (object id, IProxyTypeAssemblyContext proxyTypeAssemblyContext)
     {
-      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new ModifiedAssembledTypeAttribute());
-      var attribute = new CustomAttributeDeclaration (constructor, new object[0]);
+      var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new ModifiedAssembledTypeAttribute());
+      var attribute = new CustomAttributeDeclaration(constructor, new object[0]);
 
-      proxyTypeAssemblyContext.ProxyType.AddCustomAttribute (attribute);
+      proxyTypeAssemblyContext.ProxyType.AddCustomAttribute(attribute);
     }
   }
 }

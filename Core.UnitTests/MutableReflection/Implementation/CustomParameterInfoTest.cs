@@ -35,11 +35,11 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
         Type expectedType,
         ParameterAttributes expectedAttributes)
     {
-      Assert.That (parameter.Member, Is.SameAs (expectedMember));
-      Assert.That (parameter.Position, Is.EqualTo (expectedPosition));
-      Assert.That (parameter.Name, Is.EqualTo (expectedName));
-      Assert.That (parameter.ParameterType, Is.SameAs (expectedType));
-      Assert.That (parameter.Attributes, Is.EqualTo (expectedAttributes));
+      Assert.That(parameter.Member, Is.SameAs(expectedMember));
+      Assert.That(parameter.Position, Is.EqualTo(expectedPosition));
+      Assert.That(parameter.Name, Is.EqualTo(expectedName));
+      Assert.That(parameter.ParameterType, Is.SameAs(expectedType));
+      Assert.That(parameter.Attributes, Is.EqualTo(expectedAttributes));
     }
 
     private MemberInfo _member;
@@ -57,19 +57,19 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _position = 7;
       _name = "abc";
       _type = ReflectionObjectMother.GetSomeType();
-      _attributes = (ParameterAttributes) 7;
+      _attributes = (ParameterAttributes)7;
 
-      _parameter = new TestableCustomParameterInfo (_member, _position, _name, _type, _attributes);
+      _parameter = new TestableCustomParameterInfo(_member, _position, _name, _type, _attributes);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_parameter.Member, Is.SameAs (_member));
-      Assert.That (_parameter.Position, Is.EqualTo (_position));
-      Assert.That (_parameter.Name, Is.EqualTo (_name));
-      Assert.That (_parameter.ParameterType, Is.SameAs (_type));
-      Assert.That (_parameter.Attributes, Is.EqualTo (_attributes));
+      Assert.That(_parameter.Member, Is.SameAs(_member));
+      Assert.That(_parameter.Position, Is.EqualTo(_position));
+      Assert.That(_parameter.Name, Is.EqualTo(_name));
+      Assert.That(_parameter.ParameterType, Is.SameAs(_type));
+      Assert.That(_parameter.Attributes, Is.EqualTo(_attributes));
     }
 
     [Test]
@@ -78,29 +78,29 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var member = ReflectionObjectMother.GetSomeMember();
       var type = ReflectionObjectMother.GetSomeType();
 
-      var parameter = new TestableCustomParameterInfo (member, 7, null, type, (ParameterAttributes) 7);
+      var parameter = new TestableCustomParameterInfo(member, 7, null, type, (ParameterAttributes)7);
 
-      Assert.That (parameter.Name, Is.Null);
+      Assert.That(parameter.Name, Is.Null);
     }
 
     [Test]
     public void CustomAttributeMethods ()
     {
-      _parameter.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create (typeof (ObsoleteAttribute)) };
+      _parameter.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute)) };
 
-      Assert.That (_parameter.GetCustomAttributes (false).Select (a => a.GetType()), Is.EqualTo (new[] { typeof (ObsoleteAttribute) }));
-      Assert.That (_parameter.GetCustomAttributes (typeof (NonSerializedAttribute), false), Is.Empty);
+      Assert.That(_parameter.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof(ObsoleteAttribute) }));
+      Assert.That(_parameter.GetCustomAttributes(typeof(NonSerializedAttribute), false), Is.Empty);
 
-      Assert.That (_parameter.IsDefined (typeof (ObsoleteAttribute), false), Is.True);
-      Assert.That (_parameter.IsDefined (typeof (NonSerializedAttribute), false), Is.False);
+      Assert.That(_parameter.IsDefined(typeof(ObsoleteAttribute), false), Is.True);
+      Assert.That(_parameter.IsDefined(typeof(NonSerializedAttribute), false), Is.False);
     }
 
     [Test]
     public new void ToString ()
     {
-      var parameter = CustomParameterInfoObjectMother.Create (name: "param1", type: typeof (int), attributes: ParameterAttributes.Out);
+      var parameter = CustomParameterInfoObjectMother.Create(name: "param1", type: typeof(int), attributes: ParameterAttributes.Out);
 
-      Assert.That (parameter.ToString(), Is.EqualTo ("Int32 param1"));
+      Assert.That(parameter.ToString(), Is.EqualTo("Int32 param1"));
     }
 
     [Test]
@@ -111,7 +111,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var parameterName = _parameter.Name;
       var expected = "TestableCustomParameter = \"" + parameterType + " " + parameterName + "\", Member = \"" + memberName + "\"";
 
-      Assert.That (_parameter.ToDebugString (), Is.EqualTo (expected));
+      Assert.That(_parameter.ToDebugString(), Is.EqualTo(expected));
     }
   }
 }

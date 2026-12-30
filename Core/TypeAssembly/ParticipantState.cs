@@ -16,21 +16,21 @@ namespace Remotion.TypePipe.TypeAssembly
 
     public void AddState (string id, object value)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(id), id);
-      ArgumentUtility.CheckNotNull (nameof(value), value);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(id), id);
+      ArgumentUtility.CheckNotNull(nameof(value), value);
 
-      if (_state.ContainsKey (id))
-        throw new InvalidOperationException (string.Format ("State identified by the id '{0}' already exists. State identifier must be unique.", id));
+      if (_state.ContainsKey(id))
+        throw new InvalidOperationException(string.Format("State identified by the id '{0}' already exists. State identifier must be unique.", id));
 
-      _state.Add (id, value);
+      _state.Add(id, value);
     }
 
     public object GetState (string id)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(id), id);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(id), id);
 
       object value;
-      if (_state.TryGetValue (id, out value))
+      if (_state.TryGetValue(id, out value))
         return value;
       return null;
     }

@@ -28,19 +28,19 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
     public static CustomEventInfo Create (
         CustomType declaringType = null,
         string name = "Event",
-        EventAttributes attributes = (EventAttributes) 7,
+        EventAttributes attributes = (EventAttributes)7,
         MethodInfo addMethod = null,
         MethodInfo removeMethod = null,
         MethodInfo raiseMethod = null,
         IEnumerable<ICustomAttributeData> customAttributes = null)
     {
       declaringType = declaringType ?? CustomTypeObjectMother.Create();
-      addMethod = addMethod ?? NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.AddMethod (null));
-      removeMethod = removeMethod ?? NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType o) => o.RemoveMethod (null));
+      addMethod = addMethod ?? NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.AddMethod(null));
+      removeMethod = removeMethod ?? NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType o) => o.RemoveMethod(null));
       // Raise method stays null.
       customAttributes = customAttributes ?? new ICustomAttributeData[0];
 
-      return new TestableCustomEventInfo (declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
+      return new TestableCustomEventInfo(declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
              {
                  CustomAttributeDatas = customAttributes
              };

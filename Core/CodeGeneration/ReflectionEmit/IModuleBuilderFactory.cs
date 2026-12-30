@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
   /// Implementations of this interface create instances of <see cref="IModuleBuilder"/>.
   /// </summary>
   /// <threadsafety static="true" instance="true"/>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IModuleBuilderFactory
   {
     /// <summary>

@@ -35,7 +35,7 @@ namespace System.Linq.Expressions.Compiler {
             protected RewriteAction _action;
             protected StackSpiller _spiller;
 
-            internal BindingRewriter(MemberBinding binding, StackSpiller spiller) {
+            internal BindingRewriter (MemberBinding binding, StackSpiller spiller) {
                 _binding = binding;
                 _spiller = spiller;
             }
@@ -44,10 +44,10 @@ namespace System.Linq.Expressions.Compiler {
                 get { return _action; }
             }
 
-            internal abstract MemberBinding AsBinding();
-            internal abstract Expression AsExpression(Expression target);
+            internal abstract MemberBinding AsBinding ();
+            internal abstract Expression AsExpression (Expression target);
 
-            internal static BindingRewriter Create(MemberBinding binding, StackSpiller spiller, Stack stack) {
+            internal static BindingRewriter Create (MemberBinding binding, StackSpiller spiller, Stack stack) {
                 switch (binding.BindingType) {
                     case MemberBindingType.Assignment:
                         MemberAssignment assign = (MemberAssignment)binding;
@@ -67,7 +67,7 @@ namespace System.Linq.Expressions.Compiler {
             ReadOnlyCollection<MemberBinding> _bindings;
             BindingRewriter[] _bindingRewriters;
 
-            internal MemberMemberBindingRewriter(MemberMemberBinding binding, StackSpiller spiller, Stack stack) :
+            internal MemberMemberBindingRewriter (MemberMemberBinding binding, StackSpiller spiller, Stack stack) :
                 base(binding, spiller) {
 
                 _bindings = binding.Bindings;
@@ -79,7 +79,7 @@ namespace System.Linq.Expressions.Compiler {
                 }
             }
 
-            internal override MemberBinding AsBinding() {
+            internal override MemberBinding AsBinding () {
                 switch (_action) {
                     case RewriteAction.None:
                         return _binding;
@@ -93,7 +93,7 @@ namespace System.Linq.Expressions.Compiler {
                 throw ContractUtils.Unreachable;
             }
 
-            internal override Expression AsExpression(Expression target) {
+            internal override Expression AsExpression (Expression target) {
                 if (target.Type.IsValueType && _binding.Member is System.Reflection.PropertyInfo) {
                     throw Error.CannotAutoInitializeValueTypeMemberThroughProperty(_binding.Member);
                 }
@@ -127,7 +127,7 @@ namespace System.Linq.Expressions.Compiler {
             ReadOnlyCollection<ElementInit> _inits;
             ChildRewriter[] _childRewriters;
 
-            internal ListBindingRewriter(MemberListBinding binding, StackSpiller spiller, Stack stack) :
+            internal ListBindingRewriter (MemberListBinding binding, StackSpiller spiller, Stack stack) :
                 base(binding, spiller) {
 
                 _inits = binding.Initializers;
@@ -144,7 +144,7 @@ namespace System.Linq.Expressions.Compiler {
                 }
             }
 
-            internal override MemberBinding AsBinding() {
+            internal override MemberBinding AsBinding () {
                 switch (_action) {
                     case RewriteAction.None:
                         return _binding;
@@ -163,7 +163,7 @@ namespace System.Linq.Expressions.Compiler {
                 throw ContractUtils.Unreachable;
             }
 
-            internal override Expression AsExpression(Expression target) {
+            internal override Expression AsExpression (Expression target) {
                 if (target.Type.IsValueType && _binding.Member is System.Reflection.PropertyInfo) {
                     throw Error.CannotAutoInitializeValueTypeElementThroughProperty(_binding.Member);
                 }
@@ -197,7 +197,7 @@ namespace System.Linq.Expressions.Compiler {
         private class MemberAssignmentRewriter : BindingRewriter {
             Expression _rhs;
 
-            internal MemberAssignmentRewriter(MemberAssignment binding, StackSpiller spiller, Stack stack) :
+            internal MemberAssignmentRewriter (MemberAssignment binding, StackSpiller spiller, Stack stack) :
                 base(binding, spiller) {
 
                 Result result = spiller.RewriteExpression(binding.Expression, stack);
@@ -205,7 +205,7 @@ namespace System.Linq.Expressions.Compiler {
                 _rhs = result.Node;
             }
 
-            internal override MemberBinding AsBinding() {
+            internal override MemberBinding AsBinding () {
                 switch (_action) {
                     case RewriteAction.None:
                         return _binding;
@@ -215,7 +215,7 @@ namespace System.Linq.Expressions.Compiler {
                 throw ContractUtils.Unreachable;
             }
 
-            internal override Expression AsExpression(Expression target) {
+            internal override Expression AsExpression (Expression target) {
                 RequireNotRefInstance(target);
 
                 MemberExpression member = Expression.MakeMemberAccess(target, _binding.Member);

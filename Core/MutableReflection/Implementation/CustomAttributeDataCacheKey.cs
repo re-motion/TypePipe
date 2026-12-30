@@ -36,14 +36,14 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public CustomAttributeDataCacheKey (ICustomAttributeProvider attributeTarget, bool inherit)
     {
-      ArgumentUtility.DebugCheckNotNull (nameof(attributeTarget), attributeTarget);
-      Assertion.DebugAssert (!(attributeTarget is IMutableMember));
+      ArgumentUtility.DebugCheckNotNull(nameof(attributeTarget), attributeTarget);
+      Assertion.DebugAssert(!(attributeTarget is IMutableMember));
 
       _attributeTarget = attributeTarget;
       _inherit = inherit;
 
       // Pre-compute hash code.
-      _hashCode = EqualityUtility.GetRotatedHashCode (RuntimeHelpers.GetHashCode (attributeTarget), inherit);
+      _hashCode = EqualityUtility.GetRotatedHashCode(RuntimeHelpers.GetHashCode(attributeTarget), inherit);
     }
 
     public ICustomAttributeProvider AttributeTarget
@@ -58,13 +58,13 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public bool Equals (CustomAttributeDataCacheKey other)
     {
-      return object.ReferenceEquals (_attributeTarget, other._attributeTarget)
+      return object.ReferenceEquals(_attributeTarget, other._attributeTarget)
              && _inherit == other._inherit;
     }
 
     public override bool Equals (object obj)
     {
-      throw new NotSupportedException ("Should not be used for performance reasons.");
+      throw new NotSupportedException("Should not be used for performance reasons.");
     }
 
     public override int GetHashCode ()

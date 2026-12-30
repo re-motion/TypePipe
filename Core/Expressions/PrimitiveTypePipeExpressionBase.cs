@@ -25,13 +25,13 @@ namespace Remotion.TypePipe.Expressions
   /// </summary>
   public abstract class PrimitiveTypePipeExpressionBase : Expression, IPrimitiveTypePipeExpression
   {
-    public const ExpressionType TypePipeExpressionType = (ExpressionType) 1337;
+    public const ExpressionType TypePipeExpressionType = (ExpressionType)1337;
 
     private readonly Type _type;
 
     protected PrimitiveTypePipeExpressionBase (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
       _type = type;
     }
@@ -52,13 +52,13 @@ namespace Remotion.TypePipe.Expressions
 
     protected internal override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var typePipeExpressionVisitor = visitor as IPrimitiveTypePipeExpressionVisitor;
       if (typePipeExpressionVisitor != null)
-        return Accept (typePipeExpressionVisitor);
+        return Accept(typePipeExpressionVisitor);
 
-      return visitor.VisitExtension (this);
+      return visitor.VisitExtension(this);
     }
   }
 }

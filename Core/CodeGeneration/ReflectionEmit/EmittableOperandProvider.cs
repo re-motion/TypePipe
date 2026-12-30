@@ -46,134 +46,134 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public EmittableOperandProvider (IDelegateProvider delegateProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(delegateProvider), delegateProvider);
+      ArgumentUtility.CheckNotNull(nameof(delegateProvider), delegateProvider);
 
       _delegateProvider = delegateProvider;
     }
 
     public void AddMapping (MutableType mappedType, Type emittableType)
     {
-      ArgumentUtility.CheckNotNull (nameof(mappedType), mappedType);
-      ArgumentUtility.CheckNotNull (nameof(emittableType), emittableType);
+      ArgumentUtility.CheckNotNull(nameof(mappedType), mappedType);
+      ArgumentUtility.CheckNotNull(nameof(emittableType), emittableType);
 
-      AddMapping (_mappedTypes, mappedType, emittableType);
+      AddMapping(_mappedTypes, mappedType, emittableType);
     }
 
     public void AddMapping (MutableGenericParameter mappedGenericParameter, Type emittableGenericParameter)
     {
-      ArgumentUtility.CheckNotNull (nameof(mappedGenericParameter), mappedGenericParameter);
-      ArgumentUtility.CheckNotNull (nameof(emittableGenericParameter), emittableGenericParameter);
+      ArgumentUtility.CheckNotNull(nameof(mappedGenericParameter), mappedGenericParameter);
+      ArgumentUtility.CheckNotNull(nameof(emittableGenericParameter), emittableGenericParameter);
 
-      AddMapping (_mappedTypes, mappedGenericParameter, emittableGenericParameter);
+      AddMapping(_mappedTypes, mappedGenericParameter, emittableGenericParameter);
     }
 
     public void AddMapping (MutableFieldInfo mappedField, FieldInfo emittableField)
     {
-      ArgumentUtility.CheckNotNull (nameof(mappedField), mappedField);
-      ArgumentUtility.CheckNotNull (nameof(emittableField), emittableField);
+      ArgumentUtility.CheckNotNull(nameof(mappedField), mappedField);
+      ArgumentUtility.CheckNotNull(nameof(emittableField), emittableField);
 
-      AddMapping (_mappedFields, mappedField, emittableField);
+      AddMapping(_mappedFields, mappedField, emittableField);
     }
 
     public void AddMapping (MutableConstructorInfo mappedConstructor, ConstructorInfo emittableConstructor)
     {
-      ArgumentUtility.CheckNotNull (nameof(mappedConstructor), mappedConstructor);
-      ArgumentUtility.CheckNotNull (nameof(emittableConstructor), emittableConstructor);
+      ArgumentUtility.CheckNotNull(nameof(mappedConstructor), mappedConstructor);
+      ArgumentUtility.CheckNotNull(nameof(emittableConstructor), emittableConstructor);
 
-      AddMapping (_mappedConstructors, mappedConstructor, emittableConstructor);
+      AddMapping(_mappedConstructors, mappedConstructor, emittableConstructor);
     }
 
     public void AddMapping (MutableMethodInfo mappedMethod, MethodInfo emittableMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(mappedMethod), mappedMethod);
-      ArgumentUtility.CheckNotNull (nameof(emittableMethod), emittableMethod);
+      ArgumentUtility.CheckNotNull(nameof(mappedMethod), mappedMethod);
+      ArgumentUtility.CheckNotNull(nameof(emittableMethod), emittableMethod);
 
-      AddMapping (_mappedMethods, mappedMethod, emittableMethod);
+      AddMapping(_mappedMethods, mappedMethod, emittableMethod);
     }
 
     public Type GetEmittableType (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      var emittable = GetDirectlyEmittableOperand (_mappedTypes, type);
+      var emittable = GetDirectlyEmittableOperand(_mappedTypes, type);
       if (emittable != null)
         return emittable;
 
       var typeInstantiation = type as TypeInstantiation;
       if (typeInstantiation != null)
-        return GetEmittableTypeInstantiation (typeInstantiation);
+        return GetEmittableTypeInstantiation(typeInstantiation);
 
       var delegateTypePlaceholder = type as DelegateTypePlaceholder;
       if (delegateTypePlaceholder != null)
-        return _delegateProvider.GetDelegateType (delegateTypePlaceholder.ReturnType, delegateTypePlaceholder.ParameterTypes);
+        return _delegateProvider.GetDelegateType(delegateTypePlaceholder.ReturnType, delegateTypePlaceholder.ParameterTypes);
 
-      Assertion.IsTrue (type is ByRefType || type is VectorType || type is MultiDimensionalArrayType);
+      Assertion.IsTrue(type is ByRefType || type is VectorType || type is MultiDimensionalArrayType);
 
-      var emittableElementType = GetEmittableType (type.GetElementType());
+      var emittableElementType = GetEmittableType(type.GetElementType());
       if (type is ByRefType)
         return emittableElementType.MakeByRefType();
       if (type is VectorType)
         return emittableElementType.MakeArrayType();
       else // MultiDimensionalArrayType
-        return emittableElementType.MakeArrayType (type.GetArrayRank());
+        return emittableElementType.MakeArrayType(type.GetArrayRank());
     }
 
     public FieldInfo GetEmittableField (FieldInfo field)
     {
-      ArgumentUtility.CheckNotNull (nameof(field), field);
+      ArgumentUtility.CheckNotNull(nameof(field), field);
 
-      var emittable = GetDirectlyEmittableOperand (_mappedFields, field);
+      var emittable = GetDirectlyEmittableOperand(_mappedFields, field);
       if (emittable != null)
         return emittable;
 
-      return GetEmittableMemberInstantiation ((FieldOnTypeInstantiation) field, fi => fi.FieldOnGenericType, TypeBuilder.GetField);
+      return GetEmittableMemberInstantiation((FieldOnTypeInstantiation)field, fi => fi.FieldOnGenericType, TypeBuilder.GetField);
     }
 
     public ConstructorInfo GetEmittableConstructor (ConstructorInfo constructor)
     {
-      ArgumentUtility.CheckNotNull (nameof(constructor), constructor);
+      ArgumentUtility.CheckNotNull(nameof(constructor), constructor);
 
-      var emittable = GetDirectlyEmittableOperand (_mappedConstructors, constructor);
+      var emittable = GetDirectlyEmittableOperand(_mappedConstructors, constructor);
       if (emittable != null)
         return emittable;
 
-      return GetEmittableMemberInstantiation ((ConstructorOnTypeInstantiation) constructor, ci => ci.ConstructorOnGenericType, TypeBuilder.GetConstructor);
+      return GetEmittableMemberInstantiation((ConstructorOnTypeInstantiation)constructor, ci => ci.ConstructorOnGenericType, TypeBuilder.GetConstructor);
     }
 
     public MethodInfo GetEmittableMethod (MethodInfo method)
     {
-      ArgumentUtility.CheckNotNull (nameof(method), method);
+      ArgumentUtility.CheckNotNull(nameof(method), method);
 
-      var emittable = GetDirectlyEmittableOperand (_mappedMethods, method);
+      var emittable = GetDirectlyEmittableOperand(_mappedMethods, method);
       if (emittable != null)
         return emittable;
 
       var methodInstantiation = method as MethodInstantiation;
       if (methodInstantiation != null)
-        return GetEmittableMethodInstantiation (methodInstantiation);
+        return GetEmittableMethodInstantiation(methodInstantiation);
       else
-        return GetEmittableMemberInstantiation ((MethodOnTypeInstantiation) method, mi => mi.MethodOnGenericType, TypeBuilder.GetMethod);
+        return GetEmittableMemberInstantiation((MethodOnTypeInstantiation)method, mi => mi.MethodOnGenericType, TypeBuilder.GetMethod);
     }
 
     private static void AddMapping<TMutable, T> (Dictionary<TMutable, T> mapping, TMutable key, T value)
         where TMutable : T
         where T : MemberInfo
     {
-      if (mapping.ContainsKey (key))
+      if (mapping.ContainsKey(key))
       {
-        var message = string.Format ("{0} '{1}' is already mapped.", typeof (TMutable).Name, key.Name);
-        var parameterName = "mapped" + typeof (T).Name.Replace ("Info", "");
+        var message = string.Format("{0} '{1}' is already mapped.", typeof(TMutable).Name, key.Name);
+        var parameterName = "mapped" + typeof(T).Name.Replace("Info", "");
 
-        throw new ArgumentException (message, parameterName);
+        throw new ArgumentException(message, parameterName);
       }
 
-      mapping.Add (key, value);
+      mapping.Add(key, value);
     }
 
     private T GetDirectlyEmittableOperand<T> (Dictionary<T, T> mapping, T operand)
         where T : MemberInfo
     {
-      if (IsEmittable (operand))
+      if (IsEmittable(operand))
         return operand;
 
       if (operand is IMutableInfo)
@@ -184,7 +184,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     private bool IsEmittable (MemberInfo member)
     {
-      Assertion.DebugAssert (member is Type || member is FieldInfo || member is ConstructorInfo || member is MethodInfo);
+      Assertion.DebugAssert(member is Type || member is FieldInfo || member is ConstructorInfo || member is MethodInfo);
 
       return !(member is CustomType) && !(member is CustomFieldInfo) && !(member is CustomConstructorInfo) && !(member is CustomMethodInfo);
     }
@@ -192,20 +192,20 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     private Type GetEmittableTypeInstantiation (TypeInstantiation typeInstantiation)
     {
       var genericTypeDefinition = typeInstantiation.GetGenericTypeDefinition();
-      var emittableTypeArguments = typeInstantiation.GetGenericArguments().Select (GetEmittableType).ToArray();
-      Assertion.IsNotNull (genericTypeDefinition);
+      var emittableTypeArguments = typeInstantiation.GetGenericArguments().Select(GetEmittableType).ToArray();
+      Assertion.IsNotNull(genericTypeDefinition);
 
       // Should *not* be MakeTypePipeGenericType.
-      return genericTypeDefinition.MakeGenericType (emittableTypeArguments);
+      return genericTypeDefinition.MakeGenericType(emittableTypeArguments);
     }
 
     private MethodInfo GetEmittableMethodInstantiation (MethodInstantiation methodInstantiation)
     {
-      var emittableGenericMethodDefinition = GetEmittableMethod (methodInstantiation.GetGenericMethodDefinition());
-      var emittableTypeArguments = methodInstantiation.GetGenericArguments().Select (GetEmittableType).ToArray();
+      var emittableGenericMethodDefinition = GetEmittableMethod(methodInstantiation.GetGenericMethodDefinition());
+      var emittableTypeArguments = methodInstantiation.GetGenericArguments().Select(GetEmittableType).ToArray();
 
       // Should *not* be MakeTypePipeGenericMethod.
-      return emittableGenericMethodDefinition.MakeGenericMethod (emittableTypeArguments);
+      return emittableGenericMethodDefinition.MakeGenericMethod(emittableTypeArguments);
     }
 
     private T GetEmittableMemberInstantiation<T, TInstantiation> (
@@ -213,10 +213,10 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
         where T : MemberInfo
         where TInstantiation : T
     {
-      var emittableDeclaringType = GetEmittableTypeInstantiation ((TypeInstantiation) memberInstantiation.DeclaringType);
-      var genericMember = genericMemberProvider (memberInstantiation);
+      var emittableDeclaringType = GetEmittableTypeInstantiation((TypeInstantiation)memberInstantiation.DeclaringType);
+      var genericMember = genericMemberProvider(memberInstantiation);
 
-      return emittableMemberInstantiationProvider (emittableDeclaringType, genericMember);
+      return emittableMemberInstantiationProvider(emittableDeclaringType, genericMember);
     }
   }
 }

@@ -32,8 +32,8 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
         DebugInfoGenerator debugInfoGenerator = null,
         IEmittableOperandProvider emittableOperandProvider = null)
     {
-      return new CodeGenerationContext (
-          mutableType ?? MutableTypeObjectMother.Create (),
+      return new CodeGenerationContext(
+          mutableType ?? MutableTypeObjectMother.Create(),
           typeBuilder ?? new Mock<ITypeBuilder>().Object,
           debugInfoGenerator ?? new Mock<DebugInfoGenerator>().Object,
           emittableOperandProvider ?? new Mock<IEmittableOperandProvider>().Object);

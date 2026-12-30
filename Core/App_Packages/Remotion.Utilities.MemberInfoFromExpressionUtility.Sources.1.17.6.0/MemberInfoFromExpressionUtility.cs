@@ -33,108 +33,108 @@ namespace Remotion.Utilities
   {
     public static MemberInfo GetMember<TMemberType> (Expression<Func<TMemberType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetMemberInfoFromExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetMemberInfoFromExpression(expression.Body);
     }
 
     public static MemberInfo GetMember<TSourceObject, TMemberType> (Expression<Func<TSourceObject, TMemberType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetMemberInfoFromExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetMemberInfoFromExpression(expression.Body);
     }
 
     public static FieldInfo GetField<TFieldType> (Expression<Func<TFieldType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetFieldInfoFromMemberExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetFieldInfoFromMemberExpression(expression.Body);
     }
 
     public static FieldInfo GetField<TSourceObject, TFieldType> (Expression<Func<TSourceObject, TFieldType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetFieldInfoFromMemberExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetFieldInfoFromMemberExpression(expression.Body);
     }
 
     public static ConstructorInfo GetConstructor<TType> (Expression<Func<TType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetConstructorInfoFromNewExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetConstructorInfoFromNewExpression(expression.Body);
     }
 
     public static MethodInfo GetMethod (Expression<Action> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetMethodInfoFromMethodCallExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetMethodInfoFromMethodCallExpression(expression.Body);
     }
 
     public static MethodInfo GetMethod<TReturnType> (Expression<Func<TReturnType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetMethodInfoFromMethodCallExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetMethodInfoFromMethodCallExpression(expression.Body);
     }
 
     public static MethodInfo GetMethod<TSourceObject> (Expression<Action<TSourceObject>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetMethodInfoFromMethodCallExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetMethodInfoFromMethodCallExpression(expression.Body);
     }
 
     public static MethodInfo GetMethod<TSourceObject, TReturnType> (Expression<Func<TSourceObject, TReturnType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetMethodInfoFromMethodCallExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetMethodInfoFromMethodCallExpression(expression.Body);
     }
 
     public static MethodInfo GetGenericMethodDefinition (Expression<Action> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetGenericMethodDefinition (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetGenericMethodDefinition(expression.Body);
     }
 
     public static MethodInfo GetGenericMethodDefinition<TReturnType> (Expression<Func<TReturnType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetGenericMethodDefinition (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetGenericMethodDefinition(expression.Body);
     }
 
     public static MethodInfo GetGenericMethodDefinition<TSourceObject> (Expression<Action<TSourceObject>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetGenericMethodDefinition (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetGenericMethodDefinition(expression.Body);
     }
 
     public static MethodInfo GetGenericMethodDefinition<TSourceObject, TReturnType> (Expression<Func<TSourceObject, TReturnType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetGenericMethodDefinition (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetGenericMethodDefinition(expression.Body);
     }
 
     public static PropertyInfo GetProperty<TPropertyType> (Expression<Func<TPropertyType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetPropertyInfoFromMemberExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetPropertyInfoFromMemberExpression(expression.Body);
     }
 
     public static PropertyInfo GetProperty<TSourceObject, TPropertyType> (Expression<Func<TSourceObject, TPropertyType>> expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      return GetPropertyInfoFromMemberExpression (expression.Body);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      return GetPropertyInfoFromMemberExpression(expression.Body);
     }
 
     private static MemberInfo GetMemberInfoFromExpression (Expression expression)
     {
       if (expression is MemberExpression)
-        if (((MemberExpression) expression).Member is PropertyInfo)
-          return GetPropertyInfoFromMemberExpression (expression);
+        if (((MemberExpression)expression).Member is PropertyInfo)
+          return GetPropertyInfoFromMemberExpression(expression);
         else
-          return GetFieldInfoFromMemberExpression (expression);
+          return GetFieldInfoFromMemberExpression(expression);
 
       if (expression is MethodCallExpression)
-        return GetMethodInfoFromMethodCallExpression (expression);
+        return GetMethodInfoFromMethodCallExpression(expression);
       if (expression is NewExpression)
-        return GetConstructorInfoFromNewExpression (expression);
+        return GetConstructorInfoFromNewExpression(expression);
 
-      throw new ArgumentException ("Must be a MemberExpression, MethodCallExpression or NewExpression.", nameof(expression));
+      throw new ArgumentException("Must be a MemberExpression, MethodCallExpression or NewExpression.", nameof(expression));
     }
 
     private static T GetTypedMemberInfoFromMemberExpression<T> (Expression expression, string memberType)
@@ -142,13 +142,13 @@ namespace Remotion.Utilities
     {
       var memberExpression = expression as MemberExpression;
       if (memberExpression == null)
-        throw new ArgumentException ("Must be a MemberExpression.", nameof(expression));
+        throw new ArgumentException("Must be a MemberExpression.", nameof(expression));
 
       var member = memberExpression.Member as T;
       if (member == null)
       {
-        var message = string.Format ("Must hold a {0} access expression.", memberType);
-        throw new ArgumentException (message, nameof(expression));
+        var message = string.Format("Must hold a {0} access expression.", memberType);
+        throw new ArgumentException(message, nameof(expression));
       }
 
       return member;
@@ -156,20 +156,20 @@ namespace Remotion.Utilities
 
     private static FieldInfo GetFieldInfoFromMemberExpression (Expression expression)
     {
-      return GetTypedMemberInfoFromMemberExpression<FieldInfo> (expression, "field");
+      return GetTypedMemberInfoFromMemberExpression<FieldInfo>(expression, "field");
     }
 
     private static PropertyInfo GetPropertyInfoFromMemberExpression (Expression expression)
     {
       // For redeclared properties (overridden in C#) the MemberExpression contains the root definition.
-      return GetTypedMemberInfoFromMemberExpression<PropertyInfo> (expression, "property");
+      return GetTypedMemberInfoFromMemberExpression<PropertyInfo>(expression, "property");
     }
 
     private static ConstructorInfo GetConstructorInfoFromNewExpression (Expression expression)
     {
       var newExpression = expression as NewExpression;
       if (newExpression == null)
-        throw new ArgumentException ("Must be a NewExpression.", nameof(expression));
+        throw new ArgumentException("Must be a NewExpression.", nameof(expression));
 
       return newExpression.Constructor;
     }
@@ -178,7 +178,7 @@ namespace Remotion.Utilities
     {
       var methodCallExpression = expression as MethodCallExpression;
       if (methodCallExpression == null)
-        throw new ArgumentException ("Must be a MethodCallExpression.", nameof(expression));
+        throw new ArgumentException("Must be a MethodCallExpression.", nameof(expression));
 
       // For virtual methods the MethodCallExpression containts the root definition.
       return methodCallExpression.Method;
@@ -186,11 +186,11 @@ namespace Remotion.Utilities
 
     private static MethodInfo GetGenericMethodDefinition (Expression expression)
     {
-      var methodInfo = GetMethodInfoFromMethodCallExpression (expression);
+      var methodInfo = GetMethodInfoFromMethodCallExpression(expression);
       if (!methodInfo.IsGenericMethod)
-        throw new ArgumentException ("Must hold a generic method access expression.", nameof(expression));
+        throw new ArgumentException("Must hold a generic method access expression.", nameof(expression));
 
-      return methodInfo.GetGenericMethodDefinition ();
+      return methodInfo.GetGenericMethodDefinition();
     }
   }
 }

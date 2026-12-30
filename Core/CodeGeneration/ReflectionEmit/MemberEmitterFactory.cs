@@ -32,18 +32,18 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public IMemberEmitter CreateMemberEmitter (IEmittableOperandProvider emittableOperandProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      
-      var ilGeneratorFactory = new ILGeneratorDecoratorFactory (new OffsetTrackingILGeneratorFactory(), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+
+      var ilGeneratorFactory = new ILGeneratorDecoratorFactory(new OffsetTrackingILGeneratorFactory(), emittableOperandProvider);
 
       // The trampoline provider is part of the preparation stage and as such only generates expressions that are already prepared.
       // Therefore, it can use a MemberEmitter that does not prepare its expressions.
       // Should this ever change, use Method Injection to inject the MemberEmitter into the ExpressionPreparer (to solve the circular dependency).
-      var nonPreparingMemberEmitter = new MemberEmitter (new NullExpressionPreparer(), ilGeneratorFactory);
-      var trampolineProvider = new MethodTrampolineProvider (nonPreparingMemberEmitter);
-      var expressionPreparer = new ExpressionPreparer (trampolineProvider);
+      var nonPreparingMemberEmitter = new MemberEmitter(new NullExpressionPreparer(), ilGeneratorFactory);
+      var trampolineProvider = new MethodTrampolineProvider(nonPreparingMemberEmitter);
+      var expressionPreparer = new ExpressionPreparer(trampolineProvider);
 
-      return new MemberEmitter (expressionPreparer, ilGeneratorFactory);
+      return new MemberEmitter(expressionPreparer, ilGeneratorFactory);
     }
   }
 }

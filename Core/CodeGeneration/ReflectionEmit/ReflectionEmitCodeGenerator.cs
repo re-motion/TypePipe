@@ -56,7 +56,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
     private readonly string _assemblyNamePattern;
     private ModuleContext _moduleContext;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ReflectionEmitCodeGenerator (
         IModuleBuilderFactory moduleBuilderFactory,
         bool forceStrongNaming,
@@ -64,8 +64,8 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
         [CanBeNull] string assemblyDirectory,
         [NotNull] string assemblyNamePattern)
     {
-      ArgumentUtility.CheckNotNull (nameof(moduleBuilderFactory), moduleBuilderFactory);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(assemblyNamePattern), assemblyNamePattern);
+      ArgumentUtility.CheckNotNull(nameof(moduleBuilderFactory), moduleBuilderFactory);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(assemblyNamePattern), assemblyNamePattern);
 
       _moduleBuilderFactory = moduleBuilderFactory;
       _forceStrongNaming = forceStrongNaming;
@@ -91,13 +91,13 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public string FlushCodeToDisk (IEnumerable<CustomAttributeDeclaration> assemblyAttributes)
     {
-      ArgumentUtility.CheckNotNull (nameof(assemblyAttributes), assemblyAttributes);
+      ArgumentUtility.CheckNotNull(nameof(assemblyAttributes), assemblyAttributes);
 
       var moduleBuilder = _moduleContext.ModuleBuilder;
       if (moduleBuilder == null)
         return null;
 
-      var assemblyPath = SaveToDisk (moduleBuilder.AssemblyBuilder, assemblyAttributes);
+      var assemblyPath = SaveToDisk(moduleBuilder.AssemblyBuilder, assemblyAttributes);
       ResetModuleContext();
 
       return assemblyPath;
@@ -105,26 +105,26 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public IEmittableOperandProvider CreateEmittableOperandProvider ()
     {
-      IEmittableOperandProvider emittableOperandProvider = new EmittableOperandProvider (new DelegateProvider());
+      IEmittableOperandProvider emittableOperandProvider = new EmittableOperandProvider(new DelegateProvider());
       return _forceStrongNaming
-                 ? new StrongNameCheckingEmittableOperandProviderDecorator (emittableOperandProvider, new TypeAnalyzer (new AssemblyAnalyzer()))
+                 ? new StrongNameCheckingEmittableOperandProviderDecorator(emittableOperandProvider, new TypeAnalyzer(new AssemblyAnalyzer()))
                  : emittableOperandProvider;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ITypeBuilder DefineType (string name, TypeAttributes attributes, IEmittableOperandProvider emittableOperandProvider)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
 
       if (_moduleContext.ModuleBuilder == null)
       {
         var assemblyName = GetNextAssemblyName();
-        _moduleContext.ModuleBuilder = _moduleBuilderFactory.CreateModuleBuilder (assemblyName, _assemblyDirectory, _forceStrongNaming, _keyFilePath);
+        _moduleContext.ModuleBuilder = _moduleBuilderFactory.CreateModuleBuilder(assemblyName, _assemblyDirectory, _forceStrongNaming, _keyFilePath);
       }
 
-      var typeBuilder = _moduleContext.ModuleBuilder.DefineType (name, attributes);
-      return new TypeBuilderDecorator (typeBuilder, emittableOperandProvider);
+      var typeBuilder = _moduleContext.ModuleBuilder.DefineType(name, attributes);
+      return new TypeBuilderDecorator(typeBuilder, emittableOperandProvider);
     }
 
     // Used by DebuggerWorkaroundCodeGenerator.
@@ -135,14 +135,14 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     private string GetNextAssemblyName ()
     {
-      var uniqueCounterValue = Interlocked.Increment (ref s_counter);
-      return _assemblyNamePattern.Replace (PipelineSettings.CounterPattern, uniqueCounterValue.ToString (CultureInfo.InvariantCulture));
+      var uniqueCounterValue = Interlocked.Increment(ref s_counter);
+      return _assemblyNamePattern.Replace(PipelineSettings.CounterPattern, uniqueCounterValue.ToString(CultureInfo.InvariantCulture));
     }
 
     private string SaveToDisk (IAssemblyBuilder assemblyBuilder, IEnumerable<CustomAttributeDeclaration> assemblyAttributes)
     {
       foreach (var attribute in assemblyAttributes)
-        assemblyBuilder.SetCustomAttribute (attribute);
+        assemblyBuilder.SetCustomAttribute(attribute);
 
       return assemblyBuilder.SaveToDisk();
     }

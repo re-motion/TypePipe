@@ -28,29 +28,29 @@ namespace Remotion.TypePipe.IntegrationTests.Pipeline
     public void Participant_MayReportError ()
     {
       var exception = new Exception();
-      var reflectionService = GetReflectionService (t => { throw exception; });
+      var reflectionService = GetReflectionService(t => { throw exception; });
       var type = ReflectionObjectMother.GetSomeNonSubclassableType();
 
-      TestDelegate action = () => reflectionService.GetAssembledType (type);
+      TestDelegate action = () => reflectionService.GetAssembledType(type);
 
-      Assert.That (action, Throws.Exception.SameAs (exception));
+      Assert.That(action, Throws.Exception.SameAs(exception));
     }
 
     [Test]
     public void Pipeline_ReturnsRequestedType_IfParticipantsDoNotCare ()
     {
-      var reflectionService = GetReflectionService (t => { });
+      var reflectionService = GetReflectionService(t => { });
       var type = ReflectionObjectMother.GetSomeNonSubclassableType();
 
-      var result = reflectionService.GetAssembledType (type);
+      var result = reflectionService.GetAssembledType(type);
 
-      Assert.That (result, Is.SameAs (type));
+      Assert.That(result, Is.SameAs(type));
     }
 
     private IReflectionService GetReflectionService (Action<Type> handleNonSubclassableTypeAction)
     {
-      var participant = CreateParticipant (handleNonSubclassableTypeAction: handleNonSubclassableTypeAction);
-      return CreatePipeline (participant).ReflectionService;
+      var participant = CreateParticipant(handleNonSubclassableTypeAction: handleNonSubclassableTypeAction);
+      return CreatePipeline(participant).ReflectionService;
     }
   }
 }

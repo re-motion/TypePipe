@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.Expressions
 
     public ReplacingExpressionVisitor (IDictionary<Expression, Expression> replacements)
     {
-      ArgumentUtility.CheckNotNull (nameof(replacements), replacements);
+      ArgumentUtility.CheckNotNull(nameof(replacements), replacements);
       _replacements = replacements;
     }
 
@@ -40,10 +40,10 @@ namespace Remotion.TypePipe.Expressions
         return null;
 
       Expression value;
-      if (_replacements.TryGetValue (node, out value))
+      if (_replacements.TryGetValue(node, out value))
         return value;
 
-      return base.Visit (node);
+      return base.Visit(node);
     }
   }
 }

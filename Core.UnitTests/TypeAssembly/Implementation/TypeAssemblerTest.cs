@@ -47,12 +47,12 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     [SetUp]
     public void SetUp ()
     {
-      _mutableTypeFactoryMock = new Mock<IMutableTypeFactory> (MockBehavior.Strict);
-      _participantStateMock = new Mock<IParticipantState> (MockBehavior.Strict);
+      _mutableTypeFactoryMock = new Mock<IMutableTypeFactory>(MockBehavior.Strict);
+      _participantStateMock = new Mock<IParticipantState>(MockBehavior.Strict);
 
-      _requestedType = typeof (RequestedType);
-      _typeID = AssembledTypeIDObjectMother.Create (_requestedType);
-      _assembledType = typeof (AssembledType);
+      _requestedType = typeof(RequestedType);
+      _typeID = AssembledTypeIDObjectMother.Create(_requestedType);
+      _assembledType = typeof(AssembledType);
     }
 
     [Test]
@@ -61,196 +61,196 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var participantStub = new Mock<IParticipant>();
       var participantWithCacheProviderStub = new Mock<IParticipant>();
       var identifierProviderStub = new Mock<ITypeIdentifierProvider>();
-      participantWithCacheProviderStub.SetupGet (stub => stub.PartialTypeIdentifierProvider).Returns (identifierProviderStub.Object);
+      participantWithCacheProviderStub.SetupGet(stub => stub.PartialTypeIdentifierProvider).Returns(identifierProviderStub.Object);
       var participants = new[] { participantStub.Object, participantWithCacheProviderStub.Object };
 
-      var typeAssembler = new TypeAssembler ("configId", participants.AsOneTime(), _mutableTypeFactoryMock.Object);
+      var typeAssembler = new TypeAssembler("configId", participants.AsOneTime(), _mutableTypeFactoryMock.Object);
 
-      Assert.That (typeAssembler.ParticipantConfigurationID, Is.EqualTo ("configId"));
-      Assert.That (typeAssembler.Participants, Is.EqualTo (participants));
+      Assert.That(typeAssembler.ParticipantConfigurationID, Is.EqualTo("configId"));
+      Assert.That(typeAssembler.Participants, Is.EqualTo(participants));
 
-      var assembledTypeIdentifierProvider = PrivateInvoke.GetNonPublicField (typeAssembler, "_assembledTypeIdentifierProvider");
-      Assert.That (assembledTypeIdentifierProvider, Is.TypeOf<AssembledTypeIdentifierProvider>());
-      var identifierProviders = PrivateInvoke.GetNonPublicField (assembledTypeIdentifierProvider, "_identifierProviders");
-      Assert.That (identifierProviders, Is.EqualTo (new[] { identifierProviderStub.Object }));
+      var assembledTypeIdentifierProvider = PrivateInvoke.GetNonPublicField(typeAssembler, "_assembledTypeIdentifierProvider");
+      Assert.That(assembledTypeIdentifierProvider, Is.TypeOf<AssembledTypeIdentifierProvider>());
+      var identifierProviders = PrivateInvoke.GetNonPublicField(assembledTypeIdentifierProvider, "_identifierProviders");
+      Assert.That(identifierProviders, Is.EqualTo(new[] { identifierProviderStub.Object }));
     }
 
     [Test]
     public void IsAssembledType ()
     {
-      Assert.That (typeof (AssembledTypeSubclass).BaseType, Is.SameAs (typeof (AssembledType)));
+      Assert.That(typeof(AssembledTypeSubclass).BaseType, Is.SameAs(typeof(AssembledType)));
       var typeAssembler = CreateTypeAssembler();
 
-      Assert.That (typeAssembler.IsAssembledType (typeof (AssembledType)), Is.True);
-      Assert.That (typeAssembler.IsAssembledType (typeof (AssembledTypeSubclass)), Is.False);
-      Assert.That (typeAssembler.IsAssembledType (typeof (object)), Is.False);
+      Assert.That(typeAssembler.IsAssembledType(typeof(AssembledType)), Is.True);
+      Assert.That(typeAssembler.IsAssembledType(typeof(AssembledTypeSubclass)), Is.False);
+      Assert.That(typeAssembler.IsAssembledType(typeof(object)), Is.False);
     }
 
     [Test]
     public void GetRequestedType ()
     {
-      var otherType = typeof (int);
+      var otherType = typeof(int);
 
       var typeAssembler = CreateTypeAssembler();
 
-      Assert.That (typeAssembler.GetRequestedType (_assembledType), Is.SameAs (typeof (RequestedType)));
-      Assert.That (
-          () => typeAssembler.GetRequestedType (otherType),
-          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo ("The argument type 'Int32' is not an assembled type.", "assembledType"));
+      Assert.That(typeAssembler.GetRequestedType(_assembledType), Is.SameAs(typeof(RequestedType)));
+      Assert.That(
+          () => typeAssembler.GetRequestedType(otherType),
+          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo("The argument type 'Int32' is not an assembled type.", "assembledType"));
     }
 
     [Test]
     public void ComputeTypeID ()
     {
-      var participantMock1 = new Mock<IParticipant> (MockBehavior.Strict);
-      var participantMock2 = new Mock<IParticipant> (MockBehavior.Strict);
-      var idProviderMock1 = new Mock<ITypeIdentifierProvider> (MockBehavior.Strict);
-      var idProviderMock2 = new Mock<ITypeIdentifierProvider> (MockBehavior.Strict);
-      participantMock1.SetupGet (mock => mock.PartialTypeIdentifierProvider).Returns (idProviderMock1.Object).Verifiable();
-      participantMock2.SetupGet (mock => mock.PartialTypeIdentifierProvider).Returns (idProviderMock2.Object).Verifiable();
-      idProviderMock1.Setup (mock => mock.GetID (_requestedType)).Returns (1).Verifiable();
-      idProviderMock2.Setup (mock => mock.GetID (_requestedType)).Returns ("2").Verifiable();
-      var typeAssembler = CreateTypeAssembler (participants: new[] { participantMock1.Object, participantMock2.Object });
+      var participantMock1 = new Mock<IParticipant>(MockBehavior.Strict);
+      var participantMock2 = new Mock<IParticipant>(MockBehavior.Strict);
+      var idProviderMock1 = new Mock<ITypeIdentifierProvider>(MockBehavior.Strict);
+      var idProviderMock2 = new Mock<ITypeIdentifierProvider>(MockBehavior.Strict);
+      participantMock1.SetupGet(mock => mock.PartialTypeIdentifierProvider).Returns(idProviderMock1.Object).Verifiable();
+      participantMock2.SetupGet(mock => mock.PartialTypeIdentifierProvider).Returns(idProviderMock2.Object).Verifiable();
+      idProviderMock1.Setup(mock => mock.GetID(_requestedType)).Returns(1).Verifiable();
+      idProviderMock2.Setup(mock => mock.GetID(_requestedType)).Returns("2").Verifiable();
+      var typeAssembler = CreateTypeAssembler(participants: new[] { participantMock1.Object, participantMock2.Object });
 
-      var result = typeAssembler.ComputeTypeID (_requestedType);
+      var result = typeAssembler.ComputeTypeID(_requestedType);
 
-      Assert.That (result, Is.EqualTo (new AssembledTypeID (_requestedType, new object[] { 1, "2" })));
+      Assert.That(result, Is.EqualTo(new AssembledTypeID(_requestedType, new object[] { 1, "2" })));
     }
 
     [Test]
     public void ExtractTypeID ()
     {
-      var otherType = typeof (int);
+      var otherType = typeof(int);
       var fakeTypeID = AssembledTypeIDObjectMother.Create();
       var assembledTypeIdentifierProviderStub = new Mock<IAssembledTypeIdentifierProvider>();
-      assembledTypeIdentifierProviderStub.Setup (_ => _.ExtractTypeID (_assembledType)).Returns (fakeTypeID);
+      assembledTypeIdentifierProviderStub.Setup(_ => _.ExtractTypeID(_assembledType)).Returns(fakeTypeID);
 
-      var typeAssembler = CreateTypeAssembler (assembledTypeIdentifierProvider: assembledTypeIdentifierProviderStub.Object);
+      var typeAssembler = CreateTypeAssembler(assembledTypeIdentifierProvider: assembledTypeIdentifierProviderStub.Object);
 
-      Assert.That (typeAssembler.ExtractTypeID (_assembledType), Is.EqualTo (fakeTypeID));
-      Assert.That (
-          () => typeAssembler.ExtractTypeID (otherType),
-          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo ("The argument type 'Int32' is not an assembled type.", "assembledType"));
+      Assert.That(typeAssembler.ExtractTypeID(_assembledType), Is.EqualTo(fakeTypeID));
+      Assert.That(
+          () => typeAssembler.ExtractTypeID(otherType),
+          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo("The argument type 'Int32' is not an assembled type.", "assembledType"));
     }
 
     [Test]
     public void AssembleType ()
     {
-      var participantMock1 = new Mock<IParticipant> (MockBehavior.Strict);
-      var participantMock2 = new Mock<IParticipant> (MockBehavior.Strict);
-      var mutableTypeFactoryMock = new Mock<IMutableTypeFactory> (MockBehavior.Strict);
-      var assembledTypeIdentifierProviderMock = new Mock<IAssembledTypeIdentifierProvider> (MockBehavior.Strict);
-      var codeGeneratorMock = new Mock<IMutableTypeBatchCodeGenerator> (MockBehavior.Strict);
+      var participantMock1 = new Mock<IParticipant>(MockBehavior.Strict);
+      var participantMock2 = new Mock<IParticipant>(MockBehavior.Strict);
+      var mutableTypeFactoryMock = new Mock<IMutableTypeFactory>(MockBehavior.Strict);
+      var assembledTypeIdentifierProviderMock = new Mock<IAssembledTypeIdentifierProvider>(MockBehavior.Strict);
+      var codeGeneratorMock = new Mock<IMutableTypeBatchCodeGenerator>(MockBehavior.Strict);
 
       var participantConfigurationID = "participant configuration id";
-      var typeID = AssembledTypeIDObjectMother.Create (_requestedType, new object[] { "type id part" });
+      var typeID = AssembledTypeIDObjectMother.Create(_requestedType, new object[] { "type id part" });
       var additionalTypeID = new object();
       var generationCompletedEventRaised = false;
       var fakeGeneratedType = ReflectionObjectMother.GetSomeType();
       var fakeGeneratedAdditionalType = ReflectionObjectMother.GetSomeType();
 
       var sequence = new VerifiableSequence();
-      var typeIdentifierProviderMock = new Mock<ITypeIdentifierProvider> (MockBehavior.Strict);
+      var typeIdentifierProviderMock = new Mock<ITypeIdentifierProvider>(MockBehavior.Strict);
       participantMock1
-          .InVerifiableSequence (sequence)
-          .SetupGet (mock => mock.PartialTypeIdentifierProvider)
-          .Returns (typeIdentifierProviderMock.Object);
+          .InVerifiableSequence(sequence)
+          .SetupGet(mock => mock.PartialTypeIdentifierProvider)
+          .Returns(typeIdentifierProviderMock.Object);
       participantMock2
-          .InVerifiableSequence (sequence)
-          .SetupGet (mock => mock.PartialTypeIdentifierProvider)
-          .Returns ((ITypeIdentifierProvider) null);
+          .InVerifiableSequence(sequence)
+          .SetupGet(mock => mock.PartialTypeIdentifierProvider)
+          .Returns((ITypeIdentifierProvider)null);
 
       var proxyType = MutableTypeObjectMother.Create();
-      var typeModificationTrackerMock = new Mock<ITypeModificationTracker> (MockBehavior.Strict);
+      var typeModificationTrackerMock = new Mock<ITypeModificationTracker>(MockBehavior.Strict);
       mutableTypeFactoryMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.CreateProxy (_requestedType, ProxyKind.AssembledType))
-          .Returns (typeModificationTrackerMock.Object);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.CreateProxy(_requestedType, ProxyKind.AssembledType))
+          .Returns(typeModificationTrackerMock.Object);
       typeModificationTrackerMock
-          .InVerifiableSequence (sequence)
-          .SetupGet (stub => stub.Type)
-          .Returns (proxyType);
+          .InVerifiableSequence(sequence)
+          .SetupGet(stub => stub.Type)
+          .Returns(proxyType);
 
       var idPart = new object();
       assembledTypeIdentifierProviderMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.GetPart (It.Is<AssembledTypeID> (id => id.Equals (typeID)), participantMock1.Object))
-          .Returns (idPart);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.GetPart(It.Is<AssembledTypeID>(id => id.Equals(typeID)), participantMock1.Object))
+          .Returns(idPart);
 
       IProxyTypeAssemblyContext proxyTypeAssemblyContextPassedToParticipant1 = null;
       participantMock1
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.Participate (idPart, It.IsAny<IProxyTypeAssemblyContext>()))
-          .Callback (
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.Participate(idPart, It.IsAny<IProxyTypeAssemblyContext>()))
+          .Callback(
               (object id, IProxyTypeAssemblyContext proxyTypeAssemblyContextArg) =>
               {
                 proxyTypeAssemblyContextPassedToParticipant1 = proxyTypeAssemblyContextArg;
-                Assert.That (proxyTypeAssemblyContextPassedToParticipant1.ParticipantConfigurationID, Is.EqualTo (participantConfigurationID));
-                Assert.That (proxyTypeAssemblyContextPassedToParticipant1.ParticipantState, Is.SameAs (_participantStateMock.Object));
-                Assert.That (proxyTypeAssemblyContextPassedToParticipant1.RequestedType, Is.SameAs (_requestedType));
-                Assert.That (proxyTypeAssemblyContextPassedToParticipant1.ProxyType, Is.SameAs (proxyType));
+                Assert.That(proxyTypeAssemblyContextPassedToParticipant1.ParticipantConfigurationID, Is.EqualTo(participantConfigurationID));
+                Assert.That(proxyTypeAssemblyContextPassedToParticipant1.ParticipantState, Is.SameAs(_participantStateMock.Object));
+                Assert.That(proxyTypeAssemblyContextPassedToParticipant1.RequestedType, Is.SameAs(_requestedType));
+                Assert.That(proxyTypeAssemblyContextPassedToParticipant1.ProxyType, Is.SameAs(proxyType));
 
-                proxyTypeAssemblyContextPassedToParticipant1.CreateAdditionalType (additionalTypeID, "AdditionalType", null, 0, typeof (int));
+                proxyTypeAssemblyContextPassedToParticipant1.CreateAdditionalType(additionalTypeID, "AdditionalType", null, 0, typeof(int));
 
                 proxyTypeAssemblyContextPassedToParticipant1.GenerationCompleted += ctx =>
                 {
-                  Assert.That (ctx.GetGeneratedType (proxyType), Is.SameAs (fakeGeneratedType));
+                  Assert.That(ctx.GetGeneratedType(proxyType), Is.SameAs(fakeGeneratedType));
                   generationCompletedEventRaised = true;
                 };
               });
       var additionalType = MutableTypeObjectMother.Create();
       mutableTypeFactoryMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.CreateType ("AdditionalType", null, 0, typeof (int), null)).Returns (additionalType);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.CreateType("AdditionalType", null, 0, typeof(int), null)).Returns(additionalType);
 
       assembledTypeIdentifierProviderMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.GetPart (It.Is (typeID, EqualityComparer<AssembledTypeID>.Default), participantMock2.Object))
-          .Returns ((object) null);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.GetPart(It.Is(typeID, EqualityComparer<AssembledTypeID>.Default), participantMock2.Object))
+          .Returns((object)null);
       participantMock2
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.Participate (null, It.IsAny<IProxyTypeAssemblyContext>()))
-          .Callback (
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.Participate(null, It.IsAny<IProxyTypeAssemblyContext>()))
+          .Callback(
               (object _, IProxyTypeAssemblyContext proxyTypeAssemblyContext) =>
               {
-                Assert.That (proxyTypeAssemblyContext, Is.EqualTo (proxyTypeAssemblyContextPassedToParticipant1));
+                Assert.That(proxyTypeAssemblyContext, Is.EqualTo(proxyTypeAssemblyContextPassedToParticipant1));
               });
 
       typeModificationTrackerMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.IsModified()).Returns (true);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.IsModified()).Returns(true);
 
       assembledTypeIdentifierProviderMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.AddTypeID (proxyType, It.Is (typeID, EqualityComparer<AssembledTypeID>.Default)));
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.AddTypeID(proxyType, It.Is(typeID, EqualityComparer<AssembledTypeID>.Default)));
 
       codeGeneratorMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.GenerateTypes (It.Is<IEnumerable<MutableType>> (mutableTypes => mutableTypes.SequenceEqual (new[] { additionalType, proxyType }))))
-          .Returns (
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.GenerateTypes(It.Is<IEnumerable<MutableType>>(mutableTypes => mutableTypes.SequenceEqual(new[] { additionalType, proxyType }))))
+          .Returns(
               new[]
               {
-                  new KeyValuePair<MutableType, Type> (proxyType, fakeGeneratedType),
-                  new KeyValuePair<MutableType, Type> (additionalType, fakeGeneratedAdditionalType)
+                  new KeyValuePair<MutableType, Type>(proxyType, fakeGeneratedType),
+                  new KeyValuePair<MutableType, Type>(additionalType, fakeGeneratedAdditionalType)
               })
-          .Callback (
+          .Callback(
               (IEnumerable<MutableType> _) =>
               {
-                Assert.That (generationCompletedEventRaised, Is.False);
+                Assert.That(generationCompletedEventRaised, Is.False);
 
                 var proxyAttribute = proxyType.AddedCustomAttributes.Single();
-                Assert.That (proxyAttribute.Type, Is.SameAs (typeof (AssembledTypeAttribute)));
-                Assert.That (proxyAttribute.ConstructorArguments, Is.Empty);
-                Assert.That (proxyAttribute.NamedArguments, Is.Empty);
+                Assert.That(proxyAttribute.Type, Is.SameAs(typeof(AssembledTypeAttribute)));
+                Assert.That(proxyAttribute.ConstructorArguments, Is.Empty);
+                Assert.That(proxyAttribute.NamedArguments, Is.Empty);
               });
 
-      var typeAssembler = CreateTypeAssembler (
+      var typeAssembler = CreateTypeAssembler(
           mutableTypeFactoryMock.Object,
           assembledTypeIdentifierProviderMock.Object,
           participantConfigurationID,
           new[] { participantMock1.Object, participantMock2.Object });
 
-      var result = typeAssembler.AssembleType (typeID, _participantStateMock.Object, codeGeneratorMock.Object);
+      var result = typeAssembler.AssembleType(typeID, _participantStateMock.Object, codeGeneratorMock.Object);
 
       participantMock1.Verify();
       participantMock2.Verify();
@@ -260,23 +260,23 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       codeGeneratorMock.Verify();
       sequence.Verify();
 
-      Assert.That (generationCompletedEventRaised, Is.True);
-      Assert.That (result, Is.Not.Null);
-      Assert.That (result.Type, Is.SameAs (fakeGeneratedType));
-      Assert.That (result.AdditionalTypes.Count, Is.EqualTo (1));
-      Assert.That (result.AdditionalTypes[additionalTypeID], Is.SameAs (fakeGeneratedAdditionalType));
+      Assert.That(generationCompletedEventRaised, Is.True);
+      Assert.That(result, Is.Not.Null);
+      Assert.That(result.Type, Is.SameAs(fakeGeneratedType));
+      Assert.That(result.AdditionalTypes.Count, Is.EqualTo(1));
+      Assert.That(result.AdditionalTypes[additionalTypeID], Is.SameAs(fakeGeneratedAdditionalType));
     }
 
     [Test]
     public void AssembleType_RequestAssembledType ()
     {
       var typeAssembler = CreateTypeAssembler();
-      var typeID = AssembledTypeIDObjectMother.Create (requestedType: _assembledType);
+      var typeID = AssembledTypeIDObjectMother.Create(requestedType: _assembledType);
       var codeGeneratorStub = new Mock<IMutableTypeBatchCodeGenerator>();
-      Assert.That (
-          () => typeAssembler.AssembleType (typeID, _participantStateMock.Object, codeGeneratorStub.Object),
+      Assert.That(
+          () => typeAssembler.AssembleType(typeID, _participantStateMock.Object, codeGeneratorStub.Object),
           Throws.ArgumentException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "The provided requested type 'AssembledType' is already an assembled type."));
     }
 
@@ -284,17 +284,17 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     public void AssembleType_NonSubclassableType_LetParticipantReportErrors_AndReturnsRequestedType ()
     {
       var participantMock = new Mock<IParticipant>();
-      var typeAssembler = CreateTypeAssembler (participants: new[] { participantMock.Object });
+      var typeAssembler = CreateTypeAssembler(participants: new[] { participantMock.Object });
       var nonSubclassableType = ReflectionObjectMother.GetSomeNonSubclassableType();
-      var typeID = AssembledTypeIDObjectMother.Create (nonSubclassableType);
+      var typeID = AssembledTypeIDObjectMother.Create(nonSubclassableType);
       var codeGeneratorStub = new Mock<IMutableTypeBatchCodeGenerator>();
 
-      var result = typeAssembler.AssembleType (typeID, _participantStateMock.Object, codeGeneratorStub.Object);
+      var result = typeAssembler.AssembleType(typeID, _participantStateMock.Object, codeGeneratorStub.Object);
 
-      Assert.That (result, Is.Not.Null);
-      Assert.That (result.Type, Is.SameAs (nonSubclassableType));
-      participantMock.Verify (mock => mock.HandleNonSubclassableType (nonSubclassableType), Times.Once());
-      participantMock.Verify (mock => mock.Participate (null, It.IsAny<IProxyTypeAssemblyContext>()), Times.Never());
+      Assert.That(result, Is.Not.Null);
+      Assert.That(result.Type, Is.SameAs(nonSubclassableType));
+      participantMock.Verify(mock => mock.HandleNonSubclassableType(nonSubclassableType), Times.Once());
+      participantMock.Verify(mock => mock.Participate(null, It.IsAny<IProxyTypeAssemblyContext>()), Times.Never());
     }
 
     [Test]
@@ -302,61 +302,61 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     {
       var mutableTypeFactoryStub = new Mock<IMutableTypeFactory>();
       var typeModificationContextStub = new Mock<ITypeModificationTracker>();
-      mutableTypeFactoryStub.Setup (_ => _.CreateProxy (_requestedType, ProxyKind.AssembledType)).Returns (typeModificationContextStub.Object);
-      typeModificationContextStub.SetupGet (_ => _.Type).Returns (MutableTypeObjectMother.Create());
-      var typeAssembler = CreateTypeAssembler (mutableTypeFactoryStub.Object);
+      mutableTypeFactoryStub.Setup(_ => _.CreateProxy(_requestedType, ProxyKind.AssembledType)).Returns(typeModificationContextStub.Object);
+      typeModificationContextStub.SetupGet(_ => _.Type).Returns(MutableTypeObjectMother.Create());
+      var typeAssembler = CreateTypeAssembler(mutableTypeFactoryStub.Object);
       var codeGeneratorMock = new Mock<IMutableTypeBatchCodeGenerator>();
 
-      var result = typeAssembler.AssembleType (_typeID, _participantStateMock.Object, codeGeneratorMock.Object);
+      var result = typeAssembler.AssembleType(_typeID, _participantStateMock.Object, codeGeneratorMock.Object);
 
-      Assert.That (result, Is.Not.Null);
-      Assert.That (result.Type, Is.SameAs (_requestedType));
-      codeGeneratorMock.Verify (mock => mock.GenerateTypes (It.IsAny<IEnumerable<MutableType>>()), Times.Never());
+      Assert.That(result, Is.Not.Null);
+      Assert.That(result.Type, Is.SameAs(_requestedType));
+      codeGeneratorMock.Verify(mock => mock.GenerateTypes(It.IsAny<IEnumerable<MutableType>>()), Times.Never());
     }
 
     [Test]
     public void AssembleType_ExceptionInCodeGeneraton ()
     {
       var typeModificationContextStub = new Mock<ITypeModificationTracker>();
-      typeModificationContextStub.Setup (_ => _.Type).Returns (() => MutableTypeObjectMother.Create());
-      typeModificationContextStub.Setup (_ => _.IsModified()).Returns (true);
-      _mutableTypeFactoryMock.Setup (_ => _.CreateProxy (_requestedType, ProxyKind.AssembledType)).Returns (typeModificationContextStub.Object);
-      var typeAssemblyContextCodeGeneratorMock = new Mock<IMutableTypeBatchCodeGenerator> (MockBehavior.Strict);
-      var exception1 = new InvalidOperationException ("blub");
-      var exception2 = new NotSupportedException ("blub");
+      typeModificationContextStub.Setup(_ => _.Type).Returns(() => MutableTypeObjectMother.Create());
+      typeModificationContextStub.Setup(_ => _.IsModified()).Returns(true);
+      _mutableTypeFactoryMock.Setup(_ => _.CreateProxy(_requestedType, ProxyKind.AssembledType)).Returns(typeModificationContextStub.Object);
+      var typeAssemblyContextCodeGeneratorMock = new Mock<IMutableTypeBatchCodeGenerator>(MockBehavior.Strict);
+      var exception1 = new InvalidOperationException("blub");
+      var exception2 = new NotSupportedException("blub");
       var exception3 = new Exception();
       typeAssemblyContextCodeGeneratorMock
-          .SetupSequence(mock => mock.GenerateTypes (It.IsAny<IEnumerable<MutableType>>()))
-          .Throws (exception1)
-          .Throws (exception2)
-          .Throws (exception3);
-      var typeAssembler = CreateTypeAssembler (participants: new Mock<IParticipant>().Object);
+          .SetupSequence(mock => mock.GenerateTypes(It.IsAny<IEnumerable<MutableType>>()))
+          .Throws(exception1)
+          .Throws(exception2)
+          .Throws(exception3);
+      var typeAssembler = CreateTypeAssembler(participants: new Mock<IParticipant>().Object);
 
       var expectedMessageRegex = "An error occurred during code generation for '" + _requestedType.Name + "':\r\nblub\r\n"
                                  + @"The following participants are currently configured and may have caused the error: 'IParticipantProxy.*'\.";
-      Assert.That (
-          () => typeAssembler.AssembleType (_typeID, _participantStateMock.Object, typeAssemblyContextCodeGeneratorMock.Object),
-          Throws.InvalidOperationException.With.InnerException.SameAs (exception1).And.With.Message.Matches (expectedMessageRegex));
-      Assert.That (
-          () => typeAssembler.AssembleType (_typeID, _participantStateMock.Object, typeAssemblyContextCodeGeneratorMock.Object),
-          Throws.TypeOf<NotSupportedException>().With.InnerException.SameAs (exception2).And.With.Message.Matches (expectedMessageRegex));
+      Assert.That(
+          () => typeAssembler.AssembleType(_typeID, _participantStateMock.Object, typeAssemblyContextCodeGeneratorMock.Object),
+          Throws.InvalidOperationException.With.InnerException.SameAs(exception1).And.With.Message.Matches(expectedMessageRegex));
+      Assert.That(
+          () => typeAssembler.AssembleType(_typeID, _participantStateMock.Object, typeAssemblyContextCodeGeneratorMock.Object),
+          Throws.TypeOf<NotSupportedException>().With.InnerException.SameAs(exception2).And.With.Message.Matches(expectedMessageRegex));
 
-      Assert.That (
-          () => typeAssembler.AssembleType (_typeID, _participantStateMock.Object, typeAssemblyContextCodeGeneratorMock.Object),
-          Throws.Exception.SameAs (exception3));
+      Assert.That(
+          () => typeAssembler.AssembleType(_typeID, _participantStateMock.Object, typeAssemblyContextCodeGeneratorMock.Object),
+          Throws.Exception.SameAs(exception3));
     }
 
     [Test]
     public void AssembleAdditionalType_ParticipantReturnsMutableType ()
     {
-      var participantMock1 = new Mock<IParticipant> (MockBehavior.Strict);
-      var participantMock2 = new Mock<IParticipant> (MockBehavior.Strict);
-      var participantMock3 = new Mock<IParticipant> (MockBehavior.Strict);
-      var mutableTypeFactoryMock = new Mock<IMutableTypeFactory> (MockBehavior.Strict);
-      var codeGeneratorMock = new Mock<IMutableTypeBatchCodeGenerator> (MockBehavior.Strict);
-      participantMock1.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (new Mock<ITypeIdentifierProvider>().Object);
-      participantMock2.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (new Mock<ITypeIdentifierProvider>().Object);
-      participantMock3.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (new Mock<ITypeIdentifierProvider>().Object);
+      var participantMock1 = new Mock<IParticipant>(MockBehavior.Strict);
+      var participantMock2 = new Mock<IParticipant>(MockBehavior.Strict);
+      var participantMock3 = new Mock<IParticipant>(MockBehavior.Strict);
+      var mutableTypeFactoryMock = new Mock<IMutableTypeFactory>(MockBehavior.Strict);
+      var codeGeneratorMock = new Mock<IMutableTypeBatchCodeGenerator>(MockBehavior.Strict);
+      participantMock1.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(new Mock<ITypeIdentifierProvider>().Object);
+      participantMock2.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(new Mock<ITypeIdentifierProvider>().Object);
+      participantMock3.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(new Mock<ITypeIdentifierProvider>().Object);
 
       var participantConfigurationID = "participant configuration ID";
       var additionalTypeID = new object();
@@ -370,60 +370,60 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var otherAdditionalType = MutableTypeObjectMother.Create();
       var sequence = new VerifiableSequence();
       participantMock1
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.GetOrCreateAdditionalType (additionalTypeID, It.IsAny<IAdditionalTypeAssemblyContext>()))
-          .Returns ((Type) null)
-          .Callback (
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.GetOrCreateAdditionalType(additionalTypeID, It.IsAny<IAdditionalTypeAssemblyContext>()))
+          .Returns((Type)null)
+          .Callback(
               (object _, IAdditionalTypeAssemblyContext additionalTypeAssemblyContext) =>
               {
                 additionalTypeAssemblyContextPassedToParticipant1 = additionalTypeAssemblyContext;
-                Assert.That (additionalTypeAssemblyContext.ParticipantConfigurationID, Is.EqualTo (participantConfigurationID));
-                Assert.That (additionalTypeAssemblyContext.ParticipantState, Is.SameAs (_participantStateMock.Object));
+                Assert.That(additionalTypeAssemblyContext.ParticipantConfigurationID, Is.EqualTo(participantConfigurationID));
+                Assert.That(additionalTypeAssemblyContext.ParticipantState, Is.SameAs(_participantStateMock.Object));
 
-                additionalTypeAssemblyContext.CreateAdditionalType (additionalTypeID, "AdditionalType", null, 0, typeof (int));
-                additionalTypeAssemblyContext.CreateAdditionalType (otherAdditionalTypeID, "OtherAdditionalType", null, 0, typeof (int));
+                additionalTypeAssemblyContext.CreateAdditionalType(additionalTypeID, "AdditionalType", null, 0, typeof(int));
+                additionalTypeAssemblyContext.CreateAdditionalType(otherAdditionalTypeID, "OtherAdditionalType", null, 0, typeof(int));
 
                 additionalTypeAssemblyContext.GenerationCompleted += ctx =>
                 {
-                  Assert.That (ctx.GetGeneratedType (additionalMutableType), Is.SameAs (fakeAdditionalType));
-                  Assert.That (ctx.GetGeneratedType (otherAdditionalType), Is.SameAs (otherFakeAdditionalType));
+                  Assert.That(ctx.GetGeneratedType(additionalMutableType), Is.SameAs(fakeAdditionalType));
+                  Assert.That(ctx.GetGeneratedType(otherAdditionalType), Is.SameAs(otherFakeAdditionalType));
                   generationCompletedEventRaised = true;
                 };
               });
       mutableTypeFactoryMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.CreateType ("AdditionalType", null, 0, typeof (int), null)).Returns (additionalMutableType);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.CreateType("AdditionalType", null, 0, typeof(int), null)).Returns(additionalMutableType);
       mutableTypeFactoryMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.CreateType ("OtherAdditionalType", null, 0, typeof (int), null)).Returns (otherAdditionalType);
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.CreateType("OtherAdditionalType", null, 0, typeof(int), null)).Returns(otherAdditionalType);
 
       participantMock2
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.GetOrCreateAdditionalType (additionalTypeID, It.IsAny<IAdditionalTypeAssemblyContext>()))
-          .Returns (additionalMutableType)
-          .Callback (
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.GetOrCreateAdditionalType(additionalTypeID, It.IsAny<IAdditionalTypeAssemblyContext>()))
+          .Returns(additionalMutableType)
+          .Callback(
               (object _, IAdditionalTypeAssemblyContext additionalTypeAssemblyContextArg) =>
               {
-                Assert.That (additionalTypeAssemblyContextArg, Is.SameAs (additionalTypeAssemblyContextPassedToParticipant1));
+                Assert.That(additionalTypeAssemblyContextArg, Is.SameAs(additionalTypeAssemblyContextPassedToParticipant1));
               });
       // Participant 3 is not invoked.
 
       codeGeneratorMock
-          .InVerifiableSequence (sequence)
-          .Setup (mock => mock.GenerateTypes (new[] { additionalMutableType, otherAdditionalType }))
-          .Returns (
+          .InVerifiableSequence(sequence)
+          .Setup(mock => mock.GenerateTypes(new[] { additionalMutableType, otherAdditionalType }))
+          .Returns(
               new[]
               {
-                  new KeyValuePair<MutableType, Type> (additionalMutableType, fakeAdditionalType),
-                  new KeyValuePair<MutableType, Type> (otherAdditionalType, otherFakeAdditionalType)
+                  new KeyValuePair<MutableType, Type>(additionalMutableType, fakeAdditionalType),
+                  new KeyValuePair<MutableType, Type>(otherAdditionalType, otherFakeAdditionalType)
               })
-          .Callback ((IEnumerable<MutableType> mutableTypes) => Assert.That (generationCompletedEventRaised, Is.False));
-      var typeAssembler = CreateTypeAssembler (
+          .Callback((IEnumerable<MutableType> mutableTypes) => Assert.That(generationCompletedEventRaised, Is.False));
+      var typeAssembler = CreateTypeAssembler(
           mutableTypeFactoryMock.Object,
           configurationId: participantConfigurationID,
           participants: new[] { participantMock1.Object, participantMock2.Object, participantMock3.Object });
 
-      var result = typeAssembler.AssembleAdditionalType (additionalTypeID, _participantStateMock.Object, codeGeneratorMock.Object);
+      var result = typeAssembler.AssembleAdditionalType(additionalTypeID, _participantStateMock.Object, codeGeneratorMock.Object);
 
       participantMock1.Verify();
       participantMock2.Verify();
@@ -431,12 +431,12 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       mutableTypeFactoryMock.Verify();
       codeGeneratorMock.Verify();
       sequence.Verify();
-      Assert.That (generationCompletedEventRaised, Is.True);
-      Assert.That (result, Is.Not.Null);
-      Assert.That (result.Type, Is.SameAs (fakeAdditionalType));
-      Assert.That (result.AdditionalTypes.Count, Is.EqualTo (2));
-      Assert.That (result.AdditionalTypes[additionalTypeID], Is.SameAs (fakeAdditionalType));
-      Assert.That (result.AdditionalTypes[otherAdditionalTypeID], Is.SameAs (otherFakeAdditionalType));
+      Assert.That(generationCompletedEventRaised, Is.True);
+      Assert.That(result, Is.Not.Null);
+      Assert.That(result.Type, Is.SameAs(fakeAdditionalType));
+      Assert.That(result.AdditionalTypes.Count, Is.EqualTo(2));
+      Assert.That(result.AdditionalTypes[additionalTypeID], Is.SameAs(fakeAdditionalType));
+      Assert.That(result.AdditionalTypes[otherAdditionalTypeID], Is.SameAs(otherFakeAdditionalType));
     }
 
     [Test]
@@ -445,14 +445,14 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var fakeType = ReflectionObjectMother.GetSomeType();
       var participantStub = new Mock<IParticipant>();
       var codeGeneratorStub = new Mock<IMutableTypeBatchCodeGenerator>();
-      participantStub.Setup (_ => _.GetOrCreateAdditionalType (It.IsAny<object>(), It.IsAny<IAdditionalTypeAssemblyContext>())).Returns (fakeType);
-      codeGeneratorStub.Setup (_ => _.GenerateTypes (new MutableType[0])).Returns (new KeyValuePair<MutableType, Type>[0]);
-      var typeAssembler = CreateTypeAssembler (participants: new[] { participantStub.Object });
+      participantStub.Setup(_ => _.GetOrCreateAdditionalType(It.IsAny<object>(), It.IsAny<IAdditionalTypeAssemblyContext>())).Returns(fakeType);
+      codeGeneratorStub.Setup(_ => _.GenerateTypes(new MutableType[0])).Returns(new KeyValuePair<MutableType, Type>[0]);
+      var typeAssembler = CreateTypeAssembler(participants: new[] { participantStub.Object });
 
-      var result = typeAssembler.AssembleAdditionalType (new object(), _participantStateMock.Object, codeGeneratorStub.Object);
+      var result = typeAssembler.AssembleAdditionalType(new object(), _participantStateMock.Object, codeGeneratorStub.Object);
 
-      Assert.That (result, Is.Not.Null);
-      Assert.That (result.Type, Is.SameAs (fakeType));
+      Assert.That(result, Is.Not.Null);
+      Assert.That(result.Type, Is.SameAs(fakeType));
     }
 
     [Test]
@@ -460,10 +460,10 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     {
       var codeGeneratorStub = new Mock<IMutableTypeBatchCodeGenerator>();
       var typeAssembler = CreateTypeAssembler();
-      Assert.That (
-          () => typeAssembler.AssembleAdditionalType (new object(), _participantStateMock.Object, codeGeneratorStub.Object),
+      Assert.That(
+          () => typeAssembler.AssembleAdditionalType(new object(), _participantStateMock.Object, codeGeneratorStub.Object),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "No participant provided an additional type for the given identifier."));
     }
 
@@ -473,18 +473,18 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
       var additionalType = ReflectionObjectMother.GetSomeOtherType();
       var expectedAdditionalTypeID = new object();
 
-      var participantMock1 = new Mock<IParticipant> (MockBehavior.Strict);
-      participantMock1.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (new Mock<ITypeIdentifierProvider>().Object);
-      participantMock1.Setup (_ => _.GetAdditionalTypeID (additionalType)).Returns (null).Verifiable();
+      var participantMock1 = new Mock<IParticipant>(MockBehavior.Strict);
+      participantMock1.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(new Mock<ITypeIdentifierProvider>().Object);
+      participantMock1.Setup(_ => _.GetAdditionalTypeID(additionalType)).Returns(null).Verifiable();
 
-      var participantMock2 = new Mock<IParticipant> (MockBehavior.Strict);
-      participantMock2.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (new Mock<ITypeIdentifierProvider>().Object);
-      participantMock2.Setup (_ => _.GetAdditionalTypeID (additionalType)).Returns (expectedAdditionalTypeID).Verifiable();
+      var participantMock2 = new Mock<IParticipant>(MockBehavior.Strict);
+      participantMock2.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(new Mock<ITypeIdentifierProvider>().Object);
+      participantMock2.Setup(_ => _.GetAdditionalTypeID(additionalType)).Returns(expectedAdditionalTypeID).Verifiable();
 
-      var typeAssembler = CreateTypeAssembler (participants: new[] { participantMock1.Object, participantMock2.Object });
-      var additionalTypeID = typeAssembler.GetAdditionalTypeID (additionalType);
+      var typeAssembler = CreateTypeAssembler(participants: new[] { participantMock1.Object, participantMock2.Object });
+      var additionalTypeID = typeAssembler.GetAdditionalTypeID(additionalType);
 
-      Assert.That (additionalTypeID, Is.SameAs (expectedAdditionalTypeID));
+      Assert.That(additionalTypeID, Is.SameAs(expectedAdditionalTypeID));
       participantMock1.Verify();
       participantMock2.Verify();
     }
@@ -494,14 +494,14 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     {
       var additionalType = ReflectionObjectMother.GetSomeOtherType();
 
-      var participantMock = new Mock<IParticipant> (MockBehavior.Strict);
-      participantMock.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (new Mock<ITypeIdentifierProvider>().Object);
-      participantMock.Setup (_ => _.GetAdditionalTypeID (additionalType)).Returns (null).Verifiable();
+      var participantMock = new Mock<IParticipant>(MockBehavior.Strict);
+      participantMock.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(new Mock<ITypeIdentifierProvider>().Object);
+      participantMock.Setup(_ => _.GetAdditionalTypeID(additionalType)).Returns(null).Verifiable();
 
-      var typeAssembler = CreateTypeAssembler (participants: new[] { participantMock.Object });
-      var additionalTypeID = typeAssembler.GetAdditionalTypeID (additionalType);
+      var typeAssembler = CreateTypeAssembler(participants: new[] { participantMock.Object });
+      var additionalTypeID = typeAssembler.GetAdditionalTypeID(additionalType);
 
-      Assert.That (additionalTypeID, Is.Null);
+      Assert.That(additionalTypeID, Is.Null);
     }
 
     [Test]
@@ -509,24 +509,24 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     {
       var additionalType = ReflectionObjectMother.GetSomeOtherType();
 
-      var participantMock1 = new Mock<IParticipant> (MockBehavior.Strict);
-      participantMock1.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (new Mock<ITypeIdentifierProvider>().Object);
-      participantMock1.Setup (_ => _.GetAdditionalTypeID (additionalType)).Returns (null).Verifiable();
+      var participantMock1 = new Mock<IParticipant>(MockBehavior.Strict);
+      participantMock1.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(new Mock<ITypeIdentifierProvider>().Object);
+      participantMock1.Setup(_ => _.GetAdditionalTypeID(additionalType)).Returns(null).Verifiable();
 
-      var participantMock2 = new Mock<IParticipant> (MockBehavior.Strict);
-      participantMock2.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (new Mock<ITypeIdentifierProvider>().Object);
-      participantMock2.Setup (_ => _.GetAdditionalTypeID (additionalType)).Returns (new object()).Verifiable();
+      var participantMock2 = new Mock<IParticipant>(MockBehavior.Strict);
+      participantMock2.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(new Mock<ITypeIdentifierProvider>().Object);
+      participantMock2.Setup(_ => _.GetAdditionalTypeID(additionalType)).Returns(new object()).Verifiable();
 
-      var participantMock3 = new Mock<IParticipant> (MockBehavior.Strict);
-      participantMock3.SetupGet (_ => _.PartialTypeIdentifierProvider).Returns (new Mock<ITypeIdentifierProvider>().Object);
-      participantMock3.Setup (_ => _.GetAdditionalTypeID (additionalType)).Returns (new object()).Verifiable();
+      var participantMock3 = new Mock<IParticipant>(MockBehavior.Strict);
+      participantMock3.SetupGet(_ => _.PartialTypeIdentifierProvider).Returns(new Mock<ITypeIdentifierProvider>().Object);
+      participantMock3.Setup(_ => _.GetAdditionalTypeID(additionalType)).Returns(new object()).Verifiable();
 
-      var typeAssembler = CreateTypeAssembler (participants: new[] { participantMock1.Object, participantMock2.Object, participantMock3.Object });
+      var typeAssembler = CreateTypeAssembler(participants: new[] { participantMock1.Object, participantMock2.Object, participantMock3.Object });
 
-      Assert.That (
-          () => typeAssembler.GetAdditionalTypeID (additionalType),
+      Assert.That(
+          () => typeAssembler.GetAdditionalTypeID(additionalType),
           Throws.InvalidOperationException
-              .And.Message.EqualTo (string.Format ("More than one participant returned an ID for the additional type '{0}'", additionalType.Name)));
+              .And.Message.EqualTo(string.Format("More than one participant returned an ID for the additional type '{0}'", additionalType.Name)));
     }
 
     private TypeAssembler CreateTypeAssembler (
@@ -537,9 +537,9 @@ namespace Remotion.TypePipe.UnitTests.TypeAssembly.Implementation
     {
       mutableTypeFactory = mutableTypeFactory ?? _mutableTypeFactoryMock.Object;
 
-      var typeAssembler = new TypeAssembler (configurationId, participants.AsOneTime(), mutableTypeFactory);
+      var typeAssembler = new TypeAssembler(configurationId, participants.AsOneTime(), mutableTypeFactory);
       if (assembledTypeIdentifierProvider != null)
-        PrivateInvoke.SetNonPublicField (typeAssembler, "_assembledTypeIdentifierProvider", assembledTypeIdentifierProvider);
+        PrivateInvoke.SetNonPublicField(typeAssembler, "_assembledTypeIdentifierProvider", assembledTypeIdentifierProvider);
 
       return typeAssembler;
     }

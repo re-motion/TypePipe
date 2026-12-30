@@ -26,7 +26,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
   {
     public TestableConstructorBodyContextBase (
         MutableType declaringType, bool isStatic, IEnumerable<ParameterExpression> parameterExpressions)
-        : base (declaringType, isStatic, parameterExpressions)
+        : base(declaringType, isStatic, parameterExpressions)
     {
     }
   }

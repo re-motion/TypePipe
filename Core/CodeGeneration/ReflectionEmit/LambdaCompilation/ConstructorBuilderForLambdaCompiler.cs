@@ -35,8 +35,8 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
 
     public ConstructorBuilderForLambdaCompiler (ConstructorBuilder constructorBuilder, IILGeneratorFactory ilGeneratorFactory)
     {
-      ArgumentUtility.CheckNotNull (nameof(constructorBuilder), constructorBuilder);
-      ArgumentUtility.CheckNotNull (nameof(ilGeneratorFactory), ilGeneratorFactory);
+      ArgumentUtility.CheckNotNull(nameof(constructorBuilder), constructorBuilder);
+      ArgumentUtility.CheckNotNull(nameof(ilGeneratorFactory), ilGeneratorFactory);
 
       _constructorBuilder = constructorBuilder;
       _ilGeneratorFactory = ilGeneratorFactory;
@@ -50,7 +50,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
     public void SetReturnType (Type returnType)
     {
       // Constructors must always have void return type.
-      Assertion.IsTrue (returnType == typeof (void));
+      Assertion.IsTrue(returnType == typeof(void));
     }
 
     public void SetParameters (Type[] parameterType)
@@ -65,7 +65,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
 
     public IILGenerator GetILGenerator ()
     {
-      return _ilGeneratorFactory.CreateAdaptedILGenerator (_constructorBuilder.GetILGenerator());
+      return _ilGeneratorFactory.CreateAdaptedILGenerator(_constructorBuilder.GetILGenerator());
     }
 
     public MethodBase AsMethodBase ()

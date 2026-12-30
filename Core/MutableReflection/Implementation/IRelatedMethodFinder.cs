@@ -73,7 +73,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     /// <param name="baseDefinition">The base definition which might be shadowed.</param>
     /// <param name="shadowingCandidates">The methods to be considered for determining the shadowing status.</param>
     /// <returns><see langword="true"/> if <paramref name="baseDefinition"/> is shadowed, <see langword="false"/> otherwise.</returns>
-    bool IsShadowed(MethodInfo baseDefinition, IEnumerable<MethodInfo> shadowingCandidates);
+    bool IsShadowed (MethodInfo baseDefinition, IEnumerable<MethodInfo> shadowingCandidates);
 
     /// <summary>
     /// Gets the single <see cref="MutableMethodInfo"/> in <paramref name="overrideCandidates"/> overriding <paramref name="baseDefinition"/> either

@@ -53,7 +53,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
 
     public MethodFactory (IRelatedMethodFinder relatedMethodFinder)
     {
-      ArgumentUtility.CheckNotNull (nameof(relatedMethodFinder), relatedMethodFinder);
+      ArgumentUtility.CheckNotNull(nameof(relatedMethodFinder), relatedMethodFinder);
 
       _relatedMethodFinder = relatedMethodFinder;
     }
@@ -67,46 +67,46 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
         Func<GenericParameterContext, IEnumerable<ParameterDeclaration>> parameterProvider,
         Func<MethodBodyCreationContext, Expression> bodyProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(declaringType), declaringType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(name), name);
-      ArgumentUtility.CheckNotNull (nameof(genericParameters), genericParameters);
-      ArgumentUtility.CheckNotNull (nameof(returnTypeProvider), returnTypeProvider);
-      ArgumentUtility.CheckNotNull (nameof(parameterProvider), parameterProvider);
+      ArgumentUtility.CheckNotNull(nameof(declaringType), declaringType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(genericParameters), genericParameters);
+      ArgumentUtility.CheckNotNull(nameof(returnTypeProvider), returnTypeProvider);
+      ArgumentUtility.CheckNotNull(nameof(parameterProvider), parameterProvider);
       // Body provider may be null (for abstract methods).
 
       // TODO 5478: virtual and static is an invalid combination
 
-      var isAbstract = attributes.IsSet (MethodAttributes.Abstract);
+      var isAbstract = attributes.IsSet(MethodAttributes.Abstract);
       if (!isAbstract && bodyProvider == null)
-        throw new ArgumentNullException (nameof(bodyProvider), "Non-abstract methods must have a body.");
+        throw new ArgumentNullException(nameof(bodyProvider), "Non-abstract methods must have a body.");
       if (isAbstract && bodyProvider != null)
-        throw new ArgumentException ("Abstract methods cannot have a body.", nameof(bodyProvider));
+        throw new ArgumentException("Abstract methods cannot have a body.", nameof(bodyProvider));
 
-      MemberAttributesUtility.ValidateAttributes ("methods", MemberAttributesUtility.InvalidMethodAttributes, attributes, "attributes");
+      MemberAttributesUtility.ValidateAttributes("methods", MemberAttributesUtility.InvalidMethodAttributes, attributes, "attributes");
 
-      var isVirtual = attributes.IsSet (MethodAttributes.Virtual);
-      var isNewSlot = attributes.IsSet (MethodAttributes.NewSlot);
+      var isVirtual = attributes.IsSet(MethodAttributes.Virtual);
+      var isNewSlot = attributes.IsSet(MethodAttributes.NewSlot);
       if (isAbstract && !isVirtual)
-        throw new ArgumentException ("Abstract methods must also be virtual.", nameof(attributes));
+        throw new ArgumentException("Abstract methods must also be virtual.", nameof(attributes));
       if (!isVirtual && isNewSlot)
-        throw new ArgumentException ("NewSlot methods must also be virtual.", nameof(attributes));
+        throw new ArgumentException("NewSlot methods must also be virtual.", nameof(attributes));
 
-      var methodItems = GetMethodSignatureItems (declaringType, genericParameters, returnTypeProvider, parameterProvider);
+      var methodItems = GetMethodSignatureItems(declaringType, genericParameters, returnTypeProvider, parameterProvider);
 
-      var signature = new MethodSignature (
+      var signature = new MethodSignature(
           methodItems.ReturnType,
-          methodItems.ParameterDeclarations.Select (pd => pd.Type),
+          methodItems.ParameterDeclarations.Select(pd => pd.Type),
           methodItems.GenericParameters.Count,
           s_methodSignatureStringBuilderHelper);
-      if (declaringType.AddedMethods.Any (m => m.Name == name && MethodSignature.Create (m).Equals (signature)))
-        throw new InvalidOperationException ("Method with equal name and signature already exists.");
+      if (declaringType.AddedMethods.Any(m => m.Name == name && MethodSignature.Create(m).Equals(signature)))
+        throw new InvalidOperationException("Method with equal name and signature already exists.");
 
-      var baseMethod = GetBaseMethod (declaringType, name, signature, isVirtual, isNewSlot);
+      var baseMethod = GetBaseMethod(declaringType, name, signature, isVirtual, isNewSlot);
       // TODO 5478: if it is an implicit overriddenMethod override, it needs at least the same ore more public visibility
 
-      var body = GetMethodBody (declaringType, attributes, bodyProvider, methodItems, baseMethod);
+      var body = GetMethodBody(declaringType, attributes, bodyProvider, methodItems, baseMethod);
 
-      return new MutableMethodInfo (
+      return new MutableMethodInfo(
           declaringType, name, attributes, methodItems.GenericParameters, methodItems.ReturnType, methodItems.ParameterDeclarations, baseMethod, body);
     }
 
@@ -118,16 +118,16 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
     {
       var genericParameterDeclarations = genericParameters.ToList();
       var genericParams = genericParameterDeclarations
-          .Select ((p, i) => new MutableGenericParameter (i, p.Name, declaringType.Namespace, p.Attributes)).ToList();
+          .Select((p, i) => new MutableGenericParameter(i, p.Name, declaringType.Namespace, p.Attributes)).ToList();
 
-      var genericParameterContext = new GenericParameterContext (genericParams.Cast<Type>());
-      foreach (var paraAndDecl in genericParams.Zip (genericParameterDeclarations, (p, d) => new { Parameter = p, Declaration = d }))
-        paraAndDecl.Parameter.SetGenericParameterConstraints (paraAndDecl.Declaration.ConstraintProvider (genericParameterContext));
+      var genericParameterContext = new GenericParameterContext(genericParams.Cast<Type>());
+      foreach (var paraAndDecl in genericParams.Zip(genericParameterDeclarations, (p, d) => new { Parameter = p, Declaration = d }))
+        paraAndDecl.Parameter.SetGenericParameterConstraints(paraAndDecl.Declaration.ConstraintProvider(genericParameterContext));
 
-      var returnType = ProviderUtility.GetNonNullValue (returnTypeProvider, genericParameterContext, "returnTypeProvider");
-      var parameters = ProviderUtility.GetNonNullValue (parameterProvider, genericParameterContext, "parameterProvider").ToList();
+      var returnType = ProviderUtility.GetNonNullValue(returnTypeProvider, genericParameterContext, "returnTypeProvider");
+      var parameters = ProviderUtility.GetNonNullValue(parameterProvider, genericParameterContext, "parameterProvider").ToList();
 
-      return new MethodSignatureItems (genericParams, returnType, parameters);
+      return new MethodSignatureItems(genericParams, returnType, parameters);
     }
 
     private MethodInfo GetBaseMethod (MutableType declaringType, string name, MethodSignature signature, bool isVirtual, bool isNewSlot)
@@ -135,21 +135,21 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
       if (declaringType.IsInterface || !isVirtual || isNewSlot)
         return null;
 
-      var baseMethod = _relatedMethodFinder.GetMostDerivedVirtualMethod (name, signature, declaringType.BaseType);
+      var baseMethod = _relatedMethodFinder.GetMostDerivedVirtualMethod(name, signature, declaringType.BaseType);
 
       if (baseMethod != null && baseMethod.IsFinal)
       {
-        Assertion.IsNotNull (baseMethod.DeclaringType);
-        var message = string.Format ("Cannot override final method '{0}.{1}'.", baseMethod.DeclaringType.Name, baseMethod.Name);
-        throw new NotSupportedException (message);
+        Assertion.IsNotNull(baseMethod.DeclaringType);
+        var message = string.Format("Cannot override final method '{0}.{1}'.", baseMethod.DeclaringType.Name, baseMethod.Name);
+        throw new NotSupportedException(message);
       }
 
-      if (baseMethod != null && !SubclassFilterUtility.IsVisibleFromSubclass (baseMethod))
+      if (baseMethod != null && !SubclassFilterUtility.IsVisibleFromSubclass(baseMethod))
       {
-        Assertion.IsNotNull (baseMethod.DeclaringType);
-        var message = string.Format (
+        Assertion.IsNotNull(baseMethod.DeclaringType);
+        var message = string.Format(
             "Cannot override method '{0}.{1}' as it is not visible from the proxy.", baseMethod.DeclaringType.Name, baseMethod.Name);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
       return baseMethod;
@@ -162,11 +162,11 @@ namespace Remotion.TypePipe.MutableReflection.Implementation.MemberFactory
         MethodSignatureItems signatureItems,
         MethodInfo baseMethod)
     {
-      var parameterExpressions = signatureItems.ParameterDeclarations.Select (pd => pd.Expression);
-      var isStatic = attributes.IsSet (MethodAttributes.Static);
-      var context = new MethodBodyCreationContext (
+      var parameterExpressions = signatureItems.ParameterDeclarations.Select(pd => pd.Expression);
+      var isStatic = attributes.IsSet(MethodAttributes.Static);
+      var context = new MethodBodyCreationContext(
           declaringType, isStatic, parameterExpressions, signatureItems.GenericParameters.Cast<Type>(), signatureItems.ReturnType, baseMethod);
-      var body = bodyProvider == null ? null : BodyProviderUtility.GetTypedBody (signatureItems.ReturnType, bodyProvider, context);
+      var body = bodyProvider == null ? null : BodyProviderUtility.GetTypedBody(signatureItems.ReturnType, bodyProvider, context);
 
       return body;
     }

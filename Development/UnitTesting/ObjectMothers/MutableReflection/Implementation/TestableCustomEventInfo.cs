@@ -31,7 +31,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         MethodInfo addMethod,
         MethodInfo removeMethod,
         MethodInfo raiseMethod)
-        : base (declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
+        : base(declaringType, name, attributes, addMethod, removeMethod, raiseMethod)
     {
     }
 

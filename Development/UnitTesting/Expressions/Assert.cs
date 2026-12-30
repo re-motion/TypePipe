@@ -28,23 +28,23 @@ namespace Remotion.TypePipe.Development.UnitTesting.Expressions
         return;
 
       if (expected == null)
-        throw new InvalidOperationException (message);
+        throw new InvalidOperationException(message);
 
-      if (expected.Equals (actual))
+      if (expected.Equals(actual))
         return;
 
       var expectedEnumerable = expected as IEnumerable;
       var actualEnumerable = actual as IEnumerable;
-      if (expectedEnumerable != null && actualEnumerable != null && expectedEnumerable.Cast<object>().SequenceEqual (actualEnumerable.Cast<object>()))
+      if (expectedEnumerable != null && actualEnumerable != null && expectedEnumerable.Cast<object>().SequenceEqual(actualEnumerable.Cast<object>()))
         return;
 
-      throw new InvalidOperationException (message);
+      throw new InvalidOperationException(message);
     }
 
     public static void IsInstanceOf<T> (object actual, string message)
     {
       if (!(actual is T))
-        throw new InvalidOperationException (message);
+        throw new InvalidOperationException(message);
     }
   }
 }

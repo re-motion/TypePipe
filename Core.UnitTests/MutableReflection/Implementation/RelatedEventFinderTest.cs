@@ -30,60 +30,60 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [SetUp]
     public void SetUp ()
     {
-      _finder = new RelatedEventFinder ();
+      _finder = new RelatedEventFinder();
     }
 
     [Test]
     public void GetBaseEvent_NoBaseMethod ()
     {
-      var @event = typeof (BaseBaseType).GetEvent ("OverridingEvent");
+      var @event = typeof(BaseBaseType).GetEvent("OverridingEvent");
 
-      var result = _finder.GetBaseEvent (@event);
+      var result = _finder.GetBaseEvent(@event);
 
-      Assert.That (result, Is.Null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetBaseEvent_Overridden ()
     {
-      var @event = typeof (DomainType).GetEvent ("OverridingEvent");
+      var @event = typeof(DomainType).GetEvent("OverridingEvent");
 
       var result = _finder.GetBaseEvent(@event);
 
-      var expected = typeof (BaseType).GetEvent ("OverridingEvent");
-      Assert.That (result, Is.EqualTo (expected));
+      var expected = typeof(BaseType).GetEvent("OverridingEvent");
+      Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GetBaseEvent_Shadowed ()
     {
-      var @event = typeof (DomainType).GetEvent ("ShadowingEvent");
+      var @event = typeof(DomainType).GetEvent("ShadowingEvent");
 
-      var result = _finder.GetBaseEvent (@event);
+      var result = _finder.GetBaseEvent(@event);
 
-      Assert.That (result, Is.Null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetBaseEvent_SkippingMiddleClass ()
     {
-      var @event = typeof (DomainType).GetEvent ("OverridingEventSkippingMiddleClass");
+      var @event = typeof(DomainType).GetEvent("OverridingEventSkippingMiddleClass");
 
-      var result = _finder.GetBaseEvent (@event);
+      var result = _finder.GetBaseEvent(@event);
 
-      var expected = typeof (BaseBaseType).GetEvent ("OverridingEventSkippingMiddleClass");
-      Assert.That (result, Is.EqualTo (expected));
+      var expected = typeof(BaseBaseType).GetEvent("OverridingEventSkippingMiddleClass");
+      Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GetBaseEvent_NonPublic ()
     {
-      var @event = typeof (DomainType).GetEvent ("NonPublicOverridingEvent", BindingFlags.Instance | BindingFlags.NonPublic);
+      var @event = typeof(DomainType).GetEvent("NonPublicOverridingEvent", BindingFlags.Instance | BindingFlags.NonPublic);
 
-      var result = _finder.GetBaseEvent (@event);
+      var result = _finder.GetBaseEvent(@event);
 
-      var expected = typeof (BaseType).GetEvent ("NonPublicOverridingEvent", BindingFlags.Instance | BindingFlags.NonPublic);
-      Assert.That (result, Is.EqualTo (expected));
+      var expected = typeof(BaseType).GetEvent("NonPublicOverridingEvent", BindingFlags.Instance | BindingFlags.NonPublic);
+      Assert.That(result, Is.EqualTo(expected));
     }
 
     public class BaseBaseType
@@ -96,7 +96,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       public override event EventHandler OverridingEvent { add { Dev.Null = value; } remove { Dev.Null = value; } }
       public virtual event EventHandler ShadowingEvent { add { Dev.Null = value; } remove { Dev.Null = value; } }
-      
+
       internal virtual event EventHandler NonPublicOverridingEvent { add { Dev.Null = value; } remove { Dev.Null = value; } }
     }
 

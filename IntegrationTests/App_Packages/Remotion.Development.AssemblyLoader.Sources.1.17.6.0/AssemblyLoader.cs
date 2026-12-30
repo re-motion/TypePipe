@@ -29,10 +29,10 @@ namespace Remotion.Development.UnitTesting.IO
   {
     public static Assembly LoadWithoutLocking (string assemblyFilenameOrPath)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(assemblyFilenameOrPath), assemblyFilenameOrPath);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(assemblyFilenameOrPath), assemblyFilenameOrPath);
 
-      var bytes = File.ReadAllBytes (assemblyFilenameOrPath);
-      return Assembly.Load (bytes);
+      var bytes = File.ReadAllBytes(assemblyFilenameOrPath);
+      return Assembly.Load(bytes);
     }
   }
 }

@@ -41,7 +41,7 @@ namespace System.Linq.Expressions {
         private readonly Expression _left;
         private readonly Expression _right;
 
-        internal BinaryExpression(Expression left, Expression right) {
+        internal BinaryExpression (Expression left, Expression right) {
             _left = left;
             _right = right;
         }
@@ -56,7 +56,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static bool IsOpAssignment(ExpressionType op) {
+        private static bool IsOpAssignment (ExpressionType op) {
             switch (op) {
                 case ExpressionType.AddAssign:
                 case ExpressionType.SubtractAssign:
@@ -98,7 +98,7 @@ namespace System.Linq.Expressions {
             get { return GetMethod(); }
         }
 
-        internal virtual MethodInfo GetMethod() {
+        internal virtual MethodInfo GetMethod () {
             return null;
         }
 
@@ -116,7 +116,7 @@ namespace System.Linq.Expressions {
         /// <param name="conversion">The <see cref="Conversion" /> property of the result.</param>
         /// <param name="right">The <see cref="Right" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public BinaryExpression Update(Expression left, LambdaExpression conversion, Expression right) {
+        public BinaryExpression Update (Expression left, LambdaExpression conversion, Expression right) {
             if (left == Left && right == Right && conversion == Conversion) {
                 return this;
             }
@@ -137,7 +137,7 @@ namespace System.Linq.Expressions {
         /// must be reduced.
         /// </summary>
         /// <returns>The reduced expression.</returns>
-        public override Expression Reduce() {
+        public override Expression Reduce () {
             // Only reduce OpAssignment expressions.
             if (IsOpAssignment(NodeType)) {
                 switch (_left.NodeType) {
@@ -155,7 +155,7 @@ namespace System.Linq.Expressions {
         }
 
         // Return the corresponding Op of an assignment op.
-        private static ExpressionType GetBinaryOpFromAssignmentOp(ExpressionType op) {
+        private static ExpressionType GetBinaryOpFromAssignmentOp (ExpressionType op) {
             Debug.Assert(IsOpAssignment(op));
             switch (op) {
                 case ExpressionType.AddAssign:
@@ -193,7 +193,7 @@ namespace System.Linq.Expressions {
 
         }
 
-        private Expression ReduceVariable() {
+        private Expression ReduceVariable () {
             // v (op)= r
             // ... is reduced into ...
             // v = v (op) r
@@ -206,7 +206,7 @@ namespace System.Linq.Expressions {
             return Expression.Assign(_left, r);
         }
 
-        private Expression ReduceMember() {
+        private Expression ReduceMember () {
             MemberExpression member = (MemberExpression)_left;
 
             if (member.Expression == null) {
@@ -247,7 +247,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private Expression ReduceIndex() {
+        private Expression ReduceIndex () {
             // left[a0, a1, ... aN] (op)= r
             //
             // ... is reduced into ...
@@ -302,7 +302,7 @@ namespace System.Linq.Expressions {
             get { return GetConversion(); }
         }
 
-        internal virtual LambdaExpression GetConversion() {
+        internal virtual LambdaExpression GetConversion () {
             return null;
         }
 
@@ -334,11 +334,11 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitBinary(this);
         }
 
-        internal static Expression Create(ExpressionType nodeType, Expression left, Expression right, Type type, MethodInfo method, LambdaExpression conversion) {
+        internal static Expression Create (ExpressionType nodeType, Expression left, Expression right, Type type, MethodInfo method, LambdaExpression conversion) {
             if (nodeType == ExpressionType.Assign) {
                 Debug.Assert(method == null && TypeUtils.AreEquivalent(type, left.Type));
                 return new AssignBinaryExpression(left, right);
@@ -413,7 +413,7 @@ namespace System.Linq.Expressions {
         // operators, with the normal pattern for lifted operations: if either
         // of the operands is null, the result is also null.
         //
-        internal Expression ReduceUserdefinedLifted() {
+        internal Expression ReduceUserdefinedLifted () {
             Debug.Assert(IsLiftedLogical);
 
             var left = Parameter(_left.Type, "left");
@@ -458,7 +458,7 @@ namespace System.Linq.Expressions {
     internal sealed class LogicalBinaryExpression : BinaryExpression {
         private readonly ExpressionType _nodeType;
 
-        internal LogicalBinaryExpression(ExpressionType nodeType, Expression left, Expression right)
+        internal LogicalBinaryExpression (ExpressionType nodeType, Expression left, Expression right)
             : base(left, right) {
             _nodeType = nodeType;
         }
@@ -474,7 +474,7 @@ namespace System.Linq.Expressions {
 
     // Optimized assignment node, only holds onto children
     internal sealed class AssignBinaryExpression : BinaryExpression {
-        internal AssignBinaryExpression(Expression left, Expression right)
+        internal AssignBinaryExpression (Expression left, Expression right)
             : base(left, right) {
         }
 
@@ -493,12 +493,12 @@ namespace System.Linq.Expressions {
     internal sealed class CoalesceConversionBinaryExpression : BinaryExpression {
         private readonly LambdaExpression _conversion;
 
-        internal CoalesceConversionBinaryExpression(Expression left, Expression right, LambdaExpression conversion)
+        internal CoalesceConversionBinaryExpression (Expression left, Expression right, LambdaExpression conversion)
             : base(left, right) {
             _conversion = conversion;
         }
 
-        internal override LambdaExpression GetConversion() {
+        internal override LambdaExpression GetConversion () {
             return _conversion;
         }
 
@@ -517,12 +517,12 @@ namespace System.Linq.Expressions {
     internal sealed class OpAssignMethodConversionBinaryExpression : MethodBinaryExpression {
         private readonly LambdaExpression _conversion;
 
-        internal OpAssignMethodConversionBinaryExpression(ExpressionType nodeType, Expression left, Expression right, Type type, MethodInfo method, LambdaExpression conversion)
+        internal OpAssignMethodConversionBinaryExpression (ExpressionType nodeType, Expression left, Expression right, Type type, MethodInfo method, LambdaExpression conversion)
             : base(nodeType, left, right, type, method) {
             _conversion = conversion;
         }
 
-        internal override LambdaExpression GetConversion() {
+        internal override LambdaExpression GetConversion () {
             return _conversion;
         }
     }
@@ -533,7 +533,7 @@ namespace System.Linq.Expressions {
         private readonly ExpressionType _nodeType;
         private readonly Type _type;
 
-        internal SimpleBinaryExpression(ExpressionType nodeType, Expression left, Expression right, Type type)
+        internal SimpleBinaryExpression (ExpressionType nodeType, Expression left, Expression right, Type type)
             : base(left, right) {
             _nodeType = nodeType;
             _type = type;
@@ -553,12 +553,12 @@ namespace System.Linq.Expressions {
     internal class MethodBinaryExpression : SimpleBinaryExpression {
         private readonly MethodInfo _method;
 
-        internal MethodBinaryExpression(ExpressionType nodeType, Expression left, Expression right, Type type, MethodInfo method)
+        internal MethodBinaryExpression (ExpressionType nodeType, Expression left, Expression right, Type type, MethodInfo method)
             : base(nodeType, left, right, type) {
             _method = method;
         }
 
-        internal override MethodInfo GetMethod() {
+        internal override MethodInfo GetMethod () {
             return _method;
         }
     }
@@ -575,7 +575,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see ref="F:ExpressionType.Assign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Assign(Expression left, Expression right) {
+        public static BinaryExpression Assign (Expression left, Expression right) {
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
             TypeUtils.ValidateType(left.Type);
@@ -589,7 +589,7 @@ namespace System.Linq.Expressions {
         #endregion
 
 
-        private static BinaryExpression GetUserDefinedBinaryOperator(ExpressionType binaryType, string name, Expression left, Expression right, bool liftToNull) {
+        private static BinaryExpression GetUserDefinedBinaryOperator (ExpressionType binaryType, string name, Expression left, Expression right, bool liftToNull) {
             // try exact match first
             MethodInfo method = GetUserDefinedBinaryOperator(binaryType, left.Type, right.Type, name);
             if (method != null) {
@@ -612,7 +612,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static BinaryExpression GetMethodBasedBinaryOperator(ExpressionType binaryType, Expression left, Expression right, MethodInfo method, bool liftToNull) {
+        private static BinaryExpression GetMethodBasedBinaryOperator (ExpressionType binaryType, Expression left, Expression right, MethodInfo method, bool liftToNull) {
             System.Diagnostics.Debug.Assert(method != null);
             ValidateOperator(method);
             ParameterInfo[] pms = method.GetParametersCached();
@@ -638,7 +638,7 @@ namespace System.Linq.Expressions {
             throw Error.OperandTypesDoNotMatchParameters(binaryType, method.Name);
         }
 
-        private static BinaryExpression GetMethodBasedAssignOperator(ExpressionType binaryType, Expression left, Expression right, MethodInfo method, LambdaExpression conversion, bool liftToNull) {
+        private static BinaryExpression GetMethodBasedAssignOperator (ExpressionType binaryType, Expression left, Expression right, MethodInfo method, LambdaExpression conversion, bool liftToNull) {
             BinaryExpression b = GetMethodBasedBinaryOperator(binaryType, left, right, method, liftToNull);
             if (conversion == null) {
                 // return type must be assignable back to the left type
@@ -654,7 +654,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static BinaryExpression GetUserDefinedBinaryOperatorOrThrow(ExpressionType binaryType, string name, Expression left, Expression right, bool liftToNull) {
+        private static BinaryExpression GetUserDefinedBinaryOperatorOrThrow (ExpressionType binaryType, string name, Expression left, Expression right, bool liftToNull) {
             BinaryExpression b = GetUserDefinedBinaryOperator(binaryType, name, left, right, liftToNull);
             if (b != null) {
                 ParameterInfo[] pis = b.Method.GetParametersCached();
@@ -665,7 +665,7 @@ namespace System.Linq.Expressions {
             throw Error.BinaryOperatorNotDefined(binaryType, left.Type, right.Type);
         }
 
-        private static BinaryExpression GetUserDefinedAssignOperatorOrThrow(ExpressionType binaryType, string name, Expression left, Expression right, LambdaExpression conversion, bool liftToNull) {
+        private static BinaryExpression GetUserDefinedAssignOperatorOrThrow (ExpressionType binaryType, string name, Expression left, Expression right, LambdaExpression conversion, bool liftToNull) {
             BinaryExpression b = GetUserDefinedBinaryOperatorOrThrow(binaryType, name, left, right, liftToNull);
             if (conversion == null) {
                 // return type must be assignable back to the left type
@@ -681,7 +681,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static MethodInfo GetUserDefinedBinaryOperator(ExpressionType binaryType, Type leftType, Type rightType, string name) {
+        private static MethodInfo GetUserDefinedBinaryOperator (ExpressionType binaryType, Type leftType, Type rightType, string name) {
             // UNDONE: This algorithm is wrong, we should be checking for uniqueness and erroring if
             // UNDONE: it is defined on both types.
             Type[] types = new Type[] { leftType, rightType };
@@ -700,7 +700,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static bool IsLiftingConditionalLogicalOperator(Type left, Type right, MethodInfo method, ExpressionType binaryType) {
+        private static bool IsLiftingConditionalLogicalOperator (Type left, Type right, MethodInfo method, ExpressionType binaryType) {
             return TypeUtils.IsNullableType(right) &&
                     TypeUtils.IsNullableType(left) &&
                     method == null &&
@@ -708,7 +708,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        internal static bool ParameterIsAssignable(ParameterInfo pi, Type argType) {
+        internal static bool ParameterIsAssignable (ParameterInfo pi, Type argType) {
             Type pType = pi.ParameterType;
             if (pType.IsByRef)
                 pType = pType.GetElementType();
@@ -716,14 +716,14 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static void ValidateParamswithOperandsOrThrow(Type paramType, Type operandType, ExpressionType exprType, string name) {
+        private static void ValidateParamswithOperandsOrThrow (Type paramType, Type operandType, ExpressionType exprType, string name) {
             if (TypeUtils.IsNullableType(paramType) && !TypeUtils.IsNullableType(operandType)) {
                 throw Error.OperandTypesDoNotMatchParameters(exprType, name);
             }
         }
 
 
-        private static void ValidateOperator(MethodInfo method) {
+        private static void ValidateOperator (MethodInfo method) {
             System.Diagnostics.Debug.Assert(method != null);
             ValidateMethodInfo(method);
             if (!method.IsStatic)
@@ -733,7 +733,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static void ValidateMethodInfo(MethodInfo method) {
+        private static void ValidateMethodInfo (MethodInfo method) {
             if (method.IsGenericMethodDefinition)
                 throw Error.MethodIsGeneric(method);
             // TypePipe: The method can actually contain a MutableGenericParameter. Therefore we need to disable this check.
@@ -742,7 +742,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static bool IsNullComparison(Expression left, Expression right) {
+        private static bool IsNullComparison (Expression left, Expression right) {
             // If we have x==null, x!=null, null==x or null!=x where x is
             // nullable but not null, then this is treated as a call to x.HasValue
             // and is legal even if there is no equality operator defined on the
@@ -762,13 +762,13 @@ namespace System.Linq.Expressions {
         // null at runtime. This function is used at tree construction time and
         // only looks for a ConstantExpression with a null Value. It can't
         // become "smarter" or that would break tree construction.
-        private static bool IsNullConstant(Expression e) {
+        private static bool IsNullConstant (Expression e) {
             var c = e as ConstantExpression;
             return c != null && c.Value == null;
         }
 
 
-        private static void ValidateUserDefinedConditionalLogicOperator(ExpressionType nodeType, Type left, Type right, MethodInfo method) {
+        private static void ValidateUserDefinedConditionalLogicOperator (ExpressionType nodeType, Type left, Type right, MethodInfo method) {
             ValidateOperator(method);
             ParameterInfo[] pms = method.GetParametersCached();
             if (pms.Length != 2)
@@ -801,7 +801,7 @@ namespace System.Linq.Expressions {
             VerifyOpTrueFalse(nodeType, left, opTrue);
         }
 
-        private static void VerifyOpTrueFalse(ExpressionType nodeType, Type left, MethodInfo opTrue) {
+        private static void VerifyOpTrueFalse (ExpressionType nodeType, Type left, MethodInfo opTrue) {
             ParameterInfo[] pmsOpTrue = opTrue.GetParametersCached();
             if (pmsOpTrue.Length != 1)
                 throw Error.IncorrectNumberOfMethodCallArguments(opTrue);
@@ -812,7 +812,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static bool IsValidLiftedConditionalLogicalOperator(Type left, Type right, ParameterInfo[] pms) {
+        private static bool IsValidLiftedConditionalLogicalOperator (Type left, Type right, ParameterInfo[] pms) {
             return TypeUtils.AreEquivalent(left, right) &&
                    TypeUtils.IsNullableType(right) &&
                    TypeUtils.AreEquivalent(pms[1].ParameterType, TypeUtils.GetNonNullableType(right));
@@ -826,7 +826,7 @@ namespace System.Linq.Expressions {
         /// <param name="left">An Expression that represents the left operand.</param>
         /// <param name="right">An Expression that represents the right operand.</param>
         /// <returns>The BinaryExpression that results from calling the appropriate factory method.</returns>
-        public static BinaryExpression MakeBinary(ExpressionType binaryType, Expression left, Expression right) {
+        public static BinaryExpression MakeBinary (ExpressionType binaryType, Expression left, Expression right) {
             return MakeBinary(binaryType, left, right, false, null, null);
         }
 
@@ -839,7 +839,7 @@ namespace System.Linq.Expressions {
         /// <param name="liftToNull">true to set IsLiftedToNull to true; false to set IsLiftedToNull to false.</param>
         /// <param name="method">A MethodInfo that specifies the implementing method.</param>
         /// <returns>The BinaryExpression that results from calling the appropriate factory method.</returns>
-        public static BinaryExpression MakeBinary(ExpressionType binaryType, Expression left, Expression right, bool liftToNull, MethodInfo method) {
+        public static BinaryExpression MakeBinary (ExpressionType binaryType, Expression left, Expression right, bool liftToNull, MethodInfo method) {
             return MakeBinary(binaryType, left, right, liftToNull, method, null);
         }
 
@@ -855,7 +855,7 @@ namespace System.Linq.Expressions {
         /// <param name="conversion">A LambdaExpression that represents a type conversion function. This parameter is used if binaryType is Coalesce or compound assignment.</param>
         /// <returns>The BinaryExpression that results from calling the appropriate factory method.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        public static BinaryExpression MakeBinary(ExpressionType binaryType, Expression left, Expression right, bool liftToNull, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression MakeBinary (ExpressionType binaryType, Expression left, Expression right, bool liftToNull, MethodInfo method, LambdaExpression conversion) {
             switch (binaryType) {
                 case ExpressionType.Add:
                     return Add(left, right, method);
@@ -950,7 +950,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Equal"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression Equal(Expression left, Expression right) {
+        public static BinaryExpression Equal (Expression left, Expression right) {
             return Equal(left, right, false, null);
         }
 
@@ -964,7 +964,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Equal"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.IsLiftedToNull"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Equal(Expression left, Expression right, bool liftToNull, MethodInfo method) {
+        public static BinaryExpression Equal (Expression left, Expression right, bool liftToNull, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -981,7 +981,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Equal"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression ReferenceEqual(Expression left, Expression right) {
+        public static BinaryExpression ReferenceEqual (Expression left, Expression right) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (TypeUtils.HasReferenceEquality(left.Type, right.Type)) {
@@ -997,7 +997,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.NotEqual"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression NotEqual(Expression left, Expression right) {
+        public static BinaryExpression NotEqual (Expression left, Expression right) {
             return NotEqual(left, right, false, null);
         }
 
@@ -1011,7 +1011,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.NotEqual"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.IsLiftedToNull"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression NotEqual(Expression left, Expression right, bool liftToNull, MethodInfo method) {
+        public static BinaryExpression NotEqual (Expression left, Expression right, bool liftToNull, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1028,7 +1028,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.NotEqual"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression ReferenceNotEqual(Expression left, Expression right) {
+        public static BinaryExpression ReferenceNotEqual (Expression left, Expression right) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (TypeUtils.HasReferenceEquality(left.Type, right.Type)) {
@@ -1037,7 +1037,7 @@ namespace System.Linq.Expressions {
             throw Error.ReferenceEqualityNotDefined(left.Type, right.Type);
         }
 
-        private static BinaryExpression GetEqualityComparisonOperator(ExpressionType binaryType, string opName, Expression left, Expression right, bool liftToNull) {
+        private static BinaryExpression GetEqualityComparisonOperator (ExpressionType binaryType, string opName, Expression left, Expression right, bool liftToNull) {
             // known comparison - numeric types, bools, object, enums
             if (left.Type == right.Type && (TypeUtils.IsNumeric(left.Type) ||
                 left.Type == typeof(object) ||
@@ -1076,7 +1076,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.GreaterThan"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression GreaterThan(Expression left, Expression right) {
+        public static BinaryExpression GreaterThan (Expression left, Expression right) {
             return GreaterThan(left, right, false, null);
         }
 
@@ -1090,7 +1090,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.GreaterThan"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.IsLiftedToNull"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression GreaterThan(Expression left, Expression right, bool liftToNull, MethodInfo method) {
+        public static BinaryExpression GreaterThan (Expression left, Expression right, bool liftToNull, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1107,7 +1107,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.LessThan"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
 
-        public static BinaryExpression LessThan(Expression left, Expression right) {
+        public static BinaryExpression LessThan (Expression left, Expression right) {
             return LessThan(left, right, false, null);
         }
 
@@ -1121,7 +1121,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.LessThan"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.IsLiftedToNull"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression LessThan(Expression left, Expression right, bool liftToNull, MethodInfo method) {
+        public static BinaryExpression LessThan (Expression left, Expression right, bool liftToNull, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1138,7 +1138,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.GreaterThanOrEqual"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression GreaterThanOrEqual(Expression left, Expression right) {
+        public static BinaryExpression GreaterThanOrEqual (Expression left, Expression right) {
             return GreaterThanOrEqual(left, right, false, null);
         }
 
@@ -1152,7 +1152,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.GreaterThanOrEqual"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.IsLiftedToNull"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression GreaterThanOrEqual(Expression left, Expression right, bool liftToNull, MethodInfo method) {
+        public static BinaryExpression GreaterThanOrEqual (Expression left, Expression right, bool liftToNull, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1169,7 +1169,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.LessThanOrEqual"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression LessThanOrEqual(Expression left, Expression right) {
+        public static BinaryExpression LessThanOrEqual (Expression left, Expression right) {
             return LessThanOrEqual(left, right, false, null);
         }
 
@@ -1183,7 +1183,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.LessThanOrEqual"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.IsLiftedToNull"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression LessThanOrEqual(Expression left, Expression right, bool liftToNull, MethodInfo method) {
+        public static BinaryExpression LessThanOrEqual (Expression left, Expression right, bool liftToNull, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1193,7 +1193,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static BinaryExpression GetComparisonOperator(ExpressionType binaryType, string opName, Expression left, Expression right, bool liftToNull) {
+        private static BinaryExpression GetComparisonOperator (ExpressionType binaryType, string opName, Expression left, Expression right, bool liftToNull) {
             if (left.Type == right.Type && TypeUtils.IsNumeric(left.Type)) {
                 if (TypeUtils.IsNullableType(left.Type) && liftToNull) {
                     return new SimpleBinaryExpression(binaryType, left, right, typeof(bool?));
@@ -1216,7 +1216,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.AndAlso"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression AndAlso(Expression left, Expression right) {
+        public static BinaryExpression AndAlso (Expression left, Expression right) {
             return AndAlso(left, right, null);
         }
 
@@ -1229,7 +1229,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.AndAlso"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression AndAlso(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression AndAlso (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             Type returnType;
@@ -1262,7 +1262,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.OrElse"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression OrElse(Expression left, Expression right) {
+        public static BinaryExpression OrElse (Expression left, Expression right) {
             return OrElse(left, right, null);
         }
 
@@ -1275,7 +1275,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.OrElse"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression OrElse(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression OrElse (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             Type returnType;
@@ -1311,7 +1311,7 @@ namespace System.Linq.Expressions {
         /// <param name="left">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Left"/> property equal to.</param>
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A BinaryExpression that has the NodeType property equal to Coalesce and the Left and Right properties set to the specified values.</returns>
-        public static BinaryExpression Coalesce(Expression left, Expression right) {
+        public static BinaryExpression Coalesce (Expression left, Expression right) {
             return Coalesce(left, right, null);
         }
 
@@ -1324,7 +1324,7 @@ namespace System.Linq.Expressions {
         /// <param name="conversion">A LambdaExpression to set the Conversion property equal to.</param>
         /// <returns>A BinaryExpression that has the NodeType property equal to Coalesce and the Left, Right and Conversion properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Coalesce(Expression left, Expression right, LambdaExpression conversion) {
+        public static BinaryExpression Coalesce (Expression left, Expression right, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
 
@@ -1365,7 +1365,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static Type ValidateCoalesceArgTypes(Type left, Type right) {
+        private static Type ValidateCoalesceArgTypes (Type left, Type right) {
             Type leftStripped = TypeUtils.GetNonNullableType(left);
             if (left.IsValueType && !TypeUtils.IsNullableType(left)) {
                 throw Error.CoalesceUsedOnNonNullType();
@@ -1394,7 +1394,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Add"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression Add(Expression left, Expression right) {
+        public static BinaryExpression Add (Expression left, Expression right) {
             return Add(left, right, null);
         }
 
@@ -1407,7 +1407,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Add"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Add(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression Add (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1427,7 +1427,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.AddAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression AddAssign(Expression left, Expression right) {
+        public static BinaryExpression AddAssign (Expression left, Expression right) {
             return AddAssign(left, right, null, null);
         }
 
@@ -1440,7 +1440,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.AddAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression AddAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression AddAssign (Expression left, Expression right, MethodInfo method) {
             return AddAssign(left, right, method, null);
         }
 
@@ -1456,7 +1456,7 @@ namespace System.Linq.Expressions {
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
 
-        public static BinaryExpression AddAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression AddAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -1473,7 +1473,7 @@ namespace System.Linq.Expressions {
             return GetMethodBasedAssignOperator(ExpressionType.AddAssign, left, right, method, conversion, true);
         }
 
-        private static void ValidateOpAssignConversionLambda(LambdaExpression conversion, Expression left, MethodInfo method, ExpressionType nodeType) {
+        private static void ValidateOpAssignConversionLambda (LambdaExpression conversion, Expression left, MethodInfo method, ExpressionType nodeType) {
             Type delegateType = conversion.Type;
             Debug.Assert(typeof(System.MulticastDelegate).IsTypePipeAssignableFrom(delegateType) && delegateType != typeof(System.MulticastDelegate));
             MethodInfo mi = delegateType.GetMethod("Invoke");
@@ -1503,7 +1503,7 @@ namespace System.Linq.Expressions {
         /// <see cref="F:ExpressionType.AddAssignChecked"/> and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> 
         /// properties set to the specified values.
         /// </returns>
-        public static BinaryExpression AddAssignChecked(Expression left, Expression right) {
+        public static BinaryExpression AddAssignChecked (Expression left, Expression right) {
             return AddAssignChecked(left, right, null);
         }
 
@@ -1516,7 +1516,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.AddAssignChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression AddAssignChecked(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression AddAssignChecked (Expression left, Expression right, MethodInfo method) {
             return AddAssignChecked(left, right, method, null);
         }
 
@@ -1531,7 +1531,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression AddAssignChecked(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression AddAssignChecked (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -1557,7 +1557,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.AddChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression AddChecked(Expression left, Expression right) {
+        public static BinaryExpression AddChecked (Expression left, Expression right) {
             return AddChecked(left, right, null);
         }
 
@@ -1570,7 +1570,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.AddChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression AddChecked(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression AddChecked (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1590,7 +1590,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Subtract"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression Subtract(Expression left, Expression right) {
+        public static BinaryExpression Subtract (Expression left, Expression right) {
             return Subtract(left, right, null);
         }
 
@@ -1603,7 +1603,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Subtract"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Subtract(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression Subtract (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1623,7 +1623,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.SubtractAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression SubtractAssign(Expression left, Expression right) {
+        public static BinaryExpression SubtractAssign (Expression left, Expression right) {
             return SubtractAssign(left, right, null, null);
         }
 
@@ -1636,7 +1636,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.SubtractAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression SubtractAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression SubtractAssign (Expression left, Expression right, MethodInfo method) {
             return SubtractAssign(left, right, method, null);
         }
 
@@ -1651,7 +1651,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression SubtractAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression SubtractAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -1676,7 +1676,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.SubtractAssignChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression SubtractAssignChecked(Expression left, Expression right) {
+        public static BinaryExpression SubtractAssignChecked (Expression left, Expression right) {
             return SubtractAssignChecked(left, right, null);
         }
 
@@ -1689,7 +1689,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.SubtractAssignChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression SubtractAssignChecked(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression SubtractAssignChecked (Expression left, Expression right, MethodInfo method) {
             return SubtractAssignChecked(left, right, method, null);
         }
 
@@ -1704,7 +1704,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression SubtractAssignChecked(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression SubtractAssignChecked (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -1729,7 +1729,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.SubtractChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression SubtractChecked(Expression left, Expression right) {
+        public static BinaryExpression SubtractChecked (Expression left, Expression right) {
             return SubtractChecked(left, right, null);
         }
 
@@ -1742,7 +1742,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.SubtractChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression SubtractChecked(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression SubtractChecked (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1762,7 +1762,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Divide"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression Divide(Expression left, Expression right) {
+        public static BinaryExpression Divide (Expression left, Expression right) {
             return Divide(left, right, null);
         }
 
@@ -1775,7 +1775,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Divide"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Divide(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression Divide (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1795,7 +1795,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.DivideAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression DivideAssign(Expression left, Expression right) {
+        public static BinaryExpression DivideAssign (Expression left, Expression right) {
             return DivideAssign(left, right, null, null);
         }
 
@@ -1808,7 +1808,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.DivideAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression DivideAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression DivideAssign (Expression left, Expression right, MethodInfo method) {
             return DivideAssign(left, right, method, null);
         }
 
@@ -1823,7 +1823,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression DivideAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression DivideAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -1848,7 +1848,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Modulo"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression Modulo(Expression left, Expression right) {
+        public static BinaryExpression Modulo (Expression left, Expression right) {
             return Modulo(left, right, null);
         }
 
@@ -1861,7 +1861,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Modulo"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Modulo(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression Modulo (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1881,7 +1881,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.ModuloAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression ModuloAssign(Expression left, Expression right) {
+        public static BinaryExpression ModuloAssign (Expression left, Expression right) {
             return ModuloAssign(left, right, null, null);
         }
 
@@ -1894,7 +1894,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.ModuloAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression ModuloAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression ModuloAssign (Expression left, Expression right, MethodInfo method) {
             return ModuloAssign(left, right, method, null);
         }
 
@@ -1909,7 +1909,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression ModuloAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression ModuloAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -1934,7 +1934,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Multiply"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression Multiply(Expression left, Expression right) {
+        public static BinaryExpression Multiply (Expression left, Expression right) {
             return Multiply(left, right, null);
         }
 
@@ -1947,7 +1947,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Multiply"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Multiply(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression Multiply (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -1967,7 +1967,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.MultiplyAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression MultiplyAssign(Expression left, Expression right) {
+        public static BinaryExpression MultiplyAssign (Expression left, Expression right) {
             return MultiplyAssign(left, right, null, null);
         }
 
@@ -1980,7 +1980,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.MultiplyAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression MultiplyAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression MultiplyAssign (Expression left, Expression right, MethodInfo method) {
             return MultiplyAssign(left, right, method, null);
         }
 
@@ -1995,7 +1995,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression MultiplyAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression MultiplyAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -2020,7 +2020,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.MultiplyAssignChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression MultiplyAssignChecked(Expression left, Expression right) {
+        public static BinaryExpression MultiplyAssignChecked (Expression left, Expression right) {
             return MultiplyAssignChecked(left, right, null);
         }
 
@@ -2033,7 +2033,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.MultiplyAssignChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression MultiplyAssignChecked(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression MultiplyAssignChecked (Expression left, Expression right, MethodInfo method) {
             return MultiplyAssignChecked(left, right, method, null);
         }
 
@@ -2048,7 +2048,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression MultiplyAssignChecked(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression MultiplyAssignChecked (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -2073,7 +2073,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.MultiplyChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression MultiplyChecked(Expression left, Expression right) {
+        public static BinaryExpression MultiplyChecked (Expression left, Expression right) {
             return MultiplyChecked(left, right, null);
         }
 
@@ -2086,7 +2086,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.MultiplyChecked"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression MultiplyChecked(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression MultiplyChecked (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -2098,12 +2098,12 @@ namespace System.Linq.Expressions {
             return GetMethodBasedBinaryOperator(ExpressionType.MultiplyChecked, left, right, method, true);
         }
 
-        private static bool IsSimpleShift(Type left, Type right) {
+        private static bool IsSimpleShift (Type left, Type right) {
             return TypeUtils.IsInteger(left)
                 && TypeUtils.GetNonNullableType(right) == typeof(int);
         }
 
-        private static Type GetResultTypeOfShift(Type left, Type right) {
+        private static Type GetResultTypeOfShift (Type left, Type right) {
             if (!left.IsNullableType() && right.IsNullableType()) {
                 // lift the result type to Nullable<T>
                 return typeof(Nullable<>).MakeTypePipeGenericType(left);
@@ -2119,7 +2119,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.LeftShift"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression LeftShift(Expression left, Expression right) {
+        public static BinaryExpression LeftShift (Expression left, Expression right) {
             return LeftShift(left, right, null);
         }
 
@@ -2132,7 +2132,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.LeftShift"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression LeftShift(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression LeftShift (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -2153,7 +2153,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.LeftShiftAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression LeftShiftAssign(Expression left, Expression right) {
+        public static BinaryExpression LeftShiftAssign (Expression left, Expression right) {
             return LeftShiftAssign(left, right, null, null);
         }
 
@@ -2166,7 +2166,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.LeftShiftAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression LeftShiftAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression LeftShiftAssign (Expression left, Expression right, MethodInfo method) {
             return LeftShiftAssign(left, right, method, null);
         }
 
@@ -2181,7 +2181,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression LeftShiftAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression LeftShiftAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -2207,7 +2207,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.RightShift"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression RightShift(Expression left, Expression right) {
+        public static BinaryExpression RightShift (Expression left, Expression right) {
             return RightShift(left, right, null);
         }
 
@@ -2220,7 +2220,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.RightShift"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression RightShift(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression RightShift (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -2241,7 +2241,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.RightShiftAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression RightShiftAssign(Expression left, Expression right) {
+        public static BinaryExpression RightShiftAssign (Expression left, Expression right) {
             return RightShiftAssign(left, right, null, null);
         }
 
@@ -2254,7 +2254,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.RightShiftAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression RightShiftAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression RightShiftAssign (Expression left, Expression right, MethodInfo method) {
             return RightShiftAssign(left, right, method, null);
         }
 
@@ -2269,7 +2269,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression RightShiftAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression RightShiftAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -2295,7 +2295,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.And"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression And(Expression left, Expression right) {
+        public static BinaryExpression And (Expression left, Expression right) {
             return And(left, right, null);
         }
 
@@ -2308,7 +2308,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.And"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression And(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression And (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -2328,7 +2328,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.AndAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression AndAssign(Expression left, Expression right) {
+        public static BinaryExpression AndAssign (Expression left, Expression right) {
             return AndAssign(left, right, null, null);
         }
 
@@ -2341,7 +2341,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.AndAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression AndAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression AndAssign (Expression left, Expression right, MethodInfo method) {
             return AndAssign(left, right, method, null);
         }
 
@@ -2356,7 +2356,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression AndAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression AndAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -2381,7 +2381,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Or"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression Or(Expression left, Expression right) {
+        public static BinaryExpression Or (Expression left, Expression right) {
             return Or(left, right, null);
         }
 
@@ -2394,7 +2394,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Or"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Or(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression Or (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -2414,7 +2414,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.OrAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression OrAssign(Expression left, Expression right) {
+        public static BinaryExpression OrAssign (Expression left, Expression right) {
             return OrAssign(left, right, null, null);
         }
 
@@ -2427,7 +2427,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.OrAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression OrAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression OrAssign (Expression left, Expression right, MethodInfo method) {
             return OrAssign(left, right, method, null);
         }
 
@@ -2442,7 +2442,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression OrAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression OrAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -2466,7 +2466,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.ExclusiveOr"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression ExclusiveOr(Expression left, Expression right) {
+        public static BinaryExpression ExclusiveOr (Expression left, Expression right) {
             return ExclusiveOr(left, right, null);
         }
 
@@ -2479,7 +2479,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.ExclusiveOr"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression ExclusiveOr(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression ExclusiveOr (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -2498,7 +2498,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.ExclusiveOrAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression ExclusiveOrAssign(Expression left, Expression right) {
+        public static BinaryExpression ExclusiveOrAssign (Expression left, Expression right) {
             return ExclusiveOrAssign(left, right, null, null);
         }
 
@@ -2511,7 +2511,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.ExclusiveOrAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression ExclusiveOrAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression ExclusiveOrAssign (Expression left, Expression right, MethodInfo method) {
             return ExclusiveOrAssign(left, right, method, null);
         }
 
@@ -2526,7 +2526,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression ExclusiveOrAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression ExclusiveOrAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -2550,7 +2550,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Power"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression Power(Expression left, Expression right) {
+        public static BinaryExpression Power (Expression left, Expression right) {
             return Power(left, right, null);
         }
 
@@ -2563,7 +2563,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.Power"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression Power(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression Power (Expression left, Expression right, MethodInfo method) {
             RequiresCanRead(left, "left");
             RequiresCanRead(right, "right");
             if (method == null) {
@@ -2584,7 +2584,7 @@ namespace System.Linq.Expressions {
         /// <param name="right">An <see cref="Expression"/> to set the <see cref="P:BinaryExpression.Right"/> property equal to.</param>
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.PowerAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/> and <see cref="P:BinaryExpression.Right"/> properties set to the specified values.</returns>
-        public static BinaryExpression PowerAssign(Expression left, Expression right) {
+        public static BinaryExpression PowerAssign (Expression left, Expression right) {
             return PowerAssign(left, right, null, null);
         }
 
@@ -2597,7 +2597,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="BinaryExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to <see cref="F:ExpressionType.PowerAssign"/> 
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, and <see cref="P:BinaryExpression.Method"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression PowerAssign(Expression left, Expression right, MethodInfo method) {
+        public static BinaryExpression PowerAssign (Expression left, Expression right, MethodInfo method) {
             return PowerAssign(left, right, method, null);
         }
 
@@ -2612,7 +2612,7 @@ namespace System.Linq.Expressions {
         /// and the <see cref="P:BinaryExpression.Left"/>, <see cref="P:BinaryExpression.Right"/>, <see cref="P:BinaryExpression.Method"/>,
         /// and <see cref="P:BinaryExpression.Conversion"/> properties set to the specified values.
         /// </returns>
-        public static BinaryExpression PowerAssign(Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
+        public static BinaryExpression PowerAssign (Expression left, Expression right, MethodInfo method, LambdaExpression conversion) {
             RequiresCanRead(left, "left");
             RequiresCanWrite(left, "left");
             RequiresCanRead(right, "right");
@@ -2637,7 +2637,7 @@ namespace System.Linq.Expressions {
         /// <param name="array">An Expression to set the Left property equal to.</param>
         /// <param name="index">An Expression to set the Right property equal to.</param>
         /// <returns>A BinaryExpression that has the NodeType property equal to ArrayIndex and the Left and Right properties set to the specified values.</returns>
-        public static BinaryExpression ArrayIndex(Expression array, Expression index) {
+        public static BinaryExpression ArrayIndex (Expression array, Expression index) {
             RequiresCanRead(array, "array");
             RequiresCanRead(index, "index");
             if (index.Type != typeof(int)) {

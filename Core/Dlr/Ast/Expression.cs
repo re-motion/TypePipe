@@ -85,7 +85,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Constructs a new instance of <see cref="Expression"/>.
         /// </summary>
-        protected Expression() {
+        protected Expression () {
         }
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace System.Linq.Expressions {
         /// allowed to return another node which itself must be reduced.
         /// </summary>
         /// <returns>The reduced expression.</returns>
-        public virtual Expression Reduce() {
+        public virtual Expression Reduce () {
             if (CanReduce) throw Error.ReducibleMustOverrideReduce();
             return this;
         }
@@ -153,7 +153,7 @@ namespace System.Linq.Expressions {
         /// children, and if any of them change, should return a new copy of
         /// itself with the modified children.
         /// </remarks>
-        protected internal virtual Expression VisitChildren(ExpressionVisitor visitor) {
+        protected internal virtual Expression VisitChildren (ExpressionVisitor visitor) {
             if (!CanReduce) throw Error.MustBeReducible();
             return visitor.Visit(ReduceAndCheck());
         }
@@ -172,7 +172,7 @@ namespace System.Linq.Expressions {
         /// visitor class of ExprressionVisitor. However, it should still
         /// support unknown visitors by calling VisitExtension.
         /// </remarks>
-        protected internal virtual Expression Accept(ExpressionVisitor visitor) {
+        protected internal virtual Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitExtension(this);
         }
 
@@ -186,7 +186,7 @@ namespace System.Linq.Expressions {
         /// Unlike Reduce, this method checks that the reduced node satisfies
         /// certain invariants.
         /// </remarks>
-        public Expression ReduceAndCheck() {
+        public Expression ReduceAndCheck () {
             if (!CanReduce) throw Error.MustBeReducible();
 
             var newNode = Reduce();
@@ -203,7 +203,7 @@ namespace System.Linq.Expressions {
         /// or simply returns the expression if it is already a known type.
         /// </summary>
         /// <returns>The reduced expression.</returns>
-        public Expression ReduceExtensions() {
+        public Expression ReduceExtensions () {
             var node = this;
             while (node.NodeType == ExpressionType.Extension) {
                 node = node.ReduceAndCheck();
@@ -216,7 +216,7 @@ namespace System.Linq.Expressions {
         /// Creates a <see cref="String"/> representation of the Expression.
         /// </summary>
         /// <returns>A <see cref="String"/> representation of the Expression.</returns>
-        public override string ToString() {
+        public override string ToString () {
             return ExpressionStringBuilder.ExpressionToString(this);
         }
 
@@ -225,7 +225,7 @@ namespace System.Linq.Expressions {
         /// Writes a <see cref="String"/> representation of the <see cref="Expression"/> to a <see cref="TextWriter"/>.
         /// </summary>
         /// <param name="writer">A <see cref="TextWriter"/> that will be used to build the string representation.</param>
-        public void DumpExpression(TextWriter writer) {
+        public void DumpExpression (TextWriter writer) {
             DebugViewWriter.WriteTo(this, writer);
         }
 
@@ -256,7 +256,7 @@ namespace System.Linq.Expressions {
         /// Ultimately this saves us from having to allocate a ReadOnlyCollection for our
         /// data types because the compiler is capable of going directly to the IList of T.
         /// </summary>
-        internal static ReadOnlyCollection<T> ReturnReadOnly<T>(ref IList<T> collection) {
+        internal static ReadOnlyCollection<T> ReturnReadOnly<T> (ref IList<T> collection) {
             IList<T> value = collection;
 
             // if it's already read-only just return it.
@@ -290,7 +290,7 @@ namespace System.Linq.Expressions {
         /// it was just an array.  Meanwhile The DLR internally avoids accessing  which would force 
         /// the readonly collection to be created resulting in a typical memory savings.
         /// </summary>
-        internal static ReadOnlyCollection<Expression> ReturnReadOnly(IArgumentProvider provider, ref object collection) {
+        internal static ReadOnlyCollection<Expression> ReturnReadOnly (IArgumentProvider provider, ref object collection) {
             Expression tObj = collection as Expression;
             if (tObj != null) {
                 // otherwise make sure only one readonly collection ever gets exposed
@@ -313,7 +313,7 @@ namespace System.Linq.Expressions {
         /// contains a ReadOnlyCollection or the Expression.  We check for the Expression and if it's
         /// present we return that, otherwise we return the 1st element of the ReadOnlyCollection.
         /// </summary>
-        internal static T ReturnObject<T>(object collectionOrT) where T : class {
+        internal static T ReturnObject<T> (object collectionOrT) where T : class {
             T t = collectionOrT as T;
             if (t != null) {
                 return t;
@@ -332,7 +332,7 @@ namespace System.Linq.Expressions {
 #endif
 #endif
 
-        private static void RequiresCanRead(Expression expression, string paramName) {
+        private static void RequiresCanRead (Expression expression, string paramName) {
             if (expression == null) {
                 throw new ArgumentNullException(paramName);
             }
@@ -358,7 +358,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static void RequiresCanRead(IEnumerable<Expression> items, string paramName) {
+        private static void RequiresCanRead (IEnumerable<Expression> items, string paramName) {
             if (items != null) {
                 // this is called a lot, avoid allocating an enumerator if we can...
                 IList<Expression> listItems = items as IList<Expression>;
@@ -374,7 +374,7 @@ namespace System.Linq.Expressions {
                 }
             }
         }
-        private static void RequiresCanWrite(Expression expression, string paramName) {
+        private static void RequiresCanWrite (Expression expression, string paramName) {
             if (expression == null) {
                 throw new ArgumentNullException(paramName);
             }

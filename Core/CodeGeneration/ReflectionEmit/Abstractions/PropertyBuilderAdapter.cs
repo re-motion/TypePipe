@@ -27,27 +27,27 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly PropertyBuilder _propertyBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public PropertyBuilderAdapter (PropertyBuilder propertyBuilder)
-        : base (ArgumentUtility.CheckNotNull (nameof(propertyBuilder), propertyBuilder).SetCustomAttribute)
+        : base(ArgumentUtility.CheckNotNull(nameof(propertyBuilder), propertyBuilder).SetCustomAttribute)
     {
       _propertyBuilder = propertyBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetGetMethod (IMethodBuilder getMethodBuilder)
     {
-      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter> (nameof(getMethodBuilder), getMethodBuilder);
+      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(getMethodBuilder), getMethodBuilder);
 
-      _propertyBuilder.SetGetMethod (adapter.AdaptedMethodBuilder);
+      _propertyBuilder.SetGetMethod(adapter.AdaptedMethodBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetSetMethod (IMethodBuilder setMethodBuilder)
     {
-      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter> (nameof(setMethodBuilder), setMethodBuilder);
+      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(setMethodBuilder), setMethodBuilder);
 
-      _propertyBuilder.SetSetMethod (adapter.AdaptedMethodBuilder);
+      _propertyBuilder.SetSetMethod(adapter.AdaptedMethodBuilder);
     }
   }
 }

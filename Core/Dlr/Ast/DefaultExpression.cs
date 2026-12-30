@@ -30,7 +30,7 @@ namespace System.Linq.Expressions {
     public sealed class DefaultExpression : Expression {
         private readonly Type _type;
 
-        internal DefaultExpression(Type type) {
+        internal DefaultExpression (Type type) {
             _type = type;
         }
 
@@ -54,7 +54,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitDefault(this);
         }
     }
@@ -67,7 +67,7 @@ namespace System.Linq.Expressions {
         /// A <see cref="DefaultExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to 
         /// <see cref="F:ExpressionType.Default"/> and the <see cref="P:Expression.Type"/> property set to <see cref="System.Void"/>.
         /// </returns>
-        public static DefaultExpression Empty() {
+        public static DefaultExpression Empty () {
             return new DefaultExpression(typeof(void));
         }
 
@@ -79,7 +79,7 @@ namespace System.Linq.Expressions {
         /// A <see cref="DefaultExpression"/> that has the <see cref="P:Expression.NodeType"/> property equal to 
         /// <see cref="F:ExpressionType.Default"/> and the <see cref="P:Expression.Type"/> property set to the specified type.
         /// </returns>
-        public static DefaultExpression Default(Type type) {
+        public static DefaultExpression Default (Type type) {
             if (type == typeof(void)) {
                 return Empty();
             }

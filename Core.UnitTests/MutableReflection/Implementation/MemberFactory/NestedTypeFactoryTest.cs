@@ -35,9 +35,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     [SetUp]
     public void SetUp ()
     {
-      _mutableTypeFactoryMock = new Mock<IMutableTypeFactory> (MockBehavior.Strict);
+      _mutableTypeFactoryMock = new Mock<IMutableTypeFactory>(MockBehavior.Strict);
 
-      _factory = new NestedTypeFactory (_mutableTypeFactoryMock.Object);
+      _factory = new NestedTypeFactory(_mutableTypeFactoryMock.Object);
     }
 
     [Test]
@@ -45,20 +45,20 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation.MemberFac
     {
       var typeName = "NestedType";
       var @namespace = "namespace";
-      var declaringType = MutableTypeObjectMother.Create (@namespace: @namespace);
+      var declaringType = MutableTypeObjectMother.Create(@namespace: @namespace);
       var typeAttributes = TypeAttributes.NestedPublic;
       var baseType = ReflectionObjectMother.GetSomeType();
       var mutableTypeFake = MutableTypeObjectMother.Create();
 
       _mutableTypeFactoryMock
-          .Setup (mock => mock.CreateType (typeName, @namespace, typeAttributes, baseType, declaringType))
-          .Returns (mutableTypeFake)
+          .Setup(mock => mock.CreateType(typeName, @namespace, typeAttributes, baseType, declaringType))
+          .Returns(mutableTypeFake)
           .Verifiable();
 
-      var result = _factory.CreateNestedType (declaringType, typeName, typeAttributes, baseType);
+      var result = _factory.CreateNestedType(declaringType, typeName, typeAttributes, baseType);
 
       _mutableTypeFactoryMock.Verify();
-      Assert.That (result, Is.SameAs (mutableTypeFake));
+      Assert.That(result, Is.SameAs(mutableTypeFake));
     }
   }
 }

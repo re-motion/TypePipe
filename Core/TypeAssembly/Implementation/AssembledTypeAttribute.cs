@@ -22,7 +22,7 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
   /// This is an infastructure <see cref="Attribute"/> and not meant to be used outside of TypePipe code.
   /// The pipeline attaches this custom attribute to the assembled <see cref="Type"/>s it generates.
   /// </summary>
-  [AttributeUsage (AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
+  [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
   public class AssembledTypeAttribute : Attribute
   {
   }

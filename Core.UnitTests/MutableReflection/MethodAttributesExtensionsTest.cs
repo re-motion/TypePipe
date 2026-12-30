@@ -27,12 +27,12 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     [Test]
     public void AdjustVisibilityForAssemblyBoundaries ()
     {
-      Assert.That (MethodAttributes.Public.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo (MethodAttributes.Public));
-      Assert.That (MethodAttributes.FamORAssem.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo (MethodAttributes.Family));
-      Assert.That (MethodAttributes.Family.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo (MethodAttributes.Family));
-      Assert.That (MethodAttributes.FamANDAssem.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo (MethodAttributes.FamANDAssem));
-      Assert.That (MethodAttributes.Assembly.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo (MethodAttributes.Assembly));
-      Assert.That (MethodAttributes.Private.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo (MethodAttributes.Private));
+      Assert.That(MethodAttributes.Public.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo(MethodAttributes.Public));
+      Assert.That(MethodAttributes.FamORAssem.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo(MethodAttributes.Family));
+      Assert.That(MethodAttributes.Family.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo(MethodAttributes.Family));
+      Assert.That(MethodAttributes.FamANDAssem.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo(MethodAttributes.FamANDAssem));
+      Assert.That(MethodAttributes.Assembly.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo(MethodAttributes.Assembly));
+      Assert.That(MethodAttributes.Private.AdjustVisibilityForAssemblyBoundaries(), Is.EqualTo(MethodAttributes.Private));
     }
 
     [Test]
@@ -40,10 +40,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     {
       var originalAttributes = MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.Virtual;
 
-      var adjustedAttributes = originalAttributes.ChangeVisibility (MethodAttributes.Private);
+      var adjustedAttributes = originalAttributes.ChangeVisibility(MethodAttributes.Private);
 
       var expectedAttributes = MethodAttributes.Private | MethodAttributes.HideBySig | MethodAttributes.Virtual;
-      Assert.That (adjustedAttributes, Is.EqualTo (expectedAttributes));
+      Assert.That(adjustedAttributes, Is.EqualTo(expectedAttributes));
     }
   }
 }

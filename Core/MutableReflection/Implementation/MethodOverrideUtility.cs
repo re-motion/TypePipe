@@ -27,31 +27,31 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public static string GetNameForExplicitOverride (MethodInfo overriddenMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(overriddenMethod), overriddenMethod);
-      Assertion.IsTrue (overriddenMethod.IsVirtual);
+      ArgumentUtility.CheckNotNull(nameof(overriddenMethod), overriddenMethod);
+      Assertion.IsTrue(overriddenMethod.IsVirtual);
 
-      return MemberImplementationUtility.GetNameForExplicitImplementation (overriddenMethod);
+      return MemberImplementationUtility.GetNameForExplicitImplementation(overriddenMethod);
     }
 
     public static MethodAttributes GetAttributesForExplicitOverride (MethodInfo overriddenMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(overriddenMethod), overriddenMethod);
-      Assertion.IsTrue (overriddenMethod.IsVirtual);
+      ArgumentUtility.CheckNotNull(nameof(overriddenMethod), overriddenMethod);
+      Assertion.IsTrue(overriddenMethod.IsVirtual);
 
-      return ChangeVtableLayout (overriddenMethod.Attributes, MethodAttributes.NewSlot).ChangeVisibility (MethodAttributes.Private);
+      return ChangeVtableLayout(overriddenMethod.Attributes, MethodAttributes.NewSlot).ChangeVisibility(MethodAttributes.Private);
     }
 
     public static MethodAttributes GetAttributesForImplicitOverride (MethodInfo overriddenMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(overriddenMethod), overriddenMethod);
-      Assertion.IsTrue (overriddenMethod.IsVirtual);
+      ArgumentUtility.CheckNotNull(nameof(overriddenMethod), overriddenMethod);
+      Assertion.IsTrue(overriddenMethod.IsVirtual);
 
-      return ChangeVtableLayout (overriddenMethod.Attributes, MethodAttributes.ReuseSlot).AdjustVisibilityForAssemblyBoundaries();
+      return ChangeVtableLayout(overriddenMethod.Attributes, MethodAttributes.ReuseSlot).AdjustVisibilityForAssemblyBoundaries();
     }
 
     private static MethodAttributes ChangeVtableLayout (MethodAttributes originalAttributes, MethodAttributes vtableLayout)
     {
-      return originalAttributes.Unset (MethodAttributes.VtableLayoutMask).Set (vtableLayout);
+      return originalAttributes.Unset(MethodAttributes.VtableLayoutMask).Set(vtableLayout);
     }
   }
 }

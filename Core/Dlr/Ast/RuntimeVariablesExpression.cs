@@ -36,7 +36,7 @@ namespace System.Linq.Expressions {
     public sealed class RuntimeVariablesExpression : Expression {
         private readonly ReadOnlyCollection<ParameterExpression> _variables;
 
-        internal RuntimeVariablesExpression(ReadOnlyCollection<ParameterExpression> variables) {
+        internal RuntimeVariablesExpression (ReadOnlyCollection<ParameterExpression> variables) {
             _variables = variables;
         }
 
@@ -67,7 +67,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitRuntimeVariables(this);
         }
 
@@ -78,7 +78,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="variables">The <see cref="Variables" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public RuntimeVariablesExpression Update(IEnumerable<ParameterExpression> variables) {
+        public RuntimeVariablesExpression Update (IEnumerable<ParameterExpression> variables) {
             if (variables == Variables) {
                 return this;
             }
@@ -93,7 +93,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="variables">An array of <see cref="T:System.Linq.Expressions.ParameterExpression" /> objects to use to populate the <see cref="P:System.Linq.Expressions.RuntimeVariablesExpression.Variables" /> collection.</param>
         /// <returns>An instance of <see cref="T:System.Linq.Expressions.RuntimeVariablesExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.RuntimeVariables" /> and the <see cref="P:System.Linq.Expressions.RuntimeVariablesExpression.Variables" /> property set to the specified value.</returns>
-        public static RuntimeVariablesExpression RuntimeVariables(params ParameterExpression[] variables) {
+        public static RuntimeVariablesExpression RuntimeVariables (params ParameterExpression[] variables) {
             return RuntimeVariables((IEnumerable<ParameterExpression>)variables);
         }
 
@@ -102,7 +102,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="variables">A collection of <see cref="T:System.Linq.Expressions.ParameterExpression" /> objects to use to populate the <see cref="P:System.Linq.Expressions.RuntimeVariablesExpression.Variables" /> collection.</param>
         /// <returns>An instance of <see cref="T:System.Linq.Expressions.RuntimeVariablesExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.RuntimeVariables" /> and the <see cref="P:System.Linq.Expressions.RuntimeVariablesExpression.Variables" /> property set to the specified value.</returns>
-        public static RuntimeVariablesExpression RuntimeVariables(IEnumerable<ParameterExpression> variables) {
+        public static RuntimeVariablesExpression RuntimeVariables (IEnumerable<ParameterExpression> variables) {
             ContractUtils.RequiresNotNull(variables, "variables");
 
             var vars = variables.ToReadOnly();

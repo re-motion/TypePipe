@@ -40,39 +40,39 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     [SetUp]
     public void SetUp ()
     {
-      _genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition (() => GenericMethod<Dev.T> (null));
+      _genericMethodDefinition = NormalizingMemberInfoFromExpressionUtility.GetGenericMethodDefinition(() => GenericMethod<Dev.T>(null));
 
       _customType = CustomTypeObjectMother.Create();
       _runtimeType = ReflectionObjectMother.GetSomeType();
 
-      _infoWithCustomType = new MethodInstantiationInfo (_genericMethodDefinition, new[] { _customType }.AsOneTime());
-      _infoWithRuntimeType = new MethodInstantiationInfo (_genericMethodDefinition, new[] { _runtimeType });
+      _infoWithCustomType = new MethodInstantiationInfo(_genericMethodDefinition, new[] { _customType }.AsOneTime());
+      _infoWithRuntimeType = new MethodInstantiationInfo(_genericMethodDefinition, new[] { _runtimeType });
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_infoWithCustomType.GenericMethodDefinition, Is.SameAs (_genericMethodDefinition));
-      Assert.That (_infoWithCustomType.TypeArguments, Is.EqualTo (new[] { _customType }));
+      Assert.That(_infoWithCustomType.GenericMethodDefinition, Is.SameAs(_genericMethodDefinition));
+      Assert.That(_infoWithCustomType.TypeArguments, Is.EqualTo(new[] { _customType }));
     }
 
     [Test]
     public void Initialization_NoGenericMethodDefinition ()
     {
       var method = ReflectionObjectMother.GetSomeNonGenericMethod();
-      Assert.That (
-          () => Dev.Null = new MethodInstantiationInfo (method, Type.EmptyTypes),
+      Assert.That(
+          () => Dev.Null = new MethodInstantiationInfo(method, Type.EmptyTypes),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("Specified method must be a generic method definition.", "genericMethodDefinition"));
+              .With.ArgumentExceptionMessageEqualTo("Specified method must be a generic method definition.", "genericMethodDefinition"));
     }
 
     [Test]
     public void Initialization_NonMatchingGenericArgumentCount ()
     {
-      Assert.That (
-          () => Dev.Null = new MethodInstantiationInfo (_genericMethodDefinition, Type.EmptyTypes),
+      Assert.That(
+          () => Dev.Null = new MethodInstantiationInfo(_genericMethodDefinition, Type.EmptyTypes),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Generic parameter count of the generic method definition does not match the number of supplied type arguments.", "typeArguments"));
     }
 
@@ -81,23 +81,23 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       var result = _infoWithCustomType.Instantiate();
 
-      Assert.That (result, Is.TypeOf<MethodInstantiation>());
-      Assert.That (result.GetGenericMethodDefinition(), Is.EqualTo (_infoWithCustomType.GenericMethodDefinition));
-      Assert.That (result.GetGenericArguments (), Is.EqualTo (_infoWithCustomType.TypeArguments));
+      Assert.That(result, Is.TypeOf<MethodInstantiation>());
+      Assert.That(result.GetGenericMethodDefinition(), Is.EqualTo(_infoWithCustomType.GenericMethodDefinition));
+      Assert.That(result.GetGenericArguments(), Is.EqualTo(_infoWithCustomType.TypeArguments));
     }
 
     [Test]
     public void Instantiate_CustomGenericMethodDefinition ()
     {
       var typeParameter = ReflectionObjectMother.GetSomeGenericParameter();
-      var customGenericMethodDefinition = CustomMethodInfoObjectMother.Create (typeArguments: new[] { typeParameter });
-      var instantiationInfo = new MethodInstantiationInfo (customGenericMethodDefinition, new[] { _runtimeType });
+      var customGenericMethodDefinition = CustomMethodInfoObjectMother.Create(typeArguments: new[] { typeParameter });
+      var instantiationInfo = new MethodInstantiationInfo(customGenericMethodDefinition, new[] { _runtimeType });
 
       var result = instantiationInfo.Instantiate();
 
-      Assert.That (result, Is.TypeOf<MethodInstantiation>());
-      Assert.That (result.GetGenericMethodDefinition(), Is.EqualTo (instantiationInfo.GenericMethodDefinition));
-      Assert.That (result.GetGenericArguments(), Is.EqualTo (instantiationInfo.TypeArguments));
+      Assert.That(result, Is.TypeOf<MethodInstantiation>());
+      Assert.That(result.GetGenericMethodDefinition(), Is.EqualTo(instantiationInfo.GenericMethodDefinition));
+      Assert.That(result.GetGenericArguments(), Is.EqualTo(instantiationInfo.TypeArguments));
     }
 
     [Test]
@@ -105,9 +105,9 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Generics
     {
       var result = _infoWithRuntimeType.Instantiate();
 
-      Assert.That (result.GetType().FullName, Is.EqualTo ("System.Reflection.RuntimeMethodInfo"));
-      Assert.That (result.GetGenericMethodDefinition(), Is.EqualTo (_infoWithRuntimeType.GenericMethodDefinition));
-      Assert.That (result.GetGenericArguments(), Is.EqualTo (_infoWithRuntimeType.TypeArguments));
+      Assert.That(result.GetType().FullName, Is.EqualTo("System.Reflection.RuntimeMethodInfo"));
+      Assert.That(result.GetGenericMethodDefinition(), Is.EqualTo(_infoWithRuntimeType.GenericMethodDefinition));
+      Assert.That(result.GetGenericArguments(), Is.EqualTo(_infoWithRuntimeType.TypeArguments));
     }
 
     void GenericMethod<T> (T t) {}

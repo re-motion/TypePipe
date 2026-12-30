@@ -29,14 +29,14 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly IConstructorBuilder _constructorBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public ConstructorBuilderDecorator (IConstructorBuilder constructorBuilder, IEmittableOperandProvider emittableOperandProvider)
-        : base (constructorBuilder, emittableOperandProvider)
+        : base(constructorBuilder, emittableOperandProvider)
     {
       _constructorBuilder = constructorBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IConstructorBuilder DecoratedConstructorBuilder
     {
       get { return _constructorBuilder; }
@@ -44,10 +44,10 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     public void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableConstructorInfo constructor)
     {
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
-      ArgumentUtility.CheckNotNull (nameof(constructor), constructor);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(constructor), constructor);
 
-      _constructorBuilder.RegisterWith (emittableOperandProvider, constructor);
+      _constructorBuilder.RegisterWith(emittableOperandProvider, constructor);
     }
   }
 }

@@ -30,22 +30,22 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
 {
   public static class ReflectionEmitObjectMother
   {
-    private static readonly Lazy<Type> c_typeBuilderType = new Lazy<Type> (GetTypeBuilderType, LazyThreadSafetyMode.None);
-    private static readonly Lazy<Type> c_localBuilderType = new Lazy<Type> (GetLocalBuilderType, LazyThreadSafetyMode.None);
+    private static readonly Lazy<Type> c_typeBuilderType = new Lazy<Type>(GetTypeBuilderType, LazyThreadSafetyMode.None);
+    private static readonly Lazy<Type> c_localBuilderType = new Lazy<Type>(GetLocalBuilderType, LazyThreadSafetyMode.None);
 
     private static Type GetTypeBuilderType ()
     {
 #if NETFRAMEWORK || NET6_0 || NET7_0
       return typeof(TypeBuilder);
 #else
-      return Type.GetType ("System.Reflection.Emit.TypeBuilderImpl, System.Reflection.Emit", throwOnError: true, ignoreCase: false);
+      return Type.GetType("System.Reflection.Emit.TypeBuilderImpl, System.Reflection.Emit", throwOnError: true, ignoreCase: false);
 #endif
     }
 
     private static Type GetLocalBuilderType ()
     {
 #if NET9_0_OR_GREATER
-      return Type.GetType ("System.Reflection.Emit.LocalBuilderImpl, System.Reflection.Emit", throwOnError: true, ignoreCase: false);
+      return Type.GetType("System.Reflection.Emit.LocalBuilderImpl, System.Reflection.Emit", throwOnError: true, ignoreCase: false);
 #else
       return typeof(LocalBuilder);
 #endif
@@ -54,98 +54,98 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     public static ModuleBuilder CreateModuleBuilder ()
     {
       var assemblyName = "test";
-      var assemblyBuilder = AssemblyBuilder.DefineDynamicAssembly (new AssemblyName (assemblyName), AssemblyBuilderAccess.Run);
-      var moduleBuilder = assemblyBuilder.DefineDynamicModule (assemblyName + ".dll");
+      var assemblyBuilder = AssemblyBuilder.DefineDynamicAssembly(new AssemblyName(assemblyName), AssemblyBuilderAccess.Run);
+      var moduleBuilder = assemblyBuilder.DefineDynamicModule(assemblyName + ".dll");
 
       return moduleBuilder;
     }
 
     public static TypeBuilder CreateTypeBuilder ()
     {
-      return CreateModuleBuilder().DefineType ("myType");
+      return CreateModuleBuilder().DefineType("myType");
     }
 
     public static MethodBuilder CreateMethodBuilder ()
     {
-      return CreateTypeBuilder().DefineMethod ("method", MethodAttributes.Public);
+      return CreateTypeBuilder().DefineMethod("method", MethodAttributes.Public);
     }
 
     public static TypeBuilder GetSomeTypeBuilder ()
     {
 #if NETFRAMEWORK
-      return (TypeBuilder) FormatterServices.GetUninitializedObject (c_typeBuilderType.Value);
+      return (TypeBuilder)FormatterServices.GetUninitializedObject(c_typeBuilderType.Value);
 #else
-      return (TypeBuilder) RuntimeHelpers.GetUninitializedObject (c_typeBuilderType.Value);
+      return (TypeBuilder)RuntimeHelpers.GetUninitializedObject(c_typeBuilderType.Value);
 #endif
     }
 
     public static GenericTypeParameterBuilder GetSomeGenericTypeParameterBuilder ()
     {
 #if NETFRAMEWORK
-      return (GenericTypeParameterBuilder) FormatterServices.GetUninitializedObject (typeof (GenericTypeParameterBuilder));
+      return (GenericTypeParameterBuilder)FormatterServices.GetUninitializedObject(typeof(GenericTypeParameterBuilder));
 #else
-      return (GenericTypeParameterBuilder) RuntimeHelpers.GetUninitializedObject (typeof (GenericTypeParameterBuilder));
+      return (GenericTypeParameterBuilder)RuntimeHelpers.GetUninitializedObject(typeof(GenericTypeParameterBuilder));
 #endif
     }
 
     public static FieldBuilder GetSomeFieldBuilder ()
     {
 #if NETFRAMEWORK
-      return (FieldBuilder) FormatterServices.GetUninitializedObject (typeof (FieldBuilder));
+      return (FieldBuilder)FormatterServices.GetUninitializedObject(typeof(FieldBuilder));
 #else
-      return (FieldBuilder) RuntimeHelpers.GetUninitializedObject (typeof (FieldBuilder));
+      return (FieldBuilder)RuntimeHelpers.GetUninitializedObject(typeof(FieldBuilder));
 #endif
     }
 
     public static ConstructorBuilder GetSomeConstructorBuilder ()
     {
 #if NETFRAMEWORK
-      return (ConstructorBuilder) FormatterServices.GetUninitializedObject (typeof (ConstructorBuilder));
+      return (ConstructorBuilder)FormatterServices.GetUninitializedObject(typeof(ConstructorBuilder));
 #else
-      return (ConstructorBuilder) RuntimeHelpers.GetUninitializedObject (typeof (ConstructorBuilder));
+      return (ConstructorBuilder)RuntimeHelpers.GetUninitializedObject(typeof(ConstructorBuilder));
 #endif
     }
 
     public static MethodBuilder GetSomeMethodBuilder ()
     {
 #if NETFRAMEWORK
-      return (MethodBuilder) FormatterServices.GetUninitializedObject (typeof (MethodBuilder));
+      return (MethodBuilder)FormatterServices.GetUninitializedObject(typeof(MethodBuilder));
 #else
-      return (MethodBuilder) RuntimeHelpers.GetUninitializedObject (typeof (MethodBuilder));
+      return (MethodBuilder)RuntimeHelpers.GetUninitializedObject(typeof(MethodBuilder));
 #endif
     }
 
     public static PropertyBuilder GetSomePropertyBuilder ()
     {
 #if NETFRAMEWORK
-      return (PropertyBuilder) FormatterServices.GetUninitializedObject (typeof (PropertyBuilder));
+      return (PropertyBuilder)FormatterServices.GetUninitializedObject(typeof(PropertyBuilder));
 #else
-      return (PropertyBuilder) RuntimeHelpers.GetUninitializedObject (typeof (PropertyBuilder));
+      return (PropertyBuilder)RuntimeHelpers.GetUninitializedObject(typeof(PropertyBuilder));
 #endif
     }
 
     public static EventBuilder GetSomeEventBuilder ()
     {
 #if NETFRAMEWORK
-      return (EventBuilder) FormatterServices.GetUninitializedObject (typeof (EventBuilder));
+      return (EventBuilder)FormatterServices.GetUninitializedObject(typeof(EventBuilder));
 #else
-      return (EventBuilder) RuntimeHelpers.GetUninitializedObject (typeof (EventBuilder));
+      return (EventBuilder)RuntimeHelpers.GetUninitializedObject(typeof(EventBuilder));
 #endif
     }
 
     public static LocalBuilder GetSomeLocalBuilder ()
     {
 #if NETFRAMEWORK
-      return (LocalBuilder) FormatterServices.GetUninitializedObject (c_localBuilderType.Value);
+      return (LocalBuilder)FormatterServices.GetUninitializedObject(c_localBuilderType.Value);
 #else
-      return (LocalBuilder) RuntimeHelpers.GetUninitializedObject (c_localBuilderType.Value);
+      return (LocalBuilder)RuntimeHelpers.GetUninitializedObject(c_localBuilderType.Value);
 #endif
     }
 
     public static Type GetSomeTypeBuilderInstantiation ()
     {
-      var type = typeof (UnspecifiedType<>).MakeGenericType (MutableTypeObjectMother.Create (baseType: null, memberSelector: null));
-      Assertion.IsTrue (type.GetType().FullName == "System.Reflection.Emit.TypeBuilderInstantiation");
+      var type = typeof(UnspecifiedType<>).MakeGenericType(MutableTypeObjectMother.Create(baseType: null, memberSelector: null));
+      Assertion.IsTrue(type.GetType().FullName == "System.Reflection.Emit.TypeBuilderInstantiation");
       return type;
     }
 

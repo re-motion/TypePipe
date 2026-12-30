@@ -43,19 +43,19 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         private const int TypeRestrictionHash = 0x10000000;
         private const int InstanceRestrictionHash = 0x20000000;
         private const int CustomRestrictionHash = 0x40000000;
-        
-        private BindingRestrictions() {
+
+        private BindingRestrictions () {
         }
 
         // Overridden by specialized subclasses
-        internal abstract Expression GetExpression();
+        internal abstract Expression GetExpression ();
 
         /// <summary>
         /// Merges the set of binding restrictions with the current binding restrictions.
         /// </summary>
         /// <param name="restrictions">The set of restrictions with which to merge the current binding restrictions.</param>
         /// <returns>The new set of binding restrictions.</returns>
-        public BindingRestrictions Merge(BindingRestrictions restrictions) {
+        public BindingRestrictions Merge (BindingRestrictions restrictions) {
             ContractUtils.RequiresNotNull(restrictions, "restrictions");
             if (this == Empty) {
                 return restrictions;
@@ -72,7 +72,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="expression">The expression to test.</param>
         /// <param name="type">The exact type to test.</param>
         /// <returns>The new binding restrictions.</returns>
-        public static BindingRestrictions GetTypeRestriction(Expression expression, Type type) {
+        public static BindingRestrictions GetTypeRestriction (Expression expression, Type type) {
             ContractUtils.RequiresNotNull(expression, "expression");
             ContractUtils.RequiresNotNull(type, "type");
 
@@ -83,7 +83,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// The method takes a DynamicMetaObject, and returns an instance restriction for testing null if the object
         /// holds a null value, otherwise returns a type restriction.
         /// </summary>
-        internal static BindingRestrictions GetTypeRestriction(DynamicMetaObject obj) {
+        internal static BindingRestrictions GetTypeRestriction (DynamicMetaObject obj) {
             if (obj.Value == null && obj.HasValue) {
                 return BindingRestrictions.GetInstanceRestriction(obj.Expression, null);
             } else {
@@ -97,7 +97,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="expression">The expression to test.</param>
         /// <param name="instance">The exact object instance to test.</param>
         /// <returns>The new binding restrictions.</returns>
-        public static BindingRestrictions GetInstanceRestriction(Expression expression, object instance) {
+        public static BindingRestrictions GetInstanceRestriction (Expression expression, object instance) {
             ContractUtils.RequiresNotNull(expression, "expression");
 
             return new InstanceRestriction(expression, instance);
@@ -112,7 +112,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// By convention, the general restrictions created by this method must only test
         /// immutable object properties.
         /// </remarks>
-        public static BindingRestrictions GetExpressionRestriction(Expression expression) {
+        public static BindingRestrictions GetExpressionRestriction (Expression expression) {
             ContractUtils.RequiresNotNull(expression, "expression");
             ContractUtils.Requires(expression.Type == typeof(bool), "expression");
             return new CustomRestriction(expression);
@@ -123,7 +123,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="contributingObjects">The list of <see cref="DynamicMetaObject"/> instances from which to combine restrictions.</param>
         /// <returns>The new set of binding restrictions.</returns>
-        public static BindingRestrictions Combine(IList<DynamicMetaObject> contributingObjects) {
+        public static BindingRestrictions Combine (IList<DynamicMetaObject> contributingObjects) {
             BindingRestrictions res = BindingRestrictions.Empty;
             if (contributingObjects != null) {
                 foreach (DynamicMetaObject mo in contributingObjects) {
@@ -149,7 +149,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 internal Expression Node;
             }
 
-            internal void Append(BindingRestrictions restrictions) {
+            internal void Append (BindingRestrictions restrictions) {
                 if (_unique.Contains(restrictions)) {
                     return;
                 }
@@ -158,7 +158,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 Push(restrictions.GetExpression(), 0);
             }
 
-            internal Expression ToExpression() {
+            internal Expression ToExpression () {
                 Expression result = _tests.Pop().Node;
                 while (_tests.Count > 0) {
                     result = Expression.AndAlso(_tests.Pop().Node, result);
@@ -166,7 +166,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 return result;
             }
 
-            private void Push(Expression node, int depth) {
+            private void Push (Expression node, int depth) {
                 while (_tests.Count > 0 && _tests.Peek().Depth == depth) {
                     node = Expression.AndAlso(_tests.Pop().Node, node);
                     depth++;
@@ -179,7 +179,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// Creates the <see cref="Expression"/> representing the binding restrictions.
         /// </summary>
         /// <returns>The expression tree representing the restrictions.</returns>
-        public Expression ToExpression() {
+        public Expression ToExpression () {
             // We could optimize this better, e.g. common subexpression elimination
             // But for now, it's good enough.
 
@@ -214,11 +214,11 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             internal readonly BindingRestrictions Left;
             internal readonly BindingRestrictions Right;
 
-            internal MergedRestriction(BindingRestrictions left, BindingRestrictions right) {
+            internal MergedRestriction (BindingRestrictions left, BindingRestrictions right) {
                 Left = left;
                 Right = right;
             }
-            internal override Expression GetExpression() {
+            internal override Expression GetExpression () {
                 throw ContractUtils.Unreachable;
             }
         }
@@ -226,20 +226,20 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         private sealed class CustomRestriction : BindingRestrictions {
             private readonly Expression _expression;
 
-            internal CustomRestriction(Expression expression) {
+            internal CustomRestriction (Expression expression) {
                 _expression = expression;
             }
 
-            public override bool Equals(object obj) {
+            public override bool Equals (object obj) {
                 var other = obj as CustomRestriction;
                 return other != null && other._expression == _expression;
             }
 
-            public override int GetHashCode() {
+            public override int GetHashCode () {
                 return CustomRestrictionHash ^ _expression.GetHashCode();
             }
 
-            internal override Expression GetExpression() {
+            internal override Expression GetExpression () {
                 return _expression;
             }
         }
@@ -248,21 +248,21 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             private readonly Expression _expression;
             private readonly Type _type;
 
-            internal TypeRestriction(Expression parameter, Type type) {
+            internal TypeRestriction (Expression parameter, Type type) {
                 _expression = parameter;
                 _type = type;
             }
 
-            public override bool Equals(object obj) {
+            public override bool Equals (object obj) {
                 var other = obj as TypeRestriction;
                 return other != null && TypeUtils.AreEquivalent(other._type, _type) && other._expression == _expression;
             }
 
-            public override int GetHashCode() {
+            public override int GetHashCode () {
                 return TypeRestrictionHash ^ _expression.GetHashCode() ^ _type.GetHashCode();
             }
 
-            internal override Expression GetExpression() {
+            internal override Expression GetExpression () {
                 return Expression.TypeEqual(_expression, _type);
             }
         }
@@ -271,21 +271,21 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
             private readonly Expression _expression;
             private readonly object _instance;
 
-            internal InstanceRestriction(Expression parameter, object instance) {
+            internal InstanceRestriction (Expression parameter, object instance) {
                 _expression = parameter;
                 _instance = instance;
             }
 
-            public override bool Equals(object obj) {
+            public override bool Equals (object obj) {
                 var other = obj as InstanceRestriction;
                 return other != null && other._instance == _instance && other._expression == _expression;
             }
 
-            public override int GetHashCode() {
+            public override int GetHashCode () {
                 return InstanceRestrictionHash ^ RuntimeHelpers.GetHashCode(_instance) ^ _expression.GetHashCode();
             }
 
-            internal override Expression GetExpression() {
+            internal override Expression GetExpression () {
                 if (_instance == null) {
                     return Expression.Equal(
                         Expression.Convert(_expression, typeof(object)),
@@ -322,7 +322,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         private sealed class BindingRestrictionsProxy {
             private readonly BindingRestrictions _node;
 
-            public BindingRestrictionsProxy(BindingRestrictions node) {
+            public BindingRestrictionsProxy (BindingRestrictions node) {
                 _node = node;
             }
 
@@ -359,7 +359,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
                 }
             }
 
-            public override string ToString() {
+            public override string ToString () {
                 // To prevent fxcop warning about this field
                 return _node.DebugView;
             }

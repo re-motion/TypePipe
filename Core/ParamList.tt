@@ -44,7 +44,7 @@ for (int i = 1; i <= parameterCount; i++)
     /// <returns>A <see cref="ParamList"/> encapsulating the passed parameters.</returns>
     public static ParamList Create<<#= typeArguments #>> (<#= signature #>)
     {
-      return new ParamListImplementation<<#= typeArguments #>> (<#= arguments #>);
+      return new ParamListImplementation<<#= typeArguments #>>(<#= arguments #>);
     }
 
 <#

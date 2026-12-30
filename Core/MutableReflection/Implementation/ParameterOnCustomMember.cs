@@ -28,7 +28,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   public class ParameterOnCustomMember : CustomParameterInfo
   {
     public ParameterOnCustomMember (MemberInfo declaringMember, int position, string name, Type type, ParameterAttributes attributes)
-        : base (declaringMember, position, name, type, attributes)
+        : base(declaringMember, position, name, type, attributes)
     {
     }
 

@@ -24,7 +24,7 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
   {
     public static void ModifyField (MutableFieldInfo mutableField)
     {
-      mutableField.AddCustomAttribute (CustomAttributeDeclarationObjectMother.Create());
+      mutableField.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create());
     }
   }
 }

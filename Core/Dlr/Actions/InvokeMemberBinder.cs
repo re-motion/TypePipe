@@ -33,7 +33,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="name">The name of the member to invoke.</param>
         /// <param name="ignoreCase">true if the name should be matched ignoring case; false otherwise.</param>
         /// <param name="callInfo">The signature of the arguments at the call site.</param>
-        protected InvokeMemberBinder(string name, bool ignoreCase, CallInfo callInfo) {
+        protected InvokeMemberBinder (string name, bool ignoreCase, CallInfo callInfo) {
             ContractUtils.RequiresNotNull(name, "name");
             ContractUtils.RequiresNotNull(callInfo, "callInfo");
 
@@ -80,7 +80,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic invoke member operation.</param>
         /// <param name="args">An array of arguments of the dynamic invoke member operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public sealed override DynamicMetaObject Bind(DynamicMetaObject target, DynamicMetaObject[] args) {
+        public sealed override DynamicMetaObject Bind (DynamicMetaObject target, DynamicMetaObject[] args) {
             ContractUtils.RequiresNotNull(target, "target");
             ContractUtils.RequiresNotNullItems(args, "args");
 
@@ -100,7 +100,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic invoke member operation.</param>
         /// <param name="args">The arguments of the dynamic invoke member operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public DynamicMetaObject FallbackInvokeMember(DynamicMetaObject target, DynamicMetaObject[] args) {
+        public DynamicMetaObject FallbackInvokeMember (DynamicMetaObject target, DynamicMetaObject[] args) {
             return FallbackInvokeMember(target, args, null);
         }
 
@@ -111,7 +111,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="args">The arguments of the dynamic invoke member operation.</param>
         /// <param name="errorSuggestion">The binding result to use if binding fails, or null.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public abstract DynamicMetaObject FallbackInvokeMember(DynamicMetaObject target, DynamicMetaObject[] args, DynamicMetaObject errorSuggestion);
+        public abstract DynamicMetaObject FallbackInvokeMember (DynamicMetaObject target, DynamicMetaObject[] args, DynamicMetaObject errorSuggestion);
 
         /// <summary>
         /// When overridden in the derived class, performs the binding of the dynamic invoke operation if the target dynamic object cannot bind.
@@ -125,6 +125,6 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// as a sequence of get member, and invoke, to let the <see cref="DynamicMetaObject"/>
         /// request the binding of the invoke operation only.
         /// </remarks>
-        public abstract DynamicMetaObject FallbackInvoke(DynamicMetaObject target, DynamicMetaObject[] args, DynamicMetaObject errorSuggestion);
+        public abstract DynamicMetaObject FallbackInvoke (DynamicMetaObject target, DynamicMetaObject[] args, DynamicMetaObject errorSuggestion);
     }
 }

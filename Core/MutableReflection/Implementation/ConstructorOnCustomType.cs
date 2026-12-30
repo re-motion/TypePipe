@@ -31,11 +31,11 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     private readonly IReadOnlyCollection<ParameterOnCustomMember> _parameters;
 
     public ConstructorOnCustomType (CustomType declaringType, MethodAttributes attributes, IEnumerable<ParameterDeclaration> parameters)
-        : base (declaringType, attributes)
+        : base(declaringType, attributes)
     {
-      ArgumentUtility.CheckNotNull (nameof(parameters), parameters);
+      ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
 
-      _parameters = parameters.Select ((p, i) => new ParameterOnCustomMember (this, i, p.Name, p.Type, p.Attributes)).ToList().AsReadOnly();
+      _parameters = parameters.Select((p, i) => new ParameterOnCustomMember(this, i, p.Name, p.Type, p.Attributes)).ToList().AsReadOnly();
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()

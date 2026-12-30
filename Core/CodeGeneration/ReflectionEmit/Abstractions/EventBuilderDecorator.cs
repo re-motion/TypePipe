@@ -28,41 +28,41 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly IEventBuilder _eventBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public EventBuilderDecorator (IEventBuilder eventBuilder, IEmittableOperandProvider emittableOperandProvider)
         : base(eventBuilder, emittableOperandProvider)
     {
       _eventBuilder = eventBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public IEventBuilder DecoratedEventBuilder
     {
       get { return _eventBuilder; }
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetAddOnMethod (IMethodBuilder addMethodBuilder)
     {
-      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator> (nameof(addMethodBuilder), addMethodBuilder);
+      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator>(nameof(addMethodBuilder), addMethodBuilder);
 
-      _eventBuilder.SetAddOnMethod (decorator.DecoratedMethodBuilder);
+      _eventBuilder.SetAddOnMethod(decorator.DecoratedMethodBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetRemoveOnMethod (IMethodBuilder removeMethodBuilder)
     {
-      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator> (nameof(removeMethodBuilder), removeMethodBuilder);
+      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator>(nameof(removeMethodBuilder), removeMethodBuilder);
 
-      _eventBuilder.SetRemoveOnMethod (decorator.DecoratedMethodBuilder);
+      _eventBuilder.SetRemoveOnMethod(decorator.DecoratedMethodBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetRaiseMethod (IMethodBuilder raiseMethodBuilder)
     {
-      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator> (nameof(raiseMethodBuilder), raiseMethodBuilder);
+      var decorator = ArgumentUtility.CheckNotNullAndType<MethodBuilderDecorator>(nameof(raiseMethodBuilder), raiseMethodBuilder);
 
-      _eventBuilder.SetRaiseMethod (decorator.DecoratedMethodBuilder);
+      _eventBuilder.SetRaiseMethod(decorator.DecoratedMethodBuilder);
     }
   }
 }

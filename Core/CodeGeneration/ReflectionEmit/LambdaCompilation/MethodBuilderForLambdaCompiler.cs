@@ -36,8 +36,8 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
 
     public MethodBuilderForLambdaCompiler (MethodBuilder methodBuilder, IILGeneratorFactory ilGeneratorFactory, bool ignoreSignatureModifications)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodBuilder), methodBuilder);
-      ArgumentUtility.CheckNotNull (nameof(ilGeneratorFactory), ilGeneratorFactory);
+      ArgumentUtility.CheckNotNull(nameof(methodBuilder), methodBuilder);
+      ArgumentUtility.CheckNotNull(nameof(ilGeneratorFactory), ilGeneratorFactory);
 
       _methodBuilder = methodBuilder;
       _ilGeneratorFactory = ilGeneratorFactory;
@@ -53,14 +53,14 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
     {
       // If method builder was created by the TypePipe, ignore because return type should have been correctly set prior to this call.
       if (!_ignoreSignatureModifications)
-        _methodBuilder.SetReturnType (returnType);
+        _methodBuilder.SetReturnType(returnType);
     }
 
     public void SetParameters (Type[] parameterTypes)
     {
       // If method builder was created by the TypePipe, ignore because parameters should have been correctly set prior to this call.
       if (!_ignoreSignatureModifications)
-        _methodBuilder.SetParameters (parameterTypes);
+        _methodBuilder.SetParameters(parameterTypes);
     }
 
     public void DefineParameter (int position, ParameterAttributes attributes, string strParamName)
@@ -68,12 +68,12 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
       // If method builder was created by the TypePipe, ignore because parameters should have been correctly set prior to this call.
       // (Prevent duplicate ParamTokens)
       if (!_ignoreSignatureModifications)
-        _methodBuilder.DefineParameter (position, attributes, strParamName);
+        _methodBuilder.DefineParameter(position, attributes, strParamName);
     }
 
     public IILGenerator GetILGenerator ()
     {
-      return _ilGeneratorFactory.CreateAdaptedILGenerator (_methodBuilder.GetILGenerator ());
+      return _ilGeneratorFactory.CreateAdaptedILGenerator(_methodBuilder.GetILGenerator());
     }
 
     public MethodBase AsMethodBase ()

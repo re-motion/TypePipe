@@ -33,12 +33,12 @@ namespace Remotion.TypePipe.IntegrationTests
   {
     protected static IParticipant CreateParticipant (Action<MutableType> typeModification)
     {
-      return CreateParticipant (ctx => typeModification (ctx.ProxyType));
+      return CreateParticipant(ctx => typeModification(ctx.ProxyType));
     }
 
     protected static IParticipant CreateParticipant (Action<IProxyTypeAssemblyContext> participateAction)
     {
-      return CreateParticipant ((id, ctx) => participateAction (ctx));
+      return CreateParticipant((id, ctx) => participateAction(ctx));
     }
 
     protected static IParticipant CreateParticipant (
@@ -54,9 +54,9 @@ namespace Remotion.TypePipe.IntegrationTests
       additionalTypeFunc = additionalTypeFunc ?? ((id, ctx) => null);
 
       // Avoid no-modification optimization.
-      participateAction = CreateModifyingAction (participateAction);
+      participateAction = CreateModifyingAction(participateAction);
 
-      return new ParticipantStub (typeIdentifierProvider, participateAction, getAdditionalTypeIDFunc, handleNonSubclassableTypeAction, additionalTypeFunc);
+      return new ParticipantStub(typeIdentifierProvider, participateAction, getAdditionalTypeIDFunc, handleNonSubclassableTypeAction, additionalTypeFunc);
     }
 
 
@@ -78,8 +78,8 @@ namespace Remotion.TypePipe.IntegrationTests
     {
       foreach (var assembly in _assembliesToDelete)
       {
-        File.Delete (assembly);
-        File.Delete (Path.ChangeExtension (assembly, "pdb"));
+        File.Delete(assembly);
+        File.Delete(Path.ChangeExtension(assembly, "pdb"));
       }
     }
 
@@ -102,7 +102,7 @@ namespace Remotion.TypePipe.IntegrationTests
 
       try
       {
-        Flush (skipDeletion: _skipDeletion);
+        Flush(skipDeletion: _skipDeletion);
       }
       catch
       {
@@ -112,13 +112,13 @@ namespace Remotion.TypePipe.IntegrationTests
         // Else: Swallow exception if test already had failed state in order to avoid overwriting any exceptions.
       }
 
-      Assert.That (
+      Assert.That(
           PipelineRegistry.HasInstanceProvider,
           Is.False,
           "The PipelineRegistry has not been reset using PipelineRegistryTestHelper.ResetPipelineRegistry().");
     }
 
-    protected void EnableSavingAndPeVerification () 
+    protected void EnableSavingAndPeVerification ()
     {
       _skipSavingAndVerification = false;
     }
@@ -135,34 +135,34 @@ namespace Remotion.TypePipe.IntegrationTests
 
     protected IPipeline CreatePipeline (params IParticipant[] participants)
     {
-      return CreatePipeline (GetNameOfRunningTest(), participants);
+      return CreatePipeline(GetNameOfRunningTest(), participants);
     }
 
     protected IPipeline CreatePipeline (string participantConfigurationID, params IParticipant[] participants)
     {
-      return CreatePipelineWithIntegrationTestAssemblyLocation (participantConfigurationID, PipelineSettings.Defaults, participants);
+      return CreatePipelineWithIntegrationTestAssemblyLocation(participantConfigurationID, PipelineSettings.Defaults, participants);
     }
 
     protected IPipeline CreatePipelineWithIntegrationTestAssemblyLocation (
-        string participantConfigurationID, 
-        PipelineSettings settings, 
+        string participantConfigurationID,
+        PipelineSettings settings,
         params IParticipant[] participants)
     {
-      var customSettings = PipelineSettings.From (settings)
-          .SetAssemblyDirectory (SetupFixture.GeneratedFileDirectory)
-          .SetAssemblyNamePattern (participantConfigurationID + "_{counter}")
+      var customSettings = PipelineSettings.From(settings)
+          .SetAssemblyDirectory(SetupFixture.GeneratedFileDirectory)
+          .SetAssemblyNamePattern(participantConfigurationID + "_{counter}")
           .Build();
 
-      return CreatePipelineExactAssemblyLocation (participantConfigurationID, customSettings, participants);
+      return CreatePipelineExactAssemblyLocation(participantConfigurationID, customSettings, participants);
     }
 
     protected IPipeline CreatePipelineExactAssemblyLocation (string participantConfigurationID, PipelineSettings settings, params IParticipant[] participants)
     {
       // Avoid no-modification optimization.
       if (participants.Length == 0)
-        participants = new[] { CreateParticipant (CreateModifyingAction ((id, ctx) => { })) };
+        participants = new[] { CreateParticipant(CreateModifyingAction((id, ctx) => { })) };
 
-      var pipeline = new DefaultPipelineFactory().Create (participantConfigurationID, settings, participants);
+      var pipeline = new DefaultPipelineFactory().Create(participantConfigurationID, settings, participants);
 
       _codeManager = pipeline.CodeManager;
 
@@ -171,24 +171,24 @@ namespace Remotion.TypePipe.IntegrationTests
 
     protected string[] Flush (CustomAttributeDeclaration[] assemblyAttributes = null, bool skipDeletion = false, bool skipPeVerification = false)
     {
-      Assertion.IsNotNull (_codeManager, "Use IntegrationTestBase.CreatePipeline");
+      Assertion.IsNotNull(_codeManager, "Use IntegrationTestBase.CreatePipeline");
 
-      var assemblyPaths = _codeManager.FlushCodeToDisk (assemblyAttributes ?? new CustomAttributeDeclaration[0]);
+      var assemblyPaths = _codeManager.FlushCodeToDisk(assemblyAttributes ?? new CustomAttributeDeclaration[0]);
 
       if (!skipDeletion)
       {
-        _assembliesToDelete.AddRange (assemblyPaths);
+        _assembliesToDelete.AddRange(assemblyPaths);
       }
       else
       {
         foreach (var assemblyPath in assemblyPaths)
-          Console.WriteLine ("Skipping deletion of: {0}", assemblyPath);
+          Console.WriteLine("Skipping deletion of: {0}", assemblyPath);
       }
 
       if (!skipPeVerification)
       {
         foreach (var assemblyPath in assemblyPaths)
-          PeVerifyAssembly (assemblyPath);
+          PeVerifyAssembly(assemblyPath);
       }
 
       return assemblyPaths;
@@ -199,15 +199,15 @@ namespace Remotion.TypePipe.IntegrationTests
 #if FEATURE_ASSEMBLYBUILDER_SAVE
       try
       {
-        PEVerifier.CreateDefault().VerifyPEFile (assemblyPath);
+        PEVerifier.CreateDefault().VerifyPEFile(assemblyPath);
       }
       catch (Exception exception)
       {
-        Console.WriteLine (exception);
+        Console.WriteLine(exception);
         throw;
       }
 #else
-      throw new PlatformNotSupportedException ("AssemblyBuilder.Save() is not supported in .NET 5.0");
+      throw new PlatformNotSupportedException("AssemblyBuilder.Save() is not supported in .NET 5.0");
 #endif
     }
 
@@ -216,8 +216,8 @@ namespace Remotion.TypePipe.IntegrationTests
       // Test.FullName == Type.FullName + "." + MethodInfo.Name.
       var fullTestName = TestContext.CurrentContext.Test.FullName;
       var methodName = TestContext.CurrentContext.Test.Name;
-      var fullTypeName = fullTestName.Substring (0, fullTestName.Length - (methodName.Length + 1));
-      var typeName = fullTypeName.Substring (fullTypeName.LastIndexOf ('.') + 1);
+      var fullTypeName = fullTestName.Substring(0, fullTestName.Length - (methodName.Length + 1));
+      var typeName = fullTypeName.Substring(fullTypeName.LastIndexOf('.') + 1);
 
       return typeName + '.' + methodName;
     }
@@ -226,19 +226,19 @@ namespace Remotion.TypePipe.IntegrationTests
     {
       return (id, ctx) =>
       {
-        participateAction (id, ctx);
+        participateAction(id, ctx);
 
         if (ctx.ProxyType.AddedCustomAttributes.Count == 0)
         {
-          var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor (() => new TypeAssembledByIntegrationTestAttribute());
-          var attribute = new CustomAttributeDeclaration (constructor, new object[0]);
+          var constructor = NormalizingMemberInfoFromExpressionUtility.GetConstructor(() => new TypeAssembledByIntegrationTestAttribute());
+          var attribute = new CustomAttributeDeclaration(constructor, new object[0]);
 
-          ctx.ProxyType.AddCustomAttribute (attribute);
+          ctx.ProxyType.AddCustomAttribute(attribute);
         }
       };
     }
 
-    [AttributeUsage (AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
     public class TypeAssembledByIntegrationTestAttribute : Attribute {}
   }
 }

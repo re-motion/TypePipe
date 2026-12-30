@@ -37,8 +37,8 @@ namespace Remotion.TypePipe.Development
 
     protected override ICodeManager NewCodeManager (ITypeCache typeCache, ITypeAssembler typeAssembler, IAssemblyContextPool assemblyContextPool)
     {
-      var codeManager = base.NewCodeManager (typeCache, typeAssembler, assemblyContextPool);
-      AssemblyTrackingCodeManager = new AssemblyTrackingCodeManager (codeManager);
+      var codeManager = base.NewCodeManager(typeCache, typeAssembler, assemblyContextPool);
+      AssemblyTrackingCodeManager = new AssemblyTrackingCodeManager(codeManager);
 
       return AssemblyTrackingCodeManager;
     }

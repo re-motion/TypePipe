@@ -36,9 +36,9 @@ namespace Remotion.TypePipe.UnitTests.StrongNaming
     [SetUp]
     public void SetUp ()
     {
-      _assemblyAnalyzerMock = new Mock<IAssemblyAnalyzer> (MockBehavior.Strict);
+      _assemblyAnalyzerMock = new Mock<IAssemblyAnalyzer>(MockBehavior.Strict);
 
-      _analyzer = new TypeAnalyzer (_assemblyAnalyzerMock.Object);
+      _analyzer = new TypeAnalyzer(_assemblyAnalyzerMock.Object);
     }
 
     [Test]
@@ -46,41 +46,41 @@ namespace Remotion.TypePipe.UnitTests.StrongNaming
     {
       var type = ReflectionObjectMother.GetSomeType();
       var fakeResult = BooleanObjectMother.GetRandomBoolean();
-      _assemblyAnalyzerMock.Setup (x => x.IsStrongNamed (type.Assembly)).Returns (fakeResult).Verifiable();
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(type.Assembly)).Returns(fakeResult).Verifiable();
 
-      var result1 = _analyzer.IsStrongNamed (type);
-      var result2 = _analyzer.IsStrongNamed (type);
+      var result1 = _analyzer.IsStrongNamed(type);
+      var result2 = _analyzer.IsStrongNamed(type);
 
       _assemblyAnalyzerMock.Verify();
-      Assert.That (result1, Is.EqualTo (fakeResult));
-      Assert.That (result2, Is.EqualTo (fakeResult));
+      Assert.That(result1, Is.EqualTo(fakeResult));
+      Assert.That(result2, Is.EqualTo(fakeResult));
     }
 
     [Test]
     public void IsStrongNamed_Generic ()
     {
-      var type = typeof (IList<Lazy<IParticipant>>);
+      var type = typeof(IList<Lazy<IParticipant>>);
       var fakeResult = BooleanObjectMother.GetRandomBoolean();
-      _assemblyAnalyzerMock.Setup (x => x.IsStrongNamed (typeof (IList<>).Assembly)).Returns (true).Verifiable();
-      _assemblyAnalyzerMock.Setup (x => x.IsStrongNamed (typeof (Lazy<>).Assembly)).Returns (true).Verifiable();
-      _assemblyAnalyzerMock.Setup (x => x.IsStrongNamed (typeof (IParticipant).Assembly)).Returns (fakeResult).Verifiable();
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeof(IList<>).Assembly)).Returns(true).Verifiable();
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeof(Lazy<>).Assembly)).Returns(true).Verifiable();
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeof(IParticipant).Assembly)).Returns(fakeResult).Verifiable();
 
-      var result = _analyzer.IsStrongNamed (type);
+      var result = _analyzer.IsStrongNamed(type);
 
       _assemblyAnalyzerMock.Verify();
-      Assert.That (result, Is.EqualTo (fakeResult));
+      Assert.That(result, Is.EqualTo(fakeResult));
     }
 
     [Test]
     public void IsStrongNamed_CacheUsesReferenceEquality ()
     {
-      var type = typeof (object);
-      var proxyType = MutableTypeObjectMother.Create (baseType: type, memberSelector: null);
-      _assemblyAnalyzerMock.Setup (x => x.IsStrongNamed (type.Assembly)).Returns (true).Verifiable();
-      _assemblyAnalyzerMock.Setup (x => x.IsStrongNamed (proxyType.Assembly)).Returns (true).Verifiable();
+      var type = typeof(object);
+      var proxyType = MutableTypeObjectMother.Create(baseType: type, memberSelector: null);
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(type.Assembly)).Returns(true).Verifiable();
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(proxyType.Assembly)).Returns(true).Verifiable();
 
-      _analyzer.IsStrongNamed (type);
-      _analyzer.IsStrongNamed (proxyType);
+      _analyzer.IsStrongNamed(type);
+      _analyzer.IsStrongNamed(proxyType);
 
       _assemblyAnalyzerMock.Verify();
     }
@@ -92,13 +92,13 @@ namespace Remotion.TypePipe.UnitTests.StrongNaming
 #if NETFRAMEWORK
       // TypeBuilder in .NET Framework returns null for non-generic types.
       // Type returns empty, same as Type and TypeBuilder do in .NET 5.
-      Assert.That (typeBuilder.GetGenericArguments(), Is.Null);
+      Assert.That(typeBuilder.GetGenericArguments(), Is.Null);
 #else
-      Assert.That (typeBuilder.GetGenericArguments(), Is.Empty);
+      Assert.That(typeBuilder.GetGenericArguments(), Is.Empty);
 #endif
-      _assemblyAnalyzerMock.Setup (x => x.IsStrongNamed (typeBuilder.Assembly)).Returns (true);
+      _assemblyAnalyzerMock.Setup(x => x.IsStrongNamed(typeBuilder.Assembly)).Returns(true);
 
-      Assert.That (_analyzer.IsStrongNamed (typeBuilder), Is.True);
+      Assert.That(_analyzer.IsStrongNamed(typeBuilder), Is.True);
     }
   }
 }

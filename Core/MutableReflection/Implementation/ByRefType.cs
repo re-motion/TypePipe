@@ -30,8 +30,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
     private readonly CustomType _elementType;
 
     public ByRefType (CustomType elementType)
-        : base (
-            ArgumentUtility.CheckNotNull (nameof(elementType), elementType).Name + "&",
+        : base(
+            ArgumentUtility.CheckNotNull(nameof(elementType), elementType).Name + "&",
             elementType.Namespace,
             TypeAttributes.NotPublic,
             null,
@@ -47,17 +47,17 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override Type MakeByRefType ()
     {
-      throw new NotSupportedException ("Method MakeByRefType is not supported.");
+      throw new NotSupportedException("Method MakeByRefType is not supported.");
     }
 
     public override Type MakeArrayType ()
     {
-      throw new NotSupportedException ("Method MakeArrayType is not supported.");
+      throw new NotSupportedException("Method MakeArrayType is not supported.");
     }
 
     public override Type MakeArrayType (int rank)
     {
-      throw new NotSupportedException ("Method MakeArrayType is not supported.");
+      throw new NotSupportedException("Method MakeArrayType is not supported.");
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
@@ -70,7 +70,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
       return true;
     }
 
-    public override IEnumerable<Type> GetAllNestedTypes()
+    public override IEnumerable<Type> GetAllNestedTypes ()
     {
       return EmptyTypes;
     }
@@ -82,7 +82,7 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override IEnumerable<FieldInfo> GetAllFields ()
     {
-      return Enumerable.Empty<FieldInfo> ();
+      return Enumerable.Empty<FieldInfo>();
     }
 
     public override IEnumerable<ConstructorInfo> GetAllConstructors ()
@@ -92,12 +92,12 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
 
     public override IEnumerable<MethodInfo> GetAllMethods ()
     {
-      return Enumerable.Empty<MethodInfo> ();
+      return Enumerable.Empty<MethodInfo>();
     }
 
     public override IEnumerable<PropertyInfo> GetAllProperties ()
     {
-      return Enumerable.Empty<PropertyInfo> ();
+      return Enumerable.Empty<PropertyInfo>();
     }
 
     public override IEnumerable<EventInfo> GetAllEvents ()

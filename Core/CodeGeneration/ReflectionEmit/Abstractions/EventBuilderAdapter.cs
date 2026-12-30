@@ -27,35 +27,35 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   {
     private readonly EventBuilder _eventBuilder;
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public EventBuilderAdapter (EventBuilder eventBuilder)
-        : base (ArgumentUtility.CheckNotNull (nameof(eventBuilder), eventBuilder).SetCustomAttribute)
+        : base(ArgumentUtility.CheckNotNull(nameof(eventBuilder), eventBuilder).SetCustomAttribute)
     {
       _eventBuilder = eventBuilder;
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetAddOnMethod (IMethodBuilder addMethodBuilder)
     {
-      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter> (nameof(addMethodBuilder), addMethodBuilder);
+      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(addMethodBuilder), addMethodBuilder);
 
-      _eventBuilder.SetAddOnMethod (adapter.AdaptedMethodBuilder);
+      _eventBuilder.SetAddOnMethod(adapter.AdaptedMethodBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetRemoveOnMethod (IMethodBuilder removeMethodBuilder)
     {
-      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter> (nameof(removeMethodBuilder), removeMethodBuilder);
+      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(removeMethodBuilder), removeMethodBuilder);
 
-      _eventBuilder.SetRemoveOnMethod (adapter.AdaptedMethodBuilder);
+      _eventBuilder.SetRemoveOnMethod(adapter.AdaptedMethodBuilder);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     public void SetRaiseMethod (IMethodBuilder raiseMethodBuilder)
     {
-      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter> (nameof(raiseMethodBuilder), raiseMethodBuilder);
+      var adapter = ArgumentUtility.CheckNotNullAndType<MethodBuilderAdapter>(nameof(raiseMethodBuilder), raiseMethodBuilder);
 
-      _eventBuilder.SetRaiseMethod (adapter.AdaptedMethodBuilder);
+      _eventBuilder.SetRaiseMethod(adapter.AdaptedMethodBuilder);
     }
   }
 }

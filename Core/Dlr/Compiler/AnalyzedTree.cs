@@ -29,7 +29,7 @@ namespace System.Linq.Expressions.Compiler {
         internal DebugInfoGenerator DebugInfoGenerator { get; set; }
 
         // Created by VariableBinder
-        internal AnalyzedTree() {
+        internal AnalyzedTree () {
         }
     }
 }

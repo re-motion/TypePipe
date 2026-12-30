@@ -23,7 +23,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
   /// <summary>
   /// Defines an interface for <see cref="ConstructorBuilder"/>.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IConstructorBuilder : IMethodBaseBuilder
   {
     void RegisterWith (IEmittableOperandProvider emittableOperandProvider, MutableConstructorInfo constructor);

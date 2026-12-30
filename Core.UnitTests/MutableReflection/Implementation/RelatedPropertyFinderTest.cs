@@ -31,82 +31,82 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     [SetUp]
     public void SetUp ()
     {
-      _finder = new RelatedPropertyFinder ();
+      _finder = new RelatedPropertyFinder();
     }
 
     [Test]
     public void GetBaseProperty_NoBaseMethod ()
     {
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((BaseBaseType obj) => obj.OverridingProperty);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((BaseBaseType obj) => obj.OverridingProperty);
 
-      var result = _finder.GetBaseProperty (property);
+      var result = _finder.GetBaseProperty(property);
 
-      Assert.That (result, Is.Null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetBaseProperty_Overridden ()
     {
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.OverridingProperty);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.OverridingProperty);
 
       var result = _finder.GetBaseProperty(property);
 
-      var expected = NormalizingMemberInfoFromExpressionUtility.GetProperty ((BaseType obj) => obj.OverridingProperty);
-      Assert.That (result, Is.EqualTo (expected));
+      var expected = NormalizingMemberInfoFromExpressionUtility.GetProperty((BaseType obj) => obj.OverridingProperty);
+      Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GetBaseProperty_Shadowed ()
     {
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.ShadowingProperty);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.ShadowingProperty);
 
-      var result = _finder.GetBaseProperty (property);
+      var result = _finder.GetBaseProperty(property);
 
-      Assert.That (result, Is.Null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetBaseProperty_SkippingMiddleClass ()
     {
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.OverridingPropertySkippingMiddleClass);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.OverridingPropertySkippingMiddleClass);
 
-      var result = _finder.GetBaseProperty (property);
+      var result = _finder.GetBaseProperty(property);
 
-      var expected = NormalizingMemberInfoFromExpressionUtility.GetProperty ((BaseBaseType obj) => obj.OverridingPropertySkippingMiddleClass);
-      Assert.That (result, Is.EqualTo (expected));
+      var expected = NormalizingMemberInfoFromExpressionUtility.GetProperty((BaseBaseType obj) => obj.OverridingPropertySkippingMiddleClass);
+      Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GetBaseProperty_NonPublic ()
     {
-      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty ((DomainType obj) => obj.NonPublicOverridingProperty);
+      var property = NormalizingMemberInfoFromExpressionUtility.GetProperty((DomainType obj) => obj.NonPublicOverridingProperty);
 
-      var result = _finder.GetBaseProperty (property);
+      var result = _finder.GetBaseProperty(property);
 
-      var expected = NormalizingMemberInfoFromExpressionUtility.GetProperty ((BaseType obj) => obj.NonPublicOverridingProperty);
-      Assert.That (result, Is.EqualTo (expected));
+      var expected = NormalizingMemberInfoFromExpressionUtility.GetProperty((BaseType obj) => obj.NonPublicOverridingProperty);
+      Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GetBaseProperty_NoGetter ()
     {
-      var property = typeof (DomainType).GetProperty ("OnlySetterOverridingProperty");
+      var property = typeof(DomainType).GetProperty("OnlySetterOverridingProperty");
 
-      var result = _finder.GetBaseProperty (property);
+      var result = _finder.GetBaseProperty(property);
 
-      var expected = typeof (BaseType).GetProperty ("OnlySetterOverridingProperty");
-      Assert.That (result, Is.EqualTo (expected));
+      var expected = typeof(BaseType).GetProperty("OnlySetterOverridingProperty");
+      Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GetBaseProperty_NoGetter_NonPublicSetter ()
     {
-      var property = typeof (DomainType).GetProperty ("OnlyNonPublicSetterOverridingProperty", BindingFlags.NonPublic | BindingFlags.Instance);
+      var property = typeof(DomainType).GetProperty("OnlyNonPublicSetterOverridingProperty", BindingFlags.NonPublic | BindingFlags.Instance);
 
-      var result = _finder.GetBaseProperty (property);
+      var result = _finder.GetBaseProperty(property);
 
-      var expected = typeof (BaseType).GetProperty ("OnlyNonPublicSetterOverridingProperty", BindingFlags.NonPublic | BindingFlags.Instance);
-      Assert.That (result, Is.EqualTo (expected));
+      var expected = typeof(BaseType).GetProperty("OnlyNonPublicSetterOverridingProperty", BindingFlags.NonPublic | BindingFlags.Instance);
+      Assert.That(result, Is.EqualTo(expected));
     }
 
     public class BaseBaseType
@@ -119,10 +119,10 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     {
       public override string OverridingProperty { get; set; }
       public virtual string ShadowingProperty { get; set; }
-      
+
       internal virtual string NonPublicOverridingProperty { get; set; }
       public virtual string OnlySetterOverridingProperty { set { Dev.Null = value; } }
-      internal virtual string OnlyNonPublicSetterOverridingProperty { set { Dev.Null = value; } } 
+      internal virtual string OnlyNonPublicSetterOverridingProperty { set { Dev.Null = value; } }
     }
 
     public class DomainType : BaseType

@@ -33,74 +33,74 @@ namespace Remotion.TypePipe.UnitTests.Implementation
     [SetUp]
     public void SetUp ()
     {
-      _defaultPipeline = CreatePipelineStub ("default id");
+      _defaultPipeline = CreatePipelineStub("default id");
 
-      _registry = new DefaultPipelineRegistry (_defaultPipeline);
+      _registry = new DefaultPipelineRegistry(_defaultPipeline);
 
-      _somePipeline = CreatePipelineStub ("some id");
+      _somePipeline = CreatePipelineStub("some id");
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_registry.DefaultPipeline, Is.SameAs (_defaultPipeline));
+      Assert.That(_registry.DefaultPipeline, Is.SameAs(_defaultPipeline));
     }
 
     [Test]
     public void RegisterAndGet ()
     {
-      _registry.Register (_somePipeline);
+      _registry.Register(_somePipeline);
 
-      Assert.That (_registry.Get ("some id"), Is.SameAs (_somePipeline));
+      Assert.That(_registry.Get("some id"), Is.SameAs(_somePipeline));
     }
 
     [Test]
     public void RegisterAndUnregister ()
     {
-      _registry.Register (_somePipeline);
-      Assert.That (_registry.Get ("some id"), Is.Not.Null);
+      _registry.Register(_somePipeline);
+      Assert.That(_registry.Get("some id"), Is.Not.Null);
 
-      _registry.Unregister ("some id");
+      _registry.Unregister("some id");
 
-      Assert.That (() => _registry.Get ("some id"), Throws.InvalidOperationException);
-      Assert.That (() => _registry.Unregister ("some id"), Throws.Nothing);
+      Assert.That(() => _registry.Get("some id"), Throws.InvalidOperationException);
+      Assert.That(() => _registry.Unregister("some id"), Throws.Nothing);
     }
 
     [Test]
     public void Register_ExistingPipeline ()
     {
-      Assert.That (() => _registry.Register (_somePipeline), Throws.Nothing);
-      Assert.That (
-          () => _registry.Register (_somePipeline),
+      Assert.That(() => _registry.Register(_somePipeline), Throws.Nothing);
+      Assert.That(
+          () => _registry.Register(_somePipeline),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "Another pipeline is already registered for identifier 'some id'."));
     }
 
     [Test]
     public void Unregister_DefaultPipeline ()
     {
-      Assert.That (
-          () => _registry.Unregister (_defaultPipeline.ParticipantConfigurationID),
+      Assert.That(
+          () => _registry.Unregister(_defaultPipeline.ParticipantConfigurationID),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "The default pipeline ('default id') cannot be unregistered."));
     }
 
     [Test]
     public void Get_MissingPipeline ()
     {
-      Assert.That (
-          () => _registry.Get ("missingPipeline"),
+      Assert.That(
+          () => _registry.Get("missingPipeline"),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "No pipeline registered for identifier 'missingPipeline'."));
     }
 
     private IPipeline CreatePipelineStub (string participantConfigurationID)
     {
       var pipelineStub = new Mock<IPipeline>();
-      pipelineStub.SetupGet (stub => stub.ParticipantConfigurationID).Returns (participantConfigurationID);
+      pipelineStub.SetupGet(stub => stub.ParticipantConfigurationID).Returns(participantConfigurationID);
 
       return pipelineStub.Object;
     }

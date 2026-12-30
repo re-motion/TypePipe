@@ -26,8 +26,8 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public static MethodAttributes AdjustVisibilityForAssemblyBoundaries (this MethodAttributes originalAttributes)
     {
-      return originalAttributes.IsSet (MethodAttributes.FamORAssem)
-                 ? ChangeVisibility (originalAttributes, MethodAttributes.Family)
+      return originalAttributes.IsSet(MethodAttributes.FamORAssem)
+                 ? ChangeVisibility(originalAttributes, MethodAttributes.Family)
                  : originalAttributes;
     }
 

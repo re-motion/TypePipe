@@ -25,7 +25,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
   /// Provides Reflection.Emit-specifc operations to the code generation.
   /// </summary>
   /// <threadsafety static="true" instance="false"/>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IReflectionEmitCodeGenerator
   {
     DebugInfoGenerator DebugInfoGenerator { get; }

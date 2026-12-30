@@ -34,17 +34,17 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         IMemberSelector memberSelector = null)
     {
       constraints = constraints ?? Type.EmptyTypes;
-      memberSelector = memberSelector ?? new MemberSelector (new BindingFlagsEvaluator());
+      memberSelector = memberSelector ?? new MemberSelector(new BindingFlagsEvaluator());
 
-      var genericParameter = new MutableGenericParameter (position, name, @namespace, genericParameterAttributes);
-      genericParameter.SetGenericParameterConstraints (constraints);
+      var genericParameter = new MutableGenericParameter(position, name, @namespace, genericParameterAttributes);
+      genericParameter.SetGenericParameterConstraints(constraints);
 
       return genericParameter;
     }
 
     public static MutableGenericParameter[] CreateMultiple (int count)
     {
-      return Enumerable.Range (1, count).Select (i => Create (name: "p" + i)).ToArray ();
+      return Enumerable.Range(1, count).Select(i => Create(name: "p" + i)).ToArray();
     }
   }
 }

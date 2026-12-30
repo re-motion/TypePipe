@@ -22,7 +22,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.LambdaCompilation
   /// <summary>
   /// Creates customized <see cref="IILGenerator"/> adapters for <see cref="ILGenerator"/> Reflection.Emit objects.
   /// </summary>
-  [CLSCompliant (false)]
+  [CLSCompliant(false)]
   public interface IILGeneratorFactory
   {
     IILGenerator CreateAdaptedILGenerator (ILGenerator realILGenerator);

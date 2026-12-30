@@ -35,7 +35,7 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
   public class InitializationBuilder : IInitializationBuilder
   {
     private static readonly MethodInfo s_interfaceMethod =
-        MemberInfoFromExpressionUtility.GetMethod ((IInitializableObject obj) => obj.Initialize (InitializationSemantics.Construction));
+        MemberInfoFromExpressionUtility.GetMethod((IInitializableObject obj) => obj.Initialize(InitializationSemantics.Construction));
 
     public InitializationBuilder ()
     {
@@ -43,55 +43,55 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit
 
     public Tuple<FieldInfo, MethodInfo> CreateInitializationMembers (MutableType mutableType)
     {
-      ArgumentUtility.CheckNotNull (nameof(mutableType), mutableType);
+      ArgumentUtility.CheckNotNull(nameof(mutableType), mutableType);
 
       var initialization = mutableType.Initialization;
       if (initialization.Expressions.Count == 0)
         return null;
 
-      mutableType.AddInterface (typeof (IInitializableObject));
+      mutableType.AddInterface(typeof(IInitializableObject));
 
-      var counter = mutableType.AddField ("<tp>_ctorRunCounter", FieldAttributes.Private, typeof (int));
+      var counter = mutableType.AddField("<tp>_ctorRunCounter", FieldAttributes.Private, typeof(int));
 
-      var initializationMethod = mutableType.AddExplicitOverride (s_interfaceMethod, ctx => CreateInitializationBody (ctx, initialization));
+      var initializationMethod = mutableType.AddExplicitOverride(s_interfaceMethod, ctx => CreateInitializationBody(ctx, initialization));
 
-      return Tuple.Create<FieldInfo, MethodInfo> (counter, initializationMethod);
+      return Tuple.Create<FieldInfo, MethodInfo>(counter, initializationMethod);
     }
 
     private Expression CreateInitializationBody (MethodBodyCreationContext ctx, InstanceInitialization initialization)
     {
       var replacements = new Dictionary<Expression, Expression> { { initialization.Semantics, ctx.Parameters[0] } };
-      var initializations = initialization.Expressions.Select (e => e.Replace (replacements));
+      var initializations = initialization.Expressions.Select(e => e.Replace(replacements));
 
-      return Expression.Block (typeof (void), initializations);
+      return Expression.Block(typeof(void), initializations);
     }
 
     public void WireConstructorWithInitialization (
         MutableConstructorInfo constructor,
         Tuple<FieldInfo, MethodInfo> initializationMembers)
     {
-      ArgumentUtility.CheckNotNull (nameof(constructor), constructor);
+      ArgumentUtility.CheckNotNull(nameof(constructor), constructor);
 
       if (initializationMembers == null)
         return;
 
       // We cannot protect the decrement with try-finally because the this pointer must be initialized before entering a try block.
       // Using *IncrementAssign and *DecrementAssign results in un-verifiable code (emits stloc.0).
-      constructor.SetBody (
+      constructor.SetBody(
           ctx =>
           {
             var initilizationMethod = initializationMembers.Item2;
-            var counter = Expression.Field (ctx.This, initializationMembers.Item1);
-            var one = Expression.Constant (1);
-            var zero = Expression.Constant (0);
+            var counter = Expression.Field(ctx.This, initializationMembers.Item1);
+            var one = Expression.Constant(1);
+            var zero = Expression.Constant(0);
 
-            return Expression.Block (
-                Expression.Assign (counter, Expression.Add (counter, one)),
+            return Expression.Block(
+                Expression.Assign(counter, Expression.Add(counter, one)),
                 constructor.Body,
-                Expression.Assign (counter, Expression.Subtract (counter, one)),
-                Expression.IfThen (
-                    Expression.Equal (counter, zero),
-                    Expression.Call (ctx.This, initilizationMethod, Expression.Constant (InitializationSemantics.Construction))));
+                Expression.Assign(counter, Expression.Subtract(counter, one)),
+                Expression.IfThen(
+                    Expression.Equal(counter, zero),
+                    Expression.Call(ctx.This, initilizationMethod, Expression.Constant(InitializationSemantics.Construction))));
           });
     }
   }

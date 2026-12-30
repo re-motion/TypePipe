@@ -32,27 +32,27 @@ namespace Remotion.TypePipe.StrongNaming
 
     public TypeAnalyzer (IAssemblyAnalyzer assemblyAnalyzer)
     {
-      ArgumentUtility.CheckNotNull (nameof(assemblyAnalyzer), assemblyAnalyzer);
+      ArgumentUtility.CheckNotNull(nameof(assemblyAnalyzer), assemblyAnalyzer);
 
       _assemblyAnalyzer = assemblyAnalyzer;
     }
 
     public bool IsStrongNamed (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
       bool value;
-      if (_cache.TryGetValue (type, out value))
+      if (_cache.TryGetValue(type, out value))
         return value;
 
-      value = CalculateIsStrongNamed (type);
-      _cache.Add (type, value);
+      value = CalculateIsStrongNamed(type);
+      _cache.Add(type, value);
       return value;
     }
 
     private bool CalculateIsStrongNamed (Type type)
     {
-      return _assemblyAnalyzer.IsStrongNamed (type.Assembly) && (!type.IsGenericType || type.GetGenericArguments().All (IsStrongNamed));
+      return _assemblyAnalyzer.IsStrongNamed(type.Assembly) && (!type.IsGenericType || type.GetGenericArguments().All(IsStrongNamed));
     }
   }
 }

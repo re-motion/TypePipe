@@ -42,7 +42,7 @@ namespace System.Linq.Expressions {
         private IList<Expression> _arguments;
         private readonly ReadOnlyCollection<MemberInfo> _members;
 
-        internal NewExpression(ConstructorInfo constructor, IList<Expression> arguments, ReadOnlyCollection<MemberInfo> members) {
+        internal NewExpression (ConstructorInfo constructor, IList<Expression> arguments, ReadOnlyCollection<MemberInfo> members) {
             _constructor = constructor;
             _arguments = arguments;
             _members = members;
@@ -78,7 +78,7 @@ namespace System.Linq.Expressions {
             get { return ReturnReadOnly(ref _arguments); }
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             return _arguments[index];
         }
 
@@ -98,7 +98,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitNew(this);
         }
 
@@ -109,7 +109,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="arguments">The <see cref="Arguments" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public NewExpression Update(IEnumerable<Expression> arguments) {
+        public NewExpression Update (IEnumerable<Expression> arguments) {
             if (arguments == Arguments) {
                 return this;
             }
@@ -123,7 +123,7 @@ namespace System.Linq.Expressions {
     internal class NewValueTypeExpression : NewExpression {
         private readonly Type _valueType;
 
-        internal NewValueTypeExpression(Type type, ReadOnlyCollection<Expression> arguments, ReadOnlyCollection<MemberInfo> members)
+        internal NewValueTypeExpression (Type type, ReadOnlyCollection<Expression> arguments, ReadOnlyCollection<MemberInfo> members)
             : base(null, arguments, members) {
             _valueType = type;
         }
@@ -140,7 +140,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="constructor">The <see cref="ConstructorInfo"/> to set the <see cref="P:Constructor"/> property equal to.</param>
         /// <returns>A <see cref="NewExpression"/> that has the <see cref="NodeType"/> property equal to <see cref="P:New"/> and the <see cref="P:Constructor"/> property set to the specified value.</returns>
-        public static NewExpression New(ConstructorInfo constructor) {
+        public static NewExpression New (ConstructorInfo constructor) {
             return New(constructor, (IEnumerable<Expression>)null);
         }
 
@@ -151,7 +151,7 @@ namespace System.Linq.Expressions {
         /// <param name="constructor">The <see cref="ConstructorInfo"/> to set the <see cref="P:Constructor"/> property equal to.</param>
         /// <param name="arguments">An array of <see cref="Expression"/> objects to use to populate the Arguments collection.</param>
         /// <returns>A <see cref="NewExpression"/> that has the <see cref="NodeType"/> property equal to <see cref="P:New"/> and the <see cref="P:Constructor"/> and <see cref="P:Arguments"/> properties set to the specified value.</returns>
-        public static NewExpression New(ConstructorInfo constructor, params Expression[] arguments) {
+        public static NewExpression New (ConstructorInfo constructor, params Expression[] arguments) {
             return New(constructor, (IEnumerable<Expression>)arguments);
         }
 
@@ -162,7 +162,7 @@ namespace System.Linq.Expressions {
         /// <param name="constructor">The <see cref="ConstructorInfo"/> to set the <see cref="P:Constructor"/> property equal to.</param>
         /// <param name="arguments">An <see cref="IEnumerable{T}"/> of <see cref="Expression"/> objects to use to populate the Arguments collection.</param>
         /// <returns>A <see cref="NewExpression"/> that has the <see cref="NodeType"/> property equal to <see cref="P:New"/> and the <see cref="P:Constructor"/> and <see cref="P:Arguments"/> properties set to the specified value.</returns>
-        public static NewExpression New(ConstructorInfo constructor, IEnumerable<Expression> arguments) {
+        public static NewExpression New (ConstructorInfo constructor, IEnumerable<Expression> arguments) {
             ContractUtils.RequiresNotNull(constructor, "constructor");
             ContractUtils.RequiresNotNull(constructor.DeclaringType, "constructor.DeclaringType");
             TypeUtils.ValidateType(constructor.DeclaringType);
@@ -180,7 +180,7 @@ namespace System.Linq.Expressions {
         /// <param name="arguments">An <see cref="IEnumerable{T}"/> of <see cref="Expression"/> objects to use to populate the Arguments collection.</param>
         /// <param name="members">An <see cref="IEnumerable{T}"/> of <see cref="MemberInfo"/> objects to use to populate the Members collection.</param>
         /// <returns>A <see cref="NewExpression"/> that has the <see cref="NodeType"/> property equal to <see cref="P:New"/> and the <see cref="P:Constructor"/>, <see cref="P:Arguments"/> and <see cref="P:Members"/> properties set to the specified value.</returns>
-        public static NewExpression New(ConstructorInfo constructor, IEnumerable<Expression> arguments, IEnumerable<MemberInfo> members) {
+        public static NewExpression New (ConstructorInfo constructor, IEnumerable<Expression> arguments, IEnumerable<MemberInfo> members) {
             ContractUtils.RequiresNotNull(constructor, "constructor");
             var memberList = members.ToReadOnly();
             var argList = arguments.ToReadOnly();
@@ -196,7 +196,7 @@ namespace System.Linq.Expressions {
         /// <param name="arguments">An <see cref="IEnumerable{T}"/> of <see cref="Expression"/> objects to use to populate the Arguments collection.</param>
         /// <param name="members">An Array of <see cref="MemberInfo"/> objects to use to populate the Members collection.</param>
         /// <returns>A <see cref="NewExpression"/> that has the <see cref="NodeType"/> property equal to <see cref="P:New"/> and the <see cref="P:Constructor"/>, <see cref="P:Arguments"/> and <see cref="P:Members"/> properties set to the specified value.</returns>
-        public static NewExpression New(ConstructorInfo constructor, IEnumerable<Expression> arguments, params MemberInfo[] members) {
+        public static NewExpression New (ConstructorInfo constructor, IEnumerable<Expression> arguments, params MemberInfo[] members) {
             return New(constructor, arguments, (IEnumerable<MemberInfo>)members);
         }
 
@@ -206,7 +206,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="type">A <see cref="Type"/> that has a constructor that takes no arguments. </param>
         /// <returns>A <see cref="NewExpression"/> that has the <see cref="NodeType"/> property equal to New and the Constructor property set to the ConstructorInfo that represents the parameterless constructor of the specified type.</returns>
-        public static NewExpression New(Type type) {
+        public static NewExpression New (Type type) {
             ContractUtils.RequiresNotNull(type, "type");
             if (type == typeof(void)) {
                 throw Error.ArgumentCannotBeOfTypeVoid();
@@ -225,7 +225,7 @@ namespace System.Linq.Expressions {
 
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        private static void ValidateNewArgs(ConstructorInfo constructor, ref ReadOnlyCollection<Expression> arguments, ref ReadOnlyCollection<MemberInfo> members) {
+        private static void ValidateNewArgs (ConstructorInfo constructor, ref ReadOnlyCollection<Expression> arguments, ref ReadOnlyCollection<MemberInfo> members) {
             ParameterInfo[] pis;
             if ((pis = constructor.GetParametersCached()).Length > 0) {
                 if (arguments.Count != pis.Length) {
@@ -295,7 +295,7 @@ namespace System.Linq.Expressions {
         }
 
 
-        private static void ValidateAnonymousTypeMember(ref MemberInfo member, out Type memberType) {
+        private static void ValidateAnonymousTypeMember (ref MemberInfo member, out Type memberType) {
             switch (member.MemberType) {
                 case MemberTypes.Field:
                     FieldInfo field = member as FieldInfo;

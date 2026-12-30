@@ -36,51 +36,51 @@ namespace Remotion.TypePipe.UnitTests.Expressions
     [SetUp]
     public void SetUp ()
     {
-      _type = ReflectionObjectMother.GetSomeType ();
+      _type = ReflectionObjectMother.GetSomeType();
 
-      _expressionPartialMock = new Mock<PrimitiveTypePipeExpressionBase> (_type) { CallBase = true };
+      _expressionPartialMock = new Mock<PrimitiveTypePipeExpressionBase>(_type) { CallBase = true };
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_expressionPartialMock.Object.Type, Is.SameAs (_type));
+      Assert.That(_expressionPartialMock.Object.Type, Is.SameAs(_type));
     }
 
     [Test]
     public void NodeType ()
     {
-      Assert.That (_expressionPartialMock.Object.NodeType, Is.EqualTo ((ExpressionType) 1337));
+      Assert.That(_expressionPartialMock.Object.NodeType, Is.EqualTo((ExpressionType)1337));
     }
 
     [Test]
     public void VisitAccept_StandardExpressionVisitor ()
     {
-      var expressionVisitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var expressionVisitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
       var expectedResult = ExpressionTreeObjectMother.GetSomeExpression();
       expressionVisitorMock
           .Protected()
-          .Setup<Expression> ("VisitExtension", _expressionPartialMock.Object)
-          .Returns (expectedResult)
+          .Setup<Expression>("VisitExtension", _expressionPartialMock.Object)
+          .Returns(expectedResult)
           .Verifiable();
 
-      var result = _expressionPartialMock.Object.Invoke ("Accept", expressionVisitorMock.Object);
+      var result = _expressionPartialMock.Object.Invoke("Accept", expressionVisitorMock.Object);
 
       expressionVisitorMock.Verify();
-      Assert.That (result, Is.SameAs (expectedResult));
+      Assert.That(result, Is.SameAs(expectedResult));
     }
 
     [Test]
     public void VisitAccept_PrimitiveTypePipeExpressionVisitor ()
     {
-      var expressionVisitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict).As<IPrimitiveTypePipeExpressionVisitor>();
+      var expressionVisitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict).As<IPrimitiveTypePipeExpressionVisitor>();
       var expectedResult = ExpressionTreeObjectMother.GetSomeExpression();
-      _expressionPartialMock.Setup (mock => mock.Accept (expressionVisitorMock.Object)).Returns (expectedResult).Verifiable();
+      _expressionPartialMock.Setup(mock => mock.Accept(expressionVisitorMock.Object)).Returns(expectedResult).Verifiable();
 
-      var result = _expressionPartialMock.Object.Invoke ("Accept", expressionVisitorMock.Object);
+      var result = _expressionPartialMock.Object.Invoke("Accept", expressionVisitorMock.Object);
 
       _expressionPartialMock.Verify();
-      Assert.That (result, Is.SameAs (expectedResult));
+      Assert.That(result, Is.SameAs(expectedResult));
     }
   }
 }

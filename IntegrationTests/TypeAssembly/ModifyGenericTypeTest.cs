@@ -29,17 +29,17 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void ClosedGenericType_AddMethod ()
     {
-      var type = AssembleType<DomainType<string>> (
-          proxyType => proxyType.AddMethod (
+      var type = AssembleType<DomainType<string>>(
+          proxyType => proxyType.AddMethod(
               "AnotherMethod",
               MethodAttributes.Public | MethodAttributes.Static,
-              typeof (int),
+              typeof(int),
               ParameterDeclaration.None,
-              ctx => Expression.Constant (7)));
+              ctx => Expression.Constant(7)));
 
-      var result = type.GetMethod ("AnotherMethod").Invoke (null, null);
+      var result = type.GetMethod("AnotherMethod").Invoke(null, null);
 
-      Assert.That (result, Is.EqualTo (7));
+      Assert.That(result, Is.EqualTo(7));
     }
 
     // TODO 4744: Implement MutableType.GetGenericArguments, GetGenericTypeDefinition, IsGenericType, IsGenericTypeDefinition, etc.; use them in an integration test.
@@ -47,24 +47,24 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
     [Test]
     public void ClosedGenericType_OverrideMethodWithGenericParameter ()
     {
-      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((DomainType<string> obj) => obj.Method (""));
-      var type = AssembleType<DomainType<string>> (
-          p => p.GetOrAddOverride (baseMethod).SetBody (ctx => ExpressionHelper.StringConcat (ctx.PreviousBody, Expression.Constant (" test"))));
+      var baseMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((DomainType<string> obj) => obj.Method(""));
+      var type = AssembleType<DomainType<string>>(
+          p => p.GetOrAddOverride(baseMethod).SetBody(ctx => ExpressionHelper.StringConcat(ctx.PreviousBody, Expression.Constant(" test"))));
 
-      var instance = Activator.CreateInstance (type);
-      var method = type.GetMethod ("Method");
-      var result = method.Invoke (instance, new object[] { "hello" });
+      var instance = Activator.CreateInstance(type);
+      var method = type.GetMethod("Method");
+      var result = method.Invoke(instance, new object[] { "hello" });
 
-      Assert.That (result, Is.EqualTo ("hello test"));
+      Assert.That(result, Is.EqualTo("hello test"));
     }
 
     [Test]
     public void OpenGenericType_Throws ()
     {
-      Assert.That (
-          () => AssembleType (typeof (DomainType<>)),
+      Assert.That(
+          () => AssembleType(typeof(DomainType<>)),
           Throws.ArgumentException
-              .With.Message.StartsWith (
+              .With.Message.StartsWith(
                   "Base type must not be sealed, an interface, an array, a byref type, a pointer, a generic parameter, "
                   + "contain generic parameters and must have an accessible constructor. Type: 'Remotion.TypePipe.IntegrationTests.TypeAssembly.ModifyGenericTypeTest+DomainType`1'"));
     }

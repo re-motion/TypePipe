@@ -59,22 +59,22 @@ namespace Remotion.TypePipe.IntegrationTests
 
     public void Participate (object id, IProxyTypeAssemblyContext proxyTypeAssemblyContext)
     {
-      _participateAction (id, proxyTypeAssemblyContext);
+      _participateAction(id, proxyTypeAssemblyContext);
     }
 
     public object GetAdditionalTypeID (Type additionalType)
     {
-      return _getAdditionalTypeIDFunc (additionalType);
+      return _getAdditionalTypeIDFunc(additionalType);
     }
 
     public void HandleNonSubclassableType (Type nonSubclassableRequestedType)
     {
-      _handleNonSubclassableTypeAction (nonSubclassableRequestedType);
+      _handleNonSubclassableTypeAction(nonSubclassableRequestedType);
     }
 
     public Type GetOrCreateAdditionalType (object additionalTypeID, IAdditionalTypeAssemblyContext additionalTypeAssemblyContext)
     {
-      return _getOrCreateAdditionalTypeFunc (additionalTypeID, additionalTypeAssemblyContext);
+      return _getOrCreateAdditionalTypeFunc(additionalTypeID, additionalTypeAssemblyContext);
     }
   }
 }

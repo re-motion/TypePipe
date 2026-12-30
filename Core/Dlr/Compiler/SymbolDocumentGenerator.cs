@@ -43,7 +43,7 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
     internal sealed class SymbolDocumentGenerator : DebugInfoGenerator {
         private Dictionary<SymbolDocumentInfo, ISymbolDocumentWriter> _symbolWriters;
 
-        private ISymbolDocumentWriter GetSymbolWriter(MethodBuilder method, SymbolDocumentInfo document) {
+        private ISymbolDocumentWriter GetSymbolWriter (MethodBuilder method, SymbolDocumentInfo document) {
             ISymbolDocumentWriter result;
             if (_symbolWriters == null) {
                 _symbolWriters = new Dictionary<SymbolDocumentInfo, ISymbolDocumentWriter>();
@@ -57,18 +57,18 @@ namespace Remotion.TypePipe.Dlr.Runtime.CompilerServices {
             return result;
         }
 
-        internal override void MarkSequencePoint(LambdaExpression method, MethodBase methodBase, ILGenerator ilg, DebugInfoExpression sequencePoint) {
+        internal override void MarkSequencePoint (LambdaExpression method, MethodBase methodBase, ILGenerator ilg, DebugInfoExpression sequencePoint) {
             MethodBuilder builder = methodBase as MethodBuilder;
             if (builder != null) {
                 ilg.MarkSequencePoint(GetSymbolWriter(builder, sequencePoint.Document), sequencePoint.StartLine, sequencePoint.StartColumn, sequencePoint.EndLine, sequencePoint.EndColumn);
             }
         }
 
-        public override void MarkSequencePoint(LambdaExpression method, int ilOffset, DebugInfoExpression sequencePoint) {
+        public override void MarkSequencePoint (LambdaExpression method, int ilOffset, DebugInfoExpression sequencePoint) {
             throw Error.PdbGeneratorNeedsExpressionCompiler();
         }
 
-        internal override void SetLocalName(LocalBuilder localBuilder, string name) {
+        internal override void SetLocalName (LocalBuilder localBuilder, string name) {
             localBuilder.SetLocalSymInfo(name);
         }
     }

@@ -31,23 +31,23 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       var value = new object();
       Func<string, object> provider = ctx =>
       {
-        Assert.That (ctx, Is.SameAs (context));
+        Assert.That(ctx, Is.SameAs(context));
         return value;
       };
 
-      var result = ProviderUtility.GetNonNullValue (provider, context, providerArgumentName: "does not matter");
+      var result = ProviderUtility.GetNonNullValue(provider, context, providerArgumentName: "does not matter");
 
-      Assert.That (result, Is.SameAs (value));
+      Assert.That(result, Is.SameAs(value));
     }
 
     [Test]
     public void GetNonNullValue_ThrowsForNullReturningProvider ()
     {
       Func<string, object> provider = ctx => null;
-      Assert.That (
-          () => ProviderUtility.GetNonNullValue (provider, "", "argumentName"),
+      Assert.That(
+          () => ProviderUtility.GetNonNullValue(provider, "", "argumentName"),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Provider must not return null.", "argumentName"));
     }
   }

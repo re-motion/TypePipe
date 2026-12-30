@@ -34,27 +34,27 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
       if (methodInstantiation == null && typeInstantation == null)
       {
-        var message = string.Format (
+        var message = string.Format(
             "{0} can only represent parameters of members on {1} or parameters of {2} instances.",
-            typeof (MemberParameterOnInstantiation).Name,
-            typeof (TypeInstantiation).Name,
-            typeof (MethodInstantiation).Name);
-        throw new ArgumentException (message, nameof(declaringMember));
+            typeof(MemberParameterOnInstantiation).Name,
+            typeof(TypeInstantiation).Name,
+            typeof(MethodInstantiation).Name);
+        throw new ArgumentException(message, nameof(declaringMember));
       }
 
       return methodInstantiation != null
-                 ? methodInstantiation.SubstituteGenericParameters (parameterType)
-                 : typeInstantation.SubstituteGenericParameters (parameterType);
+                 ? methodInstantiation.SubstituteGenericParameters(parameterType)
+                 : typeInstantation.SubstituteGenericParameters(parameterType);
     }
 
     private readonly ParameterInfo _parameter;
 
     public MemberParameterOnInstantiation (MemberInfo declaringMember, ParameterInfo parameter)
-        : base (
-            ArgumentUtility.CheckNotNull (nameof(declaringMember), declaringMember),
-            ArgumentUtility.CheckNotNull (nameof(parameter), parameter).Position,
+        : base(
+            ArgumentUtility.CheckNotNull(nameof(declaringMember), declaringMember),
+            ArgumentUtility.CheckNotNull(nameof(parameter), parameter).Position,
             parameter.Name,
-            Substitute (declaringMember, parameter.ParameterType),
+            Substitute(declaringMember, parameter.ParameterType),
             parameter.Attributes)
     {
       _parameter = parameter;
@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
     {
-      return TypePipeCustomAttributeData.GetCustomAttributes (_parameter);
+      return TypePipeCustomAttributeData.GetCustomAttributes(_parameter);
     }
   }
 }

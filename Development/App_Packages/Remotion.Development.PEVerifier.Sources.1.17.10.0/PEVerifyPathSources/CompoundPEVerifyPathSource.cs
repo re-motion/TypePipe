@@ -27,18 +27,18 @@ namespace Remotion.Development.UnitTesting.PEVerifyPathSources
 
     public CompoundPEVerifyPathSource (params IPEVerifyPathSource[] sources)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(sources), sources);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(sources), sources);
       _sources = sources;
     }
 
     public string GetPEVerifyPath (PEVerifyVersion version)
     {
-      return _sources.Select (source => source.GetPEVerifyPath (version)).FirstOrDefault (path => path != null);
+      return _sources.Select(source => source.GetPEVerifyPath(version)).FirstOrDefault(path => path != null);
     }
 
     public string GetLookupDiagnostics (PEVerifyVersion version)
     {
-      return string.Join (Environment.NewLine, _sources.Select (source => source.GetLookupDiagnostics (version)));
+      return string.Join(Environment.NewLine, _sources.Select(source => source.GetLookupDiagnostics(version)));
     }
   }
 }

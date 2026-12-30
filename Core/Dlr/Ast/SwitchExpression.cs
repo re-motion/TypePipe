@@ -42,7 +42,7 @@ namespace System.Linq.Expressions {
         private readonly Expression _defaultBody;
         private readonly MethodInfo _comparison;
 
-        internal SwitchExpression(Type type, Expression switchValue, Expression defaultBody, MethodInfo comparison, ReadOnlyCollection<SwitchCase> cases) {
+        internal SwitchExpression (Type type, Expression switchValue, Expression defaultBody, MethodInfo comparison, ReadOnlyCollection<SwitchCase> cases) {
             _type = type;
             _switchValue = switchValue;
             _defaultBody = defaultBody;
@@ -98,7 +98,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitSwitch(this);
         }
 
@@ -121,7 +121,7 @@ namespace System.Linq.Expressions {
         /// <param name="cases">The <see cref="Cases" /> property of the result.</param>
         /// <param name="defaultBody">The <see cref="DefaultBody" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public SwitchExpression Update(Expression switchValue, IEnumerable<SwitchCase> cases, Expression defaultBody) {
+        public SwitchExpression Update (Expression switchValue, IEnumerable<SwitchCase> cases, Expression defaultBody) {
             if (switchValue == SwitchValue && cases == Cases && defaultBody == DefaultBody) {
                 return this;
             }
@@ -136,7 +136,7 @@ namespace System.Linq.Expressions {
         /// <param name="switchValue">The value to be tested against each case.</param>
         /// <param name="cases">The valid cases for this switch.</param>
         /// <returns>The created <see cref="SwitchExpression"/>.</returns>
-        public static SwitchExpression Switch(Expression switchValue, params SwitchCase[] cases) {
+        public static SwitchExpression Switch (Expression switchValue, params SwitchCase[] cases) {
             return Switch(switchValue, null, null, (IEnumerable<SwitchCase>)cases);
         }
 
@@ -147,7 +147,7 @@ namespace System.Linq.Expressions {
         /// <param name="defaultBody">The result of the switch if no cases are matched.</param>
         /// <param name="cases">The valid cases for this switch.</param>
         /// <returns>The created <see cref="SwitchExpression"/>.</returns>
-        public static SwitchExpression Switch(Expression switchValue, Expression defaultBody, params SwitchCase[] cases) {
+        public static SwitchExpression Switch (Expression switchValue, Expression defaultBody, params SwitchCase[] cases) {
             return Switch(switchValue, defaultBody, null, (IEnumerable<SwitchCase>)cases);
         }
 
@@ -159,7 +159,7 @@ namespace System.Linq.Expressions {
         /// <param name="comparison">The equality comparison method to use.</param>
         /// <param name="cases">The valid cases for this switch.</param>
         /// <returns>The created <see cref="SwitchExpression"/>.</returns>
-        public static SwitchExpression Switch(Expression switchValue, Expression defaultBody, MethodInfo comparison, params SwitchCase[] cases) {
+        public static SwitchExpression Switch (Expression switchValue, Expression defaultBody, MethodInfo comparison, params SwitchCase[] cases) {
             return Switch(switchValue, defaultBody, comparison, (IEnumerable<SwitchCase>)cases);
         }
 
@@ -172,7 +172,7 @@ namespace System.Linq.Expressions {
         /// <param name="comparison">The equality comparison method to use.</param>
         /// <param name="cases">The valid cases for this switch.</param>
         /// <returns>The created <see cref="SwitchExpression"/>.</returns>
-        public static SwitchExpression Switch(Type type, Expression switchValue, Expression defaultBody, MethodInfo comparison, params SwitchCase[] cases) {
+        public static SwitchExpression Switch (Type type, Expression switchValue, Expression defaultBody, MethodInfo comparison, params SwitchCase[] cases) {
             return Switch(type, switchValue, defaultBody, comparison, (IEnumerable<SwitchCase>)cases);
         }
 
@@ -184,7 +184,7 @@ namespace System.Linq.Expressions {
         /// <param name="comparison">The equality comparison method to use.</param>
         /// <param name="cases">The valid cases for this switch.</param>
         /// <returns>The created <see cref="SwitchExpression"/>.</returns>
-        public static SwitchExpression Switch(Expression switchValue, Expression defaultBody, MethodInfo comparison, IEnumerable<SwitchCase> cases) {
+        public static SwitchExpression Switch (Expression switchValue, Expression defaultBody, MethodInfo comparison, IEnumerable<SwitchCase> cases) {
             return Switch(null, switchValue, defaultBody, comparison, cases);
         }
 
@@ -197,7 +197,7 @@ namespace System.Linq.Expressions {
         /// <param name="comparison">The equality comparison method to use.</param>
         /// <param name="cases">The valid cases for this switch.</param>
         /// <returns>The created <see cref="SwitchExpression"/>.</returns>
-        public static SwitchExpression Switch(Type type, Expression switchValue, Expression defaultBody, MethodInfo comparison, IEnumerable<SwitchCase> cases) {
+        public static SwitchExpression Switch (Type type, Expression switchValue, Expression defaultBody, MethodInfo comparison, IEnumerable<SwitchCase> cases) {
             RequiresCanRead(switchValue, "switchValue");
             if (switchValue.Type == typeof(void)) throw Error.ArgumentCannotBeOfTypeVoid();
 
@@ -287,7 +287,7 @@ namespace System.Linq.Expressions {
         /// If custom type is provided, all branches must be reference assignable to the result type.
         /// If no custom type is provided, all branches must have the same type - resultType.
         /// </summary>
-        private static void ValidateSwitchCaseType(Expression @case, bool customType, Type resultType, string parameterName) {
+        private static void ValidateSwitchCaseType (Expression @case, bool customType, Type resultType, string parameterName) {
             if (customType) {
                 if (resultType != typeof(void)) {
                     if (!TypeUtils.AreReferenceAssignable(resultType, @case.Type)) {

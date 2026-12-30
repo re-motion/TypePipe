@@ -33,14 +33,14 @@ namespace Remotion.TypePipe.TypeAssembly.Implementation
     private readonly IReadOnlyDictionary<object, Type> _additionalTypes;
 
     public TypeAssemblyResult (Type type)
-        : this (type, s_emptyDictionary)
+        : this(type, s_emptyDictionary)
     {
     }
 
     public TypeAssemblyResult (Type type, IReadOnlyDictionary<object, Type> additionalTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(additionalTypes), additionalTypes);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(additionalTypes), additionalTypes);
 
       _type = type;
       _additionalTypes = additionalTypes;

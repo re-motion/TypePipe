@@ -32,19 +32,19 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       // public static void Method (ProxyType& ptRef) {
       //   ptRef = new ProxyType();
       // }
-      var type = AssembleType<DomainType> (
-          p => p.AddMethod (
+      var type = AssembleType<DomainType>(
+          p => p.AddMethod(
               "Method",
               MethodAttributes.Public | MethodAttributes.Static,
-              typeof (void),
-              new[] { new ParameterDeclaration (p.MakeByRefType(), "ptRef") },
-              ctx => Expression.Assign (ctx.Parameters[0], Expression.New (p))));
+              typeof(void),
+              new[] { new ParameterDeclaration(p.MakeByRefType(), "ptRef") },
+              ctx => Expression.Assign(ctx.Parameters[0], Expression.New(p))));
 
-      var method = type.GetMethod ("Method");
+      var method = type.GetMethod("Method");
       var arguments = new object[] { null };
-      method.Invoke (null, arguments);
+      method.Invoke(null, arguments);
 
-      Assert.That (arguments[0], Is.Not.Null.And.TypeOf (type));
+      Assert.That(arguments[0], Is.Not.Null.And.TypeOf(type));
     }
 
     [Test]
@@ -57,14 +57,14 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       //     base.GenericMethod<TRef', TOut'> (arg1, ref arg2, out arg3);
       //   }
       // }
-      var method = typeof (DomainType).GetMethod ("GenericMethod");
-      var type = AssembleType<DomainType> (p => p.GetOrAddOverride (method));
+      var method = typeof(DomainType).GetMethod("GenericMethod");
+      var type = AssembleType<DomainType>(p => p.GetOrAddOverride(method));
 
-      var methodOverride = type.GetMethod ("GenericMethod", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
-      Assert.That (methodOverride, Is.Not.Null);
+      var methodOverride = type.GetMethod("GenericMethod", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
+      Assert.That(methodOverride, Is.Not.Null);
 
-      var instance1 = (DomainType) Activator.CreateInstance (type);
-      var instance2 = (DomainType) Activator.CreateInstance (type);
+      var instance1 = (DomainType)Activator.CreateInstance(type);
+      var instance2 = (DomainType)Activator.CreateInstance(type);
 
       // ReSharper disable RedundantAssignment
       var structIn = new MyStruct();
@@ -76,39 +76,39 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       var ifcOut = new object();
       // ReSharper restore RedundantAssignment
 
-      instance1.GenericMethod (structIn, ref structRef, out structOut);
-      instance2.GenericMethod (ifcIn, ref ifcRef, out ifcOut);
+      instance1.GenericMethod(structIn, ref structRef, out structOut);
+      instance2.GenericMethod(ifcIn, ref ifcRef, out ifcOut);
 
-      Assert.That (structIn.Field, Is.EqualTo (0));
-      Assert.That (structRef.Field, Is.EqualTo (1));
-      Assert.That (structOut, Is.EqualTo (0));
+      Assert.That(structIn.Field, Is.EqualTo(0));
+      Assert.That(structRef.Field, Is.EqualTo(1));
+      Assert.That(structOut, Is.EqualTo(0));
 
-      Assert.That (((MyStruct) ifcIn).Field, Is.EqualTo (1));
-      Assert.That (((MyStruct) ifcRef).Field, Is.EqualTo (1));
-      Assert.That (ifcOut, Is.Null);
+      Assert.That(((MyStruct)ifcIn).Field, Is.EqualTo(1));
+      Assert.That(((MyStruct)ifcRef).Field, Is.EqualTo(1));
+      Assert.That(ifcOut, Is.Null);
     }
 
-    [Ignore ("TODO 5497")]
+    [Ignore("TODO 5497")]
     [Test]
     public void GenericParameterByRefType_NoBoxing ()
     {
-      var mutatingMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod ((IMyInterface o) => o.MutatingMethod());
-      var type = AssembleType<DomainType> (
-          p => p.AddMethod (
+      var mutatingMethod = NormalizingMemberInfoFromExpressionUtility.GetMethod((IMyInterface o) => o.MutatingMethod());
+      var type = AssembleType<DomainType>(
+          p => p.AddMethod(
               "Method",
               MethodAttributes.Public,
-              new[] { new GenericParameterDeclaration ("T", constraintProvider: ctx => new[] { typeof (IMyInterface) }) },
-              ctx => typeof (void),
-              ctx => new[] { new ParameterDeclaration (ctx.GenericParameters[0].MakeByRefType()) },
-              ctx => Expression.Call (ctx.Parameters[0], mutatingMethod)));
+              new[] { new GenericParameterDeclaration("T", constraintProvider: ctx => new[] { typeof(IMyInterface) }) },
+              ctx => typeof(void),
+              ctx => new[] { new ParameterDeclaration(ctx.GenericParameters[0].MakeByRefType()) },
+              ctx => Expression.Call(ctx.Parameters[0], mutatingMethod)));
 
-      var method = type.GetMethod ("Method").MakeGenericMethod (typeof (MyStruct));
-      var instance = Activator.CreateInstance (type);
+      var method = type.GetMethod("Method").MakeGenericMethod(typeof(MyStruct));
+      var instance = Activator.CreateInstance(type);
 
       var byRef = new MyStruct();
-      method.Invoke (instance, new object[] { byRef });
+      method.Invoke(instance, new object[] { byRef });
 
-      Assert.That (byRef.Field, Is.EqualTo (1));
+      Assert.That(byRef.Field, Is.EqualTo(1));
     }
 
     public class DomainType
@@ -118,7 +118,7 @@ namespace Remotion.TypePipe.IntegrationTests.TypeAssembly
       {
         arg1.MutatingMethod();
         arg2.MutatingMethod();
-        arg3 = default (TOut);
+        arg3 = default(TOut);
       }
     }
 

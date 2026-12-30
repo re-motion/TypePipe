@@ -29,36 +29,36 @@ namespace Remotion.TypePipe.MutableReflection.Implementation
   {
     public EventInfo GetBaseEvent (EventInfo @event)
     {
-      ArgumentUtility.CheckNotNull (nameof(@event), @event);
+      ArgumentUtility.CheckNotNull(nameof(@event), @event);
 
-      Assertion.IsNotNull (@event.DeclaringType);
-      var baseTypeSequence = EnumerableExtensions.CreateSequence (@event.DeclaringType.BaseType, t => t.BaseType);
+      Assertion.IsNotNull(@event.DeclaringType);
+      var baseTypeSequence = EnumerableExtensions.CreateSequence(@event.DeclaringType.BaseType, t => t.BaseType);
       var bindingFlags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly;
       var baseEvents = from t in baseTypeSequence
-                       from e in t.GetEvents (bindingFlags)
-                       where IsBaseEvent (e, @event)
+                       from e in t.GetEvents(bindingFlags)
+                       where IsBaseEvent(e, @event)
                        select e;
       return baseEvents.FirstOrDefault();
     }
 
     private bool IsBaseEvent (EventInfo baseCandidateEvent, EventInfo @event)
     {
-      var adder = @event.GetAddMethod (true);
-      var remover = @event.GetRemoveMethod (true);
-      Assertion.IsNotNull (adder, "Events must always have an add method.");
-      Assertion.IsNotNull (remover, "Events must always have a remove method.");
+      var adder = @event.GetAddMethod(true);
+      var remover = @event.GetRemoveMethod(true);
+      Assertion.IsNotNull(adder, "Events must always have an add method.");
+      Assertion.IsNotNull(remover, "Events must always have a remove method.");
 
-      var baseCandidateAdder = baseCandidateEvent.GetAddMethod (true);
-      var baseCandidateRemover = baseCandidateEvent.GetRemoveMethod (true);
-      Assertion.IsNotNull (baseCandidateAdder, "Events must always have an add method.");
-      Assertion.IsNotNull (baseCandidateRemover, "Events must always have a remove method.");
+      var baseCandidateAdder = baseCandidateEvent.GetAddMethod(true);
+      var baseCandidateRemover = baseCandidateEvent.GetRemoveMethod(true);
+      Assertion.IsNotNull(baseCandidateAdder, "Events must always have an add method.");
+      Assertion.IsNotNull(baseCandidateRemover, "Events must always have a remove method.");
 
-      return HasSameBaseDefinition (adder, baseCandidateAdder) || HasSameBaseDefinition (remover, baseCandidateRemover);
+      return HasSameBaseDefinition(adder, baseCandidateAdder) || HasSameBaseDefinition(remover, baseCandidateRemover);
     }
 
     private bool HasSameBaseDefinition (MethodInfo a, MethodInfo b)
     {
-      return MethodBaseDefinitionCache.GetBaseDefinition (a) == MethodBaseDefinitionCache.GetBaseDefinition (b);
+      return MethodBaseDefinitionCache.GetBaseDefinition(a) == MethodBaseDefinitionCache.GetBaseDefinition(b);
     }
   }
 }

@@ -32,27 +32,27 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     protected BuilderAdapterBase (Action<CustomAttributeBuilder> setCustomAttributeMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(setCustomAttributeMethod), setCustomAttributeMethod);
+      ArgumentUtility.CheckNotNull(nameof(setCustomAttributeMethod), setCustomAttributeMethod);
 
       _setCustomAttributeMethod = setCustomAttributeMethod;
     }
 
     public void SetCustomAttribute (CustomAttributeDeclaration customAttributeDeclaration)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttributeDeclaration), customAttributeDeclaration);
+      ArgumentUtility.CheckNotNull(nameof(customAttributeDeclaration), customAttributeDeclaration);
 
-      var propertyArguments = customAttributeDeclaration.NamedArguments.Where (na => na.MemberInfo.MemberType == MemberTypes.Property).ToArray();
-      var fieldArguments = customAttributeDeclaration.NamedArguments.Where (na => na.MemberInfo.MemberType == MemberTypes.Field).ToArray();
+      var propertyArguments = customAttributeDeclaration.NamedArguments.Where(na => na.MemberInfo.MemberType == MemberTypes.Property).ToArray();
+      var fieldArguments = customAttributeDeclaration.NamedArguments.Where(na => na.MemberInfo.MemberType == MemberTypes.Field).ToArray();
 
-      var customAttributeBuilder = new CustomAttributeBuilder (
+      var customAttributeBuilder = new CustomAttributeBuilder(
           customAttributeDeclaration.Constructor,
           customAttributeDeclaration.ConstructorArguments.ToArray(),
-          propertyArguments.Select (namedArg => (PropertyInfo) namedArg.MemberInfo).ToArray(),
-          propertyArguments.Select (namedArg => namedArg.Value).ToArray(),
-          fieldArguments.Select (namedArg => (FieldInfo) namedArg.MemberInfo).ToArray(),
-          fieldArguments.Select (namedArg => namedArg.Value).ToArray());
+          propertyArguments.Select(namedArg => (PropertyInfo)namedArg.MemberInfo).ToArray(),
+          propertyArguments.Select(namedArg => namedArg.Value).ToArray(),
+          fieldArguments.Select(namedArg => (FieldInfo)namedArg.MemberInfo).ToArray(),
+          fieldArguments.Select(namedArg => namedArg.Value).ToArray());
 
-      _setCustomAttributeMethod (customAttributeBuilder);
+      _setCustomAttributeMethod(customAttributeBuilder);
     }
   }
 }

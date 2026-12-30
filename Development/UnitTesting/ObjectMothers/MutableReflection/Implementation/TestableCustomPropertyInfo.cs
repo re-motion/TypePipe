@@ -30,7 +30,7 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         PropertyAttributes attributes,
         CustomMethodInfo getMethod,
         CustomMethodInfo setMethod)
-        : base (declaringType, name, attributes, getMethod, setMethod)
+        : base(declaringType, name, attributes, getMethod, setMethod)
     {
     }
 

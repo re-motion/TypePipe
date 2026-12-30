@@ -30,21 +30,21 @@ namespace Remotion.TypePipe.MutableReflection.MemberSignatures
       {
         case MemberTypes.Constructor:
         case MemberTypes.Method:
-          return MethodSignature.Create ((MethodBase) memberInfo);
+          return MethodSignature.Create((MethodBase)memberInfo);
         case MemberTypes.Field:
-          return FieldSignature.Create ((FieldInfo) memberInfo);
+          return FieldSignature.Create((FieldInfo)memberInfo);
         case MemberTypes.Property:
-          return PropertySignature.Create ((PropertyInfo) memberInfo);
+          return PropertySignature.Create((PropertyInfo)memberInfo);
         case MemberTypes.Event:
-          return EventSignature.Create ((EventInfo) memberInfo);
+          return EventSignature.Create((EventInfo)memberInfo);
         case MemberTypes.NestedType:
-          return NestedTypeSignature.Create ((Type) memberInfo);
+          return NestedTypeSignature.Create((Type)memberInfo);
 
         default:
-          var message = string.Format (
+          var message = string.Format(
               "Cannot return a signature builder for member type '{0}'; only constructors, methods, fields, properties and events are supported.",
               memberInfo.MemberType);
-          throw new NotSupportedException (message);
+          throw new NotSupportedException(message);
       }
     }
   }

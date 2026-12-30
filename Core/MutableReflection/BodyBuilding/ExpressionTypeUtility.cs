@@ -27,29 +27,29 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
   {
     public static Expression EnsureCorrectType (Expression expression, Type expectedType)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(expectedType), expectedType);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expectedType), expectedType);
 
       if (expression.Type == expectedType)
         return expression;
 
-      if (expectedType == typeof (void))
-        return Expression.Block (typeof (void), expression);
+      if (expectedType == typeof(void))
+        return Expression.Block(typeof(void), expression);
 
-      if (expectedType.IsTypePipeAssignableFrom (expression.Type))
+      if (expectedType.IsTypePipeAssignableFrom(expression.Type))
       {
         if (expression.Type.IsValueType)
-          return Expression.Convert (expression, expectedType);
+          return Expression.Convert(expression, expectedType);
         else
           return expression;
       }
 
-      var message = string.Format (
+      var message = string.Format(
           "Type '{0}' cannot be implicitly converted to type '{1}'. "
-          + "Use Expression.Convert or Expression.ConvertChecked to make the conversion explicit.", 
-          expression.Type, 
+          + "Use Expression.Convert or Expression.ConvertChecked to make the conversion explicit.",
+          expression.Type,
           expectedType);
-      throw new InvalidOperationException (message);
+      throw new InvalidOperationException(message);
     }
   }
 }

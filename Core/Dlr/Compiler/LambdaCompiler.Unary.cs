@@ -32,12 +32,12 @@ namespace System.Linq.Expressions.Compiler {
 #endif
     partial class LambdaCompiler {
 
-        private void EmitQuoteUnaryExpression(Expression expr) {
+        private void EmitQuoteUnaryExpression (Expression expr) {
             EmitQuote((UnaryExpression)expr);
         }
 
 
-        private void EmitQuote(UnaryExpression quote) {
+        private void EmitQuote (UnaryExpression quote) {
             // emit the quoted expression as a runtime constant
             EmitConstant(quote.Operand, quote.Type);
 
@@ -55,11 +55,11 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitThrowUnaryExpression(Expression expr) {
+        private void EmitThrowUnaryExpression (Expression expr) {
             EmitThrow((UnaryExpression)expr, CompilationFlags.EmitAsDefaultType);
         }
 
-        private void EmitThrow(UnaryExpression expr, CompilationFlags flags) {
+        private void EmitThrow (UnaryExpression expr, CompilationFlags flags) {
             if (expr.Operand == null) {
                 CheckRethrow();
 
@@ -72,11 +72,11 @@ namespace System.Linq.Expressions.Compiler {
             EmitUnreachable(expr, flags);
         }
 
-        private void EmitUnaryExpression(Expression expr, CompilationFlags flags) {
+        private void EmitUnaryExpression (Expression expr, CompilationFlags flags) {
             EmitUnary((UnaryExpression)expr, flags);
         }
 
-        private void EmitUnary(UnaryExpression node, CompilationFlags flags) {
+        private void EmitUnary (UnaryExpression node, CompilationFlags flags) {
             if (node.Method != null) {
                 EmitUnaryMethod(node, flags);
             } else if (node.NodeType == ExpressionType.NegateChecked && TypeUtils.IsInteger(node.Operand.Type)) {
@@ -95,7 +95,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        private void EmitUnaryOperator(ExpressionType op, Type operandType, Type resultType) {
+        private void EmitUnaryOperator (ExpressionType op, Type operandType, Type resultType) {
             bool operandIsNullable = TypeUtils.IsNullableType(operandType);
 
             if (op == ExpressionType.ArrayLength) {
@@ -243,7 +243,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitConstantOne(Type type) {
+        private void EmitConstantOne (Type type) {
             switch (type.GetTypePipeTypeCode()) {
                 case TypeCode.UInt16:
                 case TypeCode.UInt32:
@@ -268,7 +268,7 @@ namespace System.Linq.Expressions.Compiler {
             }
         }
 
-        private void EmitUnboxUnaryExpression(Expression expr) {
+        private void EmitUnboxUnaryExpression (Expression expr) {
             var node = (UnaryExpression)expr;
             Debug.Assert(node.Type.IsValueType && !TypeUtils.IsNullableType(node.Type));
 
@@ -277,11 +277,11 @@ namespace System.Linq.Expressions.Compiler {
             _ilg.Emit(OpCodes.Unbox_Any, node.Type);
         }
 
-        private void EmitConvertUnaryExpression(Expression expr, CompilationFlags flags) {
+        private void EmitConvertUnaryExpression (Expression expr, CompilationFlags flags) {
             EmitConvert((UnaryExpression)expr, flags);
         }
 
-        private void EmitConvert(UnaryExpression node, CompilationFlags flags) {
+        private void EmitConvert (UnaryExpression node, CompilationFlags flags) {
             if (node.Method != null) {
                 // User-defined conversions are only lifted if both source and
                 // destination types are value types.  The C# compiler gets this wrong.
@@ -333,7 +333,7 @@ namespace System.Linq.Expressions.Compiler {
         }
 
 
-        private void EmitUnaryMethod(UnaryExpression node, CompilationFlags flags) {
+        private void EmitUnaryMethod (UnaryExpression node, CompilationFlags flags) {
             if (node.IsLifted) {
                 ParameterExpression v = Expression.Variable(TypeUtils.GetNonNullableType(node.Operand.Type), null);
                 MethodCallExpression mc = Expression.Call(node.Method, v);

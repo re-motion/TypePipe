@@ -32,6 +32,6 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.BodyBuilding
         IEnumerable<Type> genericParameters,
         Type returnType,
         MethodInfo baseMethod)
-        : base (declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod) {}
+        : base(declaringType, isStatic, parameterExpressions, genericParameters, returnType, baseMethod) {}
   }
 }

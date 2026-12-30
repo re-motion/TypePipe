@@ -30,58 +30,58 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection
     public static void CheckParameter (
         ParameterDeclaration parameter, Type expectedType, string expectedName, ParameterAttributes expectedAttributes)
     {
-      Assert.That (parameter, Is.Not.Null);
-      Assert.That (parameter.Type, Is.SameAs (expectedType));
-      Assert.That (parameter.Name, Is.EqualTo (expectedName));
-      Assert.That (parameter.Attributes, Is.EqualTo (expectedAttributes));
+      Assert.That(parameter, Is.Not.Null);
+      Assert.That(parameter.Type, Is.SameAs(expectedType));
+      Assert.That(parameter.Name, Is.EqualTo(expectedName));
+      Assert.That(parameter.Attributes, Is.EqualTo(expectedAttributes));
     }
 
     [Test]
     public void None ()
     {
-      Assert.That (ParameterDeclaration.None, Is.Empty);
+      Assert.That(ParameterDeclaration.None, Is.Empty);
     }
 
     [Test]
     public void Initialization ()
     {
       var type = ReflectionObjectMother.GetSomeType();
-      var declaration = new ParameterDeclaration (type, "parameterName", ParameterAttributes.Out);
+      var declaration = new ParameterDeclaration(type, "parameterName", ParameterAttributes.Out);
 
-      Assert.That (declaration.Type, Is.SameAs (type));
-      Assert.That (declaration.Name, Is.EqualTo ("parameterName"));
-      Assert.That (declaration.Attributes, Is.EqualTo (ParameterAttributes.Out));
-      Assert.That (declaration.Expression.Type, Is.SameAs (type));
-      Assert.That (declaration.Expression.Name, Is.EqualTo ("parameterName"));
+      Assert.That(declaration.Type, Is.SameAs(type));
+      Assert.That(declaration.Name, Is.EqualTo("parameterName"));
+      Assert.That(declaration.Attributes, Is.EqualTo(ParameterAttributes.Out));
+      Assert.That(declaration.Expression.Type, Is.SameAs(type));
+      Assert.That(declaration.Expression.Name, Is.EqualTo("parameterName"));
     }
 
     [Test]
     public void Initialization_Defaults ()
     {
-      var declaration = new ParameterDeclaration (typeof (object));
+      var declaration = new ParameterDeclaration(typeof(object));
 
-      Assert.That (declaration.Attributes, Is.EqualTo (ParameterAttributes.None));
-      Assert.That (declaration.Name, Is.Null);
-      Assert.That (declaration.Expression.Name, Is.Null);
+      Assert.That(declaration.Attributes, Is.EqualTo(ParameterAttributes.None));
+      Assert.That(declaration.Name, Is.Null);
+      Assert.That(declaration.Expression.Name, Is.Null);
     }
 
     [Test]
     public void Initialization_NullName ()
     {
       var type = ReflectionObjectMother.GetSomeType();
-      var declaration = new ParameterDeclaration (type, name: null);
+      var declaration = new ParameterDeclaration(type, name: null);
 
-      Assert.That (declaration.Name, Is.Null);
-      Assert.That (declaration.Expression.Name, Is.Null);
+      Assert.That(declaration.Name, Is.Null);
+      Assert.That(declaration.Expression.Name, Is.Null);
     }
 
     [Test]
     public void Initialization_VoidType ()
     {
-      Assert.That (
-          () => Dev.Null = new ParameterDeclaration (typeof (void), "foo"),
+      Assert.That(
+          () => Dev.Null = new ParameterDeclaration(typeof(void), "foo"),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Parameter cannot be of type void.", "type"));
     }
   }

@@ -29,13 +29,13 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
     public static Expression GetTypedBody<TContext> (Type expectedType, Func<TContext, Expression> bodyProvider, TContext context)
         where TContext : BodyContextBase
     {
-      ArgumentUtility.CheckNotNull (nameof(expectedType), expectedType);
-      ArgumentUtility.CheckNotNull (nameof(bodyProvider), bodyProvider);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expectedType), expectedType);
+      ArgumentUtility.CheckNotNull(nameof(bodyProvider), bodyProvider);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var body = ProviderUtility.GetNonNullValue (bodyProvider, context, "bodyProvider");
+      var body = ProviderUtility.GetNonNullValue(bodyProvider, context, "bodyProvider");
 
-      return ExpressionTypeUtility.EnsureCorrectType (body, expectedType);
+      return ExpressionTypeUtility.EnsureCorrectType(body, expectedType);
     }
   }
 }

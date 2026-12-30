@@ -36,48 +36,48 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
     public void SetUp ()
     {
       _declaringType = CustomTypeObjectMother.Create();
-      _attributes = (MethodAttributes) 7 | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
+      _attributes = (MethodAttributes)7 | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
 
-      _constructor = new TestableCustomConstructorInfo (_declaringType, _attributes);
+      _constructor = new TestableCustomConstructorInfo(_declaringType, _attributes);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_constructor.DeclaringType, Is.SameAs (_declaringType));
-      Assert.That (_constructor.Attributes, Is.EqualTo (_attributes));
+      Assert.That(_constructor.DeclaringType, Is.SameAs(_declaringType));
+      Assert.That(_constructor.Attributes, Is.EqualTo(_attributes));
     }
 
     [Test]
     public void Name ()
     {
-      var constructor = CustomConstructorInfoObjectMother.Create (attributes: 0);
-      var typeInitializer = CustomConstructorInfoObjectMother.Create (attributes: MethodAttributes.Static);
+      var constructor = CustomConstructorInfoObjectMother.Create(attributes: 0);
+      var typeInitializer = CustomConstructorInfoObjectMother.Create(attributes: MethodAttributes.Static);
 
-      Assert.That (constructor.Name, Is.EqualTo (".ctor"));
-      Assert.That (typeInitializer.Name, Is.EqualTo (".cctor"));
+      Assert.That(constructor.Name, Is.EqualTo(".ctor"));
+      Assert.That(typeInitializer.Name, Is.EqualTo(".cctor"));
     }
 
     [Test]
     public void CallingConvention ()
     {
-      var constructor = CustomConstructorInfoObjectMother.Create (attributes: 0);
-      var typeInitializer = CustomConstructorInfoObjectMother.Create (attributes: MethodAttributes.Static);
+      var constructor = CustomConstructorInfoObjectMother.Create(attributes: 0);
+      var typeInitializer = CustomConstructorInfoObjectMother.Create(attributes: MethodAttributes.Static);
 
-      Assert.That (constructor.CallingConvention, Is.EqualTo (CallingConventions.Standard | CallingConventions.HasThis));
-      Assert.That (typeInitializer.CallingConvention, Is.EqualTo (CallingConventions.Standard));
+      Assert.That(constructor.CallingConvention, Is.EqualTo(CallingConventions.Standard | CallingConventions.HasThis));
+      Assert.That(typeInitializer.CallingConvention, Is.EqualTo(CallingConventions.Standard));
     }
 
     [Test]
     public void CustomAttributeMethods ()
     {
-      _constructor.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create (typeof (ObsoleteAttribute)) };
+      _constructor.CustomAttributeDatas = new[] { CustomAttributeDeclarationObjectMother.Create(typeof(ObsoleteAttribute)) };
 
-      Assert.That (_constructor.GetCustomAttributes (false).Select (a => a.GetType ()), Is.EqualTo (new[] { typeof (ObsoleteAttribute) }));
-      Assert.That (_constructor.GetCustomAttributes (typeof (NonSerializedAttribute), false), Is.Empty);
+      Assert.That(_constructor.GetCustomAttributes(false).Select(a => a.GetType()), Is.EqualTo(new[] { typeof(ObsoleteAttribute) }));
+      Assert.That(_constructor.GetCustomAttributes(typeof(NonSerializedAttribute), false), Is.Empty);
 
-      Assert.That (_constructor.IsDefined (typeof (ObsoleteAttribute), false), Is.True);
-      Assert.That (_constructor.IsDefined (typeof (NonSerializedAttribute), false), Is.False);
+      Assert.That(_constructor.IsDefined(typeof(ObsoleteAttribute), false), Is.True);
+      Assert.That(_constructor.IsDefined(typeof(NonSerializedAttribute), false), Is.False);
     }
 
     [Test]
@@ -86,32 +86,32 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _constructor.Parameters =
           new ParameterInfo[]
           {
-              CustomParameterInfoObjectMother.Create (type: typeof (int)),
-              CustomParameterInfoObjectMother.Create (type: typeof (string).MakeByRefType())
+              CustomParameterInfoObjectMother.Create(type: typeof(int)),
+              CustomParameterInfoObjectMother.Create(type: typeof(string).MakeByRefType())
           };
 
-      Assert.That (_constructor.ToString(), Is.EqualTo ("Void .ctor(Int32, String&)"));
+      Assert.That(_constructor.ToString(), Is.EqualTo("Void .ctor(Int32, String&)"));
     }
 
     [Test]
     public void ToDebugString ()
     {
-      var declaringType = CustomTypeObjectMother.Create (name: "Abc");
-      var ctor = CustomConstructorInfoObjectMother.Create (
-          declaringType, parameters: new ParameterInfo[] { CustomParameterInfoObjectMother.Create (type: typeof (int)) });
+      var declaringType = CustomTypeObjectMother.Create(name: "Abc");
+      var ctor = CustomConstructorInfoObjectMother.Create(
+          declaringType, parameters: new ParameterInfo[] { CustomParameterInfoObjectMother.Create(type: typeof(int)) });
 
       var expected = "TestableCustomConstructor = \"Void .ctor(Int32)\", DeclaringType = \"Abc\"";
-      Assert.That (ctor.ToDebugString (), Is.EqualTo (expected));
+      Assert.That(ctor.ToDebugString(), Is.EqualTo(expected));
     }
 
     [Test]
     public void UnsupportedMembers ()
     {
-      UnsupportedMemberTestHelper.CheckProperty (() => _constructor.MethodHandle, "MethodHandle");
-      UnsupportedMemberTestHelper.CheckProperty (() => _constructor.ReflectedType, "ReflectedType");
+      UnsupportedMemberTestHelper.CheckProperty(() => _constructor.MethodHandle, "MethodHandle");
+      UnsupportedMemberTestHelper.CheckProperty(() => _constructor.ReflectedType, "ReflectedType");
 
-      UnsupportedMemberTestHelper.CheckMethod (() => _constructor.Invoke (null, 0, null, null, null), "Invoke");
-      UnsupportedMemberTestHelper.CheckMethod (() => _constructor.Invoke (0, null, null, null), "Invoke");
+      UnsupportedMemberTestHelper.CheckMethod(() => _constructor.Invoke(null, 0, null, null, null), "Invoke");
+      UnsupportedMemberTestHelper.CheckMethod(() => _constructor.Invoke(0, null, null, null), "Invoke");
     }
   }
 }

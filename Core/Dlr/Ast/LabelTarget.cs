@@ -29,7 +29,7 @@ namespace System.Linq.Expressions {
         private readonly Type _type;
         private readonly string _name;
 
-        internal LabelTarget(Type type, string name) {
+        internal LabelTarget (Type type, string name) {
             _type = type;
             _name = name;
         }
@@ -55,7 +55,7 @@ namespace System.Linq.Expressions {
         /// Returns a <see cref="String"/> that represents the current <see cref="Object"/>. 
         /// </summary>
         /// <returns>A <see cref="String"/> that represents the current <see cref="Object"/>. </returns>
-        public override string ToString() {
+        public override string ToString () {
             return String.IsNullOrEmpty(this.Name) ? "UnamedLabel" : this.Name;
         }
     }
@@ -65,7 +65,7 @@ namespace System.Linq.Expressions {
         /// Creates a <see cref="LabelTarget"/> representing a label with void type and no name.
         /// </summary>
         /// <returns>The new <see cref="LabelTarget"/>.</returns>
-        public static LabelTarget Label() {
+        public static LabelTarget Label () {
             return Label(typeof(void), null);
         }
 
@@ -74,7 +74,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="name">The name of the label.</param>
         /// <returns>The new <see cref="LabelTarget"/>.</returns>
-        public static LabelTarget Label(string name) {
+        public static LabelTarget Label (string name) {
             return Label(typeof(void), name);
         }
 
@@ -83,7 +83,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="type">The type of value that is passed when jumping to the label.</param>
         /// <returns>The new <see cref="LabelTarget"/>.</returns>
-        public static LabelTarget Label(Type type) {
+        public static LabelTarget Label (Type type) {
             return Label(type, null);
         }
 
@@ -93,7 +93,7 @@ namespace System.Linq.Expressions {
         /// <param name="type">The type of value that is passed when jumping to the label.</param>
         /// <param name="name">The name of the label.</param>
         /// <returns>The new <see cref="LabelTarget"/>.</returns>
-        public static LabelTarget Label(Type type, string name) {
+        public static LabelTarget Label (Type type, string name) {
             ContractUtils.RequiresNotNull(type, "type");
             TypeUtils.ValidateType(type);
             return new LabelTarget(type, name);

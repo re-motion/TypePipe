@@ -29,7 +29,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// </summary>
         /// <param name="name">The name of the member to get.</param>
         /// <param name="ignoreCase">true if the name should be matched ignoring case; false otherwise.</param>
-        protected SetMemberBinder(string name, bool ignoreCase) {
+        protected SetMemberBinder (string name, bool ignoreCase) {
             ContractUtils.RequiresNotNull(name, "name");
 
             _name = name;
@@ -67,7 +67,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic set member operation.</param>
         /// <param name="args">An array of arguments of the dynamic set member operation.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public sealed override DynamicMetaObject Bind(DynamicMetaObject target, DynamicMetaObject[] args) {
+        public sealed override DynamicMetaObject Bind (DynamicMetaObject target, DynamicMetaObject[] args) {
             ContractUtils.RequiresNotNull(target, "target");
             ContractUtils.RequiresNotNull(args, "args");
             ContractUtils.Requires(args.Length == 1, "args");
@@ -91,7 +91,7 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="target">The target of the dynamic set member operation.</param>
         /// <param name="value">The value to set to the member.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public DynamicMetaObject FallbackSetMember(DynamicMetaObject target, DynamicMetaObject value) {
+        public DynamicMetaObject FallbackSetMember (DynamicMetaObject target, DynamicMetaObject value) {
             return FallbackSetMember(target, value, null);
         }
 
@@ -102,6 +102,6 @@ namespace Remotion.TypePipe.Dlr.Dynamic {
         /// <param name="value">The value to set to the member.</param>
         /// <param name="errorSuggestion">The binding result to use if binding fails, or null.</param>
         /// <returns>The <see cref="DynamicMetaObject"/> representing the result of the binding.</returns>
-        public abstract DynamicMetaObject FallbackSetMember(DynamicMetaObject target, DynamicMetaObject value, DynamicMetaObject errorSuggestion);
+        public abstract DynamicMetaObject FallbackSetMember (DynamicMetaObject target, DynamicMetaObject value, DynamicMetaObject errorSuggestion);
     }
 }

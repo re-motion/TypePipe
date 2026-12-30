@@ -33,7 +33,7 @@ namespace System.Linq.Expressions {
         internal class BinaryExpressionProxy {
             private readonly BinaryExpression _node;
 
-            public BinaryExpressionProxy(BinaryExpression node) {
+            public BinaryExpressionProxy (BinaryExpression node) {
                 _node = node;
             }
 
@@ -52,7 +52,7 @@ namespace System.Linq.Expressions {
         internal class BlockExpressionProxy {
             private readonly BlockExpression _node;
 
-            public BlockExpressionProxy(BlockExpression node) {
+            public BlockExpressionProxy (BlockExpression node) {
                 _node = node;
             }
 
@@ -68,7 +68,7 @@ namespace System.Linq.Expressions {
         internal class CatchBlockProxy {
             private readonly CatchBlock _node;
 
-            public CatchBlockProxy(CatchBlock node) {
+            public CatchBlockProxy (CatchBlock node) {
                 _node = node;
             }
 
@@ -81,7 +81,7 @@ namespace System.Linq.Expressions {
         internal class ConditionalExpressionProxy {
             private readonly ConditionalExpression _node;
 
-            public ConditionalExpressionProxy(ConditionalExpression node) {
+            public ConditionalExpressionProxy (ConditionalExpression node) {
                 _node = node;
             }
 
@@ -97,7 +97,7 @@ namespace System.Linq.Expressions {
         internal class ConstantExpressionProxy {
             private readonly ConstantExpression _node;
 
-            public ConstantExpressionProxy(ConstantExpression node) {
+            public ConstantExpressionProxy (ConstantExpression node) {
                 _node = node;
             }
 
@@ -111,7 +111,7 @@ namespace System.Linq.Expressions {
         internal class DebugInfoExpressionProxy {
             private readonly DebugInfoExpression _node;
 
-            public DebugInfoExpressionProxy(DebugInfoExpression node) {
+            public DebugInfoExpressionProxy (DebugInfoExpression node) {
                 _node = node;
             }
 
@@ -130,7 +130,7 @@ namespace System.Linq.Expressions {
         internal class DefaultExpressionProxy {
             private readonly DefaultExpression _node;
 
-            public DefaultExpressionProxy(DefaultExpression node) {
+            public DefaultExpressionProxy (DefaultExpression node) {
                 _node = node;
             }
 
@@ -143,7 +143,7 @@ namespace System.Linq.Expressions {
         internal class DynamicExpressionProxy {
             private readonly DynamicExpression _node;
 
-            public DynamicExpressionProxy(DynamicExpression node) {
+            public DynamicExpressionProxy (DynamicExpression node) {
                 _node = node;
             }
 
@@ -159,7 +159,7 @@ namespace System.Linq.Expressions {
         internal class GotoExpressionProxy {
             private readonly GotoExpression _node;
 
-            public GotoExpressionProxy(GotoExpression node) {
+            public GotoExpressionProxy (GotoExpression node) {
                 _node = node;
             }
 
@@ -175,7 +175,7 @@ namespace System.Linq.Expressions {
         internal class IndexExpressionProxy {
             private readonly IndexExpression _node;
 
-            public IndexExpressionProxy(IndexExpression node) {
+            public IndexExpressionProxy (IndexExpression node) {
                 _node = node;
             }
 
@@ -191,7 +191,7 @@ namespace System.Linq.Expressions {
         internal class InvocationExpressionProxy {
             private readonly InvocationExpression _node;
 
-            public InvocationExpressionProxy(InvocationExpression node) {
+            public InvocationExpressionProxy (InvocationExpression node) {
                 _node = node;
             }
 
@@ -206,7 +206,7 @@ namespace System.Linq.Expressions {
         internal class LabelExpressionProxy {
             private readonly LabelExpression _node;
 
-            public LabelExpressionProxy(LabelExpression node) {
+            public LabelExpressionProxy (LabelExpression node) {
                 _node = node;
             }
 
@@ -221,7 +221,7 @@ namespace System.Linq.Expressions {
         internal class LambdaExpressionProxy {
             private readonly LambdaExpression _node;
 
-            public LambdaExpressionProxy(LambdaExpression node) {
+            public LambdaExpressionProxy (LambdaExpression node) {
                 _node = node;
             }
 
@@ -239,7 +239,7 @@ namespace System.Linq.Expressions {
         internal class ListInitExpressionProxy {
             private readonly ListInitExpression _node;
 
-            public ListInitExpressionProxy(ListInitExpression node) {
+            public ListInitExpressionProxy (ListInitExpression node) {
                 _node = node;
             }
 
@@ -254,7 +254,7 @@ namespace System.Linq.Expressions {
         internal class LoopExpressionProxy {
             private readonly LoopExpression _node;
 
-            public LoopExpressionProxy(LoopExpression node) {
+            public LoopExpressionProxy (LoopExpression node) {
                 _node = node;
             }
 
@@ -270,7 +270,7 @@ namespace System.Linq.Expressions {
         internal class MemberExpressionProxy {
             private readonly MemberExpression _node;
 
-            public MemberExpressionProxy(MemberExpression node) {
+            public MemberExpressionProxy (MemberExpression node) {
                 _node = node;
             }
 
@@ -285,7 +285,7 @@ namespace System.Linq.Expressions {
         internal class MemberInitExpressionProxy {
             private readonly MemberInitExpression _node;
 
-            public MemberInitExpressionProxy(MemberInitExpression node) {
+            public MemberInitExpressionProxy (MemberInitExpression node) {
                 _node = node;
             }
 
@@ -300,7 +300,7 @@ namespace System.Linq.Expressions {
         internal class MethodCallExpressionProxy {
             private readonly MethodCallExpression _node;
 
-            public MethodCallExpressionProxy(MethodCallExpression node) {
+            public MethodCallExpressionProxy (MethodCallExpression node) {
                 _node = node;
             }
 
@@ -316,7 +316,7 @@ namespace System.Linq.Expressions {
         internal class NewArrayExpressionProxy {
             private readonly NewArrayExpression _node;
 
-            public NewArrayExpressionProxy(NewArrayExpression node) {
+            public NewArrayExpressionProxy (NewArrayExpression node) {
                 _node = node;
             }
 
@@ -330,7 +330,7 @@ namespace System.Linq.Expressions {
         internal class NewExpressionProxy {
             private readonly NewExpression _node;
 
-            public NewExpressionProxy(NewExpression node) {
+            public NewExpressionProxy (NewExpression node) {
                 _node = node;
             }
 
@@ -346,7 +346,7 @@ namespace System.Linq.Expressions {
         internal class ParameterExpressionProxy {
             private readonly ParameterExpression _node;
 
-            public ParameterExpressionProxy(ParameterExpression node) {
+            public ParameterExpressionProxy (ParameterExpression node) {
                 _node = node;
             }
 
@@ -361,7 +361,7 @@ namespace System.Linq.Expressions {
         internal class RuntimeVariablesExpressionProxy {
             private readonly RuntimeVariablesExpression _node;
 
-            public RuntimeVariablesExpressionProxy(RuntimeVariablesExpression node) {
+            public RuntimeVariablesExpressionProxy (RuntimeVariablesExpression node) {
                 _node = node;
             }
 
@@ -375,7 +375,7 @@ namespace System.Linq.Expressions {
         internal class SwitchCaseProxy {
             private readonly SwitchCase _node;
 
-            public SwitchCaseProxy(SwitchCase node) {
+            public SwitchCaseProxy (SwitchCase node) {
                 _node = node;
             }
 
@@ -386,7 +386,7 @@ namespace System.Linq.Expressions {
         internal class SwitchExpressionProxy {
             private readonly SwitchExpression _node;
 
-            public SwitchExpressionProxy(SwitchExpression node) {
+            public SwitchExpressionProxy (SwitchExpression node) {
                 _node = node;
             }
 
@@ -403,7 +403,7 @@ namespace System.Linq.Expressions {
         internal class TryExpressionProxy {
             private readonly TryExpression _node;
 
-            public TryExpressionProxy(TryExpression node) {
+            public TryExpressionProxy (TryExpression node) {
                 _node = node;
             }
 
@@ -420,7 +420,7 @@ namespace System.Linq.Expressions {
         internal class TypeBinaryExpressionProxy {
             private readonly TypeBinaryExpression _node;
 
-            public TypeBinaryExpressionProxy(TypeBinaryExpression node) {
+            public TypeBinaryExpressionProxy (TypeBinaryExpression node) {
                 _node = node;
             }
 
@@ -435,7 +435,7 @@ namespace System.Linq.Expressions {
         internal class UnaryExpressionProxy {
             private readonly UnaryExpression _node;
 
-            public UnaryExpressionProxy(UnaryExpression node) {
+            public UnaryExpressionProxy (UnaryExpression node) {
                 _node = node;
             }
 

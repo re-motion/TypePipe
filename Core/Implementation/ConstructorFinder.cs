@@ -32,47 +32,47 @@ namespace Remotion.TypePipe.Implementation
 
     public ConstructorInfo GetConstructor (Type requestedType, Type[] parameterTypes, bool allowNonPublic, Type assembledType)
     {
-      ArgumentUtility.CheckNotNull (nameof(assembledType), assembledType);
-      ArgumentUtility.CheckNotNull (nameof(parameterTypes), parameterTypes);
-      ArgumentUtility.CheckNotNull (nameof(requestedType), requestedType);
+      ArgumentUtility.CheckNotNull(nameof(assembledType), assembledType);
+      ArgumentUtility.CheckNotNull(nameof(parameterTypes), parameterTypes);
+      ArgumentUtility.CheckNotNull(nameof(requestedType), requestedType);
 
-      CheckConstructorOnRequestedType (requestedType, parameterTypes, allowNonPublic);
-      CheckNotAbstract (assembledType, requestedType);
+      CheckConstructorOnRequestedType(requestedType, parameterTypes, allowNonPublic);
+      CheckNotAbstract(assembledType, requestedType);
 
       // Constructors that where copied from the requested type to the assembled type are always public. However, this does not hold when the
       // "don't create an assembled type if no modifications are made" optimization kicks in.
-      return assembledType.GetConstructor (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, parameterTypes, null);
+      return assembledType.GetConstructor(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, parameterTypes, null);
     }
 
     private void CheckNotAbstract (Type assembledType, Type requestedType)
     {
       if (assembledType.IsAbstract)
       {
-        var message = string.Format ("The type '{0}' cannot be constructed because the assembled type is abstract.", requestedType);
-        throw new InvalidOperationException (message);
+        var message = string.Format("The type '{0}' cannot be constructed because the assembled type is abstract.", requestedType);
+        throw new InvalidOperationException(message);
       }
     }
 
     private void CheckConstructorOnRequestedType (Type requestedType, Type[] parameterTypes, bool allowNonPublic)
     {
       var bindingFlags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-      var constructor = requestedType.GetConstructor (bindingFlags, null, parameterTypes, null);
+      var constructor = requestedType.GetConstructor(bindingFlags, null, parameterTypes, null);
 
       if (constructor == null)
       {
-        var message = string.Format (
+        var message = string.Format(
             "Type '{0}' does not contain a constructor with the following signature: ({1}).",
             requestedType.FullName,
-            String.Join ((string) ", ", (IEnumerable<string>) parameterTypes.Select (pt => pt.Name)));
-        throw new MissingMethodException (message);
+            String.Join((string)", ", (IEnumerable<string>)parameterTypes.Select(pt => pt.Name)));
+        throw new MissingMethodException(message);
       }
 
       if (!constructor.IsPublic && !allowNonPublic)
       {
-        var message = string.Format (
+        var message = string.Format(
             "Type '{0}' contains a constructor with the required signature, but it is not public (and the allowNonPublic flag is not set).",
             requestedType.FullName);
-        throw new MissingMethodException (message);
+        throw new MissingMethodException(message);
       }
     }
   }

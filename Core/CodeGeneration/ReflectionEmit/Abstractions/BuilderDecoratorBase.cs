@@ -32,8 +32,8 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     protected BuilderDecoratorBase (ICustomAttributeTargetBuilder customAttributeTargetBuilder, IEmittableOperandProvider emittableOperandProvider)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttributeTargetBuilder), customAttributeTargetBuilder);
-      ArgumentUtility.CheckNotNull (nameof(emittableOperandProvider), emittableOperandProvider);
+      ArgumentUtility.CheckNotNull(nameof(customAttributeTargetBuilder), customAttributeTargetBuilder);
+      ArgumentUtility.CheckNotNull(nameof(emittableOperandProvider), emittableOperandProvider);
 
       _customAttributeTargetBuilder = customAttributeTargetBuilder;
       EmittableOperandProvider = emittableOperandProvider;
@@ -41,27 +41,27 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
 
     public void SetCustomAttribute (CustomAttributeDeclaration customAttributeDeclaration)
     {
-      ArgumentUtility.CheckNotNull (nameof(customAttributeDeclaration), customAttributeDeclaration);
+      ArgumentUtility.CheckNotNull(nameof(customAttributeDeclaration), customAttributeDeclaration);
 
-      var emittableConstructorArguments = customAttributeDeclaration.ConstructorArguments.Select (MakeAttributeArgumentEmittable).ToArray();
-      var emittableNamedArguments = customAttributeDeclaration.NamedArguments.Select (MakeEmittable).ToArray();
-      var emittableDeclaration = new CustomAttributeDeclaration (
+      var emittableConstructorArguments = customAttributeDeclaration.ConstructorArguments.Select(MakeAttributeArgumentEmittable).ToArray();
+      var emittableNamedArguments = customAttributeDeclaration.NamedArguments.Select(MakeEmittable).ToArray();
+      var emittableDeclaration = new CustomAttributeDeclaration(
           customAttributeDeclaration.Constructor, emittableConstructorArguments, emittableNamedArguments);
 
-      _customAttributeTargetBuilder.SetCustomAttribute (emittableDeclaration);
+      _customAttributeTargetBuilder.SetCustomAttribute(emittableDeclaration);
     }
 
     private object MakeAttributeArgumentEmittable (object argumentValue)
     {
       var type = argumentValue as Type;
       if (type != null)
-        return EmittableOperandProvider.GetEmittableType (type);
+        return EmittableOperandProvider.GetEmittableType(type);
 
       var array = argumentValue as Array;
       if (array != null)
       {
         for (int i = 0; i < array.Length; i++)
-          array.SetValue (MakeAttributeArgumentEmittable (array.GetValue (i)), i);
+          array.SetValue(MakeAttributeArgumentEmittable(array.GetValue(i)), i);
       }
 
       return argumentValue;
@@ -70,11 +70,11 @@ namespace Remotion.TypePipe.CodeGeneration.ReflectionEmit.Abstractions
     private NamedArgumentDeclaration MakeEmittable (ICustomAttributeNamedArgument customAttributeNamedArgument)
     {
       var member = customAttributeNamedArgument.MemberInfo;
-      var emittableValue = MakeAttributeArgumentEmittable (customAttributeNamedArgument.Value);
+      var emittableValue = MakeAttributeArgumentEmittable(customAttributeNamedArgument.Value);
 
       return member is FieldInfo
-                 ? new NamedArgumentDeclaration ((FieldInfo) member, emittableValue)
-                 : new NamedArgumentDeclaration ((PropertyInfo) member, emittableValue);
+                 ? new NamedArgumentDeclaration((FieldInfo)member, emittableValue)
+                 : new NamedArgumentDeclaration((PropertyInfo)member, emittableValue);
     }
   }
 }

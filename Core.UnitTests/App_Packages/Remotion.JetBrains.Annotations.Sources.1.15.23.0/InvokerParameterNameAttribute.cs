@@ -51,6 +51,6 @@ namespace JetBrains.Annotations
   /// Indicates that the function argument should be string literal and match one of the parameters of the caller function.
   /// For example, <see cref="ArgumentNullException"/> has such parameter.
   /// </summary>
-  [AttributeUsage (AttributeTargets.Parameter, AllowMultiple = false, Inherited = true)]
+  [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false, Inherited = true)]
   sealed partial class InvokerParameterNameAttribute : Attribute { }
 }

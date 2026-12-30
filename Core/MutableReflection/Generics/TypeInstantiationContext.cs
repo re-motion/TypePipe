@@ -31,56 +31,56 @@ namespace Remotion.TypePipe.MutableReflection.Generics
 
     public Type Instantiate (TypeInstantiationInfo instantiationInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(instantiationInfo), instantiationInfo);
+      ArgumentUtility.CheckNotNull(nameof(instantiationInfo), instantiationInfo);
 
       TypeInstantiation typeInstantiation;
-      if (_instantiations.TryGetValue (instantiationInfo, out typeInstantiation))
+      if (_instantiations.TryGetValue(instantiationInfo, out typeInstantiation))
         return typeInstantiation;
 
       var genTypeDef = instantiationInfo.GenericTypeDefinition;
       var typeArgs = instantiationInfo.TypeArguments;
 
-      if (genTypeDef.IsRuntimeType() && typeArgs.All (a => a.IsRuntimeType()))
-        return genTypeDef.MakeGenericType (typeArgs.ToArray());
+      if (genTypeDef.IsRuntimeType() && typeArgs.All(a => a.IsRuntimeType()))
+        return genTypeDef.MakeGenericType(typeArgs.ToArray());
 
-      return new TypeInstantiation (instantiationInfo, this);
+      return new TypeInstantiation(instantiationInfo, this);
     }
 
     public void Add (TypeInstantiationInfo instantiationInfo, TypeInstantiation typeInstantiation)
     {
-      ArgumentUtility.CheckNotNull (nameof(instantiationInfo), instantiationInfo);
-      ArgumentUtility.CheckNotNull (nameof(typeInstantiation), typeInstantiation);
+      ArgumentUtility.CheckNotNull(nameof(instantiationInfo), instantiationInfo);
+      ArgumentUtility.CheckNotNull(nameof(typeInstantiation), typeInstantiation);
 
-      _instantiations.Add (instantiationInfo, typeInstantiation);
+      _instantiations.Add(instantiationInfo, typeInstantiation);
     }
 
     public Type SubstituteGenericParameters (Type type, IDictionary<Type, Type> parametersToArguments)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(parametersToArguments), parametersToArguments);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(parametersToArguments), parametersToArguments);
 
       Type typeArgument;
-      if (parametersToArguments.TryGetValue (type, out typeArgument))
-        return Assertion.IsNotNull (typeArgument, "Type-argument for type-parameter '{0}' was null.", type);
+      if (parametersToArguments.TryGetValue(type, out typeArgument))
+        return Assertion.IsNotNull(typeArgument, "Type-argument for type-parameter '{0}' was null.", type);
 
       if (type.IsArray)
-        return SubstituteArrayElementType (type, parametersToArguments);
+        return SubstituteArrayElementType(type, parametersToArguments);
       if (type.IsByRef)
-        return SubstituteByRefElementType (type, parametersToArguments);
+        return SubstituteByRefElementType(type, parametersToArguments);
       if (!type.IsGenericType)
         return type;
 
       var oldTypeArguments = type.GetGenericArguments();
-      var newTypeArguments = oldTypeArguments.Select (t => SubstituteGenericParameters (t, parametersToArguments)).ToList();
+      var newTypeArguments = oldTypeArguments.Select(t => SubstituteGenericParameters(t, parametersToArguments)).ToList();
 
       // No substitution necessary (this is an optimization only).
-      if (oldTypeArguments.SequenceEqual (newTypeArguments))
+      if (oldTypeArguments.SequenceEqual(newTypeArguments))
         return type;
 
       var genericTypeDefinition = type.GetGenericTypeDefinition();
-      var instantiationInfo = new TypeInstantiationInfo (genericTypeDefinition, newTypeArguments);
+      var instantiationInfo = new TypeInstantiationInfo(genericTypeDefinition, newTypeArguments);
 
-      return Instantiate (instantiationInfo);
+      return Instantiate(instantiationInfo);
     }
 
     private Type SubstituteArrayElementType (Type arrayType, IDictionary<Type, Type> parametersToArguments)
@@ -93,12 +93,12 @@ namespace Remotion.TypePipe.MutableReflection.Generics
       // ReSharper restore CheckForReferenceEqualityInstead.1
 
       var substitutedElementType = SubstituteGenericParameters(elementType, parametersToArguments);
-      return isVector ? substitutedElementType.MakeArrayType() : substitutedElementType.MakeArrayType (arrayType.GetArrayRank());
+      return isVector ? substitutedElementType.MakeArrayType() : substitutedElementType.MakeArrayType(arrayType.GetArrayRank());
     }
 
     private Type SubstituteByRefElementType (Type byRefType, IDictionary<Type, Type> parametersToArguments)
     {
-      return SubstituteGenericParameters (byRefType.GetElementType(), parametersToArguments).MakeByRefType();
+      return SubstituteGenericParameters(byRefType.GetElementType(), parametersToArguments).MakeByRefType();
     }
   }
 }

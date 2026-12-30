@@ -42,7 +42,7 @@ namespace System.Linq.Expressions {
         private readonly ExpressionType _nodeType;
         private readonly Type _type;
 
-        internal UnaryExpression(ExpressionType nodeType, Expression expression, Type type, MethodInfo method) {
+        internal UnaryExpression (ExpressionType nodeType, Expression expression, Type type, MethodInfo method) {
             _operand = expression;
             _method = method;
             _nodeType = nodeType;
@@ -113,7 +113,7 @@ namespace System.Linq.Expressions {
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitUnary(this);
         }
 
@@ -140,7 +140,7 @@ namespace System.Linq.Expressions {
         /// must be reduced.
         /// </summary>
         /// <returns>The reduced expression.</returns>
-        public override Expression Reduce() {
+        public override Expression Reduce () {
             if (CanReduce) {
                 switch (_operand.NodeType) {
                     case ExpressionType.Index:
@@ -158,7 +158,7 @@ namespace System.Linq.Expressions {
             get { return _nodeType == ExpressionType.PreIncrementAssign || _nodeType == ExpressionType.PreDecrementAssign; }
         }
 
-        private UnaryExpression FunctionalOp(Expression operand) {
+        private UnaryExpression FunctionalOp (Expression operand) {
             ExpressionType functional;
             if (_nodeType == ExpressionType.PreIncrementAssign || _nodeType == ExpressionType.PostIncrementAssign) {
                 functional = ExpressionType.Increment;
@@ -168,7 +168,7 @@ namespace System.Linq.Expressions {
             return new UnaryExpression(functional, operand, operand.Type, _method);
         }
 
-        private Expression ReduceVariable() {
+        private Expression ReduceVariable () {
             if (IsPrefix) {
                 // (op) var
                 // ... is reduced into ...
@@ -189,7 +189,7 @@ namespace System.Linq.Expressions {
             );
         }
 
-        private Expression ReduceMember() {
+        private Expression ReduceMember () {
             var member = (MemberExpression)_operand;
             if (member.Expression == null) {
                 //static member, reduce the same as variable
@@ -228,7 +228,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private Expression ReduceIndex() {
+        private Expression ReduceIndex () {
             // left[a0, a1, ... aN] (op)
             //
             // ... is reduced into ...
@@ -281,7 +281,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="operand">The <see cref="Operand" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public UnaryExpression Update(Expression operand) {
+        public UnaryExpression Update (Expression operand) {
             if (operand == Operand) {
                 return this;
             }
@@ -300,7 +300,7 @@ namespace System.Linq.Expressions {
         /// <returns>The <see cref="UnaryExpression"></see> that results from calling the appropriate factory method.</returns>
         /// <exception cref="ArgumentException">Thrown when <paramref name="unaryType"/> does not correspond to a unary expression.</exception>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="operand"/> is null.</exception>
-        public static UnaryExpression MakeUnary(ExpressionType unaryType, Expression operand, Type type) {
+        public static UnaryExpression MakeUnary (ExpressionType unaryType, Expression operand, Type type) {
             return MakeUnary(unaryType, operand, type, null);
         }
 
@@ -315,7 +315,7 @@ namespace System.Linq.Expressions {
         /// <exception cref="ArgumentException">Thrown when <paramref name="unaryType"/> does not correspond to a unary expression.</exception> 
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="operand"/> is null.</exception>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-        public static UnaryExpression MakeUnary(ExpressionType unaryType, Expression operand, Type type, MethodInfo method) {
+        public static UnaryExpression MakeUnary (ExpressionType unaryType, Expression operand, Type type, MethodInfo method) {
             switch (unaryType) {
                 case ExpressionType.Negate:
                     return Negate(operand, method);
@@ -362,7 +362,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static UnaryExpression GetUserDefinedUnaryOperatorOrThrow(ExpressionType unaryType, string name, Expression operand) {
+        private static UnaryExpression GetUserDefinedUnaryOperatorOrThrow (ExpressionType unaryType, string name, Expression operand) {
             UnaryExpression u = GetUserDefinedUnaryOperator(unaryType, name, operand);
             if (u != null) {
                 ValidateParamswithOperandsOrThrow(u.Method.GetParametersCached()[0].ParameterType, operand.Type, unaryType, name);
@@ -371,7 +371,7 @@ namespace System.Linq.Expressions {
             throw Error.UnaryOperatorNotDefined(unaryType, operand.Type);
         }
 
-        private static UnaryExpression GetUserDefinedUnaryOperator(ExpressionType unaryType, string name, Expression operand) {
+        private static UnaryExpression GetUserDefinedUnaryOperator (ExpressionType unaryType, string name, Expression operand) {
             Type operandType = operand.Type;
             Type[] types = new Type[] { operandType };
             Type nnOperandType = TypeUtils.GetNonNullableType(operandType);
@@ -391,7 +391,7 @@ namespace System.Linq.Expressions {
             return null;
         }
 
-        private static UnaryExpression GetMethodBasedUnaryOperator(ExpressionType unaryType, Expression operand, MethodInfo method) {
+        private static UnaryExpression GetMethodBasedUnaryOperator (ExpressionType unaryType, Expression operand, MethodInfo method) {
             System.Diagnostics.Debug.Assert(method != null);
             ValidateOperator(method);
             ParameterInfo[] pms = method.GetParametersCached();
@@ -411,7 +411,7 @@ namespace System.Linq.Expressions {
             throw Error.OperandTypesDoNotMatchParameters(unaryType, method.Name);
         }
 
-        private static UnaryExpression GetUserDefinedCoercionOrThrow(ExpressionType coercionType, Expression expression, Type convertToType) {
+        private static UnaryExpression GetUserDefinedCoercionOrThrow (ExpressionType coercionType, Expression expression, Type convertToType) {
             UnaryExpression u = GetUserDefinedCoercion(coercionType, expression, convertToType);
             if (u != null) {
                 return u;
@@ -419,7 +419,7 @@ namespace System.Linq.Expressions {
             throw Error.CoercionOperatorNotDefined(expression.Type, convertToType);
         }
 
-        private static UnaryExpression GetUserDefinedCoercion(ExpressionType coercionType, Expression expression, Type convertToType) {
+        private static UnaryExpression GetUserDefinedCoercion (ExpressionType coercionType, Expression expression, Type convertToType) {
             MethodInfo method = TypeUtils.GetUserDefinedCoercionMethod(expression.Type, convertToType, false);
             if (method != null) {
                 return new UnaryExpression(coercionType, expression, convertToType, method);
@@ -428,7 +428,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static UnaryExpression GetMethodBasedCoercionOperator(ExpressionType unaryType, Expression operand, Type convertToType, MethodInfo method) {
+        private static UnaryExpression GetMethodBasedCoercionOperator (ExpressionType unaryType, Expression operand, Type convertToType, MethodInfo method) {
             System.Diagnostics.Debug.Assert(method != null);
             ValidateOperator(method);
             ParameterInfo[] pms = method.GetParametersCached();
@@ -454,7 +454,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="UnaryExpression"></see> that has the <see cref="P:Expression.NodeType"></see> property equal to <see cref="P:ExpressionType.Negate"></see> and the <see cref="P:UnaryExpression.Operand"></see> properties set to the specified value.</returns>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="expression"/> is null.</exception>
         /// <exception cref="InvalidOperationException">Thrown when the unary minus operator is not defined for <see cref="P:Expression.Type"></see></exception>
-        public static UnaryExpression Negate(Expression expression) {
+        public static UnaryExpression Negate (Expression expression) {
             return Negate(expression, null);
         }
 
@@ -467,7 +467,7 @@ namespace System.Linq.Expressions {
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="expression"/> is null.</exception>
         /// <exception cref="ArgumentException">Thrown when <paramref name="method"/> is not null and the method it represents returns void, is not static (Shared in Visual Basic), or does not take exactly one argument.</exception>
         /// <exception cref="InvalidOperationException">Thown when <paramref name="method"/> is null and the unary minus operator is not defined for expression.Type or expression.Type (or its corresponding non-nullable type if it is a nullable value type) is not assignable to the argument type of the method represented by method.</exception>
-        public static UnaryExpression Negate(Expression expression, MethodInfo method) {
+        public static UnaryExpression Negate (Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             if (method == null) {
                 if (TypeUtils.IsArithmetic(expression.Type) && !TypeUtils.IsUnsignedInt(expression.Type)) {
@@ -485,7 +485,7 @@ namespace System.Linq.Expressions {
         /// <returns>A <see cref="UnaryExpression"></see> that has the <see cref="Expression.NodeType"></see> property equal to <see cref="ExpressionType.UnaryPlus"></see> and the <see cref="UnaryExpression.Operand"></see> property set to the specified value.</returns>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="expression"/> is null.</exception>
         /// <exception cref="InvalidOperationException">Thown when the unary minus operator is not defined for expression.Type.</exception>
-        public static UnaryExpression UnaryPlus(Expression expression) {
+        public static UnaryExpression UnaryPlus (Expression expression) {
             return UnaryPlus(expression, null);
         }
 
@@ -498,7 +498,7 @@ namespace System.Linq.Expressions {
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="expression"/> is null.</exception>
         /// <exception cref="ArgumentException">Thrown when <paramref name="method"/> is not null and the method it represents returns void, is not static (Shared in Visual Basic), or does not take exactly one argument.</exception>
         /// <exception cref="InvalidOperationException">Thown when <paramref name="method"/> is null and the unary minus operator is not defined for expression.Type or expression.Type (or its corresponding non-nullable type if it is a nullable value type) is not assignable to the argument type of the method represented by method.</exception>
-        public static UnaryExpression UnaryPlus(Expression expression, MethodInfo method) {
+        public static UnaryExpression UnaryPlus (Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             if (method == null) {
                 if (TypeUtils.IsArithmetic(expression.Type)) {
@@ -515,7 +515,7 @@ namespace System.Linq.Expressions {
         /// <exception cref="T:System.ArgumentNullException">
         ///   Thrown when <paramref name="expression" /> is null.</exception>
         /// <exception cref="T:System.InvalidOperationException">Thrown when the unary minus operator is not defined for <paramref name="expression" />.Type.</exception> 
-        public static UnaryExpression NegateChecked(Expression expression) {
+        public static UnaryExpression NegateChecked (Expression expression) {
             return NegateChecked(expression, null);
         }
 
@@ -529,7 +529,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="method" /> is not null and the method it represents returns void, is not static (Shared in Visual Basic), or does not take exactly one argument.</exception>
         ///<exception cref="T:System.InvalidOperationException">
         ///<paramref name="method" /> is null and the unary minus operator is not defined for <paramref name="expression" />.Type.-or-<paramref name="expression" />.Type (or its corresponding non-nullable type if it is a nullable value type) is not assignable to the argument type of the method represented by <paramref name="method" />.</exception>
-        public static UnaryExpression NegateChecked(Expression expression, MethodInfo method) {
+        public static UnaryExpression NegateChecked (Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             if (method == null) {
                 if (TypeUtils.IsArithmetic(expression.Type) && !TypeUtils.IsUnsignedInt(expression.Type)) {
@@ -546,7 +546,7 @@ namespace System.Linq.Expressions {
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="expression" /> is null.</exception>
         ///<exception cref="T:System.InvalidOperationException">The unary not operator is not defined for <paramref name="expression" />.Type.</exception>
-        public static UnaryExpression Not(Expression expression) {
+        public static UnaryExpression Not (Expression expression) {
             return Not(expression, null);
         }
 
@@ -560,7 +560,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="method" /> is not null and the method it represents returns void, is not static (Shared in Visual Basic), or does not take exactly one argument.</exception>
         ///<exception cref="T:System.InvalidOperationException">
         ///<paramref name="method" /> is null and the unary not operator is not defined for <paramref name="expression" />.Type.-or-<paramref name="expression" />.Type (or its corresponding non-nullable type if it is a nullable value type) is not assignable to the argument type of the method represented by <paramref name="method" />.</exception>
-        public static UnaryExpression Not(Expression expression, MethodInfo method) {
+        public static UnaryExpression Not (Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             if (method == null) {
                 if (TypeUtils.IsIntegerOrBool(expression.Type)) {
@@ -580,7 +580,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression" /> to evaluate.</param>
         /// <returns>An instance of <see cref="UnaryExpression"/>.</returns>
-        public static UnaryExpression IsFalse(Expression expression) {
+        public static UnaryExpression IsFalse (Expression expression) {
             return IsFalse(expression, null);
         }
 
@@ -590,7 +590,7 @@ namespace System.Linq.Expressions {
         ///<param name="expression">An <see cref="T:System.Linq.Expressions.Expression" /> to evaluate.</param>
         ///<param name="method">A <see cref="T:System.Reflection.MethodInfo" /> that represents the implementing method.</param>
         /// <returns>An instance of <see cref="UnaryExpression"/>.</returns>
-        public static UnaryExpression IsFalse(Expression expression, MethodInfo method) {
+        public static UnaryExpression IsFalse (Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             if (method == null) {
                 if (TypeUtils.IsBool(expression.Type)) {
@@ -606,7 +606,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression" /> to evaluate.</param>
         /// <returns>An instance of <see cref="UnaryExpression"/>.</returns>
-        public static UnaryExpression IsTrue(Expression expression) {
+        public static UnaryExpression IsTrue (Expression expression) {
             return IsTrue(expression, null);
         }
 
@@ -616,7 +616,7 @@ namespace System.Linq.Expressions {
         ///<param name="expression">An <see cref="T:System.Linq.Expressions.Expression" /> to evaluate.</param>
         ///<param name="method">A <see cref="T:System.Reflection.MethodInfo" /> that represents the implementing method.</param>
         /// <returns>An instance of <see cref="UnaryExpression"/>.</returns>
-        public static UnaryExpression IsTrue(Expression expression, MethodInfo method) {
+        public static UnaryExpression IsTrue (Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             if (method == null) {
                 if (TypeUtils.IsBool(expression.Type)) {
@@ -632,7 +632,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         ///<param name="expression">An <see cref="T:System.Linq.Expressions.Expression" />.</param>
         /// <returns>An instance of <see cref="UnaryExpression"/>.</returns>
-        public static UnaryExpression OnesComplement(Expression expression) {
+        public static UnaryExpression OnesComplement (Expression expression) {
             return OnesComplement(expression, null);
         }
 
@@ -642,7 +642,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression" />.</param>
         /// <param name="method">A <see cref="T:System.Reflection.MethodInfo" /> that represents the implementing method.</param>
         /// <returns>An instance of <see cref="UnaryExpression"/>.</returns>
-        public static UnaryExpression OnesComplement(Expression expression, MethodInfo method) {
+        public static UnaryExpression OnesComplement (Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             if (method == null) {
                 if (TypeUtils.IsInteger(expression.Type)) {
@@ -659,7 +659,7 @@ namespace System.Linq.Expressions {
         ///<param name="type">A <see cref="T:System.Type" /> to set the <see cref="P:System.Linq.Expressions.Expression.Type" /> property equal to.</param>
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="expression" /> or <paramref name="type" /> is null.</exception>
-        public static UnaryExpression TypeAs(Expression expression, Type type) {
+        public static UnaryExpression TypeAs (Expression expression, Type type) {
             RequiresCanRead(expression, "expression");
             ContractUtils.RequiresNotNull(type, "type");
             TypeUtils.ValidateType(type);
@@ -676,7 +676,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression" /> to unbox.</param>
         /// <param name="type">The new <see cref="T:System.Type" /> of the expression.</param>
         /// <returns>An instance of <see cref="UnaryExpression"/>.</returns>
-        public static UnaryExpression Unbox(Expression expression, Type type) {
+        public static UnaryExpression Unbox (Expression expression, Type type) {
             RequiresCanRead(expression, "expression");
             ContractUtils.RequiresNotNull(type, "type");
             if (!expression.Type.IsInterface && expression.Type != typeof(object)) {
@@ -694,7 +694,7 @@ namespace System.Linq.Expressions {
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="expression" /> or <paramref name="type" /> is null.</exception>
         ///<exception cref="T:System.InvalidOperationException">No conversion operator is defined between <paramref name="expression" />.Type and <paramref name="type" />.</exception>
-        public static UnaryExpression Convert(Expression expression, Type type) {
+        public static UnaryExpression Convert (Expression expression, Type type) {
             return Convert(expression, type, null);
         }
 
@@ -709,7 +709,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="method" /> is not null and the method it represents returns void, is not static (Shared in Visual Basic), or does not take exactly one argument.</exception>
         ///<exception cref="T:System.Reflection.AmbiguousMatchException">More than one method that matches the <paramref name="method" /> description was found.</exception>
         ///<exception cref="T:System.InvalidOperationException">No conversion operator is defined between <paramref name="expression" />.Type and <paramref name="type" />.-or-<paramref name="expression" />.Type is not assignable to the argument type of the method represented by <paramref name="method" />.-or-The return type of the method represented by <paramref name="method" /> is not assignable to <paramref name="type" />.-or-<paramref name="expression" />.Type or <paramref name="type" /> is a nullable value type and the corresponding non-nullable value type does not equal the argument type or the return type, respectively, of the method represented by <paramref name="method" />.</exception>
-        public static UnaryExpression Convert(Expression expression, Type type, MethodInfo method) {
+        public static UnaryExpression Convert (Expression expression, Type type, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             ContractUtils.RequiresNotNull(type, "type");
             TypeUtils.ValidateType(type);
@@ -731,7 +731,7 @@ namespace System.Linq.Expressions {
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="expression" /> or <paramref name="type" /> is null.</exception>
         ///<exception cref="T:System.InvalidOperationException">No conversion operator is defined between <paramref name="expression" />.Type and <paramref name="type" />.</exception>
-        public static UnaryExpression ConvertChecked(Expression expression, Type type) {
+        public static UnaryExpression ConvertChecked (Expression expression, Type type) {
             return ConvertChecked(expression, type, null);
         }
 
@@ -746,7 +746,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="method" /> is not null and the method it represents returns void, is not static (Shared in Visual Basic), or does not take exactly one argument.</exception>
         ///<exception cref="T:System.Reflection.AmbiguousMatchException">More than one method that matches the <paramref name="method" /> description was found.</exception>
         ///<exception cref="T:System.InvalidOperationException">No conversion operator is defined between <paramref name="expression" />.Type and <paramref name="type" />.-or-<paramref name="expression" />.Type is not assignable to the argument type of the method represented by <paramref name="method" />.-or-The return type of the method represented by <paramref name="method" /> is not assignable to <paramref name="type" />.-or-<paramref name="expression" />.Type or <paramref name="type" /> is a nullable value type and the corresponding non-nullable value type does not equal the argument type or the return type, respectively, of the method represented by <paramref name="method" />.</exception>
-        public static UnaryExpression ConvertChecked(Expression expression, Type type, MethodInfo method) {
+        public static UnaryExpression ConvertChecked (Expression expression, Type type, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             ContractUtils.RequiresNotNull(type, "type");
             TypeUtils.ValidateType(type);
@@ -770,7 +770,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="array" /> is null.</exception>
         ///<exception cref="T:System.ArgumentException">
         ///<paramref name="array" />.Type does not represent an array type.</exception>
-        public static UnaryExpression ArrayLength(Expression array) {
+        public static UnaryExpression ArrayLength (Expression array) {
             ContractUtils.RequiresNotNull(array, "array");
             if (!array.Type.IsArray || !typeof(Array).IsTypePipeAssignableFrom(array.Type)) {
                 throw Error.ArgumentMustBeArray();
@@ -786,7 +786,7 @@ namespace System.Linq.Expressions {
         ///<param name="expression">An <see cref="T:System.Linq.Expressions.Expression" /> to set the <see cref="P:System.Linq.Expressions.UnaryExpression.Operand" /> property equal to.</param>
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="expression" /> is null.</exception>
-        public static UnaryExpression Quote(Expression expression) {
+        public static UnaryExpression Quote (Expression expression) {
             RequiresCanRead(expression, "expression");
             bool validQuote = expression is LambdaExpression;
 #if SILVERLIGHT
@@ -800,7 +800,7 @@ namespace System.Linq.Expressions {
         /// Creates a <see cref="T:System.Linq.Expressions.UnaryExpression" /> that represents a rethrowing of an exception.
         /// </summary>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents a rethrowing of an exception.</returns>
-        public static UnaryExpression Rethrow() {
+        public static UnaryExpression Rethrow () {
             return Throw(null);
         }
 
@@ -809,7 +809,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         ///<param name="type">The new <see cref="T:System.Type" /> of the expression.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents a rethrowing of an exception.</returns>
-        public static UnaryExpression Rethrow(Type type) {
+        public static UnaryExpression Rethrow (Type type) {
             return Throw(null, type);
         }
 
@@ -818,7 +818,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="value">An <see cref="T:System.Linq.Expressions.Expression" />.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the exception.</returns>
-        public static UnaryExpression Throw(Expression value) {
+        public static UnaryExpression Throw (Expression value) {
             return Throw(value, typeof(void));
         }
 
@@ -828,7 +828,7 @@ namespace System.Linq.Expressions {
         /// <param name="value">An <see cref="T:System.Linq.Expressions.Expression" />.</param>
         /// <param name="type">The new <see cref="T:System.Type" /> of the expression.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the exception.</returns>
-        public static UnaryExpression Throw(Expression value, Type type) {
+        public static UnaryExpression Throw (Expression value, Type type) {
             ContractUtils.RequiresNotNull(type, "type");
             TypeUtils.ValidateType(type);
 
@@ -844,7 +844,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to increment.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the incremented expression.</returns>
-        public static UnaryExpression Increment(Expression expression) {
+        public static UnaryExpression Increment (Expression expression) {
             return Increment(expression, null);
         }
 
@@ -854,7 +854,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to increment.</param>
         ///<param name="method">A <see cref="T:System.Reflection.MethodInfo" /> that represents the implementing method.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the incremented expression.</returns>
-        public static UnaryExpression Increment(Expression expression, MethodInfo method) {
+        public static UnaryExpression Increment (Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             if (method == null) {
                 if (TypeUtils.IsArithmetic(expression.Type)) {
@@ -870,7 +870,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to decrement.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the decremented expression.</returns>
-        public static UnaryExpression Decrement(Expression expression) {
+        public static UnaryExpression Decrement (Expression expression) {
             return Decrement(expression, null);
         }
 
@@ -880,7 +880,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to decrement.</param>
         ///<param name="method">A <see cref="T:System.Reflection.MethodInfo" /> that represents the implementing method.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the decremented expression.</returns>
-        public static UnaryExpression Decrement(Expression expression, MethodInfo method) {
+        public static UnaryExpression Decrement (Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             if (method == null) {
                 if (TypeUtils.IsArithmetic(expression.Type)) {
@@ -897,7 +897,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to apply the operations on.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the resultant expression.</returns>
-        public static UnaryExpression PreIncrementAssign(Expression expression) {
+        public static UnaryExpression PreIncrementAssign (Expression expression) {
             return MakeOpAssignUnary(ExpressionType.PreIncrementAssign, expression, null);
 
         }
@@ -909,7 +909,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to apply the operations on.</param>
         /// <param name="method">A <see cref="T:System.Reflection.MethodInfo" /> that represents the implementing method.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the resultant expression.</returns>
-        public static UnaryExpression PreIncrementAssign(Expression expression, MethodInfo method) {
+        public static UnaryExpression PreIncrementAssign (Expression expression, MethodInfo method) {
             return MakeOpAssignUnary(ExpressionType.PreIncrementAssign, expression, method);
         }
 
@@ -919,7 +919,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to apply the operations on.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the resultant expression.</returns>
-        public static UnaryExpression PreDecrementAssign(Expression expression) {
+        public static UnaryExpression PreDecrementAssign (Expression expression) {
             return MakeOpAssignUnary(ExpressionType.PreDecrementAssign, expression, null);
         }
 
@@ -930,7 +930,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to apply the operations on.</param>
         /// <param name="method">A <see cref="T:System.Reflection.MethodInfo" /> that represents the implementing method.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the resultant expression.</returns>
-        public static UnaryExpression PreDecrementAssign(Expression expression, MethodInfo method) {
+        public static UnaryExpression PreDecrementAssign (Expression expression, MethodInfo method) {
             return MakeOpAssignUnary(ExpressionType.PreDecrementAssign, expression, method);
         }
 
@@ -940,7 +940,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to apply the operations on.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the resultant expression.</returns>
-        public static UnaryExpression PostIncrementAssign(Expression expression) {
+        public static UnaryExpression PostIncrementAssign (Expression expression) {
             return MakeOpAssignUnary(ExpressionType.PostIncrementAssign, expression, null);
         }
 
@@ -951,7 +951,7 @@ namespace System.Linq.Expressions {
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to apply the operations on.</param>
         /// <param name="method">A <see cref="T:System.Reflection.MethodInfo" /> that represents the implementing method.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the resultant expression.</returns>
-        public static UnaryExpression PostIncrementAssign(Expression expression, MethodInfo method) {
+        public static UnaryExpression PostIncrementAssign (Expression expression, MethodInfo method) {
             return MakeOpAssignUnary(ExpressionType.PostIncrementAssign, expression, method);
         }
 
@@ -961,7 +961,7 @@ namespace System.Linq.Expressions {
         /// </summary>
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to apply the operations on.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the resultant expression.</returns>
-        public static UnaryExpression PostDecrementAssign(Expression expression) {
+        public static UnaryExpression PostDecrementAssign (Expression expression) {
             return MakeOpAssignUnary(ExpressionType.PostDecrementAssign, expression, null);
         }
 
@@ -972,11 +972,11 @@ namespace System.Linq.Expressions {
         /// <param name="expression">An <see cref="T:System.Linq.Expressions.Expression"></see> to apply the operations on.</param>
         /// <param name="method">A <see cref="T:System.Reflection.MethodInfo" /> that represents the implementing method.</param>
         /// <returns>A <see cref="T:System.Linq.Expressions.UnaryExpression"/> that represents the resultant expression.</returns>
-        public static UnaryExpression PostDecrementAssign(Expression expression, MethodInfo method) {
+        public static UnaryExpression PostDecrementAssign (Expression expression, MethodInfo method) {
             return MakeOpAssignUnary(ExpressionType.PostDecrementAssign, expression, method);
         }
 
-        private static UnaryExpression MakeOpAssignUnary(ExpressionType kind, Expression expression, MethodInfo method) {
+        private static UnaryExpression MakeOpAssignUnary (ExpressionType kind, Expression expression, MethodInfo method) {
             RequiresCanRead(expression, "expression");
             RequiresCanWrite(expression, "expression");
 

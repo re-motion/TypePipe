@@ -29,14 +29,14 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         CustomType declaringType = null,
         string name = "CustomField",
         Type type = null,
-        FieldAttributes attributes = (FieldAttributes) 7,
+        FieldAttributes attributes = (FieldAttributes)7,
         IEnumerable<ICustomAttributeData> customAttributes = null)
     {
       declaringType = declaringType ?? CustomTypeObjectMother.Create();
       type = type ?? ReflectionObjectMother.GetSomeType();
       customAttributes = customAttributes ?? new ICustomAttributeData[0];
 
-      return new TestableCustomFieldInfo (declaringType, name, type, attributes) { CustomAttributeDatas = customAttributes };
+      return new TestableCustomFieldInfo(declaringType, name, type, attributes) { CustomAttributeDatas = customAttributes };
     }
   }
 }

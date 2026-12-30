@@ -27,7 +27,7 @@ namespace Remotion.TypePipe.MutableReflection.BodyBuilding
   public class ConstructorBodyCreationContext : ConstructorBodyContextBase
   {
     public ConstructorBodyCreationContext (MutableType declaringType, bool isStatic, IEnumerable<ParameterExpression> parameterExpressions)
-      : base (declaringType, isStatic, parameterExpressions)
+      : base(declaringType, isStatic, parameterExpressions)
     {
     }
   }

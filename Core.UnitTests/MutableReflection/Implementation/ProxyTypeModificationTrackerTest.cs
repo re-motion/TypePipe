@@ -37,52 +37,52 @@ namespace Remotion.TypePipe.UnitTests.MutableReflection.Implementation
       _proxy = MutableTypeObjectMother.Create();
       _addedCtor = _proxy.AddConstructor();
 
-      _tracker = new ProxyTypeModificationTracker (_proxy, new[] { _addedCtor.Body });
+      _tracker = new ProxyTypeModificationTracker(_proxy, new[] { _addedCtor.Body });
     }
 
     [Test]
     public void IsModified_NotModified ()
     {
-      Assert.That (_tracker.IsModified(), Is.False);
+      Assert.That(_tracker.IsModified(), Is.False);
     }
 
     [Test]
     public void IsModified_Constructor_AddedAttribute ()
     {
-      _addedCtor.AddCustomAttribute (CustomAttributeDeclarationObjectMother.Create());
+      _addedCtor.AddCustomAttribute(CustomAttributeDeclarationObjectMother.Create());
 
-      Assert.That (_tracker.IsModified(), Is.True);
+      Assert.That(_tracker.IsModified(), Is.True);
     }
 
     [Test]
     public void IsModified_Construcotr_ChangedBody ()
     {
-      _addedCtor.SetBody (ctx => Expression.Empty());
+      _addedCtor.SetBody(ctx => Expression.Empty());
 
-      Assert.That (_tracker.IsModified(), Is.True);
+      Assert.That(_tracker.IsModified(), Is.True);
     }
 
     [Test]
     public void IsModified_AddedItem ()
     {
-      CheckIsModified (p => p.AddCustomAttribute());
-      CheckIsModified (p => p.AddNestedType());
-      CheckIsModified (p => p.AddInterface());
-      CheckIsModified (p => p.AddField());
-      CheckIsModified (p => p.AddConstructor());
-      CheckIsModified (p => p.AddMethod());
-      CheckIsModified (p => p.AddProperty());
-      CheckIsModified (p => p.AddEvent());
+      CheckIsModified(p => p.AddCustomAttribute());
+      CheckIsModified(p => p.AddNestedType());
+      CheckIsModified(p => p.AddInterface());
+      CheckIsModified(p => p.AddField());
+      CheckIsModified(p => p.AddConstructor());
+      CheckIsModified(p => p.AddMethod());
+      CheckIsModified(p => p.AddProperty());
+      CheckIsModified(p => p.AddEvent());
     }
 
     private void CheckIsModified (Action<MutableType> modificationAction)
     {
       var proxy = MutableTypeObjectMother.Create();
-      var context = new ProxyTypeModificationTracker (proxy, new Expression[0]);
+      var context = new ProxyTypeModificationTracker(proxy, new Expression[0]);
 
-      modificationAction (proxy);
+      modificationAction(proxy);
 
-      Assert.That (context.IsModified(), Is.True);
+      Assert.That(context.IsModified(), Is.True);
     }
   }
 }

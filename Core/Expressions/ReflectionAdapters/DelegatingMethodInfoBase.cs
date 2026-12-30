@@ -32,12 +32,12 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
 
     protected DelegatingMethodInfoBase (TMethodBase innerMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(innerMethod), innerMethod);
+      ArgumentUtility.CheckNotNull(nameof(innerMethod), innerMethod);
       _innerMethod = innerMethod;
     }
 
     public abstract override Type ReturnType { get; }
-    
+
     protected TMethodBase InnerMethod
     {
       get { return _innerMethod; }
@@ -105,12 +105,12 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
 
     public override Type[] GetGenericArguments ()
     {
-      return _innerMethod.GetGenericArguments ();
+      return _innerMethod.GetGenericArguments();
     }
 
     public override MethodBody GetMethodBody ()
     {
-      return _innerMethod.GetMethodBody ();
+      return _innerMethod.GetMethodBody();
     }
 
     public override ParameterInfo[] GetParameters ()
@@ -120,12 +120,12 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
 
     public override object[] GetCustomAttributes (bool inherit)
     {
-      return _innerMethod.GetCustomAttributes (inherit);
+      return _innerMethod.GetCustomAttributes(inherit);
     }
 
     public override bool IsDefined (Type attributeType, bool inherit)
     {
-      return _innerMethod.IsDefined (attributeType, inherit);
+      return _innerMethod.IsDefined(attributeType, inherit);
     }
 
     public override MethodImplAttributes GetMethodImplementationFlags ()
@@ -135,12 +135,12 @@ namespace Remotion.TypePipe.Expressions.ReflectionAdapters
 
     public override object Invoke (object obj, BindingFlags invokeAttr, Binder binder, object[] parameters, CultureInfo culture)
     {
-      return _innerMethod.Invoke (obj, invokeAttr, binder, parameters, culture);
+      return _innerMethod.Invoke(obj, invokeAttr, binder, parameters, culture);
     }
 
     public override object[] GetCustomAttributes (Type attributeType, bool inherit)
     {
-      return _innerMethod.GetCustomAttributes (attributeType, inherit);
+      return _innerMethod.GetCustomAttributes(attributeType, inherit);
     }
 
     public override string ToString ()

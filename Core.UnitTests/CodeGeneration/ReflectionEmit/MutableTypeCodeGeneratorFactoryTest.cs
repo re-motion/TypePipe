@@ -37,37 +37,37 @@ namespace Remotion.TypePipe.UnitTests.CodeGeneration.ReflectionEmit
     [SetUp]
     public void SetUp ()
     {
-      _memberEmitterFactoryMock = new Mock<IMemberEmitterFactory> (MockBehavior.Strict);
-      _codeGeneratorMock = new Mock<IReflectionEmitCodeGenerator> (MockBehavior.Strict);
-      _initializationBuilderMock = new Mock<IInitializationBuilder> (MockBehavior.Strict);
+      _memberEmitterFactoryMock = new Mock<IMemberEmitterFactory>(MockBehavior.Strict);
+      _codeGeneratorMock = new Mock<IReflectionEmitCodeGenerator>(MockBehavior.Strict);
+      _initializationBuilderMock = new Mock<IInitializationBuilder>(MockBehavior.Strict);
 
-      _factory = new MutableTypeCodeGeneratorFactory (
+      _factory = new MutableTypeCodeGeneratorFactory(
           _memberEmitterFactoryMock.Object, _codeGeneratorMock.Object, _initializationBuilderMock.Object);
     }
 
     [Test]
     public void Create ()
     {
-      var fakeEmittableOperandProvider = new Mock<IEmittableOperandProvider> (MockBehavior.Strict).Object;
-      var fakeMemberEmitter = new Mock<IMemberEmitter> (MockBehavior.Strict).Object;
-      _codeGeneratorMock.Setup (mock => mock.CreateEmittableOperandProvider()).Returns (fakeEmittableOperandProvider).Verifiable();
-      _memberEmitterFactoryMock.Setup (mock => mock.CreateMemberEmitter (fakeEmittableOperandProvider)).Returns (fakeMemberEmitter).Verifiable();
+      var fakeEmittableOperandProvider = new Mock<IEmittableOperandProvider>(MockBehavior.Strict).Object;
+      var fakeMemberEmitter = new Mock<IMemberEmitter>(MockBehavior.Strict).Object;
+      _codeGeneratorMock.Setup(mock => mock.CreateEmittableOperandProvider()).Returns(fakeEmittableOperandProvider).Verifiable();
+      _memberEmitterFactoryMock.Setup(mock => mock.CreateMemberEmitter(fakeEmittableOperandProvider)).Returns(fakeMemberEmitter).Verifiable();
       var mutableType1 = MutableTypeObjectMother.Create();
       var mutableType2 = MutableTypeObjectMother.Create();
 
-      var result = _factory.CreateGenerators (new[] { mutableType1, mutableType2 }.AsOneTime()).ToList();
+      var result = _factory.CreateGenerators(new[] { mutableType1, mutableType2 }.AsOneTime()).ToList();
 
-      Assert.That (result, Has.Count.EqualTo (2));
-      Assert.That (result[0], Is.TypeOf<MutableTypeCodeGenerator>());
-      Assert.That (PrivateInvoke.GetNonPublicField (result[0], "_mutableType"), Is.SameAs (mutableType1));
-      Assert.That (PrivateInvoke.GetNonPublicField (result[0], "_codeGenerator"), Is.SameAs (_codeGeneratorMock.Object));
-      Assert.That (PrivateInvoke.GetNonPublicField (result[0], "_memberEmitter"), Is.SameAs (fakeMemberEmitter));
-      Assert.That (PrivateInvoke.GetNonPublicField (result[0], "_initializationBuilder"), Is.SameAs (_initializationBuilderMock.Object));
+      Assert.That(result, Has.Count.EqualTo(2));
+      Assert.That(result[0], Is.TypeOf<MutableTypeCodeGenerator>());
+      Assert.That(PrivateInvoke.GetNonPublicField(result[0], "_mutableType"), Is.SameAs(mutableType1));
+      Assert.That(PrivateInvoke.GetNonPublicField(result[0], "_codeGenerator"), Is.SameAs(_codeGeneratorMock.Object));
+      Assert.That(PrivateInvoke.GetNonPublicField(result[0], "_memberEmitter"), Is.SameAs(fakeMemberEmitter));
+      Assert.That(PrivateInvoke.GetNonPublicField(result[0], "_initializationBuilder"), Is.SameAs(_initializationBuilderMock.Object));
 
-      Assert.That (PrivateInvoke.GetNonPublicField (result[1], "_mutableType"), Is.SameAs (mutableType2));
-      Assert.That (
-          PrivateInvoke.GetNonPublicField (result[1], "_memberEmitter"),
-          Is.SameAs (fakeMemberEmitter),
+      Assert.That(PrivateInvoke.GetNonPublicField(result[1], "_mutableType"), Is.SameAs(mutableType2));
+      Assert.That(
+          PrivateInvoke.GetNonPublicField(result[1], "_memberEmitter"),
+          Is.SameAs(fakeMemberEmitter),
           "Generators share the MemberEmitter (and therefore also the EmittableOperandProvider).");
     }
   }

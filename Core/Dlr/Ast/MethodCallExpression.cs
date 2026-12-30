@@ -40,12 +40,12 @@ namespace System.Linq.Expressions {
     public class MethodCallExpression : Expression, IArgumentProvider {
         private readonly MethodInfo _method;
 
-        internal MethodCallExpression(MethodInfo method) {
+        internal MethodCallExpression (MethodInfo method) {
 
             _method = method;
         }
 
-        internal virtual Expression GetInstance() {
+        internal virtual Expression GetInstance () {
             return null;
         }
 
@@ -95,21 +95,21 @@ namespace System.Linq.Expressions {
         /// <param name="object">The <see cref="Object" /> property of the result.</param>
         /// <param name="arguments">The <see cref="Arguments" /> property of the result.</param>
         /// <returns>This expression if no children changed, or an expression with the updated children.</returns>
-        public MethodCallExpression Update(Expression @object, IEnumerable<Expression> arguments) {
+        public MethodCallExpression Update (Expression @object, IEnumerable<Expression> arguments) {
             if (@object == Object && arguments == Arguments) {
                 return this;
             }
             return Expression.Call(@object, Method, arguments);
         }
 
-        internal virtual ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal virtual ReadOnlyCollection<Expression> GetOrMakeArguments () {
             throw ContractUtils.Unreachable;
         }
 
         /// <summary>
         /// Dispatches to the specific visit method for this node type.
         /// </summary>
-        protected internal override Expression Accept(ExpressionVisitor visitor) {
+        protected internal override Expression Accept (ExpressionVisitor visitor) {
             return visitor.VisitMethodCall(this);
         }
 
@@ -121,13 +121,13 @@ namespace System.Linq.Expressions {
         /// This helper is provided to allow re-writing of nodes to not depend on the specific optimized
         /// subclass of MethodCallExpression which is being used. 
         /// </summary>
-        internal virtual MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal virtual MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             throw ContractUtils.Unreachable;
         }
 
         #region IArgumentProvider Members
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             throw ContractUtils.Unreachable;
         }
 
@@ -143,12 +143,12 @@ namespace System.Linq.Expressions {
     internal class MethodCallExpressionN : MethodCallExpression, IArgumentProvider {
         private IList<Expression> _arguments;
 
-        public MethodCallExpressionN(MethodInfo method, IList<Expression> args)
+        public MethodCallExpressionN (MethodInfo method, IList<Expression> args)
             : base(method) {
             _arguments = args;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             return _arguments[index];
         }
 
@@ -158,11 +158,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(ref _arguments);
         }
 
-        internal override MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal override MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             Debug.Assert(instance == null);
             Debug.Assert(args == null || args.Count == _arguments.Count);
 
@@ -174,13 +174,13 @@ namespace System.Linq.Expressions {
         private IList<Expression> _arguments;
         private readonly Expression _instance;
 
-        public InstanceMethodCallExpressionN(MethodInfo method, Expression instance, IList<Expression> args)
+        public InstanceMethodCallExpressionN (MethodInfo method, Expression instance, IList<Expression> args)
             : base(method) {
             _instance = instance;
             _arguments = args;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             return _arguments[index];
         }
 
@@ -190,15 +190,15 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override Expression GetInstance() {
+        internal override Expression GetInstance () {
             return _instance;
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(ref _arguments);
         }
 
-        internal override MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal override MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             Debug.Assert(instance != null);
             Debug.Assert(args == null || args.Count == _arguments.Count);
 
@@ -209,12 +209,12 @@ namespace System.Linq.Expressions {
     internal class MethodCallExpression1 : MethodCallExpression, IArgumentProvider {
         private object _arg0;       // storage for the 1st argument or a readonly collection.  See IArgumentProvider
 
-        public MethodCallExpression1(MethodInfo method, Expression arg0)
+        public MethodCallExpression1 (MethodInfo method, Expression arg0)
             : base(method) {
             _arg0 = arg0;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 default: throw new InvalidOperationException();
@@ -227,11 +227,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal override MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             Debug.Assert(instance == null);
             Debug.Assert(args == null || args.Count == 1);
 
@@ -247,13 +247,13 @@ namespace System.Linq.Expressions {
         private object _arg0;               // storage for the 1st argument or a readonly collection.  See IArgumentProvider
         private readonly Expression _arg1;  // storage for the 2nd arg
 
-        public MethodCallExpression2(MethodInfo method, Expression arg0, Expression arg1)
+        public MethodCallExpression2 (MethodInfo method, Expression arg0, Expression arg1)
             : base(method) {
             _arg0 = arg0;
             _arg1 = arg1;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 case 1: return _arg1;
@@ -267,11 +267,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal override MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             Debug.Assert(instance == null);
             Debug.Assert(args == null || args.Count == 2);
 
@@ -286,14 +286,14 @@ namespace System.Linq.Expressions {
         private object _arg0;           // storage for the 1st argument or a readonly collection.  See IArgumentProvider
         private readonly Expression _arg1, _arg2; // storage for the 2nd - 3rd args.
 
-        public MethodCallExpression3(MethodInfo method, Expression arg0, Expression arg1, Expression arg2)
+        public MethodCallExpression3 (MethodInfo method, Expression arg0, Expression arg1, Expression arg2)
             : base(method) {
             _arg0 = arg0;
             _arg1 = arg1;
             _arg2 = arg2;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 case 1: return _arg1;
@@ -308,11 +308,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal override MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             Debug.Assert(instance == null);
             Debug.Assert(args == null || args.Count == 3);
 
@@ -327,7 +327,7 @@ namespace System.Linq.Expressions {
         private object _arg0;               // storage for the 1st argument or a readonly collection.  See IArgumentProvider
         private readonly Expression _arg1, _arg2, _arg3;  // storage for the 2nd - 4th args.
 
-        public MethodCallExpression4(MethodInfo method, Expression arg0, Expression arg1, Expression arg2, Expression arg3)
+        public MethodCallExpression4 (MethodInfo method, Expression arg0, Expression arg1, Expression arg2, Expression arg3)
             : base(method) {
             _arg0 = arg0;
             _arg1 = arg1;
@@ -335,7 +335,7 @@ namespace System.Linq.Expressions {
             _arg3 = arg3;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 case 1: return _arg1;
@@ -351,11 +351,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal override MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             Debug.Assert(instance == null);
             Debug.Assert(args == null || args.Count == 4);
 
@@ -370,7 +370,7 @@ namespace System.Linq.Expressions {
         private object _arg0;           // storage for the 1st argument or a readonly collection.  See IArgumentProvider
         private readonly Expression _arg1, _arg2, _arg3, _arg4;   // storage for the 2nd - 5th args.
 
-        public MethodCallExpression5(MethodInfo method, Expression arg0, Expression arg1, Expression arg2, Expression arg3, Expression arg4)
+        public MethodCallExpression5 (MethodInfo method, Expression arg0, Expression arg1, Expression arg2, Expression arg3, Expression arg4)
             : base(method) {
             _arg0 = arg0;
             _arg1 = arg1;
@@ -379,7 +379,7 @@ namespace System.Linq.Expressions {
             _arg4 = arg4;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 case 1: return _arg1;
@@ -396,11 +396,11 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal override MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             Debug.Assert(instance == null);
             Debug.Assert(args == null || args.Count == 5);
 
@@ -417,7 +417,7 @@ namespace System.Linq.Expressions {
         private object _arg0;                // storage for the 1st argument or a readonly collection.  See IArgumentProvider
         private readonly Expression _arg1;   // storage for the 2nd argument
 
-        public InstanceMethodCallExpression2(MethodInfo method, Expression instance, Expression arg0, Expression arg1)
+        public InstanceMethodCallExpression2 (MethodInfo method, Expression instance, Expression arg0, Expression arg1)
             : base(method) {
             Debug.Assert(instance != null);
 
@@ -426,7 +426,7 @@ namespace System.Linq.Expressions {
             _arg1 = arg1;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 case 1: return _arg1;
@@ -440,15 +440,15 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override Expression GetInstance() {
+        internal override Expression GetInstance () {
             return _instance;
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal override MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             Debug.Assert(instance != null);
             Debug.Assert(args == null || args.Count == 2);
 
@@ -464,7 +464,7 @@ namespace System.Linq.Expressions {
         private object _arg0;                       // storage for the 1st argument or a readonly collection.  See IArgumentProvider
         private readonly Expression _arg1, _arg2;   // storage for the 2nd - 3rd argument
 
-        public InstanceMethodCallExpression3(MethodInfo method, Expression instance, Expression arg0, Expression arg1, Expression arg2)
+        public InstanceMethodCallExpression3 (MethodInfo method, Expression instance, Expression arg0, Expression arg1, Expression arg2)
             : base(method) {
             Debug.Assert(instance != null);
 
@@ -474,7 +474,7 @@ namespace System.Linq.Expressions {
             _arg2 = arg2;
         }
 
-        Expression IArgumentProvider.GetArgument(int index) {
+        Expression IArgumentProvider.GetArgument (int index) {
             switch (index) {
                 case 0: return ReturnObject<Expression>(_arg0);
                 case 1: return _arg1;
@@ -489,15 +489,15 @@ namespace System.Linq.Expressions {
             }
         }
 
-        internal override Expression GetInstance() {
+        internal override Expression GetInstance () {
             return _instance;
         }
 
-        internal override ReadOnlyCollection<Expression> GetOrMakeArguments() {
+        internal override ReadOnlyCollection<Expression> GetOrMakeArguments () {
             return ReturnReadOnly(this, ref _arg0);
         }
 
-        internal override MethodCallExpression Rewrite(Expression instance, IList<Expression> args) {
+        internal override MethodCallExpression Rewrite (Expression instance, IList<Expression> args) {
             Debug.Assert(instance != null);
             Debug.Assert(args == null || args.Count == 3);
 
@@ -520,7 +520,7 @@ namespace System.Linq.Expressions {
         ///<param name="arg0">The <see cref="Expression" /> that represents the first argument.</param>
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="method" /> is null.</exception>
-        public static MethodCallExpression Call(MethodInfo method, Expression arg0) {
+        public static MethodCallExpression Call (MethodInfo method, Expression arg0) {
             ContractUtils.RequiresNotNull(method, "method");
             ContractUtils.RequiresNotNull(arg0, "arg0");
 
@@ -540,7 +540,7 @@ namespace System.Linq.Expressions {
         ///<param name="arg1">The <see cref="Expression" /> that represents the second argument.</param>
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="method" /> is null.</exception>
-        public static MethodCallExpression Call(MethodInfo method, Expression arg0, Expression arg1) {
+        public static MethodCallExpression Call (MethodInfo method, Expression arg0, Expression arg1) {
             ContractUtils.RequiresNotNull(method, "method");
             ContractUtils.RequiresNotNull(arg0, "arg0");
             ContractUtils.RequiresNotNull(arg1, "arg1");
@@ -563,7 +563,7 @@ namespace System.Linq.Expressions {
         ///<param name="arg2">The <see cref="Expression" /> that represents the third argument.</param>
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="method" /> is null.</exception>
-        public static MethodCallExpression Call(MethodInfo method, Expression arg0, Expression arg1, Expression arg2) {
+        public static MethodCallExpression Call (MethodInfo method, Expression arg0, Expression arg1, Expression arg2) {
             ContractUtils.RequiresNotNull(method, "method");
             ContractUtils.RequiresNotNull(arg0, "arg0");
             ContractUtils.RequiresNotNull(arg1, "arg1");
@@ -589,7 +589,7 @@ namespace System.Linq.Expressions {
         ///<param name="arg3">The <see cref="Expression" /> that represents the fourth argument.</param>
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="method" /> is null.</exception>
-        public static MethodCallExpression Call(MethodInfo method, Expression arg0, Expression arg1, Expression arg2, Expression arg3) {
+        public static MethodCallExpression Call (MethodInfo method, Expression arg0, Expression arg1, Expression arg2, Expression arg3) {
             ContractUtils.RequiresNotNull(method, "method");
             ContractUtils.RequiresNotNull(arg0, "arg0");
             ContractUtils.RequiresNotNull(arg1, "arg1");
@@ -619,7 +619,7 @@ namespace System.Linq.Expressions {
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="method" /> is null.</exception>
         ///<returns>A <see cref="T:System.Linq.Expressions.MethodCallExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.Call" /> and the <see cref="P:System.Linq.Expressions.MethodCallExpression.Object" /> and <see cref="P:System.Linq.Expressions.MethodCallExpression.Method" /> properties set to the specified values.</returns>
-        public static MethodCallExpression Call(MethodInfo method, Expression arg0, Expression arg1, Expression arg2, Expression arg3, Expression arg4) {
+        public static MethodCallExpression Call (MethodInfo method, Expression arg0, Expression arg1, Expression arg2, Expression arg3, Expression arg4) {
             ContractUtils.RequiresNotNull(method, "method");
             ContractUtils.RequiresNotNull(arg0, "arg0");
             ContractUtils.RequiresNotNull(arg1, "arg1");
@@ -646,7 +646,7 @@ namespace System.Linq.Expressions {
         /// <param name="method">The <see cref="MethodInfo" /> that represents the target method.</param>
         /// <param name="arguments">The array of one or more of <see cref="Expression" /> that represents the call arguments.</param>
         ///<returns>A <see cref="T:System.Linq.Expressions.MethodCallExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.Call" /> and the <see cref="P:System.Linq.Expressions.MethodCallExpression.Object" /> and <see cref="P:System.Linq.Expressions.MethodCallExpression.Method" /> properties set to the specified values.</returns>
-        public static MethodCallExpression Call(MethodInfo method, params Expression[] arguments) {
+        public static MethodCallExpression Call (MethodInfo method, params Expression[] arguments) {
             return Call(null, method, arguments);
         }
 
@@ -656,7 +656,7 @@ namespace System.Linq.Expressions {
         /// <param name="method">The <see cref="MethodInfo" /> that represents the target method.</param>
         /// <param name="arguments">A collection of <see cref="Expression" /> that represents the call arguments.</param>
         ///<returns>A <see cref="T:System.Linq.Expressions.MethodCallExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.Call" /> and the <see cref="P:System.Linq.Expressions.MethodCallExpression.Object" /> and <see cref="P:System.Linq.Expressions.MethodCallExpression.Method" /> properties set to the specified values.</returns>
-        public static MethodCallExpression Call(MethodInfo method, IEnumerable<Expression> arguments) {
+        public static MethodCallExpression Call (MethodInfo method, IEnumerable<Expression> arguments) {
             return Call(null, method, arguments);
         }
 
@@ -666,7 +666,7 @@ namespace System.Linq.Expressions {
         /// <param name="instance">An <see cref="Expression" /> that specifies the instance for an instance call. (pass null for a static (Shared in Visual Basic) method).</param>
         /// <param name="method">The <see cref="MethodInfo" /> that represents the target method.</param>
         ///<returns>A <see cref="T:System.Linq.Expressions.MethodCallExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.Call" /> and the <see cref="P:System.Linq.Expressions.MethodCallExpression.Object" /> and <see cref="P:System.Linq.Expressions.MethodCallExpression.Method" /> properties set to the specified values.</returns>
-        public static MethodCallExpression Call(Expression instance, MethodInfo method) {
+        public static MethodCallExpression Call (Expression instance, MethodInfo method) {
             return Call(instance, method, EmptyReadOnlyCollection<Expression>.Instance);
         }
 
@@ -677,7 +677,7 @@ namespace System.Linq.Expressions {
         /// <param name="method">The <see cref="MethodInfo" /> that represents the target method.</param>
         /// <param name="arguments">An array of one or more of <see cref="Expression" /> that represents the call arguments.</param>
         ///<returns>A <see cref="T:System.Linq.Expressions.MethodCallExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.Call" /> and the <see cref="P:System.Linq.Expressions.MethodCallExpression.Object" /> and <see cref="P:System.Linq.Expressions.MethodCallExpression.Method" /> properties set to the specified values.</returns>
-        public static MethodCallExpression Call(Expression instance, MethodInfo method, params Expression[] arguments) {
+        public static MethodCallExpression Call (Expression instance, MethodInfo method, params Expression[] arguments) {
             return Call(instance, method, (IEnumerable<Expression>)arguments);
         }
 
@@ -689,7 +689,7 @@ namespace System.Linq.Expressions {
         /// <param name="arg0">The <see cref="Expression" /> that represents the first argument.</param>
         /// <param name="arg1">The <see cref="Expression" /> that represents the second argument.</param>
         ///<returns>A <see cref="T:System.Linq.Expressions.MethodCallExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.Call" /> and the <see cref="P:System.Linq.Expressions.MethodCallExpression.Object" /> and <see cref="P:System.Linq.Expressions.MethodCallExpression.Method" /> properties set to the specified values.</returns>
-        public static MethodCallExpression Call(Expression instance, MethodInfo method, Expression arg0, Expression arg1) {
+        public static MethodCallExpression Call (Expression instance, MethodInfo method, Expression arg0, Expression arg1) {
             ContractUtils.RequiresNotNull(method, "method");
             ContractUtils.RequiresNotNull(arg0, "arg0");
             ContractUtils.RequiresNotNull(arg1, "arg1");
@@ -717,7 +717,7 @@ namespace System.Linq.Expressions {
         /// <param name="arg1">The <see cref="Expression" /> that represents the second argument.</param>
         /// <param name="arg2">The <see cref="Expression" /> that represents the third argument.</param>
         ///<returns>A <see cref="T:System.Linq.Expressions.MethodCallExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.Call" /> and the <see cref="P:System.Linq.Expressions.MethodCallExpression.Object" /> and <see cref="P:System.Linq.Expressions.MethodCallExpression.Method" /> properties set to the specified values.</returns>
-        public static MethodCallExpression Call(Expression instance, MethodInfo method, Expression arg0, Expression arg1, Expression arg2) {
+        public static MethodCallExpression Call (Expression instance, MethodInfo method, Expression arg0, Expression arg1, Expression arg2) {
             ContractUtils.RequiresNotNull(method, "method");
             ContractUtils.RequiresNotNull(arg0, "arg0");
             ContractUtils.RequiresNotNull(arg1, "arg1");
@@ -749,7 +749,7 @@ namespace System.Linq.Expressions {
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="instance" /> or <paramref name="methodName" /> is null.</exception>
         ///<exception cref="T:System.InvalidOperationException">No method whose name is <paramref name="methodName" />, whose type parameters match <paramref name="typeArguments" />, and whose parameter types match <paramref name="arguments" /> is found in <paramref name="instance" />.Type or its base types.-or-More than one method whose name is <paramref name="methodName" />, whose type parameters match <paramref name="typeArguments" />, and whose parameter types match <paramref name="arguments" /> is found in <paramref name="instance" />.Type or its base types.</exception>
-        public static MethodCallExpression Call(Expression instance, string methodName, Type[] typeArguments, params Expression[] arguments) {
+        public static MethodCallExpression Call (Expression instance, string methodName, Type[] typeArguments, params Expression[] arguments) {
             ContractUtils.RequiresNotNull(instance, "instance");
             ContractUtils.RequiresNotNull(methodName, "methodName");
             if (arguments == null) {
@@ -772,7 +772,7 @@ namespace System.Linq.Expressions {
         ///<exception cref="T:System.ArgumentNullException">
         ///<paramref name="type" /> or <paramref name="methodName" /> is null.</exception>
         ///<exception cref="T:System.InvalidOperationException">No method whose name is <paramref name="methodName" />, whose type parameters match <paramref name="typeArguments" />, and whose parameter types match <paramref name="arguments" /> is found in <paramref name="type" /> or its base types.-or-More than one method whose name is <paramref name="methodName" />, whose type parameters match <paramref name="typeArguments" />, and whose parameter types match <paramref name="arguments" /> is found in <paramref name="type" /> or its base types.</exception>
-        public static MethodCallExpression Call(Type type, string methodName, Type[] typeArguments, params Expression[] arguments) {
+        public static MethodCallExpression Call (Type type, string methodName, Type[] typeArguments, params Expression[] arguments) {
             ContractUtils.RequiresNotNull(type, "type");
             ContractUtils.RequiresNotNull(methodName, "methodName");
 
@@ -790,7 +790,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="method" /> is null.-or-<paramref name="instance" /> is null and <paramref name="method" /> represents an instance method.</exception>
         ///<exception cref="T:System.ArgumentException">
         ///<paramref name="instance" />.Type is not assignable to the declaring type of the method represented by <paramref name="method" />.-or-The number of elements in <paramref name="arguments" /> does not equal the number of parameters for the method represented by <paramref name="method" />.-or-One or more of the elements of <paramref name="arguments" /> is not assignable to the corresponding parameter for the method represented by <paramref name="method" />.</exception>
-        public static MethodCallExpression Call(Expression instance, MethodInfo method, IEnumerable<Expression> arguments) {
+        public static MethodCallExpression Call (Expression instance, MethodInfo method, IEnumerable<Expression> arguments) {
             ContractUtils.RequiresNotNull(method, "method");
 
             ReadOnlyCollection<Expression> argList = arguments.ToReadOnly();
@@ -806,14 +806,14 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static ParameterInfo[] ValidateMethodAndGetParameters(Expression instance, MethodInfo method) {
+        private static ParameterInfo[] ValidateMethodAndGetParameters (Expression instance, MethodInfo method) {
             ValidateMethodInfo(method);
             ValidateStaticOrInstanceMethod(instance, method);
 
             return GetParametersForValidation(method, ExpressionType.Call);
         }
 
-        private static void ValidateStaticOrInstanceMethod(Expression instance, MethodInfo method) {
+        private static void ValidateStaticOrInstanceMethod (Expression instance, MethodInfo method) {
             if (method.IsStatic) {
 #if SILVERLIGHT
                 if (SilverlightQuirks) return;
@@ -826,13 +826,13 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static void ValidateCallInstanceType(Type instanceType, MethodInfo method) {
+        private static void ValidateCallInstanceType (Type instanceType, MethodInfo method) {
             if (!TypeUtils.IsValidInstanceType(method, instanceType)) {
                 throw Error.InstanceAndMethodTypeMismatch(method, method.DeclaringType, instanceType);
             }
         }
 
-        private static void ValidateArgumentTypes(MethodBase method, ExpressionType nodeKind, ref ReadOnlyCollection<Expression> arguments) {
+        private static void ValidateArgumentTypes (MethodBase method, ExpressionType nodeKind, ref ReadOnlyCollection<Expression> arguments) {
             Debug.Assert(nodeKind == ExpressionType.Invoke || nodeKind == ExpressionType.Call || nodeKind == ExpressionType.Dynamic || nodeKind == ExpressionType.New);
 
             ParameterInfo[] pis = GetParametersForValidation(method, nodeKind);
@@ -860,7 +860,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static ParameterInfo[] GetParametersForValidation(MethodBase method, ExpressionType nodeKind) {
+        private static ParameterInfo[] GetParametersForValidation (MethodBase method, ExpressionType nodeKind) {
             ParameterInfo[] pis = method.GetParametersCached();
 
             if (nodeKind == ExpressionType.Dynamic) {
@@ -869,7 +869,7 @@ namespace System.Linq.Expressions {
             return pis;
         }
 
-        private static void ValidateArgumentCount(MethodBase method, ExpressionType nodeKind, int count, ParameterInfo[] pis) {
+        private static void ValidateArgumentCount (MethodBase method, ExpressionType nodeKind, int count, ParameterInfo[] pis) {
             if (pis.Length != count) {
                 // Throw the right error for the node we were given
                 switch (nodeKind) {
@@ -886,7 +886,7 @@ namespace System.Linq.Expressions {
             }
         }
 
-        private static Expression ValidateOneArgument(MethodBase method, ExpressionType nodeKind, Expression arg, ParameterInfo pi) {
+        private static Expression ValidateOneArgument (MethodBase method, ExpressionType nodeKind, Expression arg, ParameterInfo pi) {
             RequiresCanRead(arg, "arguments");
             Type pType = pi.ParameterType;
             if (pType.IsByRef) {
@@ -913,7 +913,7 @@ namespace System.Linq.Expressions {
         }
 
         // Attempts to auto-quote the expression tree. Returns true if it succeeded, false otherwise.
-        private static bool TryQuote(Type parameterType, ref Expression argument) {
+        private static bool TryQuote (Type parameterType, ref Expression argument) {
             // We used to allow quoting of any expression, but the behavior of
             // quote (produce a new tree closed over parameter values), only
             // works consistently for lambdas
@@ -929,7 +929,7 @@ namespace System.Linq.Expressions {
             return false;
         }
 
-        private static MethodInfo FindMethod(Type type, string methodName, Type[] typeArgs, Expression[] args, BindingFlags flags) {
+        private static MethodInfo FindMethod (Type type, string methodName, Type[] typeArgs, Expression[] args, BindingFlags flags) {
             MemberInfo[] members = type.FindMembers(MemberTypes.Method, flags, Type.FilterNameIgnoreCase, methodName);
             if (members == null || members.Length == 0)
                 throw Error.MethodDoesNotExistOnType(methodName, type);
@@ -951,7 +951,7 @@ namespace System.Linq.Expressions {
             return method;
         }
 
-        private static int FindBestMethod(IEnumerable<MethodInfo> methods, Type[] typeArgs, Expression[] args, out MethodInfo method) {
+        private static int FindBestMethod (IEnumerable<MethodInfo> methods, Type[] typeArgs, Expression[] args, out MethodInfo method) {
             int count = 0;
             method = null;
             foreach (MethodInfo mi in methods) {
@@ -971,7 +971,7 @@ namespace System.Linq.Expressions {
             return count;
         }
 
-        private static bool IsCompatible(MethodBase m, Expression[] args) {
+        private static bool IsCompatible (MethodBase m, Expression[] args) {
             ParameterInfo[] parms = m.GetParametersCached();
             if (parms.Length != args.Length)
                 return false;
@@ -991,7 +991,7 @@ namespace System.Linq.Expressions {
             return true;
         }
 
-        private static MethodInfo ApplyTypeArgs(MethodInfo m, Type[] typeArgs) {
+        private static MethodInfo ApplyTypeArgs (MethodInfo m, Type[] typeArgs) {
             if (typeArgs == null || typeArgs.Length == 0) {
                 if (!m.IsGenericMethodDefinition)
                     return m;
@@ -1011,7 +1011,7 @@ namespace System.Linq.Expressions {
         ///<returns>A <see cref="T:System.Linq.Expressions.BinaryExpression" /> that has the <see cref="P:System.Linq.Expressions.Expression.NodeType" /> property equal to <see cref="F:System.Linq.Expressions.ExpressionType.ArrayIndex" /> and the <see cref="P:System.Linq.Expressions.BinaryExpression.Left" /> and <see cref="P:System.Linq.Expressions.BinaryExpression.Right" /> properties set to the specified values.</returns>
         ///<param name="array">An array of <see cref="T:System.Linq.Expressions.Expression" /> instances - indexes for the array index operation.</param>
         ///<param name="indexes">An array that contains <see cref="T:System.Linq.Expressions.Expression" /> objects to use to populate the <see cref="P:System.Linq.Expressions.MethodCallExpression.Arguments" /> collection.</param>
-        public static MethodCallExpression ArrayIndex(Expression array, params Expression[] indexes) {
+        public static MethodCallExpression ArrayIndex (Expression array, params Expression[] indexes) {
             return ArrayIndex(array, (IEnumerable<Expression>)indexes);
         }
 
@@ -1023,7 +1023,7 @@ namespace System.Linq.Expressions {
         ///<paramref name="array" /> or <paramref name="indexes" /> is null.</exception>
         ///<exception cref="T:System.ArgumentException">
         ///<paramref name="array" />.Type does not represent an array type.-or-The rank of <paramref name="array" />.Type does not match the number of elements in <paramref name="indexes" />.-or-The <see cref="P:System.Linq.Expressions.Expression.Type" /> property of one or more elements of <paramref name="indexes" /> does not represent the <see cref="T:System.Int32" /> type.</exception>
-        public static MethodCallExpression ArrayIndex(Expression array, IEnumerable<Expression> indexes) {
+        public static MethodCallExpression ArrayIndex (Expression array, IEnumerable<Expression> indexes) {
             RequiresCanRead(array, "array");
             ContractUtils.RequiresNotNull(indexes, "indexes");
 

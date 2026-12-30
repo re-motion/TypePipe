@@ -30,12 +30,12 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
         TypeAttributes attributes,
         Type genericTypeDefinition,
         IEnumerable<Type> typeArguments)
-        : base (name, @namespace, attributes, genericTypeDefinition, typeArguments)
+        : base(name, @namespace, attributes, genericTypeDefinition, typeArguments)
     {
     }
 
     public IEnumerable<ICustomAttributeData> CustomAttributeDatas;
-    public IEnumerable<Type> NestedTypes; 
+    public IEnumerable<Type> NestedTypes;
     public IEnumerable<Type> Interfaces;
     public IEnumerable<FieldInfo> Fields;
     public IEnumerable<ConstructorInfo> Constructors;
@@ -45,12 +45,12 @@ namespace Remotion.TypePipe.Development.UnitTesting.ObjectMothers.MutableReflect
 
     public void CallSetBaseType (Type baseType)
     {
-      SetBaseType (baseType);
+      SetBaseType(baseType);
     }
 
     public void CallSetDeclaringType (Type declaringType)
     {
-      SetDeclaringType (declaringType);
+      SetDeclaringType(declaringType);
     }
 
     public override IEnumerable<ICustomAttributeData> GetCustomAttributeData ()
